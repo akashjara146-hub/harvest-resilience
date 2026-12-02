@@ -2,7 +2,10 @@
 
 Label: a record is a disruption when its yield is more than THR below the median of EARLIER years of the same series
 (series = geography x crop x season). Only earlier years are used, so the label and every feature are leakage-safe.
-Features: one-hot geography / crop / season, calendar year, log area, last year's yield relative to the baseline.
+Features: one-hot geography / crop / season, calendar year, log area, last year's yield relative to the baseline, and
+(when data/derived/rain_district_season.csv exists) the season's observed IMD rainfall in that district: total departure,
+wettest-3-days departure and dry-spell anomaly. Rain of the season itself is known by harvest, so with it the model is a
+harvest-time nowcast, not a pre-season forecast.
 
 NOTE: written from the project's documented method and tested on synthetic data. Compare its numbers with the figures in
 your earlier package (India v4.1: ROC-AUC 0.886 random split, about 0.78-0.81 temporal) before relying on it."""
@@ -42,11 +45,34 @@ def add_labels(df, keys=("state", "district", "crop", "season"), thr=THR, min_hi
     return df[df["n_prev"] >= min_history].reset_index(drop=True)
 
 CATS = ["state", "district", "crop", "season"]
-def design(df, enc=None):
+RAIN = ["rain_dep_pct", "max3_dep_pct", "dry_spell_anom"]
+
+def add_rain(df, path):
+    """Join district seasonal rainfall (scripts/build_rain_features.py). Records without a match keep NaN (= missing)."""
+    r = pd.read_csv(path)
+    for c in ("state", "district", "season"):
+        r[c] = r[c].astype(str).str.strip().str.title()
+    r = r.drop_duplicates(["state", "district", "season", "year"])[["state", "district", "season", "year"] + RAIN]
+    return df.drop(columns=[c for c in RAIN if c in df], errors="ignore").merge(r, on=["state", "district", "season", "year"], how="left")
+
+def design(df, enc=None, rain=True):
     if enc is None:
         enc = OneHotEncoder(handle_unknown="ignore", dtype=np.float32).fit(df[CATS])
-    num = np.column_stack([df["year"], np.log1p(df["area"]), df["prev_ratio"].fillna(1.0).clip(0, 5)]).astype(np.float32)
+    cols = [df["year"], np.log1p(df["area"]), df["prev_ratio"].fillna(1.0).clip(0, 5)]
+    if rain and all(c in df for c in RAIN):
+        cols += [df[c] for c in RAIN]                      # NaN = missing; XGBoost learns a default branch
+    num = np.column_stack(cols).astype(np.float32)
     return sparse.hstack([enc.transform(df[CATS]), sparse.csr_matrix(num)]).tocsr(), enc
+
+def backtest(df, from_year, seed=42, rain=True):
+    """Rolling origin: for each year Y >= from_year, train on all years before Y and score year Y only."""
+    out = {}
+    for y in sorted(df.loc[df.year >= from_year, "year"].unique()):
+        a, b = df[df.year < y], df[df.year == y]
+        if not len(a) or b["disrupted"].nunique() < 2: continue
+        Xa, e = design(a, rain=rain); m = _model(seed).fit(Xa, a["disrupted"]); Xb, _ = design(b, e, rain=rain)
+        out[int(y)] = round(float(roc_auc_score(b["disrupted"], m.predict_proba(Xb)[:, 1])), 4)
+    return out
 
 def _model(seed):
     return XGBClassifier(n_estimators=300, max_depth=6, learning_rate=0.1, subsample=0.8, colsample_bytree=0.8, tree_method="hist", eval_metric="auc", random_state=seed, n_jobs=2)
@@ -63,6 +89,14 @@ def train(df, seed=42, temporal_from=None):
         if len(a) and len(b) and b["disrupted"].nunique() == 2:
             Xa, e2 = design(a); mt = _model(seed).fit(Xa, a["disrupted"]); Xb, _ = design(b, e2)
             out["metrics"]["roc_auc_temporal"] = float(roc_auc_score(b["disrupted"], mt.predict_proba(Xb)[:, 1])); out["metrics"]["temporal_from"] = int(temporal_from)
+        bt = backtest(df, temporal_from, seed)
+        out["metrics"]["backtest_by_year"] = bt; out["metrics"]["backtest_mean"] = round(float(np.mean(list(bt.values()))), 4) if bt else None
+        has_rain = all(c in df for c in RAIN) and df[RAIN[0]].notna().any()
+        out["metrics"]["uses_rain"] = bool(has_rain)
+        if has_rain:
+            out["metrics"]["rain_coverage"] = round(float(df[RAIN[0]].notna().mean()), 4)
+            b0 = backtest(df, temporal_from, seed, rain=False)
+            out["metrics"]["backtest_by_year_no_rain"] = b0; out["metrics"]["backtest_mean_no_rain"] = round(float(np.mean(list(b0.values()))), 4) if b0 else None
     out["preds"] = preds
     return out
 

@@ -7,7 +7,8 @@ STRATS = [("No rerouting", dict(REROUTE=False)), ("Current practice", {}), ("Lar
           ("Dispatch surge", dict(THRU=2.0)), ("Buffer + surge", dict(COVER=14, THRU=2.0))]
 
 def _m(r):
-    return dict(unmet_pct=round(float(r["unmet_pct"]), 4), min_roll7=round(float(r["min_roll7"]), 4), stockout_hub_days=int(r["stockout_hub_days"]))
+    return dict(unmet_pct=round(float(r["unmet_pct"]), 4), min_roll7=round(float(r["min_roll7"]), 4), stockout_hub_days=int(r["stockout_hub_days"]),
+                recovery_days=int(r["recovery_days"]), recovered=bool(r["recovered"]), stock_lost_t=round(float(r["lost_o"].sum())))
 
 def build(net_inputs, live=None, mc_seasons=1000):
     O, H = net_inputs["origins"], net_inputs["hubs"]; idx = {o["state"]: i for i, o in enumerate(O)}
@@ -19,8 +20,10 @@ def build(net_inputs, live=None, mc_seasons=1000):
     n = Network(O, H, **kw); PH = [s for s in ("Punjab", "Haryana") if s in idx]
     def harvest(states, cut): return [dict(i=idx[s], start=0, dur=90, cut=cut, kind="harvest") for s in states]
     def transport(states, d=30): return [dict(i=idx[s], start=40, dur=d, cut=1.0, kind="transport") for s in states]
+    def storage(states, cut=.6, d=30): return [dict(i=idx[s], start=60, dur=d, cut=cut, kind="storage") for s in states]
     scen = {"No disruption": [], "Punjab harvest -35%": harvest(["Punjab"], .35), "Punjab + Haryana harvest -35%": harvest(PH, .35),
-            "Punjab roads shut 30 days": transport(["Punjab"]), "Punjab + Haryana roads shut 30 days": transport(PH)}
+            "Punjab roads shut 30 days": transport(["Punjab"]), "Punjab + Haryana roads shut 30 days": transport(PH),
+            "Punjab + Haryana warehouse failure": storage(PH)}
     out["scenarios"] = [dict(scenario=k, **_m(n.run(v))) for k, v in scen.items() if all(c["i"] is not None for c in v)]
     out["montecarlo"] = n.monte_carlo(mc_seasons)
     crit = []
@@ -29,7 +32,9 @@ def build(net_inputs, live=None, mc_seasons=1000):
         crit.append(dict(state=s, est_lmt=o["est_lmt"], unmet_pct_harvest_minus50=round(float(r["unmet_pct"]), 4), p_disrupt=o["p_disrupt"], expected_loss_index=round(float(r["unmet_pct"]) * o["p_disrupt"], 5)))
     out["criticality"] = sorted(crit, key=lambda x: -x["unmet_pct_harvest_minus50"])
     mit = {}
-    for name, cuts in {"Punjab + Haryana roads shut 30 days": transport(PH), "Punjab + Haryana harvest -35%": harvest(PH, .35), "Chhattisgarh harvest -50%": harvest(["Chhattisgarh"], .5)}.items():
+    out["assumptions"]["warehouse_failure"] = "day 60: 60% of the state's stored paddy is lost and dispatch runs at 40% for 30 days"
+    for name, cuts in {"Punjab + Haryana roads shut 30 days": transport(PH), "Punjab + Haryana harvest -35%": harvest(PH, .35),
+                       "Punjab + Haryana warehouse failure": storage(PH), "Chhattisgarh harvest -50%": harvest(["Chhattisgarh"], .5)}.items():
         rows = []
         for sn, p in STRATS:
             nn = Network(O, H, **kw, **p); r = nn.run(cuts); base = nn.run()

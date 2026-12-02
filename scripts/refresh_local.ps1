@@ -55,9 +55,12 @@ for ($try = 1; $try -le 3; $try++) {
             if ($LASTEXITCODE -ne 0) { & $Py -m pip install -q --disable-pip-version-check imdlib 2>&1 | Out-Null }
             $imd = & $Py fetch/imd_rain.py 2>&1 | Where-Object { $_ -match "^imd " }
             Write-Log ("fetch: " + (($imd | Out-String).Trim()))
+            # district seasonal rainfall for the ML model: changes only when IMD publishes a new archive year
+            $rf = & $Py scripts/build_rain_features.py 2>&1 | Where-Object { $_ -match "^wrote|^IMD" } | Select-Object -Last 1
+            Write-Log ("rain features: " + (($rf | Out-String).Trim()))
         } catch { Write-Log "imd step skipped: $_" } finally { $ErrorActionPreference = "Stop" }
 
-        Invoke-Git add site/data
+        Invoke-Git add site/data data/derived
         & git diff --cached --quiet
         if ($LASTEXITCODE -eq 0) { Write-Log "no changes to push"; exit 0 }
         Invoke-Git commit -q -m ("local refresh mandi+reports+imd " + (Get-Date).ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ssZ"))

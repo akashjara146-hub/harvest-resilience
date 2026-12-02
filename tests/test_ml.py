@@ -44,3 +44,23 @@ def test_lookup_is_out_of_fold_and_nested():
     assert sum(x["n"] for x in d["districts"]) == d["n"]
     c = d["districts"][0]["crops"][0]
     assert len(c["hist"]) == c["n"] and all(len(h) == 4 for h in c["hist"]) and c["hist"] == sorted(c["hist"])
+
+def test_rain_features_join_and_help_when_rain_matters(tmp_path):
+    g = np.random.default_rng(1); df = synth(seed=3, years=14); dep = g.normal(0, 30, len(df))
+    df.loc[dep < -35, "production"] *= .55                    # droughts cut yield
+    rain = df[["state", "district", "season", "year"]].assign(rain_dep_pct=dep, max3_dep_pct=0.0, dry_spell_anom=0.0)
+    rain["district"] = rain["district"].str.lower() + " "       # names are normalised like the UPAg panel
+    p = tmp_path / "rain.csv"; rain.to_csv(p, index=False)
+    df["yield"] = df["production"] / df["area"]
+    lab = ml.add_rain(ml.add_labels(df), p)
+    assert lab["rain_dep_pct"].notna().all()
+    with_rain, without = ml.backtest(lab, 2008), ml.backtest(lab, 2008, rain=False)
+    assert np.mean(list(with_rain.values())) > np.mean(list(without.values())) + .05
+
+def test_rain_departure_is_leave_one_out():
+    sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "scripts")); import build_rain_features as b
+    idx = pd.date_range("2016-01-01", "2019-12-31"); col = pd.MultiIndex.from_tuples([("S", "D")])
+    rain = pd.DataFrame(5.0, index=idx, columns=col); rain.loc["2018-06-01":"2018-09-30"] = 10.0
+    f = b.features(rain, [2016, 2017, 2018, 2019]).set_index(["season", "year"])
+    assert f.loc[("Kharif", 2018), "rain_dep_pct"] == 100.0 and f.loc[("Kharif", 2016), "rain_dep_pct"] < 0
+    assert ("Rabi", 2019) not in f.index                         # window runs past the archive

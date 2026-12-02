@@ -22,6 +22,13 @@ def test_python_matches_javascript_engine():
     close(n.run(edges=ed, boost=dict(i=ip, w=w, start=40, dur=30), thru_o=dict(i=ip, mult=2, start=40, dur=60)), REF["thru"])
     close(Network(O, H, REROUTE=False).run(), REF["norr"])
 
+def test_warehouse_failure_and_recovery_match_javascript():
+    n = Network(O, H)
+    r = n.run([dict(i=IDX[s], start=60, dur=30, cut=.6, kind="storage") for s in PH]); close(r, REF["storage"])
+    assert np.abs(r["lost_o"] - np.array(REF["storage"]["lost"])).max() < 1e-4 and r["recovery_days"] == REF["storage"]["rec"]
+    assert n.run([dict(i=IDX[s], start=0, dur=90, cut=.35, kind="harvest") for s in PH])["recovery_days"] == REF["harvest"]["rec"]
+    assert n.run()["recovery_days"] == 0 and n.run()["lost_o"].sum() == 0
+
 def test_reported_headlines():
     n = Network(O, H)
     assert abs(n.run([dict(i=IDX[s], start=0, dur=90, cut=.35, kind="harvest") for s in PH])["unmet_pct"] - 2.4983) < 5e-4      # project's reported figure

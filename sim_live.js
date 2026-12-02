@@ -27,6 +27,7 @@ function AgriSim(origins, hubs, P) {
     X = X || {}; const edges = X.edges || [], bo = X.boost || null, thr = X.thruO || null; const AB = bo ? boosted(bo.i, bo.w) : null;
     const ec = (i, j, t) => { let f = 1; for (const e of edges) if (e.i === i && e.j === j && t >= e.start && t < e.start + e.dur) f *= (1 - e.cut); return f; };
     const cap = origins.map(() => new Array(T).fill(1)), sup = origins.map(() => new Array(T).fill(1));
+    const spoil = cuts.filter(c => c.kind === 'storage'), lostO = new Array(O).fill(0);   // storage = warehouse failure
     for (const c of cuts) { const arr = c.kind === 'harvest' ? sup[c.i] : cap[c.i];
       for (let t = c.start; t < Math.min(T, c.start + c.dur); t++) arr[t] *= (1 - c.cut); }
     const stock = new Array(O).fill(0), inv = demandDay.map(d => d * P.COVER);
@@ -34,6 +35,7 @@ function AgriSim(origins, hubs, P) {
     const served = hubs.map(() => new Array(T).fill(0)); const dwellO = new Array(O).fill(0), shippedO = new Array(O).fill(0), procO = new Array(O).fill(0);
     const flowOD = origins.map(() => new Array(H).fill(0));   // tonnes shipped on each state -> hub corridor over the season (display only)
     for (let t = 0; t < T; t++) {
+      for (const c of spoil) if (c.start === t) { const x = stock[c.i] * c.cut; lostO[c.i] += x; stock[c.i] -= x; }
       for (let i = 0; i < O; i++) { stock[i] += arrive[i][t] * sup[i][t]; procO[i] += arrive[i][t] * sup[i][t]; }
       let need = hubs.map((_, j) => { if (t >= 120) return 0; let inf = 0; for (let k = t; k < T + 80; k++) inf += pipe[j][k];
         return Math.max(0, demandDay[j] * P.COVER - inv[j] - inf); });
@@ -62,10 +64,13 @@ function AgriSim(origins, hubs, P) {
     const hubFill = [];
     for (let j = 0; j < H; j++) { let s = 0; for (let t = P.D0; t < 120; t++) s += served[j][t]; const f = s / (demandDay[j] * (120 - P.D0)); hubFill.push(f); minFill = Math.min(minFill, f); }
     let minRoll = 1; const fill = dayS.map((s, k) => s / dayD[k]);
-    for (let k = 6; k < fill.length; k++) { let m = 0; for (let q = 0; q < 7; q++) m += fill[k - q]; minRoll = Math.min(minRoll, m / 7); }
+    let first = -1, last = -1, nRoll = 0;
+    for (let k = 6; k < fill.length; k++) { let m = 0; for (let q = 6; q >= 0; q--) m += fill[k - q]; m /= 7; minRoll = Math.min(minRoll, m);
+      if (m < 0.99) { if (first < 0) first = nRoll; last = nRoll; } nRoll++; }
+    const recovery_days = first < 0 ? 0 : last - first + 1, recovered = first < 0 || last < nRoll - 1;
     const offtake = shippedO.map((x, i) => procO[i] > 0 ? x / procO[i] : 1);
     return { dwell_days: dwellO.map((d, i) => procO[i] > 0 ? d / procO[i] : 0), offtake, shipped_o: shippedO, proc_o: procO, unmet_pct: 100 * (dTot - sTot) / dTot, min_hub_fill: minFill, min_roll7: minRoll, stockout_hub_days: stockoutDays,
-             fill_series: fill, hub_fill: hubFill, days: dayD.length, flow_od: flowOD };
+             fill_series: fill, hub_fill: hubFill, days: dayD.length, flow_od: flowOD, lost_o: lostO, recovery_days, recovered };
   }
   function rng(seed) { return function () { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed);
     t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }

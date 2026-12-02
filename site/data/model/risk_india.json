@@ -4,414 +4,432 @@
    "state": "Andaman And Nicobar Islands",
    "n": 31,
    "disruptions": 12,
-   "mean_p": 0.3932999969
+   "mean_p": 0.4248999953
   },
   {
    "state": "Tamil Nadu",
    "n": 1291,
    "disruptions": 413,
-   "mean_p": 0.296600014
+   "mean_p": 0.2973999977
   },
   {
    "state": "Andhra Pradesh",
    "n": 667,
    "disruptions": 205,
-   "mean_p": 0.2809000015
+   "mean_p": 0.2849999964
   },
   {
    "state": "Mizoram",
    "n": 146,
    "disruptions": 32,
-   "mean_p": 0.2296999991
-  },
-  {
-   "state": "Maharashtra",
-   "n": 1065,
-   "disruptions": 234,
-   "mean_p": 0.2032999992
+   "mean_p": 0.2318000048
   },
   {
    "state": "Karnataka",
    "n": 1418,
    "disruptions": 311,
-   "mean_p": 0.2026000023
+   "mean_p": 0.2039999962
+  },
+  {
+   "state": "Maharashtra",
+   "n": 1065,
+   "disruptions": 234,
+   "mean_p": 0.2028000057
   },
   {
    "state": "Madhya Pradesh",
    "n": 1508,
    "disruptions": 322,
-   "mean_p": 0.2003999949
+   "mean_p": 0.2002999932
   },
   {
    "state": "Chhattisgarh",
    "n": 995,
    "disruptions": 201,
-   "mean_p": 0.1953999996
+   "mean_p": 0.1949999928
   },
   {
    "state": "Himachal Pradesh",
    "n": 248,
    "disruptions": 45,
-   "mean_p": 0.192900002
+   "mean_p": 0.1941000074
   },
   {
    "state": "Kerala",
    "n": 112,
    "disruptions": 16,
-   "mean_p": 0.174999997
+   "mean_p": 0.1750999987
   },
   {
    "state": "Goa",
    "n": 20,
    "disruptions": 2,
-   "mean_p": 0.1747999936
-  },
-  {
-   "state": "Telangana",
-   "n": 899,
-   "disruptions": 166,
-   "mean_p": 0.1745000035
+   "mean_p": 0.1746000051
   },
   {
    "state": "Bihar",
    "n": 1246,
    "disruptions": 221,
-   "mean_p": 0.1740999967
+   "mean_p": 0.1731999964
+  },
+  {
+   "state": "Telangana",
+   "n": 899,
+   "disruptions": 166,
+   "mean_p": 0.1729000062
   },
   {
    "state": "Odisha",
    "n": 763,
    "disruptions": 109,
-   "mean_p": 0.1692000031
+   "mean_p": 0.1659999937
   },
   {
    "state": "Rajasthan",
    "n": 1038,
    "disruptions": 166,
-   "mean_p": 0.1636999995
+   "mean_p": 0.1611000001
   },
   {
    "state": "Ladakh",
    "n": 6,
    "disruptions": 0,
-   "mean_p": 0.1524000019
-  },
-  {
-   "state": "The Dadra And Nagar Haveli And Daman And Diu",
-   "n": 17,
-   "disruptions": 2,
-   "mean_p": 0.1467999965
+   "mean_p": 0.1595000029
   },
   {
    "state": "Jharkhand",
    "n": 557,
    "disruptions": 59,
-   "mean_p": 0.1454000026
+   "mean_p": 0.1432999969
+  },
+  {
+   "state": "The Dadra And Nagar Haveli And Daman And Diu",
+   "n": 17,
+   "disruptions": 2,
+   "mean_p": 0.1409000009
   },
   {
    "state": "Gujarat",
    "n": 1056,
    "disruptions": 116,
-   "mean_p": 0.1386000067
-  },
-  {
-   "state": "West Bengal",
-   "n": 790,
-   "disruptions": 94,
-   "mean_p": 0.1377000064
+   "mean_p": 0.1370999962
   },
   {
    "state": "Assam",
    "n": 1029,
    "disruptions": 133,
-   "mean_p": 0.1351000071
+   "mean_p": 0.1360999942
+  },
+  {
+   "state": "West Bengal",
+   "n": 790,
+   "disruptions": 94,
+   "mean_p": 0.1344999969
   },
   {
    "state": "Haryana",
    "n": 396,
    "disruptions": 41,
-   "mean_p": 0.1298000067
-  },
-  {
-   "state": "Manipur",
-   "n": 109,
-   "disruptions": 9,
-   "mean_p": 0.126699999
-  },
-  {
-   "state": "Jammu And Kashmir",
-   "n": 187,
-   "disruptions": 20,
-   "mean_p": 0.1212000027
-  },
-  {
-   "state": "Punjab",
-   "n": 265,
-   "disruptions": 32,
-   "mean_p": 0.1196999997
+   "mean_p": 0.1278000027
   },
   {
    "state": "Puducherry",
    "n": 51,
    "disruptions": 7,
-   "mean_p": 0.119599998
+   "mean_p": 0.1271000057
   },
   {
-   "state": "Arunachal Pradesh",
-   "n": 409,
-   "disruptions": 45,
-   "mean_p": 0.1190000027
+   "state": "Manipur",
+   "n": 109,
+   "disruptions": 9,
+   "mean_p": 0.1237000003
+  },
+  {
+   "state": "Jammu And Kashmir",
+   "n": 187,
+   "disruptions": 20,
+   "mean_p": 0.1231999993
+  },
+  {
+   "state": "Punjab",
+   "n": 265,
+   "disruptions": 32,
+   "mean_p": 0.1215000004
   },
   {
    "state": "Uttarakhand",
    "n": 346,
    "disruptions": 42,
-   "mean_p": 0.1182999983
+   "mean_p": 0.121299997
+  },
+  {
+   "state": "Arunachal Pradesh",
+   "n": 409,
+   "disruptions": 45,
+   "mean_p": 0.1159000024
   },
   {
    "state": "Chandigarh",
    "n": 7,
    "disruptions": 0,
-   "mean_p": 0.0948000029
+   "mean_p": 0.0904000029
   },
   {
    "state": "Uttar Pradesh",
    "n": 2687,
    "disruptions": 255,
-   "mean_p": 0.0901999995
+   "mean_p": 0.0888999999
   },
   {
    "state": "Sikkim",
    "n": 52,
    "disruptions": 2,
-   "mean_p": 0.064199999
+   "mean_p": 0.0645999983
   },
   {
    "state": "Nagaland",
    "n": 402,
    "disruptions": 20,
-   "mean_p": 0.0627000034
+   "mean_p": 0.0644000024
   },
   {
    "state": "Tripura",
    "n": 306,
    "disruptions": 16,
-   "mean_p": 0.0546000004
+   "mean_p": 0.0560000017
   },
   {
    "state": "Meghalaya",
    "n": 198,
    "disruptions": 7,
-   "mean_p": 0.0472999997
+   "mean_p": 0.0452000014
   }
  ],
  "network": [
   {
    "state": "Andaman And Nicobar Islands",
-   "p_disrupt": 0.2867000103,
+   "p_disrupt": 0.3855000138,
    "n": 7,
    "sev": 0.6
   },
   {
    "state": "Andhra Pradesh",
-   "p_disrupt": 0.1035000011,
+   "p_disrupt": 0.0974999964,
    "n": 64,
    "sev": 0.2742
   },
   {
    "state": "Arunachal Pradesh",
-   "p_disrupt": 0.0277999993,
+   "p_disrupt": 0.0286999997,
    "n": 46,
    "sev": 0.25
   },
   {
    "state": "Assam",
-   "p_disrupt": 0.1085999981,
+   "p_disrupt": 0.1071999967,
    "n": 154,
    "sev": 0.234
   },
   {
    "state": "Bihar",
-   "p_disrupt": 0.1492000073,
+   "p_disrupt": 0.1529999971,
    "n": 138,
    "sev": 0.253
   },
   {
    "state": "Chandigarh",
-   "p_disrupt": 0.1118000001,
+   "p_disrupt": 0.1055999994,
    "n": 3,
    "sev": 0.25
   },
   {
    "state": "Chhattisgarh",
-   "p_disrupt": 0.0975999981,
+   "p_disrupt": 0.0965000018,
    "n": 61,
    "sev": 0.2458
   },
   {
    "state": "Goa",
-   "p_disrupt": 0.1120000035,
+   "p_disrupt": 0.1049000025,
    "n": 10,
    "sev": 0.1601
   },
   {
    "state": "Gujarat",
-   "p_disrupt": 0.1186000034,
+   "p_disrupt": 0.123999998,
    "n": 60,
    "sev": 0.2372
   },
   {
    "state": "Haryana",
-   "p_disrupt": 0.0844999999,
+   "p_disrupt": 0.0795999989,
    "n": 41,
    "sev": 0.1826
   },
   {
    "state": "Himachal Pradesh",
-   "p_disrupt": 0.143900007,
+   "p_disrupt": 0.1492000073,
    "n": 17,
    "sev": 0.2033
   },
   {
    "state": "Jammu And Kashmir",
-   "p_disrupt": 0.0957000032,
+   "p_disrupt": 0.0900000036,
    "n": 22,
    "sev": 0.4646
   },
   {
    "state": "Jharkhand",
-   "p_disrupt": 0.1263999939,
+   "p_disrupt": 0.1228,
    "n": 56,
    "sev": 0.2893
   },
   {
    "state": "Karnataka",
-   "p_disrupt": 0.1563999951,
+   "p_disrupt": 0.1536999941,
    "n": 110,
    "sev": 0.2571
   },
   {
    "state": "Kerala",
-   "p_disrupt": 0.1444000006,
+   "p_disrupt": 0.1396999955,
    "n": 78,
    "sev": 0.2971
   },
   {
    "state": "Madhya Pradesh",
-   "p_disrupt": 0.1612000018,
+   "p_disrupt": 0.1598999947,
    "n": 91,
    "sev": 0.2925
   },
   {
    "state": "Maharashtra",
-   "p_disrupt": 0.1316000074,
+   "p_disrupt": 0.1351999938,
    "n": 55,
    "sev": 0.2594
   },
   {
    "state": "Manipur",
-   "p_disrupt": 0.3244999945,
+   "p_disrupt": 0.3373999894,
    "n": 17,
    "sev": 0.3073
   },
   {
    "state": "Meghalaya",
-   "p_disrupt": 0.0610000007,
+   "p_disrupt": 0.0623999983,
    "n": 41,
    "sev": 0.3339
   },
   {
    "state": "Mizoram",
-   "p_disrupt": 0.1150999963,
+   "p_disrupt": 0.121799998,
    "n": 22,
    "sev": 0.2034
   },
   {
    "state": "Nagaland",
-   "p_disrupt": 0.2023999989,
+   "p_disrupt": 0.2161999941,
    "n": 26,
    "sev": 0.2656
   },
   {
    "state": "Odisha",
-   "p_disrupt": 0.1098000035,
+   "p_disrupt": 0.1142000034,
    "n": 126,
    "sev": 0.292
   },
   {
    "state": "Puducherry",
-   "p_disrupt": 0.1454000026,
+   "p_disrupt": 0.142900005,
    "n": 13,
    "sev": 0.6
   },
   {
    "state": "Punjab",
-   "p_disrupt": 0.0741999969,
+   "p_disrupt": 0.0733999982,
    "n": 45,
    "sev": 0.25
   },
   {
    "state": "Rajasthan",
-   "p_disrupt": 0.1257999986,
+   "p_disrupt": 0.1190000027,
    "n": 38,
    "sev": 0.3177
   },
   {
    "state": "Sikkim",
-   "p_disrupt": 0.1494999975,
+   "p_disrupt": 0.1489000022,
    "n": 8,
    "sev": 0.3231
   },
   {
    "state": "Tamil Nadu",
-   "p_disrupt": 0.2318000048,
+   "p_disrupt": 0.2381000072,
    "n": 117,
    "sev": 0.2115
   },
   {
    "state": "Telangana",
-   "p_disrupt": 0.0957000032,
+   "p_disrupt": 0.0961999968,
    "n": 81,
    "sev": 0.1799
   },
   {
    "state": "The Dadra And Nagar Haveli And Daman And Diu",
-   "p_disrupt": 0.1116999984,
+   "p_disrupt": 0.1002999991,
    "n": 5,
    "sev": 0.25
   },
   {
    "state": "Tripura",
-   "p_disrupt": 0.1127000004,
+   "p_disrupt": 0.1036999971,
    "n": 32,
    "sev": 0.2337
   },
   {
    "state": "Uttar Pradesh",
-   "p_disrupt": 0.0443999991,
+   "p_disrupt": 0.0438000001,
    "n": 173,
    "sev": 0.2559
   },
   {
    "state": "Uttarakhand",
-   "p_disrupt": 0.067400001,
+   "p_disrupt": 0.075000003,
    "n": 29,
    "sev": 0.25
   },
   {
    "state": "West Bengal",
-   "p_disrupt": 0.0903000012,
+   "p_disrupt": 0.0851999968,
    "n": 120,
    "sev": 0.2618
   }
  ],
- "global_mean_p": 0.16497205197811127,
+ "global_mean_p": 0.164541557431221,
  "metrics": {
   "n": 101582,
   "disruption_rate": 0.16512768010080525,
-  "roc_auc_random_split": 0.7938115988557574,
-  "roc_auc_temporal": 0.6712721579575542,
+  "roc_auc_random_split": 0.7997729912976336,
+  "roc_auc_temporal": 0.6811978067850741,
   "temporal_from": 2020,
-  "oof_roc_auc": 0.7872
+  "backtest_by_year": {
+   "2020": 0.7045,
+   "2021": 0.6896,
+   "2022": 0.7078,
+   "2023": 0.7029,
+   "2024": 0.7436
+  },
+  "backtest_mean": 0.7097,
+  "uses_rain": true,
+  "rain_coverage": 0.9974,
+  "backtest_by_year_no_rain": {
+   "2020": 0.6911,
+   "2021": 0.6947,
+   "2022": 0.7089,
+   "2023": 0.7024,
+   "2024": 0.7444
+  },
+  "backtest_mean_no_rain": 0.7083,
+  "oof_roc_auc": 0.7887
  }
 }

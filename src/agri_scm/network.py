@@ -42,10 +42,11 @@ class Network:
         B = self.A.copy(); B[i] *= np.asarray(w); return B / B.sum(0, keepdims=True)
 
     def run(self, cuts=(), edges=(), boost=None, thru_o=None):
-        """cuts: dicts i,start,dur,cut,kind('harvest'|'transport'). edges: dicts i,j,start,dur,cut.
+        """cuts: dicts i,start,dur,cut,kind('harvest'|'transport'|'storage'). 'storage' = warehouse failure: on day start the
+        state loses cut x its stored paddy, and dispatch runs at (1-cut) for dur days. edges: dicts i,j,start,dur,cut.
         boost: dict i,w,start,dur. thru_o: dict i,mult,start,dur."""
         p, O, H, T = self.P, self.O, self.H, self.T
-        cap = np.ones((O, T)); sup = np.ones((O, T))
+        cap = np.ones((O, T)); sup = np.ones((O, T)); spoil = [c for c in cuts if c["kind"] == "storage"]
         for c in cuts:
             (sup if c["kind"] == "harvest" else cap)[c["i"], c["start"]:min(T, c["start"] + c["dur"])] *= (1 - c["cut"])
         ec = np.ones((T, O, H))
@@ -54,8 +55,10 @@ class Network:
         AB = self.boosted(boost["i"], boost["w"]) if boost else None
         stock = np.zeros(O); inv = self.demand_day * p["COVER"]
         pipe = np.zeros((H, T + 80)); served = np.zeros((H, T))
-        shipped = np.zeros(O); proc = np.zeros(O); dwell = np.zeros(O)
+        shipped = np.zeros(O); proc = np.zeros(O); dwell = np.zeros(O); lost = np.zeros(O)
         for t in range(T):
+            for c in spoil:
+                if c["start"] == t: x = stock[c["i"]] * c["cut"]; lost[c["i"]] += x; stock[c["i"]] -= x
             stock += self.arrive[:, t] * sup[:, t]; proc += self.arrive[:, t] * sup[:, t]
             inflight = pipe[:, t:].sum(1)
             need = np.maximum(0, self.demand_day * p["COVER"] - inv - inflight) if t < 120 else np.zeros(H)
@@ -85,11 +88,13 @@ class Network:
         dd = np.tile(self.demand_day[:, None], (1, 120 - D0)); ss = served[:, D0:120]
         fill_h = ss.sum(1) / dd.sum(1)
         fill = ss.sum(0) / dd.sum(0)
-        roll = np.array([fill[k - 6:k + 1].mean() for k in range(6, len(fill))]).min() if len(fill) >= 7 else fill.min()
+        rolls = np.array([fill[k - 6:k + 1].mean() for k in range(6, len(fill))]) if len(fill) >= 7 else fill
+        roll = rolls.min(); below = np.where(rolls < 0.99)[0]
+        rec = int(below[-1] - below[0] + 1) if len(below) else 0    # first to last day the 7-day fill is under 99%
         return dict(unmet_pct=100 * (dd.sum() - ss.sum()) / dd.sum(), min_hub_fill=float(fill_h.min()), min_roll7=float(min(1.0, roll)),
                     stockout_hub_days=int(((dd - ss) > 1e-6).sum()), hub_fill=fill_h,
                     offtake=np.where(proc > 0, shipped / np.maximum(proc, 1e-12), 1.0), dwell_days=np.where(proc > 0, dwell / np.maximum(proc, 1e-12), 0.0),
-                    shipped_o=shipped, proc_o=proc)
+                    shipped_o=shipped, proc_o=proc, lost_o=lost, recovery_days=rec, recovered=bool(not len(below) or below[-1] < len(rolls) - 1))
 
     def monte_carlo(self, n=4000, seed=2026):
         g = np.random.default_rng(seed); res = []

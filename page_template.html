@@ -214,7 +214,7 @@ tr[data-row]{cursor:pointer}tr.sel{background:var(--surface-2)}
 <!-- MODULE 1: RISK PREDICTION -->
 <section id="ml">
   <div class="section-head"><div><div class="stage-tag"><span class="dot" style="background:var(--accent)"></span>Module 1 · Risk prediction</div><h2>Where disruption is likely, and of what kind</h2></div>
-    <div class="desc">Probability: XGBoost on UPAg district data (a disruption = yield more than 15% below the same district/crop/season's median of <i>earlier</i> years), retrained weekly. Type: read from this week's live weather, river and IMD signals.</div></div>
+    <div class="desc">Probability: XGBoost on UPAg district data (a disruption = yield more than 15% below the same district/crop/season's median of <i>earlier</i> years), plus the season's IMD rainfall in each district, retrained weekly. Type: read from this week's live weather, river and IMD signals.</div></div>
   <div class="kpi-row mb" id="ml-kpis"></div>
   <div class="panel mb" id="lk-panel"><h3 id="lk-title">Risk lookup</h3><div class="panel-sub" id="lk-sub">Pick a state above, or a row below</div>
     <div class="kpi-row tight mb" id="lk-kpis"></div>
@@ -277,7 +277,7 @@ tr[data-row]{cursor:pointer}tr.sel{background:var(--surface-2)}
         <div class="preset-row" id="sim-presets"></div>
         <div class="ctrl"><div class="lab"><span>States hit</span><span class="muted" id="sim-nsel"></span></div><div class="chips" id="sim-states"></div></div>
         <div class="ctrl"><label for="sim-kind"><span>What breaks</span></label>
-          <select id="sim-kind"><option value="harvest">Harvest shortfall (less paddy procured)</option><option value="transport">Transport disruption (less dispatched)</option></select></div>
+          <select id="sim-kind"><option value="harvest">Harvest shortfall (less paddy procured)</option><option value="transport">Transport disruption (less dispatched)</option><option value="storage">Warehouse failure (stock lost on the start day, dispatch slowed)</option></select></div>
         <div class="ctrl"><label for="sim-cut"><span>Size of the cut</span><output id="o-cut"></output></label><input type="range" id="sim-cut" min="0" max="100" step="5" value="35"></div>
         <div class="ctrl"><label for="sim-start"><span>Starts on day</span><output id="o-start"></output></label><input type="range" id="sim-start" min="0" max="110" step="5" value="0"></div>
         <div class="ctrl"><label for="sim-dur"><span>Lasts (days)</span><output id="o-dur"></output></label><input type="range" id="sim-dur" min="5" max="90" step="5" value="90"></div>
@@ -424,10 +424,7 @@ tr[data-row]{cursor:pointer}tr.sel{background:var(--surface-2)}
   <div class="section-head"><div><div class="stage-tag"><span class="dot" style="background:var(--warn)"></span>Robustness</div><h2>How much should you trust these numbers?</h2></div></div>
   <div class="grid-2b">
     <div class="panel"><h3>What is live, what is not</h3><div class="callout" id="static-note"></div></div>
-    <div class="panel"><h3>Open limitations</h3><div class="callout warn">
-      <b>ML model</b>: one random split plus one train-on-past / test-on-future split. Most of its signal is place identity (state, district, crop), not weather, so the risk scores change only when the model is retrained.<br><br>
-      <b>Network</b>: illustrative. Hub demand, buffer cover and dispatch limits are assumptions, and nothing is validated against real flows. Only the ranking of states and strategies is robust.<br><br>
-      <b>Live layers</b> describe the season and drive the alert scenarios. They are not inputs to the ML model.</div></div>
+    <div class="panel"><h3>Open limitations</h3><div class="callout warn" id="limits-open"></div><h3 style="font-size:14px;margin:14px 0 8px">Reduced so far</h3><div class="callout" id="limits-done"></div></div>
   </div>
 </section>
 
@@ -482,7 +479,7 @@ const paddy=((mandi&&mandi.data)||[]).filter(r=>/paddy/i.test(r.commodity));
 const medPaddy=paddy.length?paddy.map(r=>r.median_modal_rs_per_quintal).sort((a,b)=>a-b)[Math.floor(paddy.length/2)]:null;
 $('overview-kpis').innerHTML=[
   kpi('States with alerts',alerted.length+' / '+rows.length,alerted.length?alerted.map(r=>r.state).slice(0,3).join(', ')+(alerted.length>3?'…':''):'no heavy rain or surge',alerted.length?'var(--warn)':null),
-  kpi('ML ROC-AUC',m.roc_auc_random_split?m.roc_auc_random_split.toFixed(3):'–',m.roc_auc_temporal?'future years: '+m.roc_auc_temporal.toFixed(3):'held-out split'),
+  kpi('ML ROC-AUC',m.roc_auc_random_split?m.roc_auc_random_split.toFixed(3):'–',m.backtest_mean?'year by year: '+m.backtest_mean.toFixed(3):m.roc_auc_temporal?'future years: '+m.roc_auc_temporal.toFixed(3):'held-out split'),
   kpi('Disruption rate',m.disruption_rate!=null?pct(100*m.disruption_rate):'–','records >15% below baseline'),
   kpi('Avg unmet demand',abs?pct(abs.montecarlo.mean_unmet_pct,2):'–',abs?pct(100*abs.montecarlo.p_over_1pct)+' of seasons above 1%':''),
   kpi('Median paddy price',medPaddy?'₹'+Math.round(medPaddy).toLocaleString('en-IN'):'–',medPaddy?'per quintal, '+paddy.length+' states':'mandi feed not loaded')
@@ -519,7 +516,7 @@ const liveOK=!!(netLive&&netLive.missing_pairs===0);
 if(!liveOK){ $('sim-routes').value='gc'; $('sim-routes').options[0].disabled=true; }
 const S={sel:new Set(['Punjab','Haryana'].filter(s=>O.some(o=>o.state===s))),kind:'harvest',cut:35,start:0,dur:90,cover:7,draw:95};
 const mkSim=(extra)=>{ const P=Object.assign({COVER:S.cover,DRAW:S.draw/100},extra||{}); if($('sim-routes').value==='live'&&liveOK){ P.DIST=netLive.km; P.LAG=netLive.lag_days; } return AgriSim(O,H,P); };
-const PRESETS=[['Punjab + Haryana −35%',{sel:['Punjab','Haryana'],kind:'harvest',cut:35,start:0,dur:90}],['Punjab roads shut 30 d',{sel:['Punjab'],kind:'transport',cut:100,start:40,dur:30}],['East-coast cyclone',{sel:['Odisha','Andhra Pradesh','West Bengal'],kind:'harvest',cut:50,start:0,dur:90}],['Chhattisgarh −50%',{sel:['Chhattisgarh'],kind:'harvest',cut:50,start:0,dur:90}],['Clear',{sel:[]}]];
+const PRESETS=[['Punjab + Haryana −35%',{sel:['Punjab','Haryana'],kind:'harvest',cut:35,start:0,dur:90}],['Punjab roads shut 30 d',{sel:['Punjab'],kind:'transport',cut:100,start:40,dur:30}],['East-coast cyclone',{sel:['Odisha','Andhra Pradesh','West Bengal'],kind:'harvest',cut:50,start:0,dur:90}],['Chhattisgarh −50%',{sel:['Chhattisgarh'],kind:'harvest',cut:50,start:0,dur:90}],['Punjab + Haryana warehouses fail',{sel:['Punjab','Haryana'],kind:'storage',cut:60,start:60,dur:30}],['Clear',{sel:[]}]];
 $('sim-presets').innerHTML=PRESETS.map((p,k)=>`<button type="button" class="btn sm" data-p="${k}">${esc(p[0])}</button>`).join('');
 $('sim-presets').onclick=e=>{ const b=e.target.closest('[data-p]'); if(!b) return; const p=PRESETS[+b.dataset.p][1]; S.sel=new Set(p.sel); ['kind','cut','start','dur'].forEach(k=>{ if(p[k]!=null) S[k]=p[k]; }); syncCtrls(); runSim(); };
 $('sim-states').innerHTML=O.map(o=>`<button type="button" class="chip-toggle" data-s="${esc(o.state)}">${esc(o.state)}</button>`).join('');
@@ -529,7 +526,7 @@ function syncCtrls(){ Object.entries(ctl).forEach(([k,id])=>{ $(id).value=S[k]; 
   document.querySelectorAll('#sim-states [data-s]').forEach(b=>b.setAttribute('aria-pressed',S.sel.has(b.dataset.s)));
   $('sim-nsel').textContent=S.sel.size+' selected'; $('o-cut').textContent=S.cut+'%'; $('o-start').textContent='day '+S.start; $('o-dur').textContent=S.dur+' d'; $('o-cover').textContent=S.cover+' d'; $('o-draw').textContent=S.draw+'%'; }
 let simTimer=null;
-Object.entries(ctl).forEach(([k,id])=>{ $(id).addEventListener('input',()=>{ S[k]=k==='kind'?$(id).value:+$(id).value; syncCtrls(); clearTimeout(simTimer); simTimer=setTimeout(runSim,60); }); });
+Object.entries(ctl).forEach(([k,id])=>{ $(id).addEventListener('input',()=>{ S[k]=k==='kind'?$(id).value:+$(id).value; if(k==='kind'&&S.kind==='storage'&&S.start<30){ S.start=60; S.dur=30; S.cut=Math.max(S.cut,60); } syncCtrls(); clearTimeout(simTimer); simTimer=setTimeout(runSim,60); }); });
 $('sim-routes').onchange=()=>{ runSim(); };
 const roll7=a=>a.map((_,k)=>{ const s=a.slice(Math.max(0,k-6),k+1); return s.reduce((x,y)=>x+y,0)/s.length; });
 function lineSVG(series,colors){ const W=560,Hh=220,L=40,R=10,T=10,B=26; const all=series.flat(); const lo=Math.min(90,Math.floor(Math.min(...all)*10)*10); const n=series[0].length;
@@ -553,9 +550,9 @@ function flowSVG(F,B,label,hi){ if(!F||!O.length) return ''; const dim=i=>hi!=nu
   return `<svg class="flow-svg" viewBox="0 0 ${W} ${Hh}" role="img" aria-label="${esc(label||'Rice flows from states to hubs')}">${p}${nodes}</svg>`; }
 const simBase=()=>AgriSim(O,H,liveOK?{DIST:netLive.km,LAG:netLive.lag_days}:{});
 function runSim(){ if(!net) return; const sm=mkSim(); const cuts=[...S.sel].map(s=>({i:O.findIndex(o=>o.state===s),start:S.start,dur:S.dur,cut:S.cut/100,kind:S.kind})).filter(c=>c.i>=0);
-  const base=sm.run([]), r=sm.run(cuts); const lost=cuts.reduce((a,c)=>a+(base.proc_o[c.i]-r.proc_o[c.i]),0);
+  const base=sm.run([]), r=sm.run(cuts); const lost=cuts.reduce((a,c)=>a+(base.proc_o[c.i]-r.proc_o[c.i]),0)+r.lost_o.reduce((a,b)=>a+b,0);
   const sev=r.unmet_pct>2?'var(--crit)':r.unmet_pct>0.5?'var(--accent-2)':'var(--good)';
-  $('sim-kpis').innerHTML=[kpi('Unmet hub demand',pct(r.unmet_pct,2),'no shock: '+pct(base.unmet_pct,2),sev),kpi('Worst 7-day fill',pct(100*r.min_roll7),'lowest weekly average'),kpi('Stockout hub-days',r.stockout_hub_days,'of '+(H.length*r.days)),kpi('Paddy lost',(lost/1e5).toFixed(1)+' LMT','at procurement')].join('');
+  $('sim-kpis').innerHTML=[kpi('Unmet hub demand',pct(r.unmet_pct,2),'no shock: '+pct(base.unmet_pct,2),sev),kpi('Worst 7-day fill',pct(100*r.min_roll7),'lowest weekly average'),kpi('Stockout hub-days',r.stockout_hub_days,'of '+(H.length*r.days)),kpi('Paddy lost',(lost/1e5).toFixed(1)+' LMT',S.kind==='storage'?'spoiled in storage':'at procurement'),kpi('Days short',r.recovery_days+' d',r.recovery_days?(r.recovered?'until the 7-day fill is back to 99%':'still short at season end'):'7-day fill never under 99%',r.recovery_days?'var(--accent-2)':null)].join('');
   $('sim-line').innerHTML=lineSVG([roll7(base.fill_series),roll7(r.fill_series)],['var(--text-mute)','var(--accent-2)']);
   $('sim-hubs').innerHTML=bars(H.map((h,j)=>({l:h.hub,v:100*r.hub_fill[j],c:r.hub_fill[j]<.97?'var(--crit)':r.hub_fill[j]<.995?'var(--accent-2)':'var(--accent)'})),{max:100,fmt:v=>v.toFixed(1)+'%'});
   $('sim-flow').innerHTML=cuts.length?flowSVG(r.flow_od,base.flow_od,'Rice flows with your shock compared with no shock'):flowSVG(base.flow_od,null)+'<div class="panel-sub" style="margin:6px 0 0">No shock selected: showing normal flows.</div>'; }
@@ -595,11 +592,12 @@ function plan(){ if(!net) return; const i=O.findIndex(o=>o.state===$('st').value
 $('st').onchange=plan; plan();
 
 /* ML */
+const bt=Object.entries(m.backtest_by_year||{}).map(([y,v])=>[+y,v]).sort((a,b)=>a[0]-b[0]);
 if(risk&&risk.states){ const sts=risk.states.filter(r=>r.n>=100).sort((a,b)=>b.mean_p-a.mean_p);
-  $('ml-kpis').innerHTML=[kpi('Records',(m.n||0).toLocaleString('en-IN'),'labelled district-crop-seasons'),kpi('ROC-AUC, random split',m.roc_auc_random_split?m.roc_auc_random_split.toFixed(3):'–','optimistic headline'),kpi('ROC-AUC, future years',m.roc_auc_temporal?m.roc_auc_temporal.toFixed(3):'–',m.temporal_from?'train before '+m.temporal_from+', test after':''),kpi('Disruption rate',pct(100*(m.disruption_rate||0)),'share of records')].join('');
+  $('ml-kpis').innerHTML=[kpi('Records',(m.n||0).toLocaleString('en-IN'),'labelled district-crop-seasons'),kpi('ROC-AUC, random split',m.roc_auc_random_split?m.roc_auc_random_split.toFixed(3):'–','optimistic headline'),kpi('ROC-AUC, year by year',m.backtest_mean?m.backtest_mean.toFixed(3):(m.roc_auc_temporal?m.roc_auc_temporal.toFixed(3):'–'),bt.length?'each of '+bt[0][0]+'–'+bt[bt.length-1][0]+' trained on earlier years only: '+Math.min(...bt.map(x=>x[1])).toFixed(2)+'–'+Math.max(...bt.map(x=>x[1])).toFixed(2):''),kpi('IMD rain in the model',m.uses_rain&&m.backtest_mean_no_rain?((m.backtest_mean-m.backtest_mean_no_rain>=0?'+':'')+(m.backtest_mean-m.backtest_mean_no_rain).toFixed(3)):'not yet',m.uses_rain?'ROC-AUC with vs without district season rainfall':'run scripts/build_rain_features.py'),kpi('Disruption rate',pct(100*(m.disruption_rate||0)),'share of records')].join('');
   $('ml-states').innerHTML=bars(sts.slice(0,15).map(r=>({l:r.state,v:100*r.mean_p,c:ramp(r.mean_p,.15,.25)})),{fmt:v=>v.toFixed(1)+'%'});
   $('ml-table').innerHTML=sts.map(r=>`<tr><td>${esc(r.state)}</td><td class="num">${r.n.toLocaleString('en-IN')}</td><td class="num">${r.disruptions}</td><td class="num">${pct(100*r.disruptions/r.n)}</td><td class="num">${pct(100*r.mean_p)}</td></tr>`).join('');
-  $('ml-note').innerHTML=`<b>Reading this.</b> The random-split score (${m.roc_auc_random_split?m.roc_auc_random_split.toFixed(2):'–'}) is the optimistic figure; the train-on-past, test-on-future score (${m.roc_auc_temporal?m.roc_auc_temporal.toFixed(2):'–'}) is closer to how the model would do on a new season. These are held-out probabilities, not forecasts for this season, and are driven mostly by place and crop identity.`;
+  $('ml-note').innerHTML=`<b>Reading this.</b> The random-split score (${m.roc_auc_random_split?m.roc_auc_random_split.toFixed(2):'–'}) is optimistic. The year-by-year score (${m.backtest_mean?m.backtest_mean.toFixed(2):'–'}) trains only on earlier years and scores each later year in turn, the way the model would meet a new season.`+(m.uses_rain?` The model also sees the season's IMD rainfall in each district (total, wettest 3 days, longest dry spell). It changes the year-by-year score by ${m.backtest_mean_no_rain?(m.backtest_mean-m.backtest_mean_no_rain>=0?'+':'')+(m.backtest_mean-m.backtest_mean_no_rain).toFixed(3):'–'}: in this data, yield shortfalls are explained far more by place and crop history than by how much it rained.`:'')+' These are held-out probabilities, not forecasts for this season.';
 } else { $('ml-kpis').innerHTML=''; $('ml-states').innerHTML='<div class="empty">The ML step has not run yet.</div>'; }
 /* Module 1: probability + likely type from live signals */
 { const imdBy={}; ((imd&&imd.states)||[]).forEach(r=>{ imdBy[r.state]=r; });
@@ -628,7 +626,7 @@ if(abs){ $('net-kpis').innerHTML=[kpi('States → hubs',O.length+' → '+H.lengt
   const mk=Object.keys(abs.mitigation); $('m-sel').innerHTML=mk.map(n=>`<option>${esc(n)}</option>`).join('');
   const normal=(abs.scenarios||[]).find(s=>s.scenario==='No disruption')||{unmet_pct:0,min_roll7:1,stockout_hub_days:0};
   const showMit=()=>{ const rr=abs.mitigation[$('m-sel').value]; const best=recommend(rr), cur=rr.find(r=>r.strategy==='Current practice')||rr[0];
-    const card=(n,c,sub,x,off)=>`<div class="panel cmp-card" style="--cc:${c}"><div class="cn">${n}</div><div class="cs">${sub}</div><dl><dt>Delivery fulfilment</dt><dd>${pct(100-x.unmet_pct,2)}</dd><dt>Unmet hub demand</dt><dd>${pct(x.unmet_pct,2)}</dd><dt>Worst 7-day fill</dt><dd>${pct(100*x.min_roll7)}</dd><dt>Hub stockout-days</dt><dd>${x.stockout_hub_days}</dd><dt>Farmer offtake</dt><dd>${pct(100*off)}</dd></dl></div>`;
+    const card=(n,c,sub,x,off)=>`<div class="panel cmp-card" style="--cc:${c}"><div class="cn">${n}</div><div class="cs">${sub}</div><dl><dt>Delivery fulfilment</dt><dd>${pct(100-x.unmet_pct,2)}</dd><dt>Unmet hub demand</dt><dd>${pct(x.unmet_pct,2)}</dd><dt>Worst 7-day fill</dt><dd>${pct(100*x.min_roll7)}</dd><dt>Hub stockout-days</dt><dd>${x.stockout_hub_days}</dd><dt>Days short</dt><dd>${x.recovery_days??0}${x.recovered===false?' (to season end)':''}</dd>${x.stock_lost_t?`<dt>Paddy spoiled</dt><dd>${(x.stock_lost_t/1e5).toFixed(1)} LMT</dd>`:''}<dt>Farmer offtake</dt><dd>${pct(100*off)}</dd></dl></div>`;
     $('cmp-cards').innerHTML=card('Normal','var(--good)','No disruption, current practice',normal,cur.farmer_offtake_normal)+card('Disruption','var(--crit)',esc($('m-sel').value)+', current practice',cur,cur.farmer_offtake)+card('Mitigation','var(--blue)',esc(best.strategy)+(best.strategy==='Current practice'?' (already best)':''),best,best.farmer_offtake);
     $('m-mit').innerHTML=rr.map(r=>`<tr><td>${esc(r.strategy)} ${r===best?'<span class="pill best">best</span>':''}</td><td class="num">${pct(r.unmet_pct,2)}</td><td class="num">${pct(100*r.min_roll7)}</td><td class="num">${pct(100*r.farmer_offtake)} <span class="muted">(${pct(100*r.farmer_offtake_normal)})</span></td></tr>`).join(''); };
   $('m-sel').onchange=showMit; showMit();
@@ -666,11 +664,11 @@ if(abs){ const M=abs.mitigation||{}, sc=n=>(abs.scenarios||[]).find(s=>s.scenari
   const p2=v=>v==null?'–':pct(v,2), p1=v=>v==null?'–':pct(100*v);
   const hv=sc(HV), nr=st(RS,'No rerouting'), cp=st(RS,'Current practice'), ds=st(RS,'Dispatch surge'), hb=st(HV,'Larger hub buffer'), hc=st(HV,'Current practice'),
         cgn=st(CG,'No rerouting'), cgc=st(CG,'Current practice'), bsAll=Object.keys(M).every(k=>{ const r=st(k,'Buffer + surge'); return r&&r.unmet_pct===0; });
-  const topLoss=(abs.ml_to_farmer||[])[0];
+  const topLoss=(abs.ml_to_farmer||[])[0], wf=sc('Punjab + Haryana warehouse failure');
   const cards=[
-    {fn:'Disruption management',benefit:'Identifies the impact of floods, transport delays and warehouse failures.',full:false,
+    {fn:'Disruption management',benefit:'Identifies the impact of floods, transport delays and warehouse failures.',full:true,
      big:hv?p2(hv.unmet_pct):'–',what:hv?`of hub demand goes unmet if Punjab and Haryana harvests fall 35%, with ${hv.stockout_hub_days} hub stockout-days. A 30-day road closure there is absorbed (${p2((sc('Punjab + Haryana roads shut 30 days')||{}).unmet_pct)}).`:'',
-     gap:'Floods and transport delays are modelled (live alerts, road closures). Warehouse failures are not modelled yet.',link:['#explore','Try a shock']},
+     gap:wf?`Warehouse failure (${esc(abs.assumptions.warehouse_failure||'')}) in Punjab + Haryana: ${(wf.stock_lost_t/1e5).toFixed(1)} LMT of paddy spoiled; hubs ${wf.unmet_pct>0?'miss '+p2(wf.unmet_pct):'are still fully supplied by other states'}.`:'',link:['#explore','Try a shock']},
     {fn:'Inventory management',benefit:'Helps determine how much produce should be stored as buffer stock.',full:true,
      big:hc&&hb?p2(hc.unmet_pct)+' → '+p2(hb.unmet_pct):'–',what:`unmet demand when hubs hold 14 days of buffer instead of ${abs.assumptions.hub_cover_days}, in the Punjab + Haryana −35% harvest shortfall.`,
      gap:'The buffer is consumer-hub stock and costs nothing in the model, so a bigger buffer always looks better.',link:['#explore','Change the buffer']},
@@ -680,9 +678,9 @@ if(abs){ const M=abs.mitigation||{}, sc=n=>(abs.scenarios||[]).find(s=>s.scenari
     {fn:'Demand and supply coordination',benefit:'Reduces mismatch between agricultural production and market demand.',full:true,
      big:cp&&ds?p1(cp.farmer_offtake)+' → '+p1(ds.farmer_offtake):'–',what:'of procured paddy that leaves the state during the road closure, current practice vs a dispatch surge (more trucks), so less grain waits at the farm gate.'+(topLoss?` Largest expected farm-gate loss: ${esc(topLoss.state)}, ${(topLoss.expected_farm_loss_t/1e3).toFixed(0)} kt a season.`:''),
      gap:'',link:['#explore','Plan an alert response']},
-    {fn:'Recovery planning',benefit:'Identifies strategies to restore supply-chain operations faster.',full:false,
-     big:bsAll?'100%':'–',what:bsAll?`worst-week hub fill with buffer + dispatch surge in all ${Object.keys(M).length} tested disruptions, against ${p1((hc||{}).min_roll7)} under current practice in the harvest shortfall.`:'worst-week fill under each strategy is in the Network section.',
-     gap:'Strategies are ranked by unmet demand and worst-week fill; time-to-recover in days is not measured yet.',link:['#scenarios','Compare strategies']}];
+    {fn:'Recovery planning',benefit:'Identifies strategies to restore supply-chain operations faster.',full:true,
+     big:hc&&hb?`${hc.recovery_days} d → ${hb.recovery_days} d`:'–',what:`days the network runs short (7-day hub fill under 99%) in the Punjab + Haryana −35% harvest shortfall, current practice vs a 14-day hub buffer.${bsAll?` Buffer + surge keeps hubs fully supplied in all ${Object.keys(M).length} tested disruptions.`:''}`,
+     gap:hc&&hc.recovered===false?'In harvest shortfalls the gap opens late in the season and lasts to its end, so days short counts the shortage rather than a recovery.':'',link:['#scenarios','Compare strategies']}];
   $('abs-fn').innerHTML=cards.map(c=>`<div class="panel abs-card"><div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start"><h3>${c.fn}</h3><span class="badge ${c.full?'full':'part'}">${c.full?'modelled':'partly modelled'}</span></div>
     <p class="benefit">${c.benefit}</p><div class="result"><span class="big">${c.big}</span><span class="what">${c.what}</span></div>${c.gap?`<p class="gap">${c.gap}</p>`:''}
     <div class="foot"><span class="muted">Pipeline run ${when(abs.generated_at)}</span><a href="${c.link[0]}">${c.link[1]} →</a></div></div>`).join('');
@@ -774,9 +772,9 @@ const w=wb&&wb.data; $('wb').innerHTML=w?Object.values(w).map(r=>kpi(esc(r.label
       const R=liveOK?{DIST:netLive.km,LAG:netLive.lag_days}:{}, sim=x=>AgriSim(O,H,Object.assign({},R,x));
       const base=sim({}).run([]);
       const STR=[['No rerouting',{REROUTE:false}],['Current practice',{}],['Larger hub buffer',{COVER:14}],['Dispatch surge',{THRU:2}],['Buffer + surge',{COVER:14,THRU:2}]];
-      const rr=STR.map(([n,x])=>{ const s=sim(x), b0=s.run([]), r=s.run(cuts); return {strategy:n,unmet_pct:r.unmet_pct,min_roll7:r.min_roll7,stockout_hub_days:r.stockout_hub_days,farmer_offtake:r.offtake[i],farmer_offtake_normal:b0.offtake[i],lost:base.proc_o[i]-r.proc_o[i]}; });
+      const rr=STR.map(([n,x])=>{ const s=sim(x), b0=s.run([]), r=s.run(cuts); return {strategy:n,unmet_pct:r.unmet_pct,min_roll7:r.min_roll7,stockout_hub_days:r.stockout_hub_days,recovery_days:r.recovery_days,recovered:r.recovered,farmer_offtake:r.offtake[i],farmer_offtake_normal:b0.offtake[i],lost:base.proc_o[i]-r.proc_o[i]}; });
       return SCN[i]={cut,base,rr,best:recommend(rr),cur:rr.find(r=>r.strategy==='Current practice')}; }
-    const card=(n,c,sub,x,proc)=>`<div class="panel cmp-card" style="--cc:${c}"><div class="cn">${n}</div><div class="cs">${sub}</div><dl><dt>Delivery fulfilment</dt><dd>${pct(100-x.unmet_pct,2)}</dd><dt>Unmet hub demand</dt><dd>${pct(x.unmet_pct,2)}</dd><dt>Worst 7-day fill</dt><dd>${pct(100*x.min_roll7)}</dd><dt>Hub stockout-days</dt><dd>${x.stockout_hub_days}</dd><dt>Paddy procured</dt><dd>${(proc/1e5).toFixed(1)} LMT</dd></dl></div>`;
+    const card=(n,c,sub,x,proc)=>`<div class="panel cmp-card" style="--cc:${c}"><div class="cn">${n}</div><div class="cs">${sub}</div><dl><dt>Delivery fulfilment</dt><dd>${pct(100-x.unmet_pct,2)}</dd><dt>Unmet hub demand</dt><dd>${pct(x.unmet_pct,2)}</dd><dt>Worst 7-day fill</dt><dd>${pct(100*x.min_roll7)}</dd><dt>Hub stockout-days</dt><dd>${x.stockout_hub_days}</dd><dt>Days short</dt><dd>${x.recovery_days??0}${x.recovered===false?' (to season end)':''}</dd><dt>Paddy procured</dt><dd>${(proc/1e5).toFixed(1)} LMT</dd></dl></div>`;
     const fwHead=(tag,h,sub)=>`<div class="fw-head"><span class="tag-focus">${esc(tag)}</span><h3>${h}</h3></div>${sub?`<div class="panel-sub" style="margin:-6px 0 12px">${sub}</div>`:''}`;
     const WHAT={'Current practice':'No change needed: rerouting already absorbs it.','Larger hub buffer':'Hubs hold 14 days of stock instead of '+((abs&&abs.assumptions.hub_cover_days)||7)+'.','Dispatch surge':'The state may dispatch up to 2× its usual daily limit (more trucks).','Buffer + surge':'Both a 14-day hub buffer and a 2× dispatch surge.'};
     const DEFAULT_SIM={sel:['Punjab','Haryana'],kind:'harvest',cut:35,start:0,dur:90};
@@ -804,7 +802,7 @@ const w=wb&&wb.data; $('wb').innerHTML=w?Object.values(w).map(r=>kpi(esc(r.label
       $('f3').innerHTML=`Simulator set to <b>${esc(s)} harvest −${cutP}%</b> for 90 days: the model's typical shortfall for ${esc(s)} in a disruption year (ML probability ${pct(100*o.p_disrupt)}). The alert-response tab is set to ${esc(s)} too. Change anything below.`;
       /* Module 4 */
       $('f4').innerHTML=fwHead(s,'Normal vs disruption vs mitigation',`${esc(s)} harvest −${cutP}% for 90 days, run in your browser`+(liveOK?' on real road routes':''))+
-        `<div class="cmp-grid mb">${card('Normal','var(--good)','No disruption, current practice',{unmet_pct:sc.base.unmet_pct,min_roll7:sc.base.min_roll7,stockout_hub_days:sc.base.stockout_hub_days},sc.base.proc_o[i])}${card('Disruption','var(--crit)',esc(s)+' −'+cutP+'%, current practice',sc.cur,sc.base.proc_o[i]-sc.cur.lost)}${card('Mitigation','var(--blue)',esc(sc.best.strategy)+(sc.best.strategy==='Current practice'?' (already best)':''),sc.best,sc.base.proc_o[i]-sc.best.lost)}</div>`+
+        `<div class="cmp-grid mb">${card('Normal','var(--good)','No disruption, current practice',{unmet_pct:sc.base.unmet_pct,min_roll7:sc.base.min_roll7,stockout_hub_days:sc.base.stockout_hub_days,recovery_days:sc.base.recovery_days},sc.base.proc_o[i])}${card('Disruption','var(--crit)',esc(s)+' −'+cutP+'%, current practice',sc.cur,sc.base.proc_o[i]-sc.cur.lost)}${card('Mitigation','var(--blue)',esc(sc.best.strategy)+(sc.best.strategy==='Current practice'?' (already best)':''),sc.best,sc.base.proc_o[i]-sc.best.lost)}</div>`+
         (sc.cur.unmet_pct<0.01?`<div class="callout mb">The network absorbs this: other states and rerouting cover the shortfall, so hubs see no gap. The loss falls on ${esc(s)}'s farmers (${(sc.cur.lost/1e5).toFixed(1)} LMT less paddy procured), see Module 5.</div>`:'')+
         `<div class="panel"><div class="table-wrap"><table><thead><tr><th>Strategy</th><th class="num">Unmet</th><th class="num">Worst week</th><th class="num">${esc(s)} offtake <span class="muted">(normal)</span></th></tr></thead><tbody>${sc.rr.map(r=>`<tr><td>${esc(r.strategy)} ${r===sc.best?'<span class="pill best">best</span>':''}</td><td class="num">${pct(r.unmet_pct,2)}</td><td class="num">${pct(100*r.min_roll7)}</td><td class="num">${pct(100*r.farmer_offtake)} <span class="muted">(${pct(100*r.farmer_offtake_normal)})</span></td></tr>`).join('')}</tbody></table></div></div>`;
       /* Module 5 */
@@ -847,6 +845,15 @@ const w=wb&&wb.data; $('wb').innerHTML=w?Object.values(w).map(r=>kpi(esc(r.label
     await apply();
   }
 }
+{ const d=m.backtest_mean&&m.backtest_mean_no_rain?m.backtest_mean-m.backtest_mean_no_rain:null, wfa=abs&&abs.assumptions.warehouse_failure;
+  $('limits-open').innerHTML=[`<b>ML signal</b>: mostly place and crop history. Seasonal rainfall ${m.uses_rain?`is an input but adds only ${d!=null?(d>=0?'+':'')+d.toFixed(3):'–'} ROC-AUC`:'is not an input yet'}, so a risk score says where shortfalls recur, not why. The current season's rain enters once IMD publishes its yearly archive.`,
+    `<b>Network</b>: illustrative. Hub demand, buffer cover and dispatch limits are assumptions, and there is no public state-to-hub flow data to validate it. Rank states and strategies; do not read the percentages literally.`,
+    `<b>Costs</b>: no storage, spoilage or trucking costs, so the model cannot say whether a bigger buffer or extra trucks pay for themselves.`].join('<br><br>');
+  $('limits-done').innerHTML=[bt.length?`<b>Testing</b>: one future-years split replaced by a year-by-year backtest (${bt.map(x=>x[0]+': '+x[1].toFixed(2)).join(', ')}).`:'',
+    m.uses_rain?`<b>Weather in the ML</b>: IMD gridded rainfall per district and season (total, wettest 3 days, dry spell) for ${pct(100*(m.rain_coverage||0),1)} of records, measured with and without.`:'',
+    wfa?`<b>Warehouse failures</b>: a shock in the pipeline and the simulator (${esc(wfa)}).`:'',
+    abs?'<b>Time to recover</b>: every scenario reports the days the network runs short (7-day hub fill under 99%).':'',
+    m.oof_roc_auc?'<b>Place detail</b>: every record scored out-of-fold for the district and crop lookup.':''].filter(Boolean).join('<br>'); }
 $('static-note').innerHTML=`<b>Live</b>: rain, river, road routes (every 6 h / weekly in the cloud), mandi prices, crop reports and IMD observed rainfall (daily from a PC in India). <b>Weekly</b>: ML retrain and 4,000-season Monte Carlo. <b>Static</b>: procurement volumes, ${net?esc(net.note):''}`;
 })();
 </script></body></html>

@@ -21,6 +21,8 @@ def step_ml():
     if not files:
         print("ml: no files match config.json india.files (put the UPAg exports in data/raw/). Skipped; previous risk outputs kept."); return
     df = ml.add_labels(ml.load_panel(files, cfg["columns"]))
+    rain = os.path.join(ROOT, "data", "derived", "rain_district_season.csv")   # built on a PC by scripts/build_rain_features.py
+    if os.path.exists(rain): df = ml.add_rain(df, rain); print("ml: IMD rain features joined for", round(100 * df["rain_dep_pct"].notna().mean(), 1), "% of records")
     r = ml.train(df, temporal_from=cfg.get("temporal_from"))
     tab = ml.risk_tables(r["preds"]); tab["metrics"] = r["metrics"]
     os.makedirs(J("model"), exist_ok=True); json.dump(tab, open(J("model", "risk_india.json"), "w"), indent=1)
