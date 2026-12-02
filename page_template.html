@@ -72,6 +72,9 @@ section{margin-bottom:44px;scroll-margin-top:56px}
 .bar-label{width:150px;flex-shrink:0;color:var(--text-2);text-align:right;line-height:1.25;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .bar-track{flex:1;background:var(--surface-2);border-radius:4px;height:16px;position:relative;overflow:hidden;min-width:0}
 .bar-fill{height:100%;border-radius:4px;transition:width .3s}
+.bar-track.div::after{content:"";position:absolute;left:50%;top:-2px;bottom:-2px;width:1px;background:var(--text-mute)}
+.bar-track.div .bar-fill{position:absolute;top:0}
+.bar-track .dry{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:10.5px;color:var(--text-mute);background:var(--surface-2)}
 .bar-val{width:62px;flex-shrink:0;font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--text-2)}
 @media (max-width:600px){.bar-label{width:96px;font-size:11.5px}.bar-val{width:54px;font-size:11.5px}}
 /* controls */
@@ -154,6 +157,13 @@ footer a{color:var(--accent)}
     <div class="panel"><h3>Rain expected in the next 7 days</h3><div class="panel-sub">Forecast total by state, mm · red = a heavy-rain day ahead</div><div id="rain-bars"></div></div>
     <div class="panel"><h3>Active alerts</h3><div class="panel-sub" id="alert-sub">Heavy rain or river surge forecasts</div><div id="alert-list"></div></div>
   </div>
+  <div class="panel mb" id="imd-panel"><h3>IMD observed rainfall vs the last 10 years</h3>
+    <div class="panel-sub" id="imd-sub">Departure from the same window's 10-year average, % · IMD gridded data, state area-weighted</div>
+    <div class="seg" role="group" aria-label="IMD window" id="imd-seg"><button type="button" data-w="30" aria-pressed="true">Last 30 days</button><button type="button" data-w="7" aria-pressed="false">Last 7 days</button></div>
+    <div class="grid-2b"><div id="imd-bars"></div>
+      <div class="table-wrap"><table><thead><tr><th>State</th><th class="num">Fell</th><th class="num">10-yr avg</th><th class="num">Dep.</th><th>IMD category</th></tr></thead><tbody id="imd-table"></tbody></table></div></div>
+    <div class="legend"><span class="sw"><i style="background:var(--crit)"></i>Large deficient (≤ −60%)</span><span class="sw"><i style="background:var(--accent-2)"></i>Deficient</span><span class="sw"><i style="background:var(--text-mute)"></i>Normal (±19%)</span><span class="sw"><i style="background:var(--blue)"></i>Excess</span></div>
+    <div class="panel-sub" id="imd-note" style="margin:10px 0 0"></div></div>
   <div class="panel"><h3>State by state</h3><div class="panel-sub">Model risk is the held-out ML probability used by the network</div>
     <div class="table-wrap"><table><thead><tr><th>State</th><th class="num">ML risk</th><th class="num">Rain past 7 d</th><th class="num">Rain next 7 d</th><th class="num">Wettest day</th><th class="num">Max temp</th><th class="num">River</th><th>Alerts</th></tr></thead><tbody id="cond"></tbody></table></div>
     <div class="panel-sub" id="thr" style="margin:10px 0 0"></div></div>
@@ -311,8 +321,8 @@ footer a{color:var(--accent)}
 (async function(){
 const $=id=>document.getElementById(id), esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const get=async p=>{ try{ const r=await fetch(p,{cache:'no-store'}); if(!r.ok) return null; return await r.json(); }catch(e){ return null; } };
-const names=['live/status','live/weather','live/routes','live/mandi','live/reports','live/worldbank','static/network_inputs','derived/state_live','derived/network_live','model/abs_results','model/risk_india'];
-const [status,weather,routesD,mandi,reports,wb,net,stateLive,netLive,abs,risk]=await Promise.all(names.map(n=>get('data/'+n+'.json')));
+const names=['live/status','live/weather','live/routes','live/mandi','live/reports','live/worldbank','static/network_inputs','derived/state_live','derived/network_live','model/abs_results','model/risk_india','live/imd'];
+const [status,weather,routesD,mandi,reports,wb,net,stateLive,netLive,abs,risk,imdD]=await Promise.all(names.map(n=>get('data/'+n+'.json')));
 if(!status||!net){ const m=$('load-msg'); m.style.display='block'; m.innerHTML='<b>No data files found.</b> Open this page from the deployed site (GitHub Pages), not from disk.'; }
 const when=t=>t?new Date(t).toLocaleString('en-IN',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):'never';
 const ago=t=>{ if(!t) return 'never'; const h=(Date.now()-new Date(t))/36e5; return h<1?Math.max(1,Math.round(h*60))+' min ago':h<48?Math.round(h)+' h ago':Math.round(h/24)+' days ago'; };
@@ -327,13 +337,13 @@ const m=(risk&&risk.metrics)||{};
 $('hero-meta').innerHTML=[ m.n?`<div><b>${m.n.toLocaleString('en-IN')}</b> labelled district-crop-season records (UPAg)</div>`:'',
   net?`<div><b>${net.origins.length}</b> paddy states → <b>${net.hubs.length}</b> consumption hubs</div>`:'',
   abs?`<div>Monte Carlo: <b>${abs.montecarlo.n.toLocaleString('en-IN')}</b> seasons · simulation ${when(abs.generated_at)}</div>`:'' ].join('');
-const NAMES={weather:'Rain forecast',flood:'River flow',routes:'Road routes',mandi:'Mandi prices',reports:'Crop reports',worldbank:'World Bank'};
+const NAMES={weather:'Rain forecast',imd:'IMD rainfall',flood:'River flow',routes:'Road routes',mandi:'Mandi prices',reports:'Crop reports',worldbank:'World Bank'};
 const st=status||{}; let newest=null;
 $('src-strip').innerHTML=Object.keys(NAMES).map(k=>{ const s=st[k]||{status:'none'}; if(s.last_ok&&(!newest||s.last_ok>newest)) newest=s.last_ok;
   const age=s.last_ok?(Date.now()-new Date(s.last_ok))/36e5:1e9; const cls=s.status==='ok'&&age<30?'fresh':(s.last_ok&&age<24*8?'aging':'stale');
   const txt={ok:'live',stale:'last good copy',error:'failed',not_configured:'needs setup',none:'not fetched'}[s.status]||s.status;
   return `<div class="src-chip" title="${esc(s.error||'')}"><div class="top"><span class="sd ${cls}"></span>${NAMES[k]}</div><div>${txt}</div><div class="when">${s.last_ok?ago(s.last_ok):'—'}</div></div>`; }).join('');
-$('src-note').textContent='Green: refreshed in the last day. Amber: older copy kept because the source refused the cloud server (mandi prices and crop reports are refreshed daily from a PC in India). Hover or tap-hold a chip for the error.';
+$('src-note').textContent='Green: refreshed in the last day. Amber: older copy kept because the source refused the cloud server (mandi prices, crop reports and IMD rainfall are refreshed daily from a PC in India). Hover or tap-hold a chip for the error.';
 if(newest) $('eyebrow').textContent='Resilience framework · live dashboard · updated '+when(newest);
 
 /* conditions */
@@ -356,6 +366,23 @@ $('alert-list').innerHTML=alerted.length?alerted.map(r=>`<div style="padding:9px
   :'<div class="empty">No heavy rain or river surge forecast for any state.</div>';
 const fm=(v,u,d)=>v==null?'<span class="muted">n/a</span>':(+v).toFixed(d==null?1:d)+u;
 $('cond').innerHTML=rows.map(r=>`<tr><td><b>${esc(r.state)}</b></td><td class="num" style="color:${ramp(r.p_disrupt,.1,.15)}">${pct(100*r.p_disrupt)}</td><td class="num">${fm(r.rain_past7_mm,' mm')}</td><td class="num">${fm(r.rain_next7_mm,' mm')}</td><td class="num">${fm(r.max_day_next7_mm,' mm')}</td><td class="num">${fm(r.tmax_next7_c,'°C',0)}</td><td class="num">${fm(r.river_surge_ratio,'×',2)}</td><td>${r.alerts.map(alertPill).join('')||'<span class="muted">–</span>'}</td></tr>`).join('')||'<tr><td colspan="8" class="empty">No weather or river data yet.</td></tr>';
+/* IMD observed rainfall */
+const imd=imdD&&imdD.data;
+if(imd&&imd.states&&imd.states.length){ const CC={'No rain':'var(--crit)','Large deficient':'var(--crit)','Deficient':'var(--accent-2)','Normal':'var(--text-mute)','Excess':'var(--blue)','Large excess':'var(--blue)'};
+  const fd=s=>new Date(s+'T00:00:00').toLocaleDateString('en-IN',{day:'numeric',month:'short'});
+  const showImd=w=>{ document.querySelectorAll('#imd-seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.w===w));
+    const k=w==='7'?{o:'last7_mm',a:'avg7_mm',d:'dep7_pct',c:'cat7',s:imd.window7_start}:{o:'last30_mm',a:'avg30_mm',d:'dep30_pct',c:'cat30',s:imd.window30_start};
+    const rs=imd.states.slice().sort((x,y)=>(x[k.d]??1e9)-(y[k.d]??1e9));
+    $('imd-bars').innerHTML=rs.map(r=>{ const v=r[k.d]; let track;
+      if(v==null) track='<div class="bar-track"><span class="dry">dry season</span></div>';
+      else { const wdt=Math.min(Math.abs(v),100)/2; track=`<div class="bar-track div"><div class="bar-fill" style="left:${v<0?50-wdt:50}%;width:${wdt}%;background:${CC[r[k.c]]}"></div></div>`; }
+      return `<div class="bar-row"><div class="bar-label" title="${esc(r.state)}">${esc(r.state)}</div>${track}<div class="bar-val">${v==null?'–':(v>0?'+':'')+Math.round(v)+'%'}</div></div>`; }).join('');
+    $('imd-table').innerHTML=rs.map(r=>`<tr><td>${esc(r.state)}</td><td class="num">${r[k.o].toFixed(0)} mm</td><td class="num">${r[k.a].toFixed(0)} mm</td><td class="num">${r[k.d]==null?'–':(r[k.d]>0?'+':'')+Math.round(r[k.d])+'%'}</td><td>${r[k.c]?`<span style="color:${CC[r[k.c]]};font-weight:600">${esc(r[k.c])}</span>`:'<span class="muted">dry season</span>'}</td></tr>`).join('');
+    $('imd-sub').textContent=fd(k.s)+' – '+fd(imd.window_end)+' vs the same dates in '+imd.baseline_years[0]+'–'+imd.baseline_years[imd.baseline_years.length-1]+' · departure %, bars capped at ±100%'; };
+  $('imd-seg').onclick=e=>{ const b=e.target.closest('[data-w]'); if(b) showImd(b.dataset.w); }; showImd('30');
+  $('imd-note').textContent='Observed rain, not a forecast. '+imd.note+' Windows where the 10-year average is under '+imd.min_avg_mm_for_departure+' mm show as dry season, because a % departure from almost nothing is noise.';
+} else { $('imd-seg').style.display='none'; $('imd-bars').innerHTML=`<div class="empty">${imdD&&imdD.error?esc(imdD.error):'IMD rainfall not fetched yet. It is refreshed daily from a PC in India.'}</div>`; }
+
 if(stateLive) $('thr').innerHTML=`Heavy rain ≥ ${th.heavy_rain_mm_per_day} mm/day, very heavy ≥ ${th.very_heavy_mm_per_day} mm/day (IMD). River surge = forecast discharge ≥ ${th.river_surge_ratio}× the past-week mean at the nearest GloFAS cell, a rough signal. ${esc(th.note)}`;
 
 /* simulator */
@@ -471,6 +498,6 @@ const rp=reports&&reports.data&&reports.data.cwwg;
 $('reports-list').innerHTML=rp&&rp.length?rp.map(r=>`<div style="padding:8px 0;border-bottom:1px solid var(--border)"><div>${r.file?`<a href="${esc(r.file)}" target="_blank" rel="noopener" style="color:var(--accent)">${esc(r.title||'Report')}</a>`:esc(r.title||'Report')}</div><div class="muted mono" style="font-size:12px">${esc(r.published||'')}</div></div>`).join('')
   :`<div class="empty">No reports listed in the last fetch${reports&&reports.last_ok?' ('+ago(reports.last_ok)+')':''}. See <a href="https://agriwelfare.gov.in/en/CWWG" target="_blank" rel="noopener" style="color:var(--accent)">agriwelfare.gov.in</a> or <a href="https://upag.gov.in/" target="_blank" rel="noopener" style="color:var(--accent)">UPAg</a>.</div>`;
 const w=wb&&wb.data; $('wb').innerHTML=w?Object.values(w).map(r=>kpi(esc(r.label),(+r.value).toFixed(r.value>10?1:2),String(r.year))).join('').replace(/^/,'<div class="kpi-row tight">')+'</div>':'<div class="empty">Not fetched yet.</div>';
-$('static-note').innerHTML=`<b>Live</b>: rain, river, road routes (every 6 h / weekly in the cloud), mandi prices and crop reports (daily from a PC in India). <b>Weekly</b>: ML retrain and 4,000-season Monte Carlo. <b>Static</b>: procurement volumes, ${net?esc(net.note):''}`;
+$('static-note').innerHTML=`<b>Live</b>: rain, river, road routes (every 6 h / weekly in the cloud), mandi prices, crop reports and IMD observed rainfall (daily from a PC in India). <b>Weekly</b>: ML retrain and 4,000-season Monte Carlo. <b>Static</b>: procurement volumes, ${net?esc(net.note):''}`;
 })();
 </script></body></html>

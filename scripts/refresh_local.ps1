@@ -1,4 +1,5 @@
-# Refresh the sources that block GitHub's cloud runners (data.gov.in mandi prices, agriwelfare.gov.in CWWG reports)
+# Refresh the sources that block GitHub's cloud runners (data.gov.in mandi prices, agriwelfare.gov.in CWWG reports,
+# IMD gridded rainfall from imdpune.gov.in)
 # from this PC in India, then push them. The 6-hourly cloud job keeps these files as "last good copy".
 #
 # One-time setup:   setx DATA_GOV_IN_API_KEY "your-key"      (then open a new PowerShell window)
@@ -43,10 +44,23 @@ for ($try = 1; $try -le 3; $try++) {
         if ($LASTEXITCODE -ne 0) { throw "fetch failed: $out" }
         Write-Log ("fetch: " + (($out | Out-String).Trim() -replace "\r?\n", " | "))
 
+        # IMD gridded rainfall needs imdlib: keep it in its own venv (baseline cache: %USERPROFILE%\.cache\harvest-imd)
+        try {
+            $ErrorActionPreference = "Continue"   # pip/imdlib write progress to stderr; that is not a failure
+            # not under AppData\Local: Microsoft Store Python redirects writes there into its own sandbox
+            $Venv = Join-Path $env:USERPROFILE ".venvs\harvest-resilience"
+            $Py = Join-Path $Venv "Scripts\python.exe"
+            if (-not (Test-Path $Py)) { Write-Log "creating venv for imdlib"; & python -m venv $Venv }
+            & $Py -c "import imdlib" 2>$null
+            if ($LASTEXITCODE -ne 0) { & $Py -m pip install -q --disable-pip-version-check imdlib 2>&1 | Out-Null }
+            $imd = & $Py fetch/imd_rain.py 2>&1 | Where-Object { $_ -match "^imd " }
+            Write-Log ("fetch: " + (($imd | Out-String).Trim()))
+        } catch { Write-Log "imd step skipped: $_" } finally { $ErrorActionPreference = "Stop" }
+
         Invoke-Git add site/data
         & git diff --cached --quiet
         if ($LASTEXITCODE -eq 0) { Write-Log "no changes to push"; exit 0 }
-        Invoke-Git commit -q -m ("local refresh mandi+reports " + (Get-Date).ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ssZ"))
+        Invoke-Git commit -q -m ("local refresh mandi+reports+imd " + (Get-Date).ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ssZ"))
         if ($DryRun) { Write-Log "dry run: committed locally, not pushed"; & git show --stat --oneline HEAD; exit 0 }
         Invoke-Git push -q origin HEAD:main
         Write-Log "pushed"

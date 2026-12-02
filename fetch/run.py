@@ -24,7 +24,7 @@ def main():
     derive.run(net)
     # status index the dashboard reads first
     idx = {}
-    for n in ("weather", "flood", "routes", "mandi", "reports", "worldbank"):
+    for n in ("weather", "flood", "routes", "mandi", "reports", "worldbank", "imd"):
         p = os.path.join(OUT, "live", n + ".json")
         if os.path.exists(p):
             d = json.load(open(p)); idx[n] = {k: d.get(k) for k in ("status", "fetched_at", "last_ok", "error", "url")}

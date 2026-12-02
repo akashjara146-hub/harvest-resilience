@@ -40,5 +40,12 @@
   "last_ok": "2026-12-02T12:16:56Z",
   "error": null,
   "url": "https://api.worldbank.org/v2/country/IND"
+ },
+ "imd": {
+  "status": "ok",
+  "fetched_at": "2026-12-02T12:24:54Z",
+  "last_ok": "2026-12-02T12:24:54Z",
+  "error": null,
+  "url": "https://imdpune.gov.in/ (imdlib gridded rainfall)"
  }
 }

@@ -66,3 +66,21 @@ def test_river_surge_flag(tmp_path, monkeypatch):
     c.write_source("flood", "u", lambda: s.flood([{"state": "A", "lat": 1, "lon": 2}]))
     row = d.state_live(NET)["states"][0]
     assert row["river_surge_ratio"] == 3.0 and row["alerts"][0]["type"] == "river_surge"
+
+def test_imd_departure_and_category():
+    import imd_rain as m
+    assert m.departure(50, 100) == -50.0 and m.category(-50.0) == "Deficient"
+    assert m.departure(0, 40) == -100.0 and m.category(-100.0) == "No rain"
+    assert m.departure(130, 100) == 30.0 and m.category(30.0) == "Excess"
+    assert m.category(-10) == "Normal" and m.category(-60) == "Large deficient" and m.category(75) == "Large excess"
+    assert m.departure(3, 2) is None and m.category(None) is None   # dry-season window: no % departure
+    import datetime as dt
+    assert m._shift(dt.date(2024, 2, 29), 1) == dt.date(2023, 2, 28)
+
+def test_imd_not_configured_without_imdlib(tmp_path, monkeypatch):
+    common, *_ = setup(tmp_path, monkeypatch)
+    sys.modules.pop("imd_rain", None)
+    monkeypatch.setitem(sys.modules, "imdlib", None)   # import fails
+    import imd_rain
+    r = common.write_source("imd", "u", imd_rain.fetch)
+    assert r["status"] == "not_configured" and r["data"] is None
