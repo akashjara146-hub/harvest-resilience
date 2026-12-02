@@ -64,3 +64,11 @@ def test_rain_departure_is_leave_one_out():
     f = b.features(rain, [2016, 2017, 2018, 2019]).set_index(["season", "year"])
     assert f.loc[("Kharif", 2018), "rain_dep_pct"] == 100.0 and f.loc[("Kharif", 2016), "rain_dep_pct"] < 0
     assert ("Rabi", 2019) not in f.index                         # window runs past the archive
+
+def test_lookup_has_no_nan_or_infinity():
+    import json
+    df = pd.DataFrame(dict(state="A", district="d", crop="c", season="k", year=range(2000, 2008), area=1.0, production=[0, 0, 0, 0, 5, 0, 0, 0.0]))
+    df["yield"] = df["production"] / df["area"]
+    lab = ml.add_labels(df).assign(pred=0.1)
+    index, docs = ml.lookup_tables(lab, 0.5)
+    json.dumps(docs, allow_nan=False)            # raises if any value is NaN or Infinity

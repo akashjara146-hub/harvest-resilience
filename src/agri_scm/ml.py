@@ -9,7 +9,7 @@ harvest-time nowcast, not a pre-season forecast.
 
 NOTE: written from the project's documented method and tested on synthetic data. Compare its numbers with the figures in
 your earlier package (India v4.1: ROC-AUC 0.886 random split, about 0.78-0.81 temporal) before relying on it."""
-import json
+import json, math
 import numpy as np, pandas as pd
 from scipy import sparse
 from sklearn.metrics import roc_auc_score
@@ -127,7 +127,7 @@ def lookup_tables(oof, auc):
             for (cr, se), gc in gd.groupby(["crop", "season"]):
                 gc = gc.sort_values("year"); dy = gc.loc[gc["disrupted"] == 1, "year"]
                 crops.append(dict(crop=cr, season=se, **agg(gc), last_disrupted=int(dy.max()) if len(dy) else None,
-                                  hist=[[int(r.year), round(float(r.shortfall_pct), 1), int(r.disrupted), round(float(r.pred), 3)] for r in gc.itertuples()]))
+                                  hist=[[int(r.year), round(float(r.shortfall_pct), 1) if math.isfinite(r.shortfall_pct) else None, int(r.disrupted), round(float(r.pred), 3)] for r in gc.itertuples()]))   # None: baseline yield is 0
             crops.sort(key=lambda c: -c["mean_p"])
             dists.append(dict(district=dname, **agg(gd), crops=crops))
         dists.sort(key=lambda d: -d["mean_p"])

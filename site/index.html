@@ -26,7 +26,10 @@ h1,h2,h3{font-family:"Fraunces",Georgia,serif;font-weight:600;margin:0;text-wrap
 .topnav .in::-webkit-scrollbar{display:none}
 .topnav a{flex:none;font-size:12.5px;font-weight:600;color:var(--text-2);text-decoration:none;padding:6px 12px;border-radius:999px}
 .topnav a:hover{background:var(--surface-2)}
-.theme-btn{flex:none;margin-left:auto;font:inherit;font-size:12.5px;font-weight:600;border:1px solid var(--border);background:var(--surface);color:var(--text-2);border-radius:999px;padding:5px 11px;cursor:pointer}
+.nav-tools{flex:none;margin-left:auto;position:sticky;right:-16px;display:flex;gap:6px;align-items:center;padding:0 0 0 10px;background:var(--bg);box-shadow:-10px 0 10px var(--bg)}
+.lang-sel{flex:none;font:inherit;font-size:12.5px;font-weight:600;border:1px solid var(--border);background:var(--surface);color:var(--text-2);border-radius:999px;padding:4px 8px;cursor:pointer;max-width:110px}
+.lang-note{max-width:1180px;margin:0 auto;padding:6px 16px;font-size:12px;color:var(--text-2)}
+.theme-btn{flex:none;font:inherit;font-size:12.5px;font-weight:600;border:1px solid var(--border);background:var(--surface);color:var(--text-2);border-radius:999px;padding:5px 11px;cursor:pointer}
 /* hero */
 header.hero{display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;align-items:flex-end;padding-bottom:22px;border-bottom:1px solid var(--border);margin-bottom:22px}
 .eyebrow{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);font-weight:600;margin-bottom:8px}
@@ -183,8 +186,10 @@ tr[data-row]{cursor:pointer}tr.sel{background:var(--surface-2)}
 </style></head><body>
 <nav class="topnav" aria-label="Sections"><div class="in">
   <a href="#ml">1 Risk</a><a href="#network">2 Network</a><a href="#explore">3 Simulation</a><a href="#scenarios">4 Scenarios</a><a href="#farmers">5 Farmers</a><a href="#reco">6 Advice</a><a href="#now">Live</a><a href="#mandi">Mandi</a><a href="#routes">Routes</a><a href="#reports">Reports</a><a href="#limits">Limits</a>
-  <button class="theme-btn" id="theme-btn" type="button" aria-label="Toggle dark mode">&#9680; Theme</button>
+  <div class="nav-tools"><select id="lang-sel" class="lang-sel" aria-label="Language / भाषा"></select>
+  <button class="theme-btn" id="theme-btn" type="button" aria-label="Toggle dark mode">&#9680; Theme</button></div>
 </div></nav>
+<div class="lang-note" id="lang-note" hidden></div>
 <main>
 <header class="hero">
   <div>
@@ -524,6 +529,41 @@ function AgriSim(origins, hubs, P) {
 
 </script>
 <script>
+/* Regional languages: translates the page's fixed text (labels, headings, buttons, names) from i18n/<lang>.json.
+   Works on the rendered page, so text the charts and tables draw later is translated too. Numbers are left as they are. */
+(function(){
+  const LANGS={en:'English',hi:'हिन्दी',pa:'ਪੰਜਾਬੀ',bn:'বাংলা',te:'తెలుగు',ta:'தமிழ்',or:'ଓଡ଼ିଆ'};
+  const ORIG=new WeakMap(), SET=new WeakMap(), CACHE={}; let D=null, cur='en', RE=[];
+  const sel=document.getElementById('lang-sel'), note=document.getElementById('lang-note');
+  sel.innerHTML=Object.entries(LANGS).map(([k,v])=>`<option value="${k}">${v}</option>`).join('');
+  const NUM=/^([\s\d.,%₹+\-−–×()<>≥]*)(.*?)([\s\d.,%₹+\-−–×()<>≥:]*)$/;
+  const one=p=>{ if(D[p]!=null) return D[p]; const m=p.match(NUM); return m&&m[2]&&D[m[2]]!=null?m[1]+D[m[2]]+m[3]:null; };
+  function tr(s){ const t=s.trim(); if(!t||!/[A-Za-z]/.test(t)) return s; const lead=s.slice(0,s.indexOf(t)), tail=s.slice(s.indexOf(t)+t.length);
+    let r=one(t);
+    if(r==null&&/ · | → |, /.test(t)){ let any=false, all=true;                     // label pieces: "A · B", "A → B", "A, B"
+      r=t.split(/( · | → |, )/).map(x=>{ if(/^( · | → |, )$/.test(x)||!/[A-Za-z]/.test(x)) return x; const y=one(x); if(y==null){ all=false; return x; } any=true; return y; }).join('');
+      if(!any||(!all&&/, /.test(t)&&!/ · | → /.test(t))) r=null; }
+    if(r==null&&D._re) for(const [re,rep] of RE){ const m=t.match(re); if(m){ r=rep.replace(/\$(\d)/g,(_,k)=>{ const g=m[+k]||''; return one(g)??g; }); break; } }
+    return r==null?s:lead+r+tail; }
+  const skip=el=>!el||el.closest('script,style,#lang-sel,.notr');
+  function node(n){ if(skip(n.parentElement)) return; if(!ORIG.has(n)||SET.get(n)!==n.nodeValue) ORIG.set(n,n.nodeValue);
+    const o=ORIG.get(n), v=cur==='en'||!D?o:tr(o); if(n.nodeValue!==v){ SET.set(n,v); n.nodeValue=v; } else SET.set(n,v); }
+  function attrs(root){ (root.querySelectorAll?root.querySelectorAll('optgroup[label]'):[]).forEach(g=>{ if(!g.dataset.l) g.dataset.l=g.label; g.label=cur==='en'||!D?g.dataset.l:tr(g.dataset.l); }); }
+  function walk(root){ if(root.nodeType===3) return node(root); if(root.nodeType!==1||skip(root)) return;
+    const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT); let n; while((n=w.nextNode())) node(n); attrs(root); }
+  new MutationObserver(ms=>{ for(const m of ms){ if(m.type==='characterData'){ if(SET.get(m.target)!==m.target.nodeValue) node(m.target); } else m.addedNodes.forEach(walk); } })
+    .observe(document.body,{childList:true,subtree:true,characterData:true});
+  async function setLang(k){ if(!LANGS[k]) k='en';
+    if(k!=='en'&&!CACHE[k]){ try{ const r=await fetch('i18n/'+k+'.json'); CACHE[k]=r.ok?await r.json():null; }catch(e){ CACHE[k]=null; } if(!CACHE[k]) k='en'; }
+    cur=k; D=k==='en'?null:CACHE[k]; RE=D&&D._re?D._re.map(([a,b])=>[new RegExp('^'+a+'$'),b]):[]; sel.value=k; document.documentElement.lang=k;
+    note.hidden=k==='en'; note.textContent=D?D._note||'':''; walk(document.body);
+    try{ localStorage.setItem('hr-lang',k); }catch(e){} }
+  sel.onchange=()=>setLang(sel.value);
+  let start=new URLSearchParams(location.search).get('lang'); if(!start){ try{ start=localStorage.getItem('hr-lang'); }catch(e){} }
+  setLang(start||'en');
+})();
+</script>
+<script>
 (function(){ // theme toggle (remembered per device)
   const root=document.documentElement, k='hr-theme';
   try{ const t=localStorage.getItem(k); if(t) root.dataset.theme=t; }catch(e){}
@@ -710,7 +750,7 @@ if(abs){ $('net-kpis').innerHTML=[kpi('States → hubs',O.length+' → '+H.lengt
   $('tier-dist').textContent=H.length+' hubs · '+abs.assumptions.hub_cover_days+'-day buffer';
   $('net-flow').innerHTML=flowSVG(simBase().run([]).flow_od,null,'Normal-season rice flows from states to hubs');
   /* Module 4: normal vs disruption vs mitigation */
-  const mk=Object.keys(abs.mitigation); $('m-sel').innerHTML=mk.map(n=>`<option>${esc(n)}</option>`).join('');
+  const mk=Object.keys(abs.mitigation); $('m-sel').innerHTML=mk.map(n=>`<option value="${esc(n)}">${esc(n)}</option>`).join('');
   const normal=(abs.scenarios||[]).find(s=>s.scenario==='No disruption')||{unmet_pct:0,min_roll7:1,stockout_hub_days:0};
   const showMit=()=>{ const rr=abs.mitigation[$('m-sel').value]; const best=recommend(rr), cur=rr.find(r=>r.strategy==='Current practice')||rr[0];
     const card=(n,c,sub,x,off)=>`<div class="panel cmp-card" style="--cc:${c}"><div class="cn">${n}</div><div class="cs">${sub}</div><dl><dt>Delivery fulfilment</dt><dd>${pct(100-x.unmet_pct,2)}</dd><dt>Unmet hub demand</dt><dd>${pct(x.unmet_pct,2)}</dd><dt>Worst 7-day fill</dt><dd>${pct(100*x.min_roll7)}</dd><dt>Hub stockout-days</dt><dd>${x.stockout_hub_days}</dd><dt>Days short</dt><dd>${x.recovery_days??0}${x.recovered===false?' (to season end)':''}</dd>${x.stock_lost_t?`<dt>Paddy spoiled</dt><dd>${(x.stock_lost_t/1e5).toFixed(1)} LMT</dd>`:''}<dt>Farmer offtake</dt><dd>${pct(100*off)}</dd></dl></div>`;
@@ -820,11 +860,11 @@ const w=wb&&wb.data; $('wb').innerHTML=w?Object.values(w).map(r=>kpi(esc(r.label
       '</optgroup><optgroup label="Other states (risk only)">'+byName.filter(s=>!inNet(s.state)).map(s=>`<option value="${esc(s.state)}">${esc(s.state)}</option>`).join('')+'</optgroup>';
 
     /* yield-shortfall history for one crop series: bars = % below the earlier-years median, red = disruption year */
-    function drawHistory(c){ const h=c.hist, W=360,Hh=210,L=34,R=8,T=26,B=24; const vals=h.map(x=>Math.max(-100,Math.min(100,x[1])));
+    function drawHistory(c){ const h=c.hist, W=360,Hh=210,L=34,R=8,T=26,B=24; const vals=h.map(x=>x[1]==null?0:Math.max(-100,Math.min(100,x[1])));
       const hi=Math.max(30,...vals), lo=Math.min(-20,...vals), y=v=>T+(Hh-T-B)*(hi-v)/(hi-lo), bw=(W-L-R)/h.length;
       let g=''; [lo,0,15,hi].forEach(v=>{ const t=Math.round(v); g+=`<line x1="${L}" x2="${W-R}" y1="${y(v).toFixed(1)}" y2="${y(v).toFixed(1)}" style="stroke:${v===15?'var(--crit)':'var(--border)'}" ${v===15?'stroke-dasharray="4 3"':''}/><text x="${L-5}" y="${(y(v)+4).toFixed(1)}" text-anchor="end">${t}%</text>`; });
       const b=h.map((x,k)=>{ const v=vals[k], x0=L+k*bw+bw*.18, top=Math.min(y(v),y(0)), ht=Math.max(1,Math.abs(y(v)-y(0)));
-        return `<rect x="${x0.toFixed(1)}" y="${top.toFixed(1)}" width="${(bw*.64).toFixed(1)}" height="${ht.toFixed(1)}" rx="2" style="fill:${x[2]?'var(--crit)':v>0?'var(--accent-2)':'var(--text-mute)'}"><title>${x[0]}: yield ${x[1]>=0?x[1].toFixed(1)+'% below':(-x[1]).toFixed(1)+'% above'} the earlier-years median${x[2]?' (disruption)':''} · model risk ${pct(100*x[3])}</title></rect>`+
+        return `<rect x="${x0.toFixed(1)}" y="${top.toFixed(1)}" width="${(bw*.64).toFixed(1)}" height="${ht.toFixed(1)}" rx="2" style="fill:${x[2]?'var(--crit)':v>0?'var(--accent-2)':'var(--text-mute)'}"><title>${x[0]}: ${x[1]==null?'no shortfall % (the earlier-years median yield is 0)':'yield '+(x[1]>=0?x[1].toFixed(1)+'% below':(-x[1]).toFixed(1)+'% above')+' the earlier-years median'}${x[2]?' (disruption)':''} · model risk ${pct(100*x[3])}</title></rect>`+
           `<text x="${(L+k*bw+bw/2).toFixed(1)}" y="${Hh-8}" text-anchor="middle">${String(x[0]).slice(2)}</text><text x="${(L+k*bw+bw/2).toFixed(1)}" y="14" text-anchor="middle" style="fill:${rc(x[3])}">${Math.round(100*x[3])}</text>`; }).join('');
       return `<svg viewBox="0 0 ${W} ${Hh}" role="img" aria-label="Yield shortfall by year for ${esc(c.crop)}">${g}${b}</svg>`; }
 

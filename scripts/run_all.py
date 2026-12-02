@@ -31,8 +31,8 @@ def step_ml():
     index, docs = ml.lookup_tables(oof, auc)
     lk = J("model", "lookup"); os.makedirs(lk, exist_ok=True)
     for f in glob.glob(os.path.join(lk, "*.json")): os.remove(f)
-    for slug, d in docs.items(): json.dump(d, open(os.path.join(lk, slug + ".json"), "w"), separators=(",", ":"))
-    json.dump(index, open(os.path.join(lk, "index.json"), "w"), separators=(",", ":"))
+    for slug, d in docs.items(): json.dump(d, open(os.path.join(lk, slug + ".json"), "w"), separators=(",", ":"), allow_nan=False)   # browsers reject NaN/Infinity
+    json.dump(index, open(os.path.join(lk, "index.json"), "w"), separators=(",", ":"), allow_nan=False)
     tab["metrics"]["oof_roc_auc"] = round(auc, 4); json.dump(tab, open(J("model", "risk_india.json"), "w"), indent=1)
     net = json.load(open(J("static", "network_inputs.json"))); upd = {x["state"]: x for x in tab["network"]}
     for o in net["origins"]:
