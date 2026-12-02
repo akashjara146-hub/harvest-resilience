@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-02T12:43:17Z",
+ "generated_at": "2026-12-02T12:52:55Z",
  "thresholds": {
   "heavy_rain_mm_per_day": 64.5,
   "very_heavy_mm_per_day": 115.6,
@@ -9,18 +9,18 @@
  "states": [
   {
    "state": "Andhra Pradesh",
-   "p_disrupt": 0.1089000031,
+   "p_disrupt": 0.1035000011,
    "sev": 0.2742,
    "alerts": [],
    "rain_past7_mm": 8.6,
-   "rain_next7_mm": 1.5,
-   "max_day_next7_mm": 0.8,
+   "rain_next7_mm": 3.1,
+   "max_day_next7_mm": 2.4,
    "tmax_next7_c": 31.5,
    "river_surge_ratio": 0.82
   },
   {
    "state": "Assam",
-   "p_disrupt": 0.1070000008,
+   "p_disrupt": 0.1085999981,
    "sev": 0.234,
    "alerts": [
     {
@@ -31,36 +31,36 @@
     }
    ],
    "rain_past7_mm": 0.0,
-   "rain_next7_mm": 4.8,
-   "max_day_next7_mm": 2.7,
-   "tmax_next7_c": 25.5,
+   "rain_next7_mm": 6.6,
+   "max_day_next7_mm": 3.0,
+   "tmax_next7_c": 25.6,
    "river_surge_ratio": 3.08
   },
   {
    "state": "Bihar",
-   "p_disrupt": 0.1577000022,
+   "p_disrupt": 0.1492000073,
    "sev": 0.253,
    "alerts": [],
    "rain_past7_mm": 0.0,
    "rain_next7_mm": 0.0,
    "max_day_next7_mm": 0.0,
-   "tmax_next7_c": 24.9,
+   "tmax_next7_c": 24.7,
    "river_surge_ratio": 1.11
   },
   {
    "state": "Chhattisgarh",
-   "p_disrupt": 0.1147999987,
+   "p_disrupt": 0.0975999981,
    "sev": 0.2458,
    "alerts": [],
    "rain_past7_mm": 0.0,
    "rain_next7_mm": 0.0,
    "max_day_next7_mm": 0.0,
-   "tmax_next7_c": 29.2,
+   "tmax_next7_c": 28.9,
    "river_surge_ratio": 1.56
   },
   {
    "state": "Haryana",
-   "p_disrupt": 0.0781000033,
+   "p_disrupt": 0.0844999999,
    "sev": 0.1826,
    "alerts": [
     {
@@ -73,34 +73,34 @@
    "rain_past7_mm": 0.0,
    "rain_next7_mm": 0.0,
    "max_day_next7_mm": 0.0,
-   "tmax_next7_c": 24.0,
+   "tmax_next7_c": 23.8,
    "river_surge_ratio": 11.2
   },
   {
    "state": "Jharkhand",
-   "p_disrupt": 0.1307000071,
+   "p_disrupt": 0.1263999939,
    "sev": 0.2893,
    "alerts": [],
    "rain_past7_mm": 0.1,
    "rain_next7_mm": 0.0,
    "max_day_next7_mm": 0.0,
-   "tmax_next7_c": 26.4,
-   "river_surge_ratio": 1.5
+   "tmax_next7_c": 26.2,
+   "river_surge_ratio": 1.02
   },
   {
    "state": "Kerala",
-   "p_disrupt": 0.1455000043,
+   "p_disrupt": 0.1444000006,
    "sev": 0.2971,
    "alerts": [],
    "rain_past7_mm": 23.3,
-   "rain_next7_mm": 11.9,
-   "max_day_next7_mm": 11.9,
-   "tmax_next7_c": 34.6,
-   "river_surge_ratio": 0.99
+   "rain_next7_mm": 2.3,
+   "max_day_next7_mm": 2.2,
+   "tmax_next7_c": 35.3,
+   "river_surge_ratio": 1.02
   },
   {
    "state": "Madhya Pradesh",
-   "p_disrupt": 0.1702000052,
+   "p_disrupt": 0.1612000018,
    "sev": 0.2925,
    "alerts": [],
    "rain_past7_mm": 0.0,
@@ -111,7 +111,7 @@
   },
   {
    "state": "Maharashtra",
-   "p_disrupt": 0.1256999969,
+   "p_disrupt": 0.1316000074,
    "sev": 0.2594,
    "alerts": [],
    "rain_past7_mm": 0.2,
@@ -121,18 +121,18 @@
   },
   {
    "state": "Odisha",
-   "p_disrupt": 0.1112999991,
+   "p_disrupt": 0.1098000035,
    "sev": 0.292,
    "alerts": [],
    "rain_past7_mm": 1.5,
    "rain_next7_mm": 0.0,
    "max_day_next7_mm": 0.0,
-   "tmax_next7_c": 27.6,
+   "tmax_next7_c": 27.5,
    "river_surge_ratio": 0.82
   },
   {
    "state": "Punjab",
-   "p_disrupt": 0.070600003,
+   "p_disrupt": 0.0741999969,
    "sev": 0.25,
    "alerts": [
     {
@@ -143,14 +143,14 @@
     }
    ],
    "rain_past7_mm": 0.0,
-   "rain_next7_mm": 4.7,
-   "max_day_next7_mm": 3.0,
-   "tmax_next7_c": 21.6,
+   "rain_next7_mm": 6.4,
+   "max_day_next7_mm": 5.7,
+   "tmax_next7_c": 21.8,
    "river_surge_ratio": 21.47
   },
   {
    "state": "Tamil Nadu",
-   "p_disrupt": 0.232099995,
+   "p_disrupt": 0.2318000048,
    "sev": 0.2115,
    "alerts": [
     {
@@ -161,50 +161,43 @@
     }
    ],
    "rain_past7_mm": 18.5,
-   "rain_next7_mm": 7.5,
-   "max_day_next7_mm": 4.6,
-   "tmax_next7_c": 30.1,
+   "rain_next7_mm": 6.7,
+   "max_day_next7_mm": 4.8,
+   "tmax_next7_c": 30.5,
    "river_surge_ratio": 21.0
   },
   {
    "state": "Telangana",
-   "p_disrupt": 0.0993999988,
+   "p_disrupt": 0.0957000032,
    "sev": 0.1799,
    "alerts": [],
    "rain_past7_mm": 4.4,
-   "rain_next7_mm": 0.0,
-   "max_day_next7_mm": 0.0,
+   "rain_next7_mm": 0.2,
+   "max_day_next7_mm": 0.2,
    "tmax_next7_c": 29.3,
    "river_surge_ratio": 1.0
   },
   {
    "state": "Uttarakhand",
-   "p_disrupt": 0.0825000033,
+   "p_disrupt": 0.067400001,
    "sev": 0.25,
    "alerts": [],
    "rain_past7_mm": 0.0,
-   "rain_next7_mm": 1.8,
-   "max_day_next7_mm": 1.2,
-   "tmax_next7_c": 14.6,
+   "rain_next7_mm": 2.6,
+   "max_day_next7_mm": 1.5,
+   "tmax_next7_c": 14.7,
    "river_surge_ratio": 1.02
   },
   {
    "state": "West Bengal",
-   "p_disrupt": 0.0829999968,
+   "p_disrupt": 0.0903000012,
    "sev": 0.2618,
-   "alerts": [
-    {
-     "type": "river_surge",
-     "level": "watch",
-     "days_ahead": null,
-     "detail": "forecast river discharge 5.3x the past-week mean"
-    }
-   ],
+   "alerts": [],
    "rain_past7_mm": 0.0,
    "rain_next7_mm": 0.0,
    "max_day_next7_mm": 0.0,
-   "tmax_next7_c": 27.6,
-   "river_surge_ratio": 5.33
+   "tmax_next7_c": 28.0,
+   "river_surge_ratio": 1.4
   }
  ]
 }
