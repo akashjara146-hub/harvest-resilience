@@ -21,16 +21,16 @@
   "url": "https://router.project-osrm.org/table/v1/driving"
  },
  "mandi": {
-  "status": "error",
-  "fetched_at": "2026-12-02T11:10:24Z",
-  "last_ok": null,
-  "error": "https://api.data.gov.in/resource/9ef84268-d588-465a-a308-a864a43d0070: HTTP Error 403: Forbidden",
+  "status": "ok",
+  "fetched_at": "2026-12-02T12:02:10Z",
+  "last_ok": "2026-12-02T12:02:10Z",
+  "error": null,
   "url": "https://api.data.gov.in/resource/9ef84268-d588-465a-a308-a864a43d0070"
  },
  "reports": {
   "status": "ok",
-  "fetched_at": "2026-12-02T11:10:35Z",
-  "last_ok": "2026-12-02T11:10:35Z",
+  "fetched_at": "2026-12-02T12:02:12Z",
+  "last_ok": "2026-12-02T12:02:12Z",
   "error": null,
   "url": "https://agriwelfare.gov.in/api/cwwg/crop-situation"
  },
