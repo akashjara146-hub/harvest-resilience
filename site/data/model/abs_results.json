@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-02T11:02:25Z",
+ "generated_at": "2026-12-02T12:16:56Z",
  "routes": "live road routes",
  "assumptions": {
   "hub_cover_days": 7,
@@ -41,11 +41,11 @@
   }
  ],
  "montecarlo": {
-  "n": 4000,
-  "mean_unmet_pct": 0.043096125587372594,
+  "n": 500,
+  "mean_unmet_pct": 0.024076970450403606,
   "p90_unmet_pct": 0.0,
-  "p_over_1pct": 0.015,
-  "mean_states_disrupted": 1.81625
+  "p_over_1pct": 0.008,
+  "mean_states_disrupted": 1.75
  },
  "criticality": [
   {
