@@ -1,10 +1,10 @@
 {
  "source": "weather",
  "url": "https://api.open-meteo.com/v1/forecast",
- "fetched_at": "2026-12-02T10:14:40Z",
+ "fetched_at": "2026-12-02T10:30:41Z",
  "status": "ok",
  "error": null,
- "last_ok": "2026-12-02T10:14:40Z",
+ "last_ok": "2026-12-02T10:30:41Z",
  "data": {
   "Andhra Pradesh": {
    "dates": [
