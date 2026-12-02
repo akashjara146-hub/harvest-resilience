@@ -177,6 +177,20 @@ footer a{color:var(--accent)}
 @media (min-width:821px){.focus-bar{position:sticky;top:41px}}
 @media (max-width:640px){.focus-bar{padding:10px 12px}.fb-title{flex-basis:100%}.focus-bar .ctrl{flex:1 1 40%}}
 [hidden]{display:none!important}
+/* simple view */
+.s-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin-bottom:14px}
+.s-card{background:var(--surface);border:1px solid var(--border);border-top:4px solid var(--sc,var(--border));border-radius:14px;padding:16px 18px;display:flex;flex-direction:column;gap:6px;box-shadow:var(--shadow);min-width:0}
+.s-card .t{font-size:13px;font-weight:600;color:var(--text-2)}
+.s-card .v{font-size:26px;font-weight:700;line-height:1.2;color:var(--sc,var(--text));overflow-wrap:anywhere}
+.s-card .v.sm{font-size:18px}
+.s-card .d{font-size:13.5px;line-height:1.5;color:var(--text-2)}
+.s-card .d b{color:var(--text)}
+.s-card a{margin-top:auto;padding-top:6px;font-size:13px;font-weight:600;color:var(--accent);text-decoration:none}
+.s-foot{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;font-size:13px;color:var(--text-mute);margin-bottom:28px}
+body.simple main>section:not(#focus):not(#simple),body.simple .divider,body.simple #src-strip,body.simple #src-note,body.simple #hero-meta,body.simple footer,body.simple .topnav .in>a{display:none!important}
+body:not(.simple) #simple{display:none}
+body.simple .focus-bar{margin-bottom:16px}
+body.simple #f-note,body.simple .fb-title .muted{display:none}
 .focus-box b{color:var(--text)}
 .sub-h{font-size:16px;margin:4px 0 12px}
 .focus-wrap .fw-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px}
@@ -184,9 +198,10 @@ footer a{color:var(--accent)}
 .tag-focus{font-size:11px;font-weight:600;padding:2px 9px;border-radius:999px;background:var(--accent);color:var(--accent-ink)}
 tr[data-row]{cursor:pointer}tr.sel{background:var(--surface-2)}
 </style></head><body>
+<script>try{ if((new URLSearchParams(location.search).get('view')||localStorage.getItem('hr-view')||'simple')!=='full') document.body.classList.add('simple'); }catch(e){ document.body.classList.add('simple'); }</script>
 <nav class="topnav" aria-label="Sections"><div class="in">
   <a href="#ml">1 Risk</a><a href="#network">2 Network</a><a href="#explore">3 Simulation</a><a href="#scenarios">4 Scenarios</a><a href="#farmers">5 Farmers</a><a href="#reco">6 Advice</a><a href="#now">Live</a><a href="#mandi">Mandi</a><a href="#routes">Routes</a><a href="#reports">Reports</a><a href="#limits">Limits</a>
-  <div class="nav-tools"><select id="lang-sel" class="lang-sel" aria-label="Language / भाषा"></select>
+  <div class="nav-tools"><button class="theme-btn" id="view-btn" type="button">Full view</button><select id="lang-sel" class="lang-sel" aria-label="Language / भाषा"></select>
   <button class="theme-btn" id="theme-btn" type="button" aria-label="Toggle dark mode">&#9680; Theme</button></div>
 </div></nav>
 <div class="lang-note" id="lang-note" hidden></div>
@@ -214,6 +229,11 @@ tr[data-row]{cursor:pointer}tr.sel{background:var(--surface-2)}
     <button type="button" class="btn sm" id="f-clear" hidden>Clear</button>
   </div>
   <div class="fb-note" id="f-note"></div>
+</section>
+
+<section id="simple" aria-label="Summary">
+  <div class="s-grid" id="s-cards"></div>
+  <div class="s-foot"><span id="s-upd"></span><button type="button" class="btn sm" id="s-full">See the full dashboard</button></div>
 </section>
 
 <!-- MODULE 1: RISK PREDICTION -->
@@ -956,12 +976,48 @@ const w=wb&&wb.data; $('wb').innerHTML=w?Object.values(w).map(r=>kpi(esc(r.label
           <p class="benefit">${esc(s)} offtake ${pct(100*p.res[0].r.offtake[i])} → <b>${pct(100*p.b.r.offtake[i])}</b>, rice waits ${p.res[0].r.dwell_days[i].toFixed(0)} → <b>${p.b.r.dwell_days[i].toFixed(0)} days</b></p>
           <div class="foot"><span class="muted">Alert-response model</span><a href="#explore">Test it →</a></div></div></div>`; }
 
+
+    /* Simple view: five plain answers for the chosen place */
+    const SHORT={'Current practice':'Keep the usual routes open','Larger hub buffer':'Keep more stock at hubs','Dispatch surge':'Arrange extra trucks','Buffer + surge':'More hub stock and extra trucks'};
+    const IND=LK.states.reduce((a,s)=>a+s.disruptions,0)/LK.n;
+    const S_=s=>`<span>${esc(s)}</span>`;
+    const sCard=(title,val,col,desc,href,small)=>`<div class="s-card" style="--sc:${col||'var(--border)'}"><div class="t">${S_(title)}</div><div class="v${small?' sm':''}">${val}</div><div class="d">${desc}</div>${href?`<a href="${href}">${S_('Details →')}</a>`:''}</div>`;
+    const level=p=>{ const r=p/LK.mean_p; return r<0.8?['Low','var(--good)']:r<1.25?['Medium','var(--warn)']:['High','var(--crit)']; };
+    const alertTxt=r=>{ const a=r&&r.alerts[0]; return !a?'No alert this week':a.type==='river_surge'?'River flooding risk':a.level==='very heavy'?'Flood: very heavy rain ahead':'Heavy rain ahead'; };
+    function renderSimple(doc){ const s=F.state, c=[];
+      if(!s){
+        const top=LK.states.filter(x=>x.n>=200).sort((a,b)=>b.mean_p-a.mean_p).slice(0,3);
+        c.push(sCard('Crop risk',top.map(x=>S_(x.state)).join(', '),'var(--crit)',S_('Highest model risk'),'#ml',true));
+        c.push(sCard('Rain',alerted.length+' / '+rows.length,alerted.length?'var(--warn)':'var(--good)',S_('States with alerts')+(alerted.length?': '+alerted.slice(0,4).map(r=>S_(r.state)).join(', '):''),'#now'));
+        c.push(sCard('Paddy price',medPaddy?'₹'+Math.round(medPaddy).toLocaleString('en-IN'):'–','var(--accent-2)',S_('per quintal')+' · '+S_('India median'),'#mandi'));
+        if(abs) c.push(sCard('Rice supply',pct(100-abs.montecarlo.mean_unmet_pct,1),'var(--good)',S_('of rice demand met in an average season'),'#scenarios'));
+        c.push(sCard('Choose your state','↑','var(--accent)',S_('Pick a state above to see your risk, rain, price and advice'),null));
+      } else {
+        const i=O.findIndex(o=>o.state===s), lp=F.district?(doc.districts.find(d=>d.district===F.district)||doc):doc, [lv,lc]=level(lp.mean_p);
+        c.push(sCard('Crop risk',S_(lv),lc,S_('Past seasons with a shortfall')+`: <b>${pct(100*lp.disruptions/lp.n,0)}</b><br>`+S_('India average')+`: <b>${pct(100*IND,0)}</b>`,'#ml'));
+        const d=imdBy[s], row=rows.find(r=>r.state===s), at=alertTxt(row);
+        const rc2=!d||!d.cat30?'var(--text-mute)':/No rain|eficient/.test(d.cat30)?'var(--crit)':/xcess/.test(d.cat30)?'var(--blue)':'var(--good)';
+        c.push(sCard('Rain',S_(d?(d.cat30||'dry season'):'No data'),rc2,(d&&d.dep30_pct!=null?S_('Last 30 days vs normal')+`: <b>${d.dep30_pct>0?'+':''}${Math.round(d.dep30_pct)}%</b><br>`:'')+(row&&row.alerts.length?'⚠ <b>'+S_(at)+'</b>':S_(at)),'#now'));
+        const mp=mandiFor(s);
+        c.push(sCard('Paddy price',mp?'₹'+Math.round(mp).toLocaleString('en-IN'):'–','var(--accent-2)',mp?S_('per quintal')+(medPaddy?' · '+S_('India median')+`: <b>₹${Math.round(medPaddy).toLocaleString('en-IN')}</b>`:''):S_('No mandi report this week'),'#mandi'));
+        if(i>=0&&net&&abs){ const sc=scenFor(i), f=100-sc.cur.unmet_pct;
+          c.push(sCard('If the harvest fails',`${(sc.cur.lost/1e5).toFixed(1)} LMT`,f>=99.5?'var(--warn)':'var(--crit)',S_('paddy lost')+'<br>'+S_('Hub demand still met')+`: <b>${pct(f,1)}</b>`,'#scenarios'));
+          const p=row&&row.alerts.length?planFor(i):null;
+          c.push(p?sCard('What to do',S_(p.b.n),'var(--blue)','⚠ '+S_('A weather alert is active'),'#reco',true)
+                  :sCard('What to do',S_(SHORT[sc.best.strategy]||sc.best.strategy),'var(--blue)',S_('Best result in the model'),'#reco',true));
+        } else {
+          c.push(sCard('If the harvest fails','–','var(--text-mute)',S_('Not in the 15-state rice network'),null));
+          c.push(sCard('What to do',S_('Watch the rain and prices'),'var(--blue)',S_('Supply-chain advice covers the 15 paddy states'),'#now',true));
+        }
+      }
+      $('s-cards').innerHTML=c.join('');
+      $('s-upd').innerHTML=newest?S_('Updated')+' '+S_(ago(newest)):''; }
     async function apply(){ let doc=null; if(F.state){ const e=LK.states.find(x=>x.state===F.state); doc=e?await loadDoc(e.doc):null; if(!doc){ F.state=''; F.district=''; } }
       const ds=$('f-district');
       if(doc){ const names=doc.districts.map(d=>d.district).sort((a,b)=>a.localeCompare(b)); if(F.district&&!names.includes(F.district)) F.district='';
         ds.innerHTML='<option value="">All districts</option>'+names.map(n=>`<option value="${esc(n)}">${esc(n)}</option>`).join(''); ds.disabled=false; ds.value=F.district; }
       else { ds.innerHTML='<option value="">All districts</option>'; ds.disabled=true; }
-      $('f-state').value=F.state; renderM1(doc); renderNet(doc); }
+      $('f-state').value=F.state; renderM1(doc); renderNet(doc); renderSimple(doc); }
     function setState(v){ F.state=v; F.district=''; F.crop=0; save();
       if(!v&&net){ S.sel=new Set(DEFAULT_SIM.sel.filter(s=>O.some(o=>o.state===s))); ['kind','cut','start','dur'].forEach(k=>{ S[k]=DEFAULT_SIM[k]; }); syncCtrls(); runSim(); }
       apply(); }
@@ -981,6 +1037,12 @@ const w=wb&&wb.data; $('wb').innerHTML=w?Object.values(w).map(r=>kpi(esc(r.label
     wfa?`<b>Warehouse failures</b>: a shock in the pipeline and the simulator (${esc(wfa)}).`:'',
     abs?'<b>Time to recover</b>: every scenario reports the days the network runs short (7-day hub fill under 99%).':'',
     m.oof_roc_auc?'<b>Place detail</b>: every record scored out-of-fold for the district and crop lookup.':''].filter(Boolean).join('<br>'); }
+/* Simple / full view */
+{ const vb=$('view-btn'); const setView=v=>{ document.body.classList.toggle('simple',v==='simple'); vb.textContent=v==='simple'?'Full view':'Simple view'; try{ localStorage.setItem('hr-view',v); }catch(e){} };
+  setView(document.body.classList.contains('simple')?'simple':'full');
+  vb.onclick=()=>{ setView(document.body.classList.contains('simple')?'full':'simple'); scrollTo(0,0); };
+  $('s-full').onclick=()=>{ setView('full'); $('ml').scrollIntoView(); };
+  $('s-cards').addEventListener('click',e=>{ const a=e.target.closest('a[href^="#"]'); if(!a) return; e.preventDefault(); setView('full'); const el=document.querySelector(a.getAttribute('href')); if(el) el.scrollIntoView(); }); }
 $('static-note').innerHTML=`<b>Live</b>: rain, river, road routes (every 6 h / weekly in the cloud), mandi prices, crop reports and IMD observed rainfall (daily from a PC in India). <b>Weekly</b>: ML retrain and 4,000-season Monte Carlo. <b>Static</b>: procurement volumes, ${net?esc(net.note):''}`;
 })();
 </script></body></html>
