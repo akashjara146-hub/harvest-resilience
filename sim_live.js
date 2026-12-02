@@ -32,6 +32,7 @@ function AgriSim(origins, hubs, P) {
     const stock = new Array(O).fill(0), inv = demandDay.map(d => d * P.COVER);
     const pipe = hubs.map(() => new Array(T + 80).fill(0));
     const served = hubs.map(() => new Array(T).fill(0)); const dwellO = new Array(O).fill(0), shippedO = new Array(O).fill(0), procO = new Array(O).fill(0);
+    const flowOD = origins.map(() => new Array(H).fill(0));   // tonnes shipped on each state -> hub corridor over the season (display only)
     for (let t = 0; t < T; t++) {
       for (let i = 0; i < O; i++) { stock[i] += arrive[i][t] * sup[i][t]; procO[i] += arrive[i][t] * sup[i][t]; }
       let need = hubs.map((_, j) => { if (t >= 120) return 0; let inf = 0; for (let k = t; k < T + 80; k++) inf += pipe[j][k];
@@ -51,7 +52,7 @@ function AgriSim(origins, hubs, P) {
       for (let i = 0; i < O; i++) { let tot2 = 0; for (let j = 0; j < H; j++) tot2 += w2[i][j] * need[j];
         const f2 = tot2 > 0 ? Math.min(1, room2[i] / Math.max(tot2, 1e-9)) : 0;
         for (let j = 0; j < H; j++) ship[i][j] += w2[i][j] * need[j] * f2; }
-      for (let i = 0; i < O; i++) { let s = 0; for (let j = 0; j < H; j++) { s += ship[i][j]; pipe[j][t + lag[i][j]] += ship[i][j]; } stock[i] -= s; shippedO[i] += s; }
+      for (let i = 0; i < O; i++) { let s = 0; for (let j = 0; j < H; j++) { s += ship[i][j]; flowOD[i][j] += ship[i][j]; pipe[j][t + lag[i][j]] += ship[i][j]; } stock[i] -= s; shippedO[i] += s; }
       for (let i = 0; i < O; i++) dwellO[i] += stock[i];
       for (let j = 0; j < H; j++) { inv[j] += pipe[j][t]; const dm = (t >= P.D0 && t < 120) ? demandDay[j] : 0;
         const sv = Math.min(inv[j], dm); served[j][t] = sv; inv[j] -= sv; }
@@ -64,7 +65,7 @@ function AgriSim(origins, hubs, P) {
     for (let k = 6; k < fill.length; k++) { let m = 0; for (let q = 0; q < 7; q++) m += fill[k - q]; minRoll = Math.min(minRoll, m / 7); }
     const offtake = shippedO.map((x, i) => procO[i] > 0 ? x / procO[i] : 1);
     return { dwell_days: dwellO.map((d, i) => procO[i] > 0 ? d / procO[i] : 0), offtake, shipped_o: shippedO, proc_o: procO, unmet_pct: 100 * (dTot - sTot) / dTot, min_hub_fill: minFill, min_roll7: minRoll, stockout_hub_days: stockoutDays,
-             fill_series: fill, hub_fill: hubFill, days: dayD.length };
+             fill_series: fill, hub_fill: hubFill, days: dayD.length, flow_od: flowOD };
   }
   function rng(seed) { return function () { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed);
     t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }

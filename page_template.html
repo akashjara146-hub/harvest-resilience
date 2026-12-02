@@ -140,10 +140,33 @@ footer a{color:var(--accent)}
 .badge{font-size:11px;font-weight:600;padding:2px 8px;border-radius:999px}
 .badge.full{background:color-mix(in srgb,var(--good) 18%,transparent);color:var(--good)}
 .badge.part{background:color-mix(in srgb,var(--warn) 20%,transparent);color:var(--warn)}
+.tiers{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr);gap:10px;align-items:stretch}
+.tier{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:12px 14px;box-shadow:var(--shadow);min-width:0}
+.tier .tn{font-family:"Fraunces",Georgia,serif;font-weight:600;font-size:16px}
+.tier .tt{font-size:12.5px;color:var(--text-2);margin-top:2px}
+.tier .tm{font-family:"IBM Plex Mono",monospace;font-size:12.5px;color:var(--accent);margin-top:6px}
+.tarrow{align-self:center;font-size:20px;color:var(--text-mute)}
+@media (max-width:640px){.tiers{grid-template-columns:minmax(0,1fr)}.tarrow{justify-self:center;transform:rotate(90deg);line-height:1}}
+.agents{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:10px}
+.agent{font-size:13px;color:var(--text-2);background:var(--surface-2);border-radius:8px;padding:10px 12px}
+.agent b{color:var(--text)}
+.cmp-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media (max-width:760px){.cmp-grid{grid-template-columns:minmax(0,1fr)}}
+.cmp-card{border-top:4px solid var(--cc,var(--accent))}
+.cmp-card .cn{font-size:11.5px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:var(--cc,var(--accent))}
+.cmp-card .cs{font-size:13px;color:var(--text-2);margin:2px 0 10px}
+.cmp-card dl{display:grid;grid-template-columns:1fr auto;gap:6px 10px;margin:0;font-size:13px}
+.cmp-card dt{color:var(--text-2)}
+.cmp-card dd{margin:0;font-family:"IBM Plex Mono",monospace;font-weight:600;text-align:right}
+.divider{display:flex;align-items:center;gap:12px;margin:8px 0 28px;color:var(--text-mute);font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
+.divider::before,.divider::after{content:"";flex:1;height:1px;background:var(--border)}
+.flow-svg path{fill:none;stroke-linecap:round}
+.flow-svg path:hover{stroke-opacity:1!important}
+.flow-svg text{font-size:13px;fill:var(--text-2)}
 </style></head><body>
 <nav class="topnav" aria-label="Sections"><div class="in">
-  <a href="#now">Now</a><a href="#explore">Simulator</a><a href="#ml">ML risk</a><a href="#network">Network</a><a href="#farmers">Farmers</a><a href="#mandi">Mandi</a><a href="#routes">Routes</a><a href="#reports">Reports</a><a href="#limits">Limits</a>
-  <button class="theme-btn" id="theme-btn" type="button" aria-label="Toggle dark mode">◐ Theme</button>
+  <a href="#ml">1 Risk</a><a href="#network">2 Network</a><a href="#explore">3 Simulation</a><a href="#scenarios">4 Scenarios</a><a href="#farmers">5 Farmers</a><a href="#reco">6 Advice</a><a href="#now">Live</a><a href="#mandi">Mandi</a><a href="#routes">Routes</a><a href="#reports">Reports</a><a href="#limits">Limits</a>
+  <button class="theme-btn" id="theme-btn" type="button" aria-label="Toggle dark mode">&#9680; Theme</button>
 </div></nav>
 <main>
 <header class="hero">
@@ -161,30 +184,51 @@ footer a{color:var(--accent)}
 
 <section id="overview"><div class="kpi-row" id="overview-kpis"></div></section>
 
-<!-- NOW -->
-<section id="now">
-  <div class="section-head"><div><div class="stage-tag"><span class="dot" style="background:var(--crit)"></span>Live conditions</div><h2>This week's conditions</h2></div>
-    <div class="desc">Rain and river forecasts for the 15 paddy-procuring states, refreshed every 6 hours. Alerts use IMD rain categories; river surge compares forecast discharge with the past week.</div></div>
-  <div class="grid-2 mb">
-    <div class="panel"><h3>Rain expected in the next 7 days</h3><div class="panel-sub">Forecast total by state, mm · red = a heavy-rain day ahead</div><div id="rain-bars"></div></div>
-    <div class="panel"><h3>Active alerts</h3><div class="panel-sub" id="alert-sub">Heavy rain or river surge forecasts</div><div id="alert-list"></div></div>
+<!-- MODULE 1: RISK PREDICTION -->
+<section id="ml">
+  <div class="section-head"><div><div class="stage-tag"><span class="dot" style="background:var(--accent)"></span>Module 1 · Risk prediction</div><h2>Where disruption is likely, and of what kind</h2></div>
+    <div class="desc">Probability: XGBoost on UPAg district data (a disruption = yield more than 15% below the same district/crop/season's median of <i>earlier</i> years), retrained weekly. Type: read from this week's live weather, river and IMD signals.</div></div>
+  <div class="kpi-row mb" id="ml-kpis"></div>
+  <div class="panel mb"><h3>Disruption probability and likely type, by paddy state</h3>
+    <div class="panel-sub">The ML model predicts <b>whether</b> a harvest shortfall happens, not its cause; the type column comes from live signals</div>
+    <div class="table-wrap"><table><thead><tr><th>State</th><th class="num">ML probability</th><th class="num">Typical shortfall</th><th>Likely type now</th></tr></thead><tbody id="risk-type"></tbody></table></div></div>
+  <div class="grid-2b">
+    <div class="panel"><h3>Highest-risk states</h3><div class="panel-sub">Mean predicted disruption probability, held-out records (states with ≥100 records)</div><div id="ml-states"></div></div>
+    <div class="panel"><h3>Predicted vs observed</h3><div class="panel-sub">How often each state was actually disrupted in the held-out set</div>
+      <div class="table-wrap tall"><table><thead><tr><th>State</th><th class="num">Records</th><th class="num">Disrupted</th><th class="num">Observed</th><th class="num">Model</th></tr></thead><tbody id="ml-table"></tbody></table></div></div>
   </div>
-  <div class="panel mb" id="imd-panel"><h3>IMD observed rainfall vs the last 10 years</h3>
-    <div class="panel-sub" id="imd-sub">Departure from the same window's 10-year average, % · IMD gridded data, state area-weighted</div>
-    <div class="seg" role="group" aria-label="IMD window" id="imd-seg"><button type="button" data-w="30" aria-pressed="true">Last 30 days</button><button type="button" data-w="7" aria-pressed="false">Last 7 days</button></div>
-    <div class="grid-2b"><div id="imd-bars"></div>
-      <div class="table-wrap"><table><thead><tr><th>State</th><th class="num">Fell</th><th class="num">10-yr avg</th><th class="num">Dep.</th><th>IMD category</th></tr></thead><tbody id="imd-table"></tbody></table></div></div>
-    <div class="legend"><span class="sw"><i style="background:var(--crit)"></i>Large deficient (≤ −60%)</span><span class="sw"><i style="background:var(--accent-2)"></i>Deficient</span><span class="sw"><i style="background:var(--text-mute)"></i>Normal (±19%)</span><span class="sw"><i style="background:var(--blue)"></i>Excess</span></div>
-    <div class="panel-sub" id="imd-note" style="margin:10px 0 0"></div></div>
-  <div class="panel"><h3>State by state</h3><div class="panel-sub">Model risk is the held-out ML probability used by the network</div>
-    <div class="table-wrap"><table><thead><tr><th>State</th><th class="num">ML risk</th><th class="num">Rain past 7 d</th><th class="num">Rain next 7 d</th><th class="num">Wettest day</th><th class="num">Max temp</th><th class="num">River</th><th>Alerts</th></tr></thead><tbody id="cond"></tbody></table></div>
-    <div class="panel-sub" id="thr" style="margin:10px 0 0"></div></div>
+  <div class="callout" style="margin-top:16px" id="ml-note"></div>
 </section>
 
-<!-- EXPLORE -->
+<!-- MODULE 2: SUPPLY CHAIN NETWORK -->
+<section id="network">
+  <div class="section-head"><div><div class="stage-tag"><span class="dot" style="background:var(--accent-2)"></span>Module 2 · Supply chain network</div><h2>Farmer → warehouse → distributor</h2></div>
+    <div class="desc">How rice moves in the model: farmers sell paddy to procurement in 15 states, it is held as state stock, and 6 consumption hubs pull it to keep their buffers full. <b>Illustrative and not validated</b>: it ranks dependence, it does not forecast shortages.</div></div>
+  <div class="tiers mb">
+    <div class="tier"><div class="tn">Farmer</div><div class="tt">Sells paddy at procurement centres</div><div class="tm" id="tier-farm"></div></div>
+    <div class="tarrow" aria-hidden="true">→</div>
+    <div class="tier"><div class="tn">Warehouse</div><div class="tt">State procurement stock, dispatched within a daily limit</div><div class="tm" id="tier-wh"></div></div>
+    <div class="tarrow" aria-hidden="true">→</div>
+    <div class="tier"><div class="tn">Distributor</div><div class="tt">Consumption hubs holding a buffer, ordering to top it up</div><div class="tm" id="tier-dist"></div></div>
+  </div>
+  <div class="panel mb"><h3>Normal-season material flows</h3><div class="panel-sub">Rice shipped on each state → hub corridor over a season with no disruption · line width ∝ tonnes · hover or tap a line</div>
+    <div class="chart-box" id="net-flow"></div></div>
+  <div class="kpi-row mb" id="net-kpis"></div>
+  <div class="grid-2b mb">
+    <div class="panel"><h3>If a state's harvest falls 50%</h3><div class="panel-sub">Share of hub demand left unmet over the season (top 8)</div><div id="net-crit"></div></div>
+    <div class="panel"><h3>Weighted by the model's risk</h3><div class="panel-sub">Unmet demand × state disruption probability (index)</div><div id="net-exp"></div></div>
+  </div>
+</section>
+
+<!-- MODULE 3: ABS SIMULATION -->
 <section id="explore">
-  <div class="section-head"><div><div class="stage-tag"><span class="dot" style="background:var(--accent-2)"></span>Explore</div><h2>Try it yourself</h2></div>
-    <div class="desc">The same supply-chain simulation the pipeline runs, running in your browser. Change a shock and watch the rice network respond, or test what to do about a live alert. Nothing is sent anywhere.</div></div>
+  <div class="section-head"><div><div class="stage-tag"><span class="dot" style="background:var(--accent-2)"></span>Module 3 · ABS simulation</div><h2>Agent interactions and material flows</h2></div>
+    <div class="desc">The same agent-based simulation the pipeline runs, running in your browser. Change a shock and watch the agents respond, or test what to do about a live alert. Nothing is sent anywhere.</div></div>
+  <div class="agents mb">
+    <div class="agent"><b>15 state agents</b> (farmers + procurement stock) receive paddy along the harvest curve and dispatch it within a daily limit.</div>
+    <div class="agent"><b>6 hub agents</b> (distributors) consume every day and order enough to keep a buffer of a few days' demand (pull).</div>
+    <div class="agent"><b>Interaction</b>: each day hubs place orders, states fill them in proportion to volume ÷ distance, and when a corridor is blocked the spare stock is rerouted to other hubs.</div>
+  </div>
   <div class="seg" role="group" aria-label="Explore mode">
     <button type="button" id="mode-sim" aria-pressed="true">What-if simulator</button>
     <button type="button" id="mode-plan" aria-pressed="false">Alert response</button>
@@ -213,6 +257,9 @@ footer a{color:var(--accent)}
             <div class="legend"><span class="sw"><i style="background:var(--text-mute)"></i>No shock</span><span class="sw"><i style="background:var(--accent-2)"></i>With your shock</span></div></div>
           <div class="panel"><h3>Season fill by hub</h3><div class="panel-sub">Share of each hub's demand met</div><div id="sim-hubs"></div></div>
         </div>
+        <div class="panel mb"><h3>Material flows under your shock</h3><div class="panel-sub">Season tonnes on each corridor, compared with no shock · hover or tap a line</div>
+          <div class="chart-box" id="sim-flow"></div>
+          <div class="legend"><span class="sw"><i style="background:var(--crit)"></i>Less than normal (&gt;10%)</span><span class="sw"><i style="background:var(--blue)"></i>More than normal (rerouted)</span><span class="sw"><i style="background:var(--text-mute)"></i>About the same</span></div></div>
         <div class="panel">
           <h3>How likely is a bad season?</h3>
           <div class="panel-sub">Each season, every state is disrupted at random with its ML probability, then the network is run</div>
@@ -239,44 +286,64 @@ footer a{color:var(--accent)}
   </div>
 </section>
 
-<!-- ML -->
-<section id="ml">
-  <div class="section-head"><div><div class="stage-tag"><span class="dot"></span>Stage 1 — India ML risk model</div><h2>Where the risk concentrates</h2></div>
-    <div class="desc">A disruption = yield more than 15% below the same district/crop/season's median of <i>earlier</i> years. XGBoost on UPAg district data, retrained weekly by the pipeline. Rankings use held-out records only.</div></div>
-  <div class="kpi-row mb" id="ml-kpis"></div>
+<!-- MODULE 4: SCENARIO COMPARISON -->
+<section id="scenarios">
+  <div class="section-head"><div><div class="stage-tag"><span class="dot" style="background:var(--warn)"></span>Module 4 · Scenario comparison</div><h2>Normal vs disruption vs mitigation</h2></div>
+    <div class="desc">One disruption, three states of the network: a normal season, the disruption under current practice, and the best tested mitigation. From the weekly pipeline run.</div></div>
+  <div class="row-ctrls"><div class="ctrl"><label for="m-sel"><span>Disruption</span></label><select id="m-sel"></select></div></div>
+  <div class="cmp-grid mb" id="cmp-cards"></div>
   <div class="grid-2b">
-    <div class="panel"><h3>Highest-risk states</h3><div class="panel-sub">Mean predicted disruption probability, held-out records (states with ≥100 records)</div><div id="ml-states"></div></div>
-    <div class="panel"><h3>Predicted vs observed</h3><div class="panel-sub">How often each state was actually disrupted in the held-out set</div>
-      <div class="table-wrap tall"><table><thead><tr><th>State</th><th class="num">Records</th><th class="num">Disrupted</th><th class="num">Observed</th><th class="num">Model</th></tr></thead><tbody id="ml-table"></tbody></table></div></div>
-  </div>
-  <div class="callout" style="margin-top:16px" id="ml-note"></div>
-</section>
-
-<!-- NETWORK -->
-<section id="network">
-  <div class="section-head"><div><div class="stage-tag"><span class="dot" style="background:var(--accent-2)"></span>Stage 2 — rice supply network</div><h2>Which states does the rice supply chain depend on?</h2></div>
-    <div class="desc" id="net-desc">A pull-based network: 15 paddy-procuring states ship rice to 6 consumption hubs. <b>Illustrative and not validated</b>: it ranks dependence, it does not forecast shortages.</div></div>
-  <div class="kpi-row mb" id="net-kpis"></div>
-  <div class="grid-2b mb">
-    <div class="panel"><h3>If a state's harvest falls 50%</h3><div class="panel-sub">Share of hub demand left unmet over the season (top 8)</div><div id="net-crit"></div></div>
-    <div class="panel"><h3>Weighted by the model's risk</h3><div class="panel-sub">Unmet demand × state disruption probability (index)</div><div id="net-exp"></div></div>
-  </div>
-  <div class="grid-2b mb">
     <div class="panel"><h3>Scenarios</h3><div class="panel-sub">Unmet hub demand over the season</div>
       <div class="table-wrap"><table><thead><tr><th>Scenario</th><th class="num">Unmet</th><th class="num">Worst 7-day fill</th><th class="num">Stockout-days</th></tr></thead><tbody id="net-scn"></tbody></table></div></div>
     <div class="panel"><h3>Compare the responses</h3><div class="panel-sub">Same disruption, five strategies</div>
-      <div class="row-ctrls"><div class="ctrl"><label for="m-sel"><span>Disruption</span></label><select id="m-sel"></select></div></div>
       <div class="table-wrap"><table><thead><tr><th>Strategy</th><th class="num">Unmet</th><th class="num">Worst 7-d</th><th class="num">Farmer offtake</th></tr></thead><tbody id="m-mit"></tbody></table></div></div>
   </div>
-  <div class="panel"><h3>How the ML risk reaches the farmer</h3><div class="panel-sub">Expected farm-gate loss = volume × probability × typical shortfall</div>
-    <div class="table-wrap"><table><thead><tr><th>State</th><th class="num">ML probability</th><th class="num">Typical shortfall</th><th class="num">Expected loss</th><th class="num">Hub unmet if hit</th></tr></thead><tbody id="m-farm"></tbody></table></div></div>
 </section>
 
-<!-- FARMER BENEFITS -->
+<!-- MODULE 5: FARMER IMPACT -->
 <section id="farmers">
-  <div class="section-head"><div><div class="stage-tag"><span class="dot" style="background:var(--good)"></span>Stage 2 — what it means for farmers</div><h2>What the simulation does for farmers</h2></div>
-    <div class="desc">Each function of the agent-based simulation, the benefit it is meant to bring, and what this week's model run actually shows. Figures update with the weekly pipeline; read them as rankings, not forecasts.</div></div>
+  <div class="section-head"><div><div class="stage-tag"><span class="dot" style="background:var(--good)"></span>Module 5 · Farmer impact</div><h2>Delivery, unmet demand and potential losses</h2></div>
+    <div class="desc">What disruption means at the farm gate: how much demand is still delivered, what goes unmet, and the expected loss of paddy for each state.</div></div>
+  <div class="kpi-row mb" id="farm-kpis"></div>
+  <div class="grid-2b mb">
+    <div class="panel"><h3>Expected farm-gate loss</h3><div class="panel-sub">Thousand tonnes of paddy a season = volume × ML probability × typical shortfall</div><div id="farm-loss"></div></div>
+  <div class="panel"><h3>How the ML risk reaches the farmer</h3><div class="panel-sub">Expected farm-gate loss = volume × probability × typical shortfall</div>
+    <div class="table-wrap"><table><thead><tr><th>State</th><th class="num">ML probability</th><th class="num">Typical shortfall</th><th class="num">Expected loss</th><th class="num">Hub unmet if hit</th></tr></thead><tbody id="m-farm"></tbody></table></div></div>
+  </div>
+  <h3 style="font-size:17px;margin:4px 0 12px">What the simulation does for farmers</h3>
   <div class="abs-grid" id="abs-fn"></div>
+</section>
+
+<!-- MODULE 6: RECOMMENDATIONS -->
+<section id="reco">
+  <div class="section-head"><div><div class="stage-tag"><span class="dot" style="background:var(--good)"></span>Module 6 · Recommendations</div><h2>Best-performing mitigation</h2></div>
+    <div class="desc">For each tested disruption, the simplest strategy that gives the best result in the model, and what to do about this week's live alerts.</div></div>
+  <div class="abs-grid mb" id="reco-cards"></div>
+  <div class="panel mb"><h3>For this week's alerts</h3><div class="panel-sub">Best response for each state with a live alert, from the alert-response model in Module 3</div>
+    <div class="table-wrap"><table><thead><tr><th>State</th><th>Alert</th><th>Best response</th><th class="num">Farmer offtake</th></tr></thead><tbody id="reco-alerts"></tbody></table></div></div>
+  <div class="callout warn">These are model rankings, not operational advice. The model has no storage, spoilage or trucking costs, so it cannot say whether a bigger buffer or extra trucks pay for themselves; that needs cost data.</div>
+</section>
+
+<div class="divider"><span>Live data behind the modules</span></div>
+
+<!-- NOW -->
+<section id="now">
+  <div class="section-head"><div><div class="stage-tag"><span class="dot" style="background:var(--crit)"></span>Live conditions</div><h2>This week's conditions</h2></div>
+    <div class="desc">Rain and river forecasts for the 15 paddy-procuring states, refreshed every 6 hours. Alerts use IMD rain categories; river surge compares forecast discharge with the past week.</div></div>
+  <div class="grid-2 mb">
+    <div class="panel"><h3>Rain expected in the next 7 days</h3><div class="panel-sub">Forecast total by state, mm · red = a heavy-rain day ahead</div><div id="rain-bars"></div></div>
+    <div class="panel"><h3>Active alerts</h3><div class="panel-sub" id="alert-sub">Heavy rain or river surge forecasts</div><div id="alert-list"></div></div>
+  </div>
+  <div class="panel mb" id="imd-panel"><h3>IMD observed rainfall vs the last 10 years</h3>
+    <div class="panel-sub" id="imd-sub">Departure from the same window's 10-year average, % · IMD gridded data, state area-weighted</div>
+    <div class="seg" role="group" aria-label="IMD window" id="imd-seg"><button type="button" data-w="30" aria-pressed="true">Last 30 days</button><button type="button" data-w="7" aria-pressed="false">Last 7 days</button></div>
+    <div class="grid-2b"><div id="imd-bars"></div>
+      <div class="table-wrap"><table><thead><tr><th>State</th><th class="num">Fell</th><th class="num">10-yr avg</th><th class="num">Dep.</th><th>IMD category</th></tr></thead><tbody id="imd-table"></tbody></table></div></div>
+    <div class="legend"><span class="sw"><i style="background:var(--crit)"></i>Large deficient (≤ −60%)</span><span class="sw"><i style="background:var(--accent-2)"></i>Deficient</span><span class="sw"><i style="background:var(--text-mute)"></i>Normal (±19%)</span><span class="sw"><i style="background:var(--blue)"></i>Excess</span></div>
+    <div class="panel-sub" id="imd-note" style="margin:10px 0 0"></div></div>
+  <div class="panel"><h3>State by state</h3><div class="panel-sub">Model risk is the held-out ML probability used by the network</div>
+    <div class="table-wrap"><table><thead><tr><th>State</th><th class="num">ML risk</th><th class="num">Rain past 7 d</th><th class="num">Rain next 7 d</th><th class="num">Wettest day</th><th class="num">Max temp</th><th class="num">River</th><th>Alerts</th></tr></thead><tbody id="cond"></tbody></table></div>
+    <div class="panel-sub" id="thr" style="margin:10px 0 0"></div></div>
 </section>
 
 <!-- MANDI -->
@@ -381,7 +448,7 @@ $('overview-kpis').innerHTML=[
 const byRain=rows.slice().filter(r=>r.rain_next7_mm!=null).sort((a,b)=>b.rain_next7_mm-a.rain_next7_mm);
 const th=stateLive?stateLive.thresholds:{heavy_rain_mm_per_day:64.5};
 $('rain-bars').innerHTML=bars(byRain.map(r=>({l:r.state,v:r.rain_next7_mm,c:r.max_day_next7_mm>=th.heavy_rain_mm_per_day?'var(--crit)':r.rain_next7_mm>=30?'var(--accent-2)':'var(--blue)'})),{fmt:v=>v.toFixed(0)+' mm'});
-$('alert-list').innerHTML=alerted.length?alerted.map(r=>`<div style="padding:9px 0;border-bottom:1px solid var(--border)"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><b>${esc(r.state)}</b><span>${r.alerts.map(alertPill).join('')}</span></div><div class="muted" style="font-size:12.5px">${r.alerts.map(a=>esc(a.detail)).join(' · ')}</div></div>`).join('')+'<div class="panel-sub" style="margin:10px 0 0">Open <b>Simulator → Alert response</b> to test what to do.</div>'
+$('alert-list').innerHTML=alerted.length?alerted.map(r=>`<div style="padding:9px 0;border-bottom:1px solid var(--border)"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><b>${esc(r.state)}</b><span>${r.alerts.map(alertPill).join('')}</span></div><div class="muted" style="font-size:12.5px">${r.alerts.map(a=>esc(a.detail)).join(' · ')}</div></div>`).join('')+'<div class="panel-sub" style="margin:10px 0 0">See <b>Module 6</b> for the best response, or <b>Module 3 → Alert response</b> to test it.</div>'
   :'<div class="empty">No heavy rain or river surge forecast for any state.</div>';
 const fm=(v,u,d)=>v==null?'<span class="muted">n/a</span>':(+v).toFixed(d==null?1:d)+u;
 $('cond').innerHTML=rows.map(r=>`<tr><td><b>${esc(r.state)}</b></td><td class="num" style="color:${ramp(r.p_disrupt,.1,.15)}">${pct(100*r.p_disrupt)}</td><td class="num">${fm(r.rain_past7_mm,' mm')}</td><td class="num">${fm(r.rain_next7_mm,' mm')}</td><td class="num">${fm(r.max_day_next7_mm,' mm')}</td><td class="num">${fm(r.tmax_next7_c,'°C',0)}</td><td class="num">${fm(r.river_surge_ratio,'×',2)}</td><td>${r.alerts.map(alertPill).join('')||'<span class="muted">–</span>'}</td></tr>`).join('')||'<tr><td colspan="8" class="empty">No weather or river data yet.</td></tr>';
@@ -429,12 +496,26 @@ function lineSVG(series,colors){ const W=560,Hh=220,L=40,R=10,T=10,B=26; const a
   [0,30,60,90,109].filter(k=>k<n).forEach(k=>g+=`<text x="${x(k)}" y="${Hh-6}" text-anchor="middle">d${k+10}</text>`);
   const paths=series.map((s,i)=>`<polyline fill="none" style="stroke:${colors[i]}" stroke-width="${i?2.5:2}" ${i?'':'stroke-dasharray="4 4"'} points="${s.map((v,k)=>x(k).toFixed(1)+','+y(v).toFixed(1)).join(' ')}"/>`).join('');
   return `<svg viewBox="0 0 ${W} ${Hh}" role="img" aria-label="Share of hub demand met over the season">${g}${paths}</svg>`; }
+/* state -> hub material flows (season tonnes); B = comparison flows (no shock) */
+function flowSVG(F,B,label){ if(!F||!O.length) return ''; const W=460,rowH=26,T=26,n=O.length,Hh=T+n*rowH+6,xl=124,xr=W-112;
+  const yl=i=>T+i*rowH+rowH/2, yr=j=>T+(j+.5)*(n*rowH)/H.length, all=F.flat().concat(B?B.flat():[]), mx=Math.max(...all,1), tiny=mx*0.004;
+  let p='';
+  O.forEach((o,i)=>H.forEach((h,j)=>{ const f=F[i][j], b=B?B[i][j]:null; if(f<tiny&&!(b>tiny)) return;
+    let col='var(--accent)',op=.55; if(B){ const r=b>tiny?f/b:(f>tiny?2:1); col=r<.9?'var(--crit)':r>1.1?'var(--blue)':'var(--text-mute)'; op=col==='var(--text-mute)'?.4:.8; }
+    const w=Math.max(.8,16*f/mx), x1=xl+7,x2=xr-1,y1=yl(i),y2=yr(j),cx=(x1+x2)/2;
+    p+=`<path d="M${x1},${y1.toFixed(1)} C${cx},${y1.toFixed(1)} ${cx},${y2.toFixed(1)} ${x2},${y2.toFixed(1)}" style="stroke:${col};stroke-opacity:${op};stroke-width:${w.toFixed(2)}"${f<tiny?' stroke-dasharray="3 3"':''}><title>${esc(o.state)} → ${esc(h.hub)}: ${(f/1e3).toFixed(0)} kt${B?' (no shock: '+(b/1e3).toFixed(0)+' kt)':''}</title></path>`; }));
+  let nodes=`<text x="2" y="14" style="font-weight:600">Farmers + stock</text><text x="${W-2}" y="14" text-anchor="end" style="font-weight:600">Distributors</text>`;
+  O.forEach((o,i)=>{ nodes+=`<rect x="${xl}" y="${yl(i)-8}" width="7" height="16" rx="2" style="fill:var(--accent-2)"/><text x="${xl-6}" y="${yl(i)+4}" text-anchor="end">${esc(o.state)}</text>`; });
+  H.forEach((h,j)=>{ nodes+=`<rect x="${xr}" y="${yr(j)-12}" width="7" height="24" rx="2" style="fill:var(--blue)"/><text x="${xr+12}" y="${yr(j)+4}">${esc(h.hub)}</text>`; });
+  return `<svg class="flow-svg" viewBox="0 0 ${W} ${Hh}" role="img" aria-label="${esc(label||'Rice flows from states to hubs')}">${p}${nodes}</svg>`; }
+const simBase=()=>AgriSim(O,H,liveOK?{DIST:netLive.km,LAG:netLive.lag_days}:{});
 function runSim(){ if(!net) return; const sm=mkSim(); const cuts=[...S.sel].map(s=>({i:O.findIndex(o=>o.state===s),start:S.start,dur:S.dur,cut:S.cut/100,kind:S.kind})).filter(c=>c.i>=0);
   const base=sm.run([]), r=sm.run(cuts); const lost=cuts.reduce((a,c)=>a+(base.proc_o[c.i]-r.proc_o[c.i]),0);
   const sev=r.unmet_pct>2?'var(--crit)':r.unmet_pct>0.5?'var(--accent-2)':'var(--good)';
   $('sim-kpis').innerHTML=[kpi('Unmet hub demand',pct(r.unmet_pct,2),'no shock: '+pct(base.unmet_pct,2),sev),kpi('Worst 7-day fill',pct(100*r.min_roll7),'lowest weekly average'),kpi('Stockout hub-days',r.stockout_hub_days,'of '+(H.length*r.days)),kpi('Paddy lost',(lost/1e5).toFixed(1)+' LMT','at procurement')].join('');
   $('sim-line').innerHTML=lineSVG([roll7(base.fill_series),roll7(r.fill_series)],['var(--text-mute)','var(--accent-2)']);
-  $('sim-hubs').innerHTML=bars(H.map((h,j)=>({l:h.hub,v:100*r.hub_fill[j],c:r.hub_fill[j]<.97?'var(--crit)':r.hub_fill[j]<.995?'var(--accent-2)':'var(--accent)'})),{max:100,fmt:v=>v.toFixed(1)+'%'}); }
+  $('sim-hubs').innerHTML=bars(H.map((h,j)=>({l:h.hub,v:100*r.hub_fill[j],c:r.hub_fill[j]<.97?'var(--crit)':r.hub_fill[j]<.995?'var(--accent-2)':'var(--accent)'})),{max:100,fmt:v=>v.toFixed(1)+'%'});
+  $('sim-flow').innerHTML=cuts.length?flowSVG(r.flow_od,base.flow_od,'Rice flows with your shock compared with no shock'):flowSVG(base.flow_od,null)+'<div class="panel-sub" style="margin:6px 0 0">No shock selected: showing normal flows.</div>'; }
 syncCtrls(); runSim();
 
 /* Monte Carlo in the browser */
@@ -456,13 +537,15 @@ const seg=(a,b,pa,pb)=>{ $(a).onclick=()=>{ $(a).setAttribute('aria-pressed','tr
 seg('mode-sim','mode-plan','pane-sim','pane-plan'); seg('mode-plan','mode-sim','pane-plan','pane-sim');
 $('st').innerHTML=O.map(o=>{ const al=alerted.some(r=>r.state===o.state); return `<option value="${esc(o.state)}">${esc(o.state)}${al?'  ⚠ alert':''}</option>`; }).join('');
 if(alerted.length&&O.some(o=>o.state===alerted[0].state)) $('st').value=alerted[0].state;
-function plan(){ if(!net) return; const sm=AgriSim(O,H,liveOK?{DIST:netLive.km,LAG:netLive.lag_days}:{}), i=O.findIndex(o=>o.state===$('st').value); const row=rows.find(r=>r.state===O[i].state)||{alerts:[]};
+function planFor(i){ const sm=simBase(), row=rows.find(r=>r.state===O[i].state)||{alerts:[]};
   const a=row.alerts[0]; const lvl=a?(a.level==='very heavy'?1.0:(a.type==='river_surge'?0.7:0.5)):0.5, dur=a?(a.level==='very heavy'?10:(a.type==='river_surge'?7:5)):5;
   let top=0; H.forEach((_,j)=>{ if(sm.A[i][j]>sm.A[i][top]) top=j; });
   const edges=[{i,j:top,start:40,dur,cut:lvl}], base=sm.run([],{}), w=H.map((_,j)=>j===top?0.2:3);
   const plans=[['Keep the usual route',{edges}],['Switch buyers away from '+H[top].hub,{edges,boost:{i,w,start:40,dur}}],['Switch, then hire extra trucks',{edges,boost:{i,w,start:40,dur},thruO:{i,mult:2,start:40,dur:dur+30}}]];
   const res=plans.map(([n,x])=>({n,r:sm.run([],x)}));
   const b=res.slice().sort((x,y)=>Math.round(y.r.offtake[i]*200)-Math.round(x.r.offtake[i]*200)||x.r.dwell_days[i]-y.r.dwell_days[i])[0];
+  return {a,lvl,dur,top,base,res,b}; }
+function plan(){ if(!net) return; const i=O.findIndex(o=>o.state===$('st').value); const {a,lvl,dur,top,base,res,b}=planFor(i);
   $('plans').innerHTML=res.map(p=>`<tr><td>${esc(p.n)} ${p===b?'<span class="pill best">best</span>':''}</td><td class="num">${pct(100*p.r.offtake[i])}</td><td class="num">${p.r.dwell_days[i].toFixed(0)} d</td><td class="num">${pct(p.r.unmet_pct,2)}</td></tr>`).join('');
   $('plan-note').textContent='Normal conditions: offtake '+pct(100*base.offtake[i])+', rice waits '+base.dwell_days[i].toFixed(0)+' days. '+(a?'Scenario from the live alert: ':'No live alert for this state, so a default scenario: ')+'the corridor to '+H[top].hub+' loses '+Math.round(100*lvl)+'% of its capacity for '+dur+' days from day 40.';
   $('reco').innerHTML=(a?'<b>'+esc(O[i].state)+': '+(a.type==='river_surge'?'river surge':esc(a.level)+' rain')+' forecast.</b> ':'')+'Best plan in the model: <b>'+esc(b.n)+'</b> (farmer offtake '+pct(100*res[0].r.offtake[i])+' → '+pct(100*b.r.offtake[i])+'). The mapping from an alert to a blocked corridor, and the 3× / 0.2× buyer shift, are assumptions.'; }
@@ -475,18 +558,61 @@ if(risk&&risk.states){ const sts=risk.states.filter(r=>r.n>=100).sort((a,b)=>b.m
   $('ml-table').innerHTML=sts.map(r=>`<tr><td>${esc(r.state)}</td><td class="num">${r.n.toLocaleString('en-IN')}</td><td class="num">${r.disruptions}</td><td class="num">${pct(100*r.disruptions/r.n)}</td><td class="num">${pct(100*r.mean_p)}</td></tr>`).join('');
   $('ml-note').innerHTML=`<b>Reading this.</b> The random-split score (${m.roc_auc_random_split?m.roc_auc_random_split.toFixed(2):'–'}) is the optimistic figure; the train-on-past, test-on-future score (${m.roc_auc_temporal?m.roc_auc_temporal.toFixed(2):'–'}) is closer to how the model would do on a new season. These are held-out probabilities, not forecasts for this season, and are driven mostly by place and crop identity.`;
 } else { $('ml-kpis').innerHTML=''; $('ml-states').innerHTML='<div class="empty">The ML step has not run yet.</div>'; }
+/* Module 1: probability + likely type from live signals */
+{ const imdBy={}; ((imd&&imd.states)||[]).forEach(r=>{ imdBy[r.state]=r; });
+  const typeOf=r=>{ const t=[]; r.alerts.forEach(a=>t.push(a.type==='river_surge'?'<span class="pill surge">River flooding risk</span>':a.level==='very heavy'?'<span class="pill vheavy">Flood: very heavy rain ahead</span>':'<span class="pill heavy">Heavy rain ahead</span>'));
+    const d=imdBy[r.state]; if(d&&d.cat30){ if(/No rain|deficient/i.test(d.cat30)) t.push(`<span class="pill heavy">Dry spell: ${Math.round(d.dep30_pct)}% rain, 30 d</span>`); else if(/excess/i.test(d.cat30)) t.push(`<span class="pill surge">Waterlogging: +${Math.round(d.dep30_pct)}% rain, 30 d</span>`); }
+    return t.join('')||'<span class="muted">no live signal</span>'; };
+  $('risk-type').innerHTML=rows.slice().sort((a,b)=>b.p_disrupt-a.p_disrupt).map(r=>`<tr><td><b>${esc(r.state)}</b></td><td class="num" style="color:${ramp(r.p_disrupt,.1,.15)}">${pct(100*r.p_disrupt)}</td><td class="num">${pct(100*r.sev)}</td><td style="white-space:normal;min-width:180px">${typeOf(r)}</td></tr>`).join('')||'<tr><td colspan="4" class="empty">No live data yet.</td></tr>'; }
 
 /* network */
+const SIMPLE=['Current practice','Larger hub buffer','Dispatch surge','Buffer + surge'];
+const recommend=rr=>{ const c=rr.filter(r=>SIMPLE.includes(r.strategy)); const k=x=>Math.round(x*1e4);
+  return (c.length?c:rr).slice().sort((a,b)=>(k(a.unmet_pct)-k(b.unmet_pct))||(k(b.farmer_offtake)-k(a.farmer_offtake))||(k(b.min_roll7)-k(a.min_roll7))||(SIMPLE.indexOf(a.strategy)-SIMPLE.indexOf(b.strategy)))[0]; };
 if(abs){ $('net-kpis').innerHTML=[kpi('States → hubs',O.length+' → '+H.length,abs.routes),kpi('Hub buffer',abs.assumptions.hub_cover_days+' days','assumed'),kpi('Hub demand',pct(100*abs.assumptions.demand_share_of_supply,0),'of season supply, assumed'),kpi('Most critical',esc(abs.criticality[0].state),pct(abs.criticality[0].unmet_pct_harvest_minus50,2)+' unmet if −50%','var(--crit)')].join('');
   const cr=abs.criticality.slice().sort((a,b)=>b.unmet_pct_harvest_minus50-a.unmet_pct_harvest_minus50).slice(0,8);
   $('net-crit').innerHTML=bars(cr.map(r=>({l:r.state,v:r.unmet_pct_harvest_minus50,c:'var(--accent-2)'})),{fmt:v=>v.toFixed(2)+'%'});
   const ex=abs.criticality.slice().sort((a,b)=>b.expected_loss_index-a.expected_loss_index).slice(0,8);
   $('net-exp').innerHTML=bars(ex.map(r=>({l:r.state,v:r.expected_loss_index,c:'var(--crit)'})),{fmt:v=>v.toFixed(3)});
   $('net-scn').innerHTML=abs.scenarios.map(r=>`<tr><td>${esc(r.scenario)}</td><td class="num" style="color:${r.unmet_pct>1?'var(--crit)':r.unmet_pct>0?'var(--accent-2)':'inherit'}">${pct(r.unmet_pct,2)}</td><td class="num">${pct(100*r.min_roll7)}</td><td class="num">${r.stockout_hub_days}</td></tr>`).join('');
+  /* Module 2: tiers + normal flows */
+  const totL=O.reduce((a,o)=>a+o.est_lmt,0);
+  $('tier-farm').textContent=O.length+' states · '+Math.round(totL).toLocaleString('en-IN')+' LMT paddy (CFPP est.)';
+  $('tier-wh').textContent='dispatch ≤ '+abs.assumptions.dispatch_limit_x_peak+'× peak daily arrivals';
+  $('tier-dist').textContent=H.length+' hubs · '+abs.assumptions.hub_cover_days+'-day buffer';
+  $('net-flow').innerHTML=flowSVG(simBase().run([]).flow_od,null,'Normal-season rice flows from states to hubs');
+  /* Module 4: normal vs disruption vs mitigation */
   const mk=Object.keys(abs.mitigation); $('m-sel').innerHTML=mk.map(n=>`<option>${esc(n)}</option>`).join('');
-  const showMit=()=>{ const rr=abs.mitigation[$('m-sel').value]; const best=rr.slice().sort((a,b)=>a.unmet_pct-b.unmet_pct||b.farmer_offtake-a.farmer_offtake)[0];
+  const normal=(abs.scenarios||[]).find(s=>s.scenario==='No disruption')||{unmet_pct:0,min_roll7:1,stockout_hub_days:0};
+  const showMit=()=>{ const rr=abs.mitigation[$('m-sel').value]; const best=recommend(rr), cur=rr.find(r=>r.strategy==='Current practice')||rr[0];
+    const card=(n,c,sub,x,off)=>`<div class="panel cmp-card" style="--cc:${c}"><div class="cn">${n}</div><div class="cs">${sub}</div><dl><dt>Delivery fulfilment</dt><dd>${pct(100-x.unmet_pct,2)}</dd><dt>Unmet hub demand</dt><dd>${pct(x.unmet_pct,2)}</dd><dt>Worst 7-day fill</dt><dd>${pct(100*x.min_roll7)}</dd><dt>Hub stockout-days</dt><dd>${x.stockout_hub_days}</dd><dt>Farmer offtake</dt><dd>${pct(100*off)}</dd></dl></div>`;
+    $('cmp-cards').innerHTML=card('Normal','var(--good)','No disruption, current practice',normal,cur.farmer_offtake_normal)+card('Disruption','var(--crit)',esc($('m-sel').value)+', current practice',cur,cur.farmer_offtake)+card('Mitigation','var(--blue)',esc(best.strategy)+(best.strategy==='Current practice'?' (already best)':''),best,best.farmer_offtake);
     $('m-mit').innerHTML=rr.map(r=>`<tr><td>${esc(r.strategy)} ${r===best?'<span class="pill best">best</span>':''}</td><td class="num">${pct(r.unmet_pct,2)}</td><td class="num">${pct(100*r.min_roll7)}</td><td class="num">${pct(100*r.farmer_offtake)} <span class="muted">(${pct(100*r.farmer_offtake_normal)})</span></td></tr>`).join(''); };
   $('m-sel').onchange=showMit; showMit();
+  /* Module 5: farmer impact */
+  const mf=abs.ml_to_farmer||[], totLoss=mf.reduce((a,r)=>a+r.expected_farm_loss_t,0), topL=mf.slice().sort((a,b)=>b.expected_farm_loss_t-a.expected_farm_loss_t)[0];
+  const worstS=(abs.scenarios||[]).slice().sort((a,b)=>b.unmet_pct-a.unmet_pct)[0], rsCur=(abs.mitigation['Punjab + Haryana roads shut 30 days']||[]).find(r=>r.strategy==='Current practice');
+  $('farm-kpis').innerHTML=[kpi('Avg delivery fulfilment',pct(100-abs.montecarlo.mean_unmet_pct,2),abs.montecarlo.n.toLocaleString('en-IN')+' risk-driven seasons'),
+    worstS?kpi('Worst tested season',pct(100-worstS.unmet_pct,2),esc(worstS.scenario)+' · '+pct(worstS.unmet_pct,2)+' unmet','var(--crit)'):'',
+    kpi('Expected farm-gate loss',(totLoss/1e5).toFixed(1)+' LMT','paddy a season, all 15 states'),
+    topL?kpi('Most exposed farmers',esc(topL.state),(topL.expected_farm_loss_t/1e3).toFixed(0)+' kt expected loss','var(--accent-2)'):'',
+    rsCur?kpi('Offtake when roads shut',pct(100*rsCur.farmer_offtake),'vs '+pct(100*rsCur.farmer_offtake_normal)+' normally (Punjab + Haryana)'):''].join('');
+  $('farm-loss').innerHTML=bars(mf.slice().sort((a,b)=>b.expected_farm_loss_t-a.expected_farm_loss_t).slice(0,10).map(r=>({l:r.state,v:r.expected_farm_loss_t/1e3,c:'var(--accent-2)'})),{fmt:v=>v.toFixed(0)+' kt'});
+  /* Module 6: recommendations */
+  const WHAT={'Current practice':'No change needed: rerouting already absorbs it.','Larger hub buffer':'Hubs hold 14 days of stock instead of '+abs.assumptions.hub_cover_days+'.','Dispatch surge':'States may dispatch up to 2× the usual daily limit (more trucks).','Buffer + surge':'Both a 14-day hub buffer and a 2× dispatch surge.'};
+  const recoCard=d=>{ const rr=abs.mitigation[d], b=recommend(rr), c=rr.find(r=>r.strategy==='Current practice')||rr[0];
+    return `<div class="panel abs-card"><div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start"><h3>${esc(d)}</h3><span class="badge full">recommended</span></div>
+      <div class="result"><span class="big">${esc(b.strategy)}</span><span class="what">${WHAT[b.strategy]||''}</span></div>
+      <p class="benefit">Unmet demand ${pct(c.unmet_pct,2)} → <b>${pct(b.unmet_pct,2)}</b> · worst week ${pct(100*c.min_roll7)} → <b>${pct(100*b.min_roll7)}</b> · farmer offtake ${pct(100*c.farmer_offtake)} → <b>${pct(100*b.farmer_offtake)}</b></p>
+      <div class="foot"><span class="muted">Simplest strategy with the best result</span><a href="#scenarios">Compare →</a></div></div>`; };
+  const nrr=mk.map(d=>({d,n:(abs.mitigation[d].find(r=>r.strategy==='No rerouting')||{}).unmet_pct,c:(abs.mitigation[d].find(r=>r.strategy==='Current practice')||{}).unmet_pct})).filter(x=>x.n!=null&&x.c!=null);
+  $('reco-cards').innerHTML=mk.map(recoCard).join('')+(nrr.length?`<div class="panel abs-card"><div style="display:flex;justify-content:space-between;gap:8px"><h3>Always: keep rerouting</h3><span class="badge full">all disruptions</span></div>
+      <p class="benefit">Letting states send spare stock to other hubs when a corridor fails is what current practice does, and it is worth protecting:</p>
+      <div class="result"><span class="what">${nrr.map(x=>`${esc(x.d)}: ${pct(x.n,2)} → <b>${pct(x.c,2)}</b> unmet`).join('<br>')}</span></div>
+      <div class="foot"><span class="muted">Without vs with rerouting</span><a href="#routes">Road routes →</a></div></div>`:'');
+  const al=alerted.map(r=>({r,i:O.findIndex(o=>o.state===r.state)})).filter(x=>x.i>=0);
+  $('reco-alerts').innerHTML=al.length?al.map(({r,i})=>{ const p=planFor(i); return `<tr><td><b>${esc(r.state)}</b></td><td style="white-space:normal">${r.alerts.map(alertPill).join('')}</td><td style="white-space:normal;min-width:160px">${esc(p.b.n)}</td><td class="num">${pct(100*p.res[0].r.offtake[i])} → ${pct(100*p.b.r.offtake[i])}</td></tr>`; }).join('')
+    :'<tr><td colspan="4" class="empty">No heavy rain or river surge alerts this week.</td></tr>';
   $('m-farm').innerHTML=abs.ml_to_farmer.slice(0,10).map(r=>`<tr><td><b>${esc(r.state)}</b></td><td class="num">${pct(100*r.p_disrupt)}</td><td class="num">${pct(100*r.sev)}</td><td class="num">${(r.expected_farm_loss_t/1e3).toFixed(0)} kt</td><td class="num">${pct(r.hub_unmet_now_pct,2)} → ${pct(r.hub_unmet_buffer_surge_pct,2)}</td></tr>`).join('');
   $('foot-gen').textContent='Simulation generated '+when(abs.generated_at)+'.';
 } else $('net-kpis').innerHTML='<div class="empty">Simulation results not generated yet.</div>';
@@ -513,7 +639,7 @@ if(abs){ const M=abs.mitigation||{}, sc=n=>(abs.scenarios||[]).find(s=>s.scenari
      gap:'',link:['#explore','Plan an alert response']},
     {fn:'Recovery planning',benefit:'Identifies strategies to restore supply-chain operations faster.',full:false,
      big:bsAll?'100%':'–',what:bsAll?`worst-week hub fill with buffer + dispatch surge in all ${Object.keys(M).length} tested disruptions, against ${p1((hc||{}).min_roll7)} under current practice in the harvest shortfall.`:'worst-week fill under each strategy is in the Network section.',
-     gap:'Strategies are ranked by unmet demand and worst-week fill; time-to-recover in days is not measured yet.',link:['#network','Compare strategies']}];
+     gap:'Strategies are ranked by unmet demand and worst-week fill; time-to-recover in days is not measured yet.',link:['#scenarios','Compare strategies']}];
   $('abs-fn').innerHTML=cards.map(c=>`<div class="panel abs-card"><div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start"><h3>${c.fn}</h3><span class="badge ${c.full?'full':'part'}">${c.full?'modelled':'partly modelled'}</span></div>
     <p class="benefit">${c.benefit}</p><div class="result"><span class="big">${c.big}</span><span class="what">${c.what}</span></div>${c.gap?`<p class="gap">${c.gap}</p>`:''}
     <div class="foot"><span class="muted">Pipeline run ${when(abs.generated_at)}</span><a href="${c.link[0]}">${c.link[1]} →</a></div></div>`).join('');
