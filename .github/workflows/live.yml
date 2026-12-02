@@ -2,6 +2,11 @@ name: live refresh (every 6 hours)
 on:
   schedule: [{ cron: "17 */6 * * *" }]
   workflow_dispatch: {}
+  # Rebuild soon after the daily PC refresh (mandi, CWWG) or a dashboard change is pushed.
+  # The bot's own commits use GITHUB_TOKEN, which never starts workflows, so this cannot loop.
+  push:
+    branches: [main]
+    paths: ["site/data/live/**", "page_template.html", "sim_live.js", "build_site.py"]
 permissions: { contents: write, pages: write, id-token: write }
 concurrency: { group: pages, cancel-in-progress: false }
 jobs:

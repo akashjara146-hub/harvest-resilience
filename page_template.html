@@ -1,122 +1,476 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Harvest Resilience — live data layer</title>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#237A54">
+<title>Harvest Resilience</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f6f5ef;--surface:#fff;--s2:#eeede5;--text:#1c2a21;--mute:#6c776f;--border:#dcdacb;--accent:#2f6b4f;--warn:#b7791f;--crit:#c0392b;--good:#2f7d4f}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
-main{max-width:1180px;margin:0 auto;padding:24px 18px 60px}h1{font:600 26px Georgia,serif;margin:0 0 4px}h2{font:600 19px Georgia,serif;margin:0}
-.sub{color:var(--mute);margin-bottom:18px}section{margin-top:28px}.panel{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:16px 18px;margin-top:12px;overflow-x:auto}
-.chips{display:flex;flex-wrap:wrap;gap:8px}.chip{border:1px solid var(--border);border-radius:999px;padding:4px 11px;font-size:12.5px;background:var(--surface)}
-.chip b{font-weight:600}.ok{border-color:var(--good);color:var(--good)}.stale{border-color:var(--warn);color:var(--warn)}.error{border-color:var(--crit);color:var(--crit)}.not_configured,.none{color:var(--mute)}
-table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--border);font-size:13px;vertical-align:top}th{font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--mute)}
-.mono{font-family:ui-monospace,Menlo,monospace}.callout{background:var(--s2);border-left:3px solid var(--accent);padding:11px 14px;border-radius:0 8px 8px 0;margin-top:12px;font-size:13px}.callout.warn{border-left-color:var(--warn)}
-.tag{display:inline-block;border-radius:6px;padding:1px 7px;font-size:12px;background:#f3e2c8;color:#7a4f0e;margin-right:4px}.tag.hv{background:#f2c9c4;color:#8a2a1f}.tag.sg{background:#cfe3f1;color:#1d4e73}
-select{font:inherit;padding:6px 9px;border:1px solid var(--border);border-radius:8px;background:#fff}label{font-size:12px;color:var(--mute);display:block;margin-bottom:3px}.row{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:10px}
-.empty{color:var(--mute);font-style:italic}
-</style></head><body><main>
-<h1>Harvest Resilience — live data layer</h1>
-<div class="sub">Every number on this page is read from <span class="mono">data/*.json</span>, written by a scheduled job that calls the source APIs. Nothing is typed in by hand. If a source has not been fetched, its panel says so.</div>
-<div class="chips" id="status"></div>
-<div class="callout warn" id="load-msg" style="display:none"></div>
+:root{--bg:#F5F6F2;--surface:#FFFFFF;--surface-2:#ECEEE7;--border:#DCDFD5;--text:#1B211A;--text-2:#4E5A49;--text-mute:#7A8373;
+  --accent:#237A54;--accent-ink:#FFFFFF;--accent-2:#C97A2B;--good:#237A54;--warn:#B4790E;--crit:#A32E22;--blue:#2B6CB0;
+  --shadow:0 1px 2px rgba(30,35,25,.06),0 4px 14px rgba(30,35,25,.05);--radius:10px;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14170F;--surface:#1B1F17;--surface-2:#242920;--border:#333A2C;--text:#EDEFE7;--text-2:#B7BEAE;--text-mute:#8A9281;
+  --accent:#3FA97A;--accent-ink:#08120F;--accent-2:#D08A42;--good:#4FAE7C;--warn:#D9A845;--crit:#D65545;--blue:#6AA6E0;--shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.35);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#14170F;--surface:#1B1F17;--surface-2:#242920;--border:#333A2C;--text:#EDEFE7;--text-2:#B7BEAE;--text-mute:#8A9281;
+  --accent:#3FA97A;--accent-ink:#08120F;--accent-2:#D08A42;--good:#4FAE7C;--warn:#D9A845;--crit:#D65545;--blue:#6AA6E0;--shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.35);color-scheme:dark}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:14px/1.5 "IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:1180px;margin:0 auto;padding:28px 20px 60px;padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
+h1,h2,h3{font-family:"Fraunces",Georgia,serif;font-weight:600;margin:0;text-wrap:balance}
+.mono,.num{font-family:"IBM Plex Mono",ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums}
+.muted{color:var(--text-mute)}
+/* nav */
+.topnav{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--border)}
+.topnav .in{max-width:1180px;margin:0 auto;display:flex;gap:4px;overflow-x:auto;padding:8px 16px;scrollbar-width:none}
+.topnav .in::-webkit-scrollbar{display:none}
+.topnav a{flex:none;font-size:12.5px;font-weight:600;color:var(--text-2);text-decoration:none;padding:6px 12px;border-radius:999px}
+.topnav a:hover{background:var(--surface-2)}
+.theme-btn{flex:none;margin-left:auto;font:inherit;font-size:12.5px;font-weight:600;border:1px solid var(--border);background:var(--surface);color:var(--text-2);border-radius:999px;padding:5px 11px;cursor:pointer}
+/* hero */
+header.hero{display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;align-items:flex-end;padding-bottom:22px;border-bottom:1px solid var(--border);margin-bottom:22px}
+.eyebrow{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);font-weight:600;margin-bottom:8px}
+header.hero h1{font-size:clamp(28px,5vw,40px);line-height:1.05}
+header.hero p.sub{color:var(--text-2);font-size:15px;max-width:56ch;margin:8px 0 0}
+header.hero .meta{text-align:right;font-size:12.5px;color:var(--text-mute);line-height:1.7}
+header.hero .meta b{color:var(--text-2)}
+@media (max-width:700px){header.hero .meta{text-align:left}}
+/* sections */
+section{margin-bottom:44px;scroll-margin-top:56px}
+.section-head{display:flex;justify-content:space-between;align-items:flex-end;gap:10px 24px;margin-bottom:16px;flex-wrap:wrap}
+.section-head h2{font-size:22px}
+.section-head .desc{font-size:13.5px;color:var(--text-mute);max-width:62ch}
+.stage-tag{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--text-mute);margin-bottom:6px}
+.stage-tag .dot{width:7px;height:7px;border-radius:50%;background:var(--accent)}
+/* freshness strip */
+.src-strip{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-bottom:8px}
+.src-chip{padding:9px 12px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);font-size:12px;color:var(--text-2);min-width:0}
+.src-chip .top{display:flex;align-items:center;gap:7px;color:var(--text);font-weight:600;font-size:12.5px}
+.src-chip .sd{width:8px;height:8px;border-radius:50%;flex-shrink:0;background:var(--text-mute)}
+.sd.fresh{background:var(--good)}.sd.aging{background:var(--warn)}.sd.stale{background:var(--crit)}
+.src-chip .when{font-family:"IBM Plex Mono",monospace;font-size:11.5px;color:var(--text-mute);margin-top:2px}
+.src-note{font-size:12px;color:var(--text-mute);margin:0 0 28px}
+/* KPI */
+.kpi-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.kpi{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:14px 16px 13px;box-shadow:var(--shadow);min-width:0}
+.kpi .label{font-size:11px;color:var(--text-mute);text-transform:uppercase;letter-spacing:.05em;font-weight:600}
+.kpi .value{font-family:"IBM Plex Mono",monospace;font-size:24px;font-weight:600;margin-top:5px;letter-spacing:-.01em;font-variant-numeric:tabular-nums;color:var(--kc,var(--text))}
+.kpi .note{font-size:12px;color:var(--text-2);margin-top:3px}
+.kpi-row.tight .kpi .value{font-size:20px}
+@media (max-width:480px){.kpi-row{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.kpi{padding:11px 12px}.kpi .value{font-size:20px}.kpi-row.tight .kpi .value{font-size:18px}}
+/* panels */
+.grid-2{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:16px}
+.grid-2b{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+@media (max-width:820px){.grid-2,.grid-2b{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:18px 20px;box-shadow:var(--shadow);min-width:0}
+@media (max-width:480px){.panel{padding:14px}}
+.panel h3{font-size:15.5px;margin-bottom:2px}
+.panel-sub{font-size:12.5px;color:var(--text-mute);margin-bottom:14px}
+.mb{margin-bottom:16px}
+/* bars */
+.bar-row{display:flex;align-items:center;gap:10px;margin-bottom:7px;font-size:12.5px}
+.bar-label{width:150px;flex-shrink:0;color:var(--text-2);text-align:right;line-height:1.25;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bar-track{flex:1;background:var(--surface-2);border-radius:4px;height:16px;position:relative;overflow:hidden;min-width:0}
+.bar-fill{height:100%;border-radius:4px;transition:width .3s}
+.bar-val{width:62px;flex-shrink:0;font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--text-2)}
+@media (max-width:600px){.bar-label{width:96px;font-size:11.5px}.bar-val{width:54px;font-size:11.5px}}
+/* controls */
+.seg{display:inline-flex;flex-wrap:wrap;border:1px solid var(--border);border-radius:999px;background:var(--surface);padding:3px;gap:2px;margin-bottom:16px;max-width:100%}
+.seg button{font:600 13px "IBM Plex Sans",sans-serif;padding:6px 14px;border-radius:999px;border:0;background:transparent;color:var(--text-2);cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
+select{font:600 13px "IBM Plex Sans",sans-serif;padding:8px 12px;border-radius:8px;border:1px solid var(--border);background:var(--surface);color:var(--text);max-width:100%}
+button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.sim-grid{display:grid;grid-template-columns:minmax(260px,330px) minmax(0,1fr);gap:16px;align-items:start}
+@media (max-width:860px){.sim-grid{grid-template-columns:minmax(0,1fr)}}
+.ctrl{margin-bottom:14px}
+.ctrl label,.ctrl .lab{display:flex;justify-content:space-between;gap:8px;font-size:12.5px;font-weight:600;color:var(--text-2);margin-bottom:5px}
+.ctrl output{font-family:"IBM Plex Mono",monospace;color:var(--text)}
+.ctrl input[type=range]{width:100%;accent-color:var(--accent);height:28px}
+.ctrl select{width:100%}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip-toggle{font:12px "IBM Plex Sans",sans-serif;padding:6px 10px;border-radius:999px;border:1px solid var(--border);background:var(--surface);color:var(--text-2);cursor:pointer}
+.chip-toggle[aria-pressed="true"]{background:var(--accent-2);color:#fff;border-color:transparent;font-weight:600}
+.preset-row{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.btn{font:600 13px "IBM Plex Sans",sans-serif;padding:8px 14px;border-radius:8px;border:1px solid var(--border);background:var(--surface);color:var(--text);cursor:pointer}
+.btn:hover{border-color:var(--accent)}.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:transparent}
+.btn[disabled]{opacity:.55;cursor:progress}
+.btn.sm{font-size:12px;padding:5px 10px}
+.row-ctrls{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin-bottom:14px}
+.row-ctrls .ctrl{margin:0;min-width:180px;flex:1 1 180px}
+/* tables */
+.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--border);border-radius:var(--radius)}
+.table-wrap.tall{max-height:420px;overflow-y:auto}
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+th,td{padding:8px 10px;text-align:right;border-bottom:1px solid var(--border);white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+td.wrap{white-space:normal;min-width:140px}
+th{font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:var(--text-mute);position:sticky;top:0;background:var(--surface);font-weight:600}
+tbody tr:last-child td{border-bottom:0}
+tbody tr:hover{background:var(--surface-2)}
+td.num,th.num{font-family:"IBM Plex Mono",monospace}
+.pill{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:600;margin:1px 2px 1px 0;white-space:nowrap}
+.pill.heavy{background:color-mix(in srgb,var(--warn) 20%,transparent);color:var(--warn)}
+.pill.vheavy{background:color-mix(in srgb,var(--crit) 18%,transparent);color:var(--crit)}
+.pill.surge{background:color-mix(in srgb,var(--blue) 18%,transparent);color:var(--blue)}
+.pill.best{background:color-mix(in srgb,var(--good) 18%,transparent);color:var(--good)}
+.callout{background:var(--surface-2);border-left:3px solid var(--accent);border-radius:0 8px 8px 0;padding:12px 16px;font-size:13px;color:var(--text-2);line-height:1.55}
+.callout.warn{border-left-color:var(--warn)}
+.callout b{color:var(--text)}
+.empty{color:var(--text-mute);font-style:italic;font-size:13px}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--text-2);margin-top:8px}
+.legend .sw{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:12px;height:12px;border-radius:3px;display:inline-block}
+.chart-box svg{width:100%;height:auto;display:block}
+svg text{font-family:"IBM Plex Mono",monospace;font-size:11px;fill:var(--text-mute)}
+footer{border-top:1px solid var(--border);padding-top:20px;font-size:12.5px;color:var(--text-mute);line-height:1.7}
+footer a{color:var(--accent)}
+.err-banner{display:none;margin-bottom:20px}
+</style></head><body>
+<nav class="topnav" aria-label="Sections"><div class="in">
+  <a href="#now">Now</a><a href="#explore">Simulator</a><a href="#ml">ML risk</a><a href="#network">Network</a><a href="#mandi">Mandi</a><a href="#routes">Routes</a><a href="#reports">Reports</a><a href="#limits">Limits</a>
+  <button class="theme-btn" id="theme-btn" type="button" aria-label="Toggle dark mode">◐ Theme</button>
+</div></nav>
+<main>
+<header class="hero">
+  <div>
+    <div class="eyebrow" id="eyebrow">Resilience framework · live dashboard</div>
+    <h1>Harvest Resilience</h1>
+    <p class="sub">Where agricultural disruption risk concentrates in India, which states the rice supply network depends on, and what this week's weather, rivers and mandi prices say about it.</p>
+  </div>
+  <div class="meta" id="hero-meta"></div>
+</header>
 
-<section><h2>1. Live conditions by state</h2>
-<div class="panel"><table><thead><tr><th>State</th><th>ML risk</th><th>Rain, past 7 d</th><th>Rain, next 7 d</th><th>Wettest day ahead</th><th>River surge</th><th>Alerts</th></tr></thead><tbody id="cond"></tbody></table><div id="cond-note" class="empty"></div></div>
-<div class="callout" id="thr"></div></section>
+<div class="callout warn err-banner" id="load-msg"></div>
+<div class="src-strip" id="src-strip" aria-label="Data freshness"></div>
+<div class="src-note" id="src-note"></div>
 
-<section><h2>2. What the supply-chain simulation says about each alert</h2>
-<div class="panel"><div class="row"><div><label for="st">State</label><select id="st"></select></div><div><label for="rt">Road distances</label><select id="rt"><option value="live">Live road routes (OSRM)</option><option value="gc">Great-circle estimate</option></select></div></div>
-<table><thead><tr><th>Plan</th><th>Farmer offtake</th><th>Days rice waits</th><th>Unmet hub demand</th></tr></thead><tbody id="plans"></tbody></table><div id="plan-note" class="empty"></div></div>
-<div class="callout" id="reco"></div></section>
+<section id="overview"><div class="kpi-row" id="overview-kpis"></div></section>
 
-<section><h2>3. Live road routes</h2><div class="panel"><div id="routes"></div></div></section>
-<section><h2>4. Mandi prices</h2><div class="panel"><div id="mandi"></div></div></section>
-<section><h2>5. Latest official crop reports and national indicators</h2><div class="panel"><div id="reports"></div></div><div class="panel"><div id="wb"></div></div></section>
+<!-- NOW -->
+<section id="now">
+  <div class="section-head"><div><div class="stage-tag"><span class="dot" style="background:var(--crit)"></span>Live conditions</div><h2>This week's conditions</h2></div>
+    <div class="desc">Rain and river forecasts for the 15 paddy-procuring states, refreshed every 6 hours. Alerts use IMD rain categories; river surge compares forecast discharge with the past week.</div></div>
+  <div class="grid-2 mb">
+    <div class="panel"><h3>Rain expected in the next 7 days</h3><div class="panel-sub">Forecast total by state, mm · red = a heavy-rain day ahead</div><div id="rain-bars"></div></div>
+    <div class="panel"><h3>Active alerts</h3><div class="panel-sub" id="alert-sub">Heavy rain or river surge forecasts</div><div id="alert-list"></div></div>
+  </div>
+  <div class="panel"><h3>State by state</h3><div class="panel-sub">Model risk is the held-out ML probability used by the network</div>
+    <div class="table-wrap"><table><thead><tr><th>State</th><th class="num">ML risk</th><th class="num">Rain past 7 d</th><th class="num">Rain next 7 d</th><th class="num">Wettest day</th><th class="num">Max temp</th><th class="num">River</th><th>Alerts</th></tr></thead><tbody id="cond"></tbody></table></div>
+    <div class="panel-sub" id="thr" style="margin:10px 0 0"></div></div>
+</section>
 
+<!-- EXPLORE -->
+<section id="explore">
+  <div class="section-head"><div><div class="stage-tag"><span class="dot" style="background:var(--accent-2)"></span>Explore</div><h2>Try it yourself</h2></div>
+    <div class="desc">The same supply-chain simulation the pipeline runs, running in your browser. Change a shock and watch the rice network respond, or test what to do about a live alert. Nothing is sent anywhere.</div></div>
+  <div class="seg" role="group" aria-label="Explore mode">
+    <button type="button" id="mode-sim" aria-pressed="true">What-if simulator</button>
+    <button type="button" id="mode-plan" aria-pressed="false">Alert response</button>
+  </div>
 
-<section><h2>6. Model results (ML risk and supply-chain simulation)</h2>
-<div class="sub" id="model-src"></div>
-<div class="panel"><h3>Scenarios</h3><table><thead><tr><th>Scenario</th><th>Unmet hub demand</th><th>Worst 7-day fill</th><th>Hub stockout-days</th></tr></thead><tbody id="m-scn"></tbody></table><div id="m-mc" class="callout"></div></div>
-<div class="panel"><h3>Compare the decisions</h3><div class="row"><div><label for="m-sel">Disruption</label><select id="m-sel"></select></div></div>
-<table><thead><tr><th>Decision</th><th>Unmet hub demand</th><th>Worst 7-day fill</th><th>Stockout-days</th><th>Farmer offtake (normal)</th></tr></thead><tbody id="m-mit"></tbody></table></div>
-<div class="panel"><h3>How the ML risk reaches the farmer</h3><table><thead><tr><th>State</th><th>ML probability</th><th>Typical shortfall</th><th>Expected farm-gate loss</th><th>Hub unmet if hit (now &rarr; buffer + surge)</th></tr></thead><tbody id="m-farm"></tbody></table></div>
-<div class="panel"><h3>ML risk by state (held-out predictions)</h3><div id="m-risk"></div></div>
-<div class="callout warn" id="m-note"></div></section>
-<section><h2>What is not live, and why</h2>
-<div class="callout warn" id="static-note"></div></section>
+  <div id="pane-sim">
+    <div class="sim-grid">
+      <div class="panel">
+        <h3>Set the shock</h3><div class="panel-sub">Pick the states hit, what breaks, how hard and for how long</div>
+        <div class="preset-row" id="sim-presets"></div>
+        <div class="ctrl"><div class="lab"><span>States hit</span><span class="muted" id="sim-nsel"></span></div><div class="chips" id="sim-states"></div></div>
+        <div class="ctrl"><label for="sim-kind"><span>What breaks</span></label>
+          <select id="sim-kind"><option value="harvest">Harvest shortfall (less paddy procured)</option><option value="transport">Transport disruption (less dispatched)</option></select></div>
+        <div class="ctrl"><label for="sim-cut"><span>Size of the cut</span><output id="o-cut"></output></label><input type="range" id="sim-cut" min="0" max="100" step="5" value="35"></div>
+        <div class="ctrl"><label for="sim-start"><span>Starts on day</span><output id="o-start"></output></label><input type="range" id="sim-start" min="0" max="110" step="5" value="0"></div>
+        <div class="ctrl"><label for="sim-dur"><span>Lasts (days)</span><output id="o-dur"></output></label><input type="range" id="sim-dur" min="5" max="90" step="5" value="90"></div>
+        <div class="ctrl" style="border-top:1px solid var(--border);padding-top:14px"><div class="lab"><span>Assumptions (not measured)</span></div></div>
+        <div class="ctrl"><label for="sim-cover"><span>Hub buffer cover (days)</span><output id="o-cover"></output></label><input type="range" id="sim-cover" min="3" max="14" step="1" value="7"></div>
+        <div class="ctrl"><label for="sim-draw"><span>Hub demand, % of season supply</span><output id="o-draw"></output></label><input type="range" id="sim-draw" min="80" max="100" step="1" value="95"></div>
+        <div class="ctrl" style="margin:0"><label for="sim-routes"><span>Distances</span></label><select id="sim-routes"><option value="live">Live road routes (OSRM)</option><option value="gc">Straight line × 1.3</option></select></div>
+      </div>
+      <div>
+        <div class="kpi-row tight mb" id="sim-kpis"></div>
+        <div class="grid-2b mb">
+          <div class="panel"><h3>Share of hub demand met</h3><div class="panel-sub">7-day average, demand window days 10–119</div><div class="chart-box" id="sim-line"></div>
+            <div class="legend"><span class="sw"><i style="background:var(--text-mute)"></i>No shock</span><span class="sw"><i style="background:var(--accent-2)"></i>With your shock</span></div></div>
+          <div class="panel"><h3>Season fill by hub</h3><div class="panel-sub">Share of each hub's demand met</div><div id="sim-hubs"></div></div>
+        </div>
+        <div class="panel">
+          <h3>How likely is a bad season?</h3>
+          <div class="panel-sub">Each season, every state is disrupted at random with its ML probability, then the network is run</div>
+          <div class="row-ctrls">
+            <div class="ctrl"><label for="mc-mult"><span>Scale all risks by</span><output id="o-mult"></output></label><input type="range" id="mc-mult" min="0.5" max="3" step="0.25" value="1"></div>
+            <button type="button" class="btn primary" id="mc-run">Run 1,000 seasons</button>
+            <span class="muted" id="mc-status" style="font-size:12.5px"></span>
+          </div>
+          <div class="grid-2b"><div class="kpi-row tight" id="mc-kpis" style="align-content:start"></div><div class="chart-box" id="mc-hist"></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="callout warn" style="margin-top:16px">Illustrative and not validated against real flows. Read the <b>ranking of states and strategies</b>, not the exact percentages: absolute results move with the buffer and demand assumptions.</div>
+  </div>
+
+  <div id="pane-plan" hidden>
+    <div class="panel">
+      <h3>What to do about an alert</h3><div class="panel-sub">The state's main corridor loses capacity at mid-season; compare three responses</div>
+      <div class="row-ctrls"><div class="ctrl"><label for="st"><span>State</span></label><select id="st"></select></div></div>
+      <div class="table-wrap"><table><thead><tr><th>Plan</th><th class="num">Farmer offtake</th><th class="num">Days rice waits</th><th class="num">Unmet hub demand</th></tr></thead><tbody id="plans"></tbody></table></div>
+      <div class="panel-sub" id="plan-note" style="margin:10px 0 0"></div>
+    </div>
+    <div class="callout" id="reco" style="margin-top:16px"></div>
+  </div>
+</section>
+
+<!-- ML -->
+<section id="ml">
+  <div class="section-head"><div><div class="stage-tag"><span class="dot"></span>Stage 1 — India ML risk model</div><h2>Where the risk concentrates</h2></div>
+    <div class="desc">A disruption = yield more than 15% below the same district/crop/season's median of <i>earlier</i> years. XGBoost on UPAg district data, retrained weekly by the pipeline. Rankings use held-out records only.</div></div>
+  <div class="kpi-row mb" id="ml-kpis"></div>
+  <div class="grid-2b">
+    <div class="panel"><h3>Highest-risk states</h3><div class="panel-sub">Mean predicted disruption probability, held-out records (states with ≥100 records)</div><div id="ml-states"></div></div>
+    <div class="panel"><h3>Predicted vs observed</h3><div class="panel-sub">How often each state was actually disrupted in the held-out set</div>
+      <div class="table-wrap tall"><table><thead><tr><th>State</th><th class="num">Records</th><th class="num">Disrupted</th><th class="num">Observed</th><th class="num">Model</th></tr></thead><tbody id="ml-table"></tbody></table></div></div>
+  </div>
+  <div class="callout" style="margin-top:16px" id="ml-note"></div>
+</section>
+
+<!-- NETWORK -->
+<section id="network">
+  <div class="section-head"><div><div class="stage-tag"><span class="dot" style="background:var(--accent-2)"></span>Stage 2 — rice supply network</div><h2>Which states does the rice supply chain depend on?</h2></div>
+    <div class="desc" id="net-desc">A pull-based network: 15 paddy-procuring states ship rice to 6 consumption hubs. <b>Illustrative and not validated</b>: it ranks dependence, it does not forecast shortages.</div></div>
+  <div class="kpi-row mb" id="net-kpis"></div>
+  <div class="grid-2b mb">
+    <div class="panel"><h3>If a state's harvest falls 50%</h3><div class="panel-sub">Share of hub demand left unmet over the season (top 8)</div><div id="net-crit"></div></div>
+    <div class="panel"><h3>Weighted by the model's risk</h3><div class="panel-sub">Unmet demand × state disruption probability (index)</div><div id="net-exp"></div></div>
+  </div>
+  <div class="grid-2b mb">
+    <div class="panel"><h3>Scenarios</h3><div class="panel-sub">Unmet hub demand over the season</div>
+      <div class="table-wrap"><table><thead><tr><th>Scenario</th><th class="num">Unmet</th><th class="num">Worst 7-day fill</th><th class="num">Stockout-days</th></tr></thead><tbody id="net-scn"></tbody></table></div></div>
+    <div class="panel"><h3>Compare the responses</h3><div class="panel-sub">Same disruption, five strategies</div>
+      <div class="row-ctrls"><div class="ctrl"><label for="m-sel"><span>Disruption</span></label><select id="m-sel"></select></div></div>
+      <div class="table-wrap"><table><thead><tr><th>Strategy</th><th class="num">Unmet</th><th class="num">Worst 7-d</th><th class="num">Farmer offtake</th></tr></thead><tbody id="m-mit"></tbody></table></div></div>
+  </div>
+  <div class="panel"><h3>How the ML risk reaches the farmer</h3><div class="panel-sub">Expected farm-gate loss = volume × probability × typical shortfall</div>
+    <div class="table-wrap"><table><thead><tr><th>State</th><th class="num">ML probability</th><th class="num">Typical shortfall</th><th class="num">Expected loss</th><th class="num">Hub unmet if hit</th></tr></thead><tbody id="m-farm"></tbody></table></div></div>
+</section>
+
+<!-- MANDI -->
+<section id="mandi">
+  <div class="section-head"><div><div class="stage-tag"><span class="dot" style="background:var(--accent)"></span>Live conditions · prices</div><h2>Mandi prices</h2></div>
+    <div class="desc">Agmarknet daily modal prices via data.gov.in, median across reporting markets. Dates are mandi arrival dates, which lag on weekends and holidays.</div></div>
+  <div class="seg" role="group" aria-label="Commodity" id="mandi-seg"></div>
+  <div class="kpi-row tight mb" id="mandi-kpis"></div>
+  <div class="grid-2b">
+    <div class="panel"><h3>Median modal price by state</h3><div class="panel-sub">₹ per quintal</div><div id="mandi-bars"></div></div>
+    <div class="panel"><h3>Details</h3><div class="panel-sub">Markets reporting and latest arrival date</div>
+      <div class="table-wrap tall"><table><thead><tr><th>State</th><th class="num">Markets</th><th class="num">₹/quintal</th><th class="num">Arrival</th></tr></thead><tbody id="mandi-table"></tbody></table></div></div>
+  </div>
+</section>
+
+<!-- ROUTES -->
+<section id="routes">
+  <div class="section-head"><div><div class="stage-tag"><span class="dot" style="background:var(--blue)"></span>Live conditions · roads</div><h2>Road routes to the main hub</h2></div>
+    <div class="desc">Real driving distances from OSRM (OpenStreetMap), refreshed weekly, compared with the straight-line estimate the simulation used before.</div></div>
+  <div id="routes-call" class="callout mb"></div>
+  <div class="panel"><div class="table-wrap"><table><thead><tr><th>State</th><th>Main hub</th><th class="num">Road km</th><th class="num">Old estimate</th><th class="num">Transit</th></tr></thead><tbody id="routes-table"></tbody></table></div></div>
+</section>
+
+<!-- REPORTS -->
+<section id="reports">
+  <div class="section-head"><div><div class="stage-tag"><span class="dot" style="background:var(--warn)"></span>Official sources</div><h2>Crop reports and national indicators</h2></div>
+    <div class="desc">Newest Crop Weather Watch Group reports (Dept. of Agriculture) and World Bank indicators for India.</div></div>
+  <div class="grid-2b">
+    <div class="panel"><h3>Crop situation reports</h3><div class="panel-sub">CWWG, newest first</div><div id="reports-list"></div></div>
+    <div class="panel"><h3>India, World Bank</h3><div class="panel-sub">Latest non-empty value</div><div id="wb"></div></div>
+  </div>
+</section>
+
+<!-- LIMITS -->
+<section id="limits">
+  <div class="section-head"><div><div class="stage-tag"><span class="dot" style="background:var(--warn)"></span>Robustness</div><h2>How much should you trust these numbers?</h2></div></div>
+  <div class="grid-2b">
+    <div class="panel"><h3>What is live, what is not</h3><div class="callout" id="static-note"></div></div>
+    <div class="panel"><h3>Open limitations</h3><div class="callout warn">
+      <b>ML model</b>: one random split plus one train-on-past / test-on-future split. Most of its signal is place identity (state, district, crop), not weather, so the risk scores change only when the model is retrained.<br><br>
+      <b>Network</b>: illustrative. Hub demand, buffer cover and dispatch limits are assumptions, and nothing is validated against real flows. Only the ranking of states and strategies is robust.<br><br>
+      <b>Live layers</b> describe the season and drive the alert scenarios. They are not inputs to the ML model.</div></div>
+  </div>
+</section>
+
+<footer>
+  <div>Two-stage framework: an XGBoost disruption-risk model on UPAg district crop data, feeding an illustrative pull-based rice network (15 states → 6 hubs) with live weather, river, road and price layers. Every number is read from <span class="mono">data/*.json</span>, written by scheduled jobs; nothing is typed in by hand.</div>
+  <div>Data: UPAg, data.gov.in (Agmarknet), Open-Meteo (CC BY 4.0) and GloFAS, OSRM / © OpenStreetMap contributors, CFPP, CWWG, World Bank. <span id="foot-gen"></span></div>
+</footer>
 </main>
 <script>
 /*SIM*/
 </script>
 <script>
+(function(){ // theme toggle (remembered per device)
+  const root=document.documentElement, k='hr-theme';
+  try{ const t=localStorage.getItem(k); if(t) root.dataset.theme=t; }catch(e){}
+  document.getElementById('theme-btn').onclick=()=>{ const dark=root.dataset.theme? root.dataset.theme==='dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+    root.dataset.theme=dark?'light':'dark'; try{ localStorage.setItem(k,root.dataset.theme); }catch(e){} };
+})();
 (async function(){
-const $=id=>document.getElementById(id), esc=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+const $=id=>document.getElementById(id), esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const get=async p=>{ try{ const r=await fetch(p,{cache:'no-store'}); if(!r.ok) return null; return await r.json(); }catch(e){ return null; } };
-const [status,weather,routesD,mandi,reports,wb,net,stateLive,netLive]=await Promise.all(['live/status','live/weather','live/routes','live/mandi','live/reports','live/worldbank','static/network_inputs','derived/state_live','derived/network_live'].map(n=>get('data/'+n+'.json')));
-if(!status||!net){ const m=$('load-msg'); m.style.display='block'; m.textContent='No data files found. Open this page from the deployed site (GitHub Pages), not from disk, and run the "live data" workflow once so it writes data/live/*.json.'; }
-const when=t=>t?new Date(t).toLocaleString('en-IN',{dateStyle:'medium',timeStyle:'short'}):'never';
+const names=['live/status','live/weather','live/routes','live/mandi','live/reports','live/worldbank','static/network_inputs','derived/state_live','derived/network_live','model/abs_results','model/risk_india'];
+const [status,weather,routesD,mandi,reports,wb,net,stateLive,netLive,abs,risk]=await Promise.all(names.map(n=>get('data/'+n+'.json')));
+if(!status||!net){ const m=$('load-msg'); m.style.display='block'; m.innerHTML='<b>No data files found.</b> Open this page from the deployed site (GitHub Pages), not from disk.'; }
+const when=t=>t?new Date(t).toLocaleString('en-IN',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):'never';
+const ago=t=>{ if(!t) return 'never'; const h=(Date.now()-new Date(t))/36e5; return h<1?Math.max(1,Math.round(h*60))+' min ago':h<48?Math.round(h)+' h ago':Math.round(h/24)+' days ago'; };
+const pct=(v,d=1)=>v==null?'–':(+v).toFixed(d)+'%';
+const kpi=(label,value,note,color)=>`<div class="kpi"${color?` style="--kc:${color}"`:''}><div class="label">${label}</div><div class="value">${value}</div>${note?`<div class="note">${note}</div>`:''}</div>`;
+function bars(rows,o){ o=o||{}; if(!rows.length) return '<div class="empty">No data.</div>'; const max=o.max||Math.max(...rows.map(r=>r.v),1e-9);
+  return rows.map(r=>`<div class="bar-row"><div class="bar-label" title="${esc(r.l)}">${esc(r.l)}</div><div class="bar-track"><div class="bar-fill" style="width:${Math.max(0,Math.min(100,100*r.v/max)).toFixed(1)}%;background:${r.c||o.color||'var(--accent)'}"></div></div><div class="bar-val">${o.fmt?o.fmt(r.v):r.v}</div>${r.extra||''}</div>`).join(''); }
+const ramp=(p,lo,hi)=>p>=hi?'var(--crit)':p>=lo?'var(--accent-2)':'var(--accent)';
+
+/* hero + freshness */
+const m=(risk&&risk.metrics)||{};
+$('hero-meta').innerHTML=[ m.n?`<div><b>${m.n.toLocaleString('en-IN')}</b> labelled district-crop-season records (UPAg)</div>`:'',
+  net?`<div><b>${net.origins.length}</b> paddy states → <b>${net.hubs.length}</b> consumption hubs</div>`:'',
+  abs?`<div>Monte Carlo: <b>${abs.montecarlo.n.toLocaleString('en-IN')}</b> seasons · simulation ${when(abs.generated_at)}</div>`:'' ].join('');
 const NAMES={weather:'Rain forecast',flood:'River flow',routes:'Road routes',mandi:'Mandi prices',reports:'Crop reports',worldbank:'World Bank'};
-const st=status||{};
-$('status').innerHTML=Object.keys(NAMES).map(k=>{ const s=st[k]; const c=s?s.status:'none'; const txt={ok:'live',stale:'stale (last good data kept)',error:'failed',not_configured:'needs setup',none:'not fetched yet'}[c];
-  return `<span class="chip ${c}" title="${esc(s&&s.error||'')}"><b>${NAMES[k]}</b> · ${txt}${s&&s.last_ok?' · '+when(s.last_ok):''}</span>`; }).join('');
+const st=status||{}; let newest=null;
+$('src-strip').innerHTML=Object.keys(NAMES).map(k=>{ const s=st[k]||{status:'none'}; if(s.last_ok&&(!newest||s.last_ok>newest)) newest=s.last_ok;
+  const age=s.last_ok?(Date.now()-new Date(s.last_ok))/36e5:1e9; const cls=s.status==='ok'&&age<30?'fresh':(s.last_ok&&age<24*8?'aging':'stale');
+  const txt={ok:'live',stale:'last good copy',error:'failed',not_configured:'needs setup',none:'not fetched'}[s.status]||s.status;
+  return `<div class="src-chip" title="${esc(s.error||'')}"><div class="top"><span class="sd ${cls}"></span>${NAMES[k]}</div><div>${txt}</div><div class="when">${s.last_ok?ago(s.last_ok):'—'}</div></div>`; }).join('');
+$('src-note').textContent='Green: refreshed in the last day. Amber: older copy kept because the source refused the cloud server (mandi prices and crop reports are refreshed daily from a PC in India). Hover or tap-hold a chip for the error.';
+if(newest) $('eyebrow').textContent='Resilience framework · live dashboard · updated '+when(newest);
 
-/* 1 */
+/* conditions */
 const rows=(stateLive&&stateLive.states)||[];
-const fm=(v,u)=>v==null?'<span class="empty">n/a</span>':v+u;
-$('cond').innerHTML=rows.map(r=>`<tr><td><b>${r.state}</b></td><td class="mono">${(100*r.p_disrupt).toFixed(1)}%</td><td class="mono">${fm(r.rain_past7_mm,' mm')}</td><td class="mono">${fm(r.rain_next7_mm,' mm')}</td><td class="mono">${fm(r.max_day_next7_mm,' mm')}</td><td class="mono">${fm(r.river_surge_ratio,'×')}</td><td>${r.alerts.map(a=>`<span class="tag ${a.type==='river_surge'?'sg':(a.level==='very heavy'?'hv':'')}" title="${esc(a.detail)}">${a.type==='river_surge'?'river surge':a.level+' rain'+(a.days_ahead!=null?' in '+a.days_ahead+' d':'')}</span>`).join('')||'<span class="empty">none</span>'}</td></tr>`).join('');
-if(!rows.length) $('cond-note').textContent='No weather or river data yet.';
-$('thr').innerHTML=stateLive?`<b>Thresholds.</b> Heavy rain is ${stateLive.thresholds.heavy_rain_mm_per_day} mm or more in a day and very heavy is ${stateLive.thresholds.very_heavy_mm_per_day} mm (IMD categories). River surge means forecast discharge at least ${stateLive.thresholds.river_surge_ratio}× the past-week mean. ${esc(stateLive.thresholds.note)} Forecast data © Open-Meteo.com (CC BY 4.0). River flow is the nearest GloFAS river cell to the state centre, so it is a rough signal.`:'';
+const alertPill=a=>a.type==='river_surge'?`<span class="pill surge" title="${esc(a.detail)}">river surge</span>`:`<span class="pill ${a.level==='very heavy'?'vheavy':'heavy'}" title="${esc(a.detail)}">${esc(a.level)} rain${a.days_ahead!=null?' · '+a.days_ahead+' d':''}</span>`;
+const alerted=rows.filter(r=>r.alerts.length);
+const paddy=((mandi&&mandi.data)||[]).filter(r=>/paddy/i.test(r.commodity));
+const medPaddy=paddy.length?paddy.map(r=>r.median_modal_rs_per_quintal).sort((a,b)=>a-b)[Math.floor(paddy.length/2)]:null;
+$('overview-kpis').innerHTML=[
+  kpi('States with alerts',alerted.length+' / '+rows.length,alerted.length?alerted.map(r=>r.state).slice(0,3).join(', ')+(alerted.length>3?'…':''):'no heavy rain or surge',alerted.length?'var(--warn)':null),
+  kpi('ML ROC-AUC',m.roc_auc_random_split?m.roc_auc_random_split.toFixed(3):'–',m.roc_auc_temporal?'future years: '+m.roc_auc_temporal.toFixed(3):'held-out split'),
+  kpi('Disruption rate',m.disruption_rate!=null?pct(100*m.disruption_rate):'–','records >15% below baseline'),
+  kpi('Avg unmet demand',abs?pct(abs.montecarlo.mean_unmet_pct,2):'–',abs?pct(100*abs.montecarlo.p_over_1pct)+' of seasons above 1%':''),
+  kpi('Median paddy price',medPaddy?'₹'+Math.round(medPaddy).toLocaleString('en-IN'):'–',medPaddy?'per quintal, '+paddy.length+' states':'mandi feed not loaded')
+].join('');
+const byRain=rows.slice().filter(r=>r.rain_next7_mm!=null).sort((a,b)=>b.rain_next7_mm-a.rain_next7_mm);
+const th=stateLive?stateLive.thresholds:{heavy_rain_mm_per_day:64.5};
+$('rain-bars').innerHTML=bars(byRain.map(r=>({l:r.state,v:r.rain_next7_mm,c:r.max_day_next7_mm>=th.heavy_rain_mm_per_day?'var(--crit)':r.rain_next7_mm>=30?'var(--accent-2)':'var(--blue)'})),{fmt:v=>v.toFixed(0)+' mm'});
+$('alert-list').innerHTML=alerted.length?alerted.map(r=>`<div style="padding:9px 0;border-bottom:1px solid var(--border)"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><b>${esc(r.state)}</b><span>${r.alerts.map(alertPill).join('')}</span></div><div class="muted" style="font-size:12.5px">${r.alerts.map(a=>esc(a.detail)).join(' · ')}</div></div>`).join('')+'<div class="panel-sub" style="margin:10px 0 0">Open <b>Simulator → Alert response</b> to test what to do.</div>'
+  :'<div class="empty">No heavy rain or river surge forecast for any state.</div>';
+const fm=(v,u,d)=>v==null?'<span class="muted">n/a</span>':(+v).toFixed(d==null?1:d)+u;
+$('cond').innerHTML=rows.map(r=>`<tr><td><b>${esc(r.state)}</b></td><td class="num" style="color:${ramp(r.p_disrupt,.1,.15)}">${pct(100*r.p_disrupt)}</td><td class="num">${fm(r.rain_past7_mm,' mm')}</td><td class="num">${fm(r.rain_next7_mm,' mm')}</td><td class="num">${fm(r.max_day_next7_mm,' mm')}</td><td class="num">${fm(r.tmax_next7_c,'°C',0)}</td><td class="num">${fm(r.river_surge_ratio,'×',2)}</td><td>${r.alerts.map(alertPill).join('')||'<span class="muted">–</span>'}</td></tr>`).join('')||'<tr><td colspan="8" class="empty">No weather or river data yet.</td></tr>';
+if(stateLive) $('thr').innerHTML=`Heavy rain ≥ ${th.heavy_rain_mm_per_day} mm/day, very heavy ≥ ${th.very_heavy_mm_per_day} mm/day (IMD). River surge = forecast discharge ≥ ${th.river_surge_ratio}× the past-week mean at the nearest GloFAS cell, a rough signal. ${esc(th.note)}`;
 
-/* 2 */
-let sim=null;
-function build(mode){
-  if(!net) return null; const O=net.origins,H=net.hubs; const P={};
-  if(mode==='live'&&netLive&&netLive.missing_pairs===0){ P.DIST=netLive.km; P.LAG=netLive.lag_days; }
-  return AgriSim(O,H,P);
-}
+/* simulator */
 const O=net?net.origins:[], H=net?net.hubs:[];
-const alerted=rows.filter(r=>r.alerts.length).map(r=>r.state);
-$('st').innerHTML=O.map(o=>`<option ${alerted.includes(o.state)?'':''} value="${o.state}">${o.state}${alerted.includes(o.state)?'  ⚠ alert':''}</option>`).join('');
-if(alerted.length) $('st').value=alerted[0];
-function plan(){
-  if(!net) return; const mode=$('rt').value, sm=build(mode), i=O.findIndex(o=>o.state===$('st').value); const row=rows.find(r=>r.state===O[i].state)||{alerts:[]};
+const liveOK=!!(netLive&&netLive.missing_pairs===0);
+if(!liveOK){ $('sim-routes').value='gc'; $('sim-routes').options[0].disabled=true; }
+const S={sel:new Set(['Punjab','Haryana'].filter(s=>O.some(o=>o.state===s))),kind:'harvest',cut:35,start:0,dur:90,cover:7,draw:95};
+const mkSim=(extra)=>{ const P=Object.assign({COVER:S.cover,DRAW:S.draw/100},extra||{}); if($('sim-routes').value==='live'&&liveOK){ P.DIST=netLive.km; P.LAG=netLive.lag_days; } return AgriSim(O,H,P); };
+const PRESETS=[['Punjab + Haryana −35%',{sel:['Punjab','Haryana'],kind:'harvest',cut:35,start:0,dur:90}],['Punjab roads shut 30 d',{sel:['Punjab'],kind:'transport',cut:100,start:40,dur:30}],['East-coast cyclone',{sel:['Odisha','Andhra Pradesh','West Bengal'],kind:'harvest',cut:50,start:0,dur:90}],['Chhattisgarh −50%',{sel:['Chhattisgarh'],kind:'harvest',cut:50,start:0,dur:90}],['Clear',{sel:[]}]];
+$('sim-presets').innerHTML=PRESETS.map((p,k)=>`<button type="button" class="btn sm" data-p="${k}">${esc(p[0])}</button>`).join('');
+$('sim-presets').onclick=e=>{ const b=e.target.closest('[data-p]'); if(!b) return; const p=PRESETS[+b.dataset.p][1]; S.sel=new Set(p.sel); ['kind','cut','start','dur'].forEach(k=>{ if(p[k]!=null) S[k]=p[k]; }); syncCtrls(); runSim(); };
+$('sim-states').innerHTML=O.map(o=>`<button type="button" class="chip-toggle" data-s="${esc(o.state)}">${esc(o.state)}</button>`).join('');
+$('sim-states').onclick=e=>{ const b=e.target.closest('[data-s]'); if(!b) return; const s=b.dataset.s; S.sel.has(s)?S.sel.delete(s):S.sel.add(s); syncCtrls(); runSim(); };
+const ctl={kind:'sim-kind',cut:'sim-cut',start:'sim-start',dur:'sim-dur',cover:'sim-cover',draw:'sim-draw'};
+function syncCtrls(){ Object.entries(ctl).forEach(([k,id])=>{ $(id).value=S[k]; });
+  document.querySelectorAll('#sim-states [data-s]').forEach(b=>b.setAttribute('aria-pressed',S.sel.has(b.dataset.s)));
+  $('sim-nsel').textContent=S.sel.size+' selected'; $('o-cut').textContent=S.cut+'%'; $('o-start').textContent='day '+S.start; $('o-dur').textContent=S.dur+' d'; $('o-cover').textContent=S.cover+' d'; $('o-draw').textContent=S.draw+'%'; }
+let simTimer=null;
+Object.entries(ctl).forEach(([k,id])=>{ $(id).addEventListener('input',()=>{ S[k]=k==='kind'?$(id).value:+$(id).value; syncCtrls(); clearTimeout(simTimer); simTimer=setTimeout(runSim,60); }); });
+$('sim-routes').onchange=()=>{ runSim(); };
+const roll7=a=>a.map((_,k)=>{ const s=a.slice(Math.max(0,k-6),k+1); return s.reduce((x,y)=>x+y,0)/s.length; });
+function lineSVG(series,colors){ const W=560,Hh=220,L=40,R=10,T=10,B=26; const all=series.flat(); const lo=Math.min(90,Math.floor(Math.min(...all)*10)*10); const n=series[0].length;
+  const x=k=>L+(W-L-R)*k/(n-1), y=v=>T+(Hh-T-B)*(1-(100*v-lo)/(100-lo));
+  let g=''; for(let v=lo;v<=100;v+=(100-lo)/4){ g+=`<line x1="${L}" x2="${W-R}" y1="${y(v/100)}" y2="${y(v/100)}" style="stroke:var(--border)"/><text x="${L-6}" y="${y(v/100)+4}" text-anchor="end">${Math.round(v)}%</text>`; }
+  [0,30,60,90,109].filter(k=>k<n).forEach(k=>g+=`<text x="${x(k)}" y="${Hh-6}" text-anchor="middle">d${k+10}</text>`);
+  const paths=series.map((s,i)=>`<polyline fill="none" style="stroke:${colors[i]}" stroke-width="${i?2.5:2}" ${i?'':'stroke-dasharray="4 4"'} points="${s.map((v,k)=>x(k).toFixed(1)+','+y(v).toFixed(1)).join(' ')}"/>`).join('');
+  return `<svg viewBox="0 0 ${W} ${Hh}" role="img" aria-label="Share of hub demand met over the season">${g}${paths}</svg>`; }
+function runSim(){ if(!net) return; const sm=mkSim(); const cuts=[...S.sel].map(s=>({i:O.findIndex(o=>o.state===s),start:S.start,dur:S.dur,cut:S.cut/100,kind:S.kind})).filter(c=>c.i>=0);
+  const base=sm.run([]), r=sm.run(cuts); const lost=cuts.reduce((a,c)=>a+(base.proc_o[c.i]-r.proc_o[c.i]),0);
+  const sev=r.unmet_pct>2?'var(--crit)':r.unmet_pct>0.5?'var(--accent-2)':'var(--good)';
+  $('sim-kpis').innerHTML=[kpi('Unmet hub demand',pct(r.unmet_pct,2),'no shock: '+pct(base.unmet_pct,2),sev),kpi('Worst 7-day fill',pct(100*r.min_roll7),'lowest weekly average'),kpi('Stockout hub-days',r.stockout_hub_days,'of '+(H.length*r.days)),kpi('Paddy lost',(lost/1e5).toFixed(1)+' LMT','at procurement')].join('');
+  $('sim-line').innerHTML=lineSVG([roll7(base.fill_series),roll7(r.fill_series)],['var(--text-mute)','var(--accent-2)']);
+  $('sim-hubs').innerHTML=bars(H.map((h,j)=>({l:h.hub,v:100*r.hub_fill[j],c:r.hub_fill[j]<.97?'var(--crit)':r.hub_fill[j]<.995?'var(--accent-2)':'var(--accent)'})),{max:100,fmt:v=>v.toFixed(1)+'%'}); }
+syncCtrls(); runSim();
+
+/* Monte Carlo in the browser */
+$('mc-mult').addEventListener('input',()=>{ $('o-mult').textContent='×'+(+$('mc-mult').value).toFixed(2); }); $('o-mult').textContent='×1.00';
+function hist(samples){ const W=320,Hh=170,L=8,B=24,bins=[0,0.01,0.5,1,2,5,1e9],lab=['0','<0.5','0.5–1','1–2','2–5','5+']; const c=new Array(lab.length).fill(0);
+  samples.forEach(u=>{ for(let k=0;k<lab.length;k++) if(u<bins[k+1]){ c[k]++; break; } }); const mx=Math.max(...c,1), bw=(W-2*L)/lab.length;
+  return `<svg viewBox="0 0 ${W} ${Hh}" role="img" aria-label="Distribution of unmet demand across seasons">${c.map((v,k)=>{ const h=(Hh-B-16)*v/mx; return `<rect x="${L+k*bw+3}" y="${Hh-B-h}" width="${bw-6}" height="${h}" rx="3" style="fill:${k>=3?'var(--crit)':k>=2?'var(--accent-2)':'var(--accent)'}"/><text x="${L+k*bw+bw/2}" y="${Hh-B-h-4}" text-anchor="middle">${(100*v/samples.length).toFixed(0)}%</text><text x="${L+k*bw+bw/2}" y="${Hh-8}" text-anchor="middle">${lab[k]}</text>`; }).join('')}</svg><div class="panel-sub" style="text-align:center;margin:2px 0 0">Unmet demand per season, %</div>`; }
+function showMC(mc,label){ $('mc-kpis').innerHTML=[kpi('Average unmet',pct(mc.mean_unmet_pct,2)),kpi('Bad season (P90)',pct(mc.p90,2)),kpi('Seasons > 1%',pct(100*mc.p_over_1pct)),kpi('States hit',mc.mean_states.toFixed(1),'on average')].join(''); $('mc-hist').innerHTML=mc.samples?hist(mc.samples):''; $('mc-status').textContent=label; }
+if(abs){ const a=abs.montecarlo; showMC({mean_unmet_pct:a.mean_unmet_pct,p90:a.p90_unmet_pct,p_over_1pct:a.p_over_1pct,mean_states:a.mean_states_disrupted},'Pipeline result, '+a.n.toLocaleString('en-IN')+' seasons. Press Run to redo it with your settings.'); }
+$('mc-run').onclick=()=>{ const btn=$('mc-run'); btn.disabled=true; const mult=+$('mc-mult').value; const O2=O.map(o=>Object.assign({},o,{p_disrupt:Math.min(1,o.p_disrupt*mult)}));
+  const P={COVER:S.cover,DRAW:S.draw/100}; if($('sim-routes').value==='live'&&liveOK){ P.DIST=netLive.km; P.LAG=netLive.lag_days; } const sm=AgriSim(O2,H,P);
+  const g=sm.rng(2026), N=1000, u=[]; let nd=0, k=0;
+  (function chunk(){ const end=Math.min(N,k+50); for(;k<end;k++){ const cuts=[]; O2.forEach((o,i)=>{ if(g()<o.p_disrupt) cuts.push({i,start:0,dur:90,cut:o.sev,kind:'harvest'}); }); nd+=cuts.length; u.push(sm.run(cuts).unmet_pct); }
+    $('mc-status').textContent='Running… '+k+' / '+N; if(k<N) return setTimeout(chunk,0);
+    const s=u.slice().sort((a,b)=>a-b); showMC({mean_unmet_pct:u.reduce((a,b)=>a+b,0)/N,p90:s[Math.floor(.9*(N-1))],p_over_1pct:u.filter(x=>x>1).length/N,mean_states:nd/N,samples:u},'Your run: 1,000 seasons, risks ×'+mult.toFixed(2)+', buffer '+S.cover+' d.'); btn.disabled=false; })(); };
+
+/* alert response planner */
+const seg=(a,b,pa,pb)=>{ $(a).onclick=()=>{ $(a).setAttribute('aria-pressed','true'); $(b).setAttribute('aria-pressed','false'); $(pa).hidden=false; $(pb).hidden=true; }; };
+seg('mode-sim','mode-plan','pane-sim','pane-plan'); seg('mode-plan','mode-sim','pane-plan','pane-sim');
+$('st').innerHTML=O.map(o=>{ const al=alerted.some(r=>r.state===o.state); return `<option value="${esc(o.state)}">${esc(o.state)}${al?'  ⚠ alert':''}</option>`; }).join('');
+if(alerted.length&&O.some(o=>o.state===alerted[0].state)) $('st').value=alerted[0].state;
+function plan(){ if(!net) return; const sm=AgriSim(O,H,liveOK?{DIST:netLive.km,LAG:netLive.lag_days}:{}), i=O.findIndex(o=>o.state===$('st').value); const row=rows.find(r=>r.state===O[i].state)||{alerts:[]};
   const a=row.alerts[0]; const lvl=a?(a.level==='very heavy'?1.0:(a.type==='river_surge'?0.7:0.5)):0.5, dur=a?(a.level==='very heavy'?10:(a.type==='river_surge'?7:5)):5;
   let top=0; H.forEach((_,j)=>{ if(sm.A[i][j]>sm.A[i][top]) top=j; });
   const edges=[{i,j:top,start:40,dur,cut:lvl}], base=sm.run([],{}), w=H.map((_,j)=>j===top?0.2:3);
-  const plans=[['Keep the usual route',{edges}],['Switch buyers away from '+H[top].hub+' while it is affected',{edges,boost:{i,w,start:40,dur}}],['Switch, then hire extra trucks after',{edges,boost:{i,w,start:40,dur},thruO:{i,mult:2,start:40,dur:dur+30}}]];
+  const plans=[['Keep the usual route',{edges}],['Switch buyers away from '+H[top].hub,{edges,boost:{i,w,start:40,dur}}],['Switch, then hire extra trucks',{edges,boost:{i,w,start:40,dur},thruO:{i,mult:2,start:40,dur:dur+30}}]];
   const res=plans.map(([n,x])=>({n,r:sm.run([],x)}));
-  $('plans').innerHTML=res.map(p=>`<tr><td>${p.n}</td><td class="mono">${(100*p.r.offtake[i]).toFixed(1)}%</td><td class="mono">${p.r.dwell_days[i].toFixed(0)} d</td><td class="mono">${p.r.unmet_pct.toFixed(2)}%</td></tr>`).join('');
   const b=res.slice().sort((x,y)=>Math.round(y.r.offtake[i]*200)-Math.round(x.r.offtake[i]*200)||x.r.dwell_days[i]-y.r.dwell_days[i])[0];
-  $('plan-note').textContent='Normal conditions: offtake '+(100*base.offtake[i]).toFixed(1)+'%, rice waits '+base.dwell_days[i].toFixed(0)+' days. '+(a?'Scenario from the live alert: ':'No live alert for this state; showing a default scenario: ')+'the corridor to '+H[top].hub+' loses '+Math.round(100*lvl)+'% of its capacity for '+dur+' days at mid-season ('+(mode==='live'&&netLive&&netLive.missing_pairs===0?'live road routes':'great-circle distances')+').';
-  $('reco').innerHTML=(a?'<b>'+O[i].state+': '+(a.type==='river_surge'?'river surge':a.level+' rain')+' forecast.</b> ':'')+'Best plan in the model: <b>'+b.n+'</b> (offtake '+(100*res[0].r.offtake[i]).toFixed(1)+'% → '+(100*b.r.offtake[i]).toFixed(1)+'%). Illustrative and not validated: the mapping from an alert to a blocked corridor, and the 3× / 0.2× buyer shift, are assumptions.';
-}
-$('st').onchange=plan; $('rt').onchange=plan; plan();
+  $('plans').innerHTML=res.map(p=>`<tr><td>${esc(p.n)} ${p===b?'<span class="pill best">best</span>':''}</td><td class="num">${pct(100*p.r.offtake[i])}</td><td class="num">${p.r.dwell_days[i].toFixed(0)} d</td><td class="num">${pct(p.r.unmet_pct,2)}</td></tr>`).join('');
+  $('plan-note').textContent='Normal conditions: offtake '+pct(100*base.offtake[i])+', rice waits '+base.dwell_days[i].toFixed(0)+' days. '+(a?'Scenario from the live alert: ':'No live alert for this state, so a default scenario: ')+'the corridor to '+H[top].hub+' loses '+Math.round(100*lvl)+'% of its capacity for '+dur+' days from day 40.';
+  $('reco').innerHTML=(a?'<b>'+esc(O[i].state)+': '+(a.type==='river_surge'?'river surge':esc(a.level)+' rain')+' forecast.</b> ':'')+'Best plan in the model: <b>'+esc(b.n)+'</b> (farmer offtake '+pct(100*res[0].r.offtake[i])+' → '+pct(100*b.r.offtake[i])+'). The mapping from an alert to a blocked corridor, and the 3× / 0.2× buyer shift, are assumptions.'; }
+$('st').onchange=plan; plan();
 
-/* 3 */
-if(routesD&&routesD.data&&netLive){ const gc=AgriSim(O,H,{}); let n=0,s=0; const rowsR=[];
-  O.forEach((o,i)=>H.forEach((h,j)=>{ const k=netLive.km[i][j]; if(k!=null){ n++; s+=k/(gc.dist[i][j]/1.3); } }));
-  const top=O.map((o,i)=>{ let j=0; H.forEach((_,q)=>{ if(gc.A[i][q]>gc.A[i][j]) j=q; }); return `<tr><td>${o.state}</td><td>${H[j].hub}</td><td class="mono">${netLive.km[i][j]??'n/a'} km</td><td class="mono">${(gc.dist[i][j]).toFixed(0)} km</td><td class="mono">${netLive.lag_days[i][j]??'n/a'} d</td></tr>`; }).join('');
-  $('routes').innerHTML=`<div class="callout">Real driving distance is on average <b>${(s/n).toFixed(2)}×</b> the great-circle distance across ${n} state–hub pairs (the earlier model assumed 1.3×). Transit days assume ${esc(netLive.assumption)}. Routing © OpenStreetMap contributors via the OSRM demo server.</div><table><thead><tr><th>State</th><th>Main hub</th><th>Road distance</th><th>Model used before (1.3 × straight line)</th><th>Transit</th></tr></thead><tbody>${top}</tbody></table>`;
-} else $('routes').innerHTML='<span class="empty">Road routes not fetched yet.</span>';
+/* ML */
+if(risk&&risk.states){ const sts=risk.states.filter(r=>r.n>=100).sort((a,b)=>b.mean_p-a.mean_p);
+  $('ml-kpis').innerHTML=[kpi('Records',(m.n||0).toLocaleString('en-IN'),'labelled district-crop-seasons'),kpi('ROC-AUC, random split',m.roc_auc_random_split?m.roc_auc_random_split.toFixed(3):'–','optimistic headline'),kpi('ROC-AUC, future years',m.roc_auc_temporal?m.roc_auc_temporal.toFixed(3):'–',m.temporal_from?'train before '+m.temporal_from+', test after':''),kpi('Disruption rate',pct(100*(m.disruption_rate||0)),'share of records')].join('');
+  $('ml-states').innerHTML=bars(sts.slice(0,15).map(r=>({l:r.state,v:100*r.mean_p,c:ramp(r.mean_p,.15,.25)})),{fmt:v=>v.toFixed(1)+'%'});
+  $('ml-table').innerHTML=sts.map(r=>`<tr><td>${esc(r.state)}</td><td class="num">${r.n.toLocaleString('en-IN')}</td><td class="num">${r.disruptions}</td><td class="num">${pct(100*r.disruptions/r.n)}</td><td class="num">${pct(100*r.mean_p)}</td></tr>`).join('');
+  $('ml-note').innerHTML=`<b>Reading this.</b> The random-split score (${m.roc_auc_random_split?m.roc_auc_random_split.toFixed(2):'–'}) is the optimistic figure; the train-on-past, test-on-future score (${m.roc_auc_temporal?m.roc_auc_temporal.toFixed(2):'–'}) is closer to how the model would do on a new season. These are held-out probabilities, not forecasts for this season, and are driven mostly by place and crop identity.`;
+} else { $('ml-kpis').innerHTML=''; $('ml-states').innerHTML='<div class="empty">The ML step has not run yet.</div>'; }
 
-/* 4 */
-const md=mandi&&mandi.data; $('mandi').innerHTML=md&&md.length?`<table><thead><tr><th>State</th><th>Commodity</th><th>Markets</th><th>Median modal price</th><th>Latest date</th></tr></thead><tbody>${md.map(r=>`<tr><td>${esc(r.state)}</td><td>${esc(r.commodity)}</td><td class="mono">${r.n_markets}</td><td class="mono">₹${r.median_modal_rs_per_quintal.toFixed(0)} / quintal</td><td>${esc(r.latest_date)}</td></tr>`).join('')}</tbody></table>`:`<span class="empty">${mandi&&mandi.status==='not_configured'?esc(mandi.error):'Not fetched yet.'}</span>`;
-/* 5 */
-const rp=reports&&reports.data&&reports.data.cwwg; $('reports').innerHTML=rp&&rp.length?'<table><thead><tr><th>Newest Crop Situation reports (Dept. of Agriculture)</th><th>Published</th></tr></thead><tbody>'+rp.map(r=>`<tr><td>${esc(r.title||'')}</td><td>${esc(r.published||'')}</td></tr>`).join('')+'</tbody></table>':'<span class="empty">Not fetched yet.</span>';
-const w=wb&&wb.data; $('wb').innerHTML=w?'<table><thead><tr><th>India, World Bank</th><th>Year</th><th>Value</th></tr></thead><tbody>'+Object.values(w).map(r=>`<tr><td>${esc(r.label)}</td><td>${r.year}</td><td class="mono">${(+r.value).toFixed(2)}</td></tr>`).join('')+'</tbody></table>':'<span class="empty">Not fetched yet.</span>';
-
-/* 6: model results written by the pipeline */
-const [abs,risk]=await Promise.all([get('data/model/abs_results.json'),get('data/model/risk_india.json')]);
-if(abs){
-  $('model-src').textContent='Generated '+when(abs.generated_at)+' by the pipeline. Distances: '+abs.routes+'.';
-  $('m-scn').innerHTML=abs.scenarios.map(r=>`<tr><td>${esc(r.scenario)}</td><td class="mono">${r.unmet_pct.toFixed(2)}%</td><td class="mono">${(100*r.min_roll7).toFixed(1)}%</td><td class="mono">${r.stockout_hub_days}</td></tr>`).join('');
-  const mc=abs.montecarlo; $('m-mc').innerHTML=`<b>Risk-driven season (${mc.n} random seasons).</b> Every state is disrupted with its own ML probability. Average unmet hub demand ${mc.mean_unmet_pct.toFixed(2)}%, bad season (90th percentile) ${mc.p90_unmet_pct.toFixed(2)}%, ${(100*mc.p_over_1pct).toFixed(1)}% of seasons above 1%, ${mc.mean_states_disrupted.toFixed(1)} states disrupted on average.`;
-  const names=Object.keys(abs.mitigation); $('m-sel').innerHTML=names.map(n=>`<option>${esc(n)}</option>`).join('');
-  const showMit=()=>{ const rows=abs.mitigation[$('m-sel').value]; $('m-mit').innerHTML=rows.map(r=>`<tr><td>${esc(r.strategy)}</td><td class="mono">${r.unmet_pct.toFixed(2)}%</td><td class="mono">${(100*r.min_roll7).toFixed(1)}%</td><td class="mono">${r.stockout_hub_days}</td><td class="mono">${(100*r.farmer_offtake).toFixed(1)}% <span style="color:var(--mute)">(${(100*r.farmer_offtake_normal).toFixed(1)}%)</span></td></tr>`).join(''); };
+/* network */
+if(abs){ $('net-kpis').innerHTML=[kpi('States → hubs',O.length+' → '+H.length,abs.routes),kpi('Hub buffer',abs.assumptions.hub_cover_days+' days','assumed'),kpi('Hub demand',pct(100*abs.assumptions.demand_share_of_supply,0),'of season supply, assumed'),kpi('Most critical',esc(abs.criticality[0].state),pct(abs.criticality[0].unmet_pct_harvest_minus50,2)+' unmet if −50%','var(--crit)')].join('');
+  const cr=abs.criticality.slice().sort((a,b)=>b.unmet_pct_harvest_minus50-a.unmet_pct_harvest_minus50).slice(0,8);
+  $('net-crit').innerHTML=bars(cr.map(r=>({l:r.state,v:r.unmet_pct_harvest_minus50,c:'var(--accent-2)'})),{fmt:v=>v.toFixed(2)+'%'});
+  const ex=abs.criticality.slice().sort((a,b)=>b.expected_loss_index-a.expected_loss_index).slice(0,8);
+  $('net-exp').innerHTML=bars(ex.map(r=>({l:r.state,v:r.expected_loss_index,c:'var(--crit)'})),{fmt:v=>v.toFixed(3)});
+  $('net-scn').innerHTML=abs.scenarios.map(r=>`<tr><td>${esc(r.scenario)}</td><td class="num" style="color:${r.unmet_pct>1?'var(--crit)':r.unmet_pct>0?'var(--accent-2)':'inherit'}">${pct(r.unmet_pct,2)}</td><td class="num">${pct(100*r.min_roll7)}</td><td class="num">${r.stockout_hub_days}</td></tr>`).join('');
+  const mk=Object.keys(abs.mitigation); $('m-sel').innerHTML=mk.map(n=>`<option>${esc(n)}</option>`).join('');
+  const showMit=()=>{ const rr=abs.mitigation[$('m-sel').value]; const best=rr.slice().sort((a,b)=>a.unmet_pct-b.unmet_pct||b.farmer_offtake-a.farmer_offtake)[0];
+    $('m-mit').innerHTML=rr.map(r=>`<tr><td>${esc(r.strategy)} ${r===best?'<span class="pill best">best</span>':''}</td><td class="num">${pct(r.unmet_pct,2)}</td><td class="num">${pct(100*r.min_roll7)}</td><td class="num">${pct(100*r.farmer_offtake)} <span class="muted">(${pct(100*r.farmer_offtake_normal)})</span></td></tr>`).join(''); };
   $('m-sel').onchange=showMit; showMit();
-  $('m-farm').innerHTML=abs.ml_to_farmer.slice(0,8).map(r=>`<tr><td><b>${esc(r.state)}</b></td><td class="mono">${(100*r.p_disrupt).toFixed(1)}%</td><td class="mono">${(100*r.sev).toFixed(1)}%</td><td class="mono">${(r.expected_farm_loss_t/1e3).toFixed(0)} kt</td><td class="mono">${r.hub_unmet_now_pct.toFixed(2)}% &rarr; ${r.hub_unmet_buffer_surge_pct.toFixed(2)}%</td></tr>`).join('');
-} else $('model-src').textContent='Model results not generated yet: run the pipeline workflow.';
-$('m-risk').innerHTML=risk?`<div class="sub">${esc(JSON.stringify(risk.metrics||{}))}</div><table><thead><tr><th>State</th><th>Held-out records</th><th>Disrupted</th><th>Model risk</th></tr></thead><tbody>${risk.states.slice(0,15).map(r=>`<tr><td>${esc(r.state)}</td><td class="mono">${r.n}</td><td class="mono">${r.disruptions}</td><td class="mono">${(100*r.mean_p).toFixed(1)}%</td></tr>`).join('')}</tbody></table>`:'<span class="empty">The ML step has not run yet: it needs the UPAg exports in data/raw/ (see README). The probabilities used above are the stored India v4.1 outputs.</span>';
-$('m-note').innerHTML='<b>Read the ranking, not the percentages.</b> The simulation is illustrative and not validated against real flows. A larger buffer is free in the model (no storage or spoilage cost), so it always looks best. Risk scores are held-out values, not forecasts, and are mostly place identity (geography), not weather.';
-$('static-note').innerHTML=`<b>Procurement volumes</b> (how much rice each state supplies) have no public API: the CFPP portal only offers a manual download. The simulation therefore uses a dated snapshot, ${net?esc(net.note):''} <b>ML risk</b> comes from the trained India v4.1 model and changes only when it is retrained. Both are clearly separate from the live layers above.`;
+  $('m-farm').innerHTML=abs.ml_to_farmer.slice(0,10).map(r=>`<tr><td><b>${esc(r.state)}</b></td><td class="num">${pct(100*r.p_disrupt)}</td><td class="num">${pct(100*r.sev)}</td><td class="num">${(r.expected_farm_loss_t/1e3).toFixed(0)} kt</td><td class="num">${pct(r.hub_unmet_now_pct,2)} → ${pct(r.hub_unmet_buffer_surge_pct,2)}</td></tr>`).join('');
+  $('foot-gen').textContent='Simulation generated '+when(abs.generated_at)+'.';
+} else $('net-kpis').innerHTML='<div class="empty">Simulation results not generated yet.</div>';
+
+/* mandi */
+const md=(mandi&&mandi.data)||[];
+if(md.length){ const comms=[...new Set(md.map(r=>r.commodity))]; let cur=comms.find(c=>/paddy/i.test(c))||comms[0];
+  $('mandi-seg').innerHTML=comms.map(c=>`<button type="button" data-c="${esc(c)}">${esc(c.replace('(Dhan)(Common)',' (common)'))}</button>`).join('');
+  const show=()=>{ document.querySelectorAll('#mandi-seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===cur));
+    const r=md.filter(x=>x.commodity===cur).sort((a,b)=>b.median_modal_rs_per_quintal-a.median_modal_rs_per_quintal); const v=r.map(x=>x.median_modal_rs_per_quintal).sort((a,b)=>a-b);
+    const mk=r.reduce((a,x)=>a+x.n_markets,0); const dt=r.map(x=>x.latest_date).sort((a,b)=>a.split('/').reverse().join('').localeCompare(b.split('/').reverse().join(''))).pop();
+    $('mandi-kpis').innerHTML=[kpi('Median price','₹'+Math.round(v[Math.floor(v.length/2)]).toLocaleString('en-IN'),'per quintal'),kpi('Range','₹'+Math.round(v[0]).toLocaleString('en-IN')+'–'+Math.round(v[v.length-1]).toLocaleString('en-IN'),'across states'),kpi('Markets',mk,r.length+' states'),kpi('Latest arrival',esc(dt||'–'),'fetched '+ago(mandi.last_ok))].join('');
+    $('mandi-bars').innerHTML=bars(r.map(x=>({l:x.state,v:x.median_modal_rs_per_quintal})),{fmt:v=>'₹'+Math.round(v).toLocaleString('en-IN')});
+    $('mandi-table').innerHTML=r.map(x=>`<tr><td>${esc(x.state)}</td><td class="num">${x.n_markets}</td><td class="num">${Math.round(x.median_modal_rs_per_quintal).toLocaleString('en-IN')}</td><td class="num">${esc(x.latest_date)}</td></tr>`).join(''); };
+  $('mandi-seg').onclick=e=>{ const b=e.target.closest('[data-c]'); if(b){ cur=b.dataset.c; show(); } }; show();
+} else { $('mandi-seg').style.display='none'; $('mandi-bars').innerHTML=`<div class="empty">${mandi&&mandi.error?esc(mandi.error):'Not fetched yet.'}</div>`; }
+
+/* routes */
+if(routesD&&routesD.data&&netLive&&net){ const gc=AgriSim(O,H,{}); let n=0,s=0;
+  O.forEach((o,i)=>H.forEach((h,j)=>{ const k=netLive.km[i][j]; if(k!=null){ n++; s+=k/(gc.dist[i][j]/1.3); } }));
+  $('routes-table').innerHTML=O.map((o,i)=>{ let j=0; H.forEach((_,q)=>{ if(gc.A[i][q]>gc.A[i][j]) j=q; }); const k=netLive.km[i][j];
+    return `<tr><td>${esc(o.state)}</td><td>${esc(H[j].hub)}</td><td class="num">${k!=null?Math.round(k).toLocaleString('en-IN'):'n/a'}</td><td class="num">${Math.round(gc.dist[i][j]).toLocaleString('en-IN')}</td><td class="num">${netLive.lag_days[i][j]??'n/a'} d</td></tr>`; }).join('');
+  $('routes-call').innerHTML=`Real driving distance is on average <b>${(s/n).toFixed(2)}×</b> the straight-line distance across ${n} state–hub pairs; the earlier model assumed <b>1.3×</b>. Transit days assume ${esc(netLive.assumption||'')}. Routing © OpenStreetMap contributors via OSRM.`;
+} else { $('routes-call').textContent='Road routes not fetched yet.'; }
+
+/* reports + WB */
+const rp=reports&&reports.data&&reports.data.cwwg;
+$('reports-list').innerHTML=rp&&rp.length?rp.map(r=>`<div style="padding:8px 0;border-bottom:1px solid var(--border)"><div>${r.file?`<a href="${esc(r.file)}" target="_blank" rel="noopener" style="color:var(--accent)">${esc(r.title||'Report')}</a>`:esc(r.title||'Report')}</div><div class="muted mono" style="font-size:12px">${esc(r.published||'')}</div></div>`).join('')
+  :`<div class="empty">No reports listed in the last fetch${reports&&reports.last_ok?' ('+ago(reports.last_ok)+')':''}. See <a href="https://agriwelfare.gov.in/en/CWWG" target="_blank" rel="noopener" style="color:var(--accent)">agriwelfare.gov.in</a> or <a href="https://upag.gov.in/" target="_blank" rel="noopener" style="color:var(--accent)">UPAg</a>.</div>`;
+const w=wb&&wb.data; $('wb').innerHTML=w?Object.values(w).map(r=>kpi(esc(r.label),(+r.value).toFixed(r.value>10?1:2),String(r.year))).join('').replace(/^/,'<div class="kpi-row tight">')+'</div>':'<div class="empty">Not fetched yet.</div>';
+$('static-note').innerHTML=`<b>Live</b>: rain, river, road routes (every 6 h / weekly in the cloud), mandi prices and crop reports (daily from a PC in India). <b>Weekly</b>: ML retrain and 4,000-season Monte Carlo. <b>Static</b>: procurement volumes, ${net?esc(net.note):''}`;
 })();
 </script></body></html>
