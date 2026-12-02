@@ -58,7 +58,7 @@ def mandi(commodities=("Paddy(Dhan)(Common)", "Rice")):
     out = {}
     for r in rows:
         out.setdefault((r["state"], r["commodity"]), []).append(r)
-    return [{"state": s, "commodity": c, "n_markets": len({x["market"] for x in v}), "median_modal_rs_per_quintal": statistics.median(x["modal"] for x in v), "latest_date": max(x["date"] for x in v)} for (s, c), v in sorted(out.items())]
+    return [{"state": s, "commodity": c, "n_markets": len({x["market"] for x in v}), "median_modal_rs_per_quintal": statistics.median(x["modal"] for x in v), "latest_date": max((x["date"] for x in v), key=lambda d: d.split("/")[::-1])} for (s, c), v in sorted(out.items())]  # dates are dd/mm/yyyy: compare as yyyy, mm, dd
 
 def reports():
     """Newest crop-situation reports: Agriculture Dept JSON index and the UPAg report catalogue (titles and dates only)."""
