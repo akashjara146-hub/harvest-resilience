@@ -66,6 +66,45 @@ def train(df, seed=42, temporal_from=None):
     out["preds"] = preds
     return out
 
+def oof_predict(df, k=5, seed=42):
+    """Out-of-fold probability for every record: each record is scored by a model that never saw it."""
+    from sklearn.model_selection import StratifiedKFold
+    p = np.zeros(len(df))
+    for tr, te in StratifiedKFold(k, shuffle=True, random_state=seed).split(df, df["disrupted"]):
+        a, b = df.iloc[tr], df.iloc[te]
+        X, enc = design(a); m = _model(seed).fit(X, a["disrupted"]); Xt, _ = design(b, enc)
+        p[te] = m.predict_proba(Xt)[:, 1]
+    out = df.assign(pred=p)
+    return out, float(roc_auc_score(out["disrupted"], out["pred"]))
+
+def _slug(s):
+    return "".join(c if c.isalnum() else "-" for c in str(s).lower()).strip("-")
+
+def lookup_tables(oof, auc):
+    """Risk lookup for the dashboard: an index of states plus one document per state
+    (districts -> crop/season series -> yearly history). Every probability is out-of-fold."""
+    def agg(g):
+        return dict(n=int(len(g)), disruptions=int(g["disrupted"].sum()), mean_p=round(float(g["pred"].mean()), 4))
+    docs, states = {}, []
+    for st, g in oof.groupby("state"):
+        dists = []
+        for dname, gd in g.groupby("district"):
+            crops = []
+            for (cr, se), gc in gd.groupby(["crop", "season"]):
+                gc = gc.sort_values("year"); dy = gc.loc[gc["disrupted"] == 1, "year"]
+                crops.append(dict(crop=cr, season=se, **agg(gc), last_disrupted=int(dy.max()) if len(dy) else None,
+                                  hist=[[int(r.year), round(float(r.shortfall_pct), 1), int(r.disrupted), round(float(r.pred), 3)] for r in gc.itertuples()]))
+            crops.sort(key=lambda c: -c["mean_p"])
+            dists.append(dict(district=dname, **agg(gd), crops=crops))
+        dists.sort(key=lambda d: -d["mean_p"])
+        slug = _slug(st)
+        docs[slug] = dict(state=st, **agg(g), districts=dists)
+        states.append(dict(state=st, doc=slug, n_districts=len(dists), **agg(g)))
+    states.sort(key=lambda s: -s["mean_p"])
+    index = dict(states=states, n=int(len(oof)), mean_p=round(float(oof["pred"].mean()), 4), oof_roc_auc=round(auc, 4),
+                 year_min=int(oof["year"].min()), year_max=int(oof["year"].max()))
+    return index, docs
+
 def risk_tables(preds, crop_for_network="Rice"):
     """Dashboard tables from HELD-OUT predictions (records the model never trained on). Not forecasts."""
     st = preds.groupby("state").agg(n=("pred", "size"), disruptions=("disrupted", "sum"), mean_p=("pred", "mean")).reset_index().sort_values("mean_p", ascending=False)

@@ -33,3 +33,14 @@ def test_model_learns_synthetic_risk_and_tables():
     assert r["metrics"]["roc_auc_random_split"] > 0.6
     t = ml.risk_tables(r["preds"])
     assert t["states"] and t["network"] and all(0 <= x["p_disrupt"] <= 1 for x in t["network"]) and all(0.15 <= x["sev"] <= 0.6 for x in t["network"])
+
+def test_lookup_is_out_of_fold_and_nested():
+    df = ml.add_labels(synth().assign(**{"yield": lambda d: d.production / d.area}))
+    oof, auc = ml.oof_predict(df, k=3)
+    assert len(oof) == len(df) and oof["pred"].between(0, 1).all() and auc > 0.6
+    index, docs = ml.lookup_tables(oof, auc)
+    assert sum(s["n"] for s in index["states"]) == len(df) and set(docs) == {s["doc"] for s in index["states"]}
+    d = docs[index["states"][0]["doc"]]
+    assert sum(x["n"] for x in d["districts"]) == d["n"]
+    c = d["districts"][0]["crops"][0]
+    assert len(c["hist"]) == c["n"] and all(len(h) == 4 for h in c["hist"]) and c["hist"] == sorted(c["hist"])

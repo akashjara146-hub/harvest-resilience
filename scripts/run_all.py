@@ -24,6 +24,14 @@ def step_ml():
     r = ml.train(df, temporal_from=cfg.get("temporal_from"))
     tab = ml.risk_tables(r["preds"]); tab["metrics"] = r["metrics"]
     os.makedirs(J("model"), exist_ok=True); json.dump(tab, open(J("model", "risk_india.json"), "w"), indent=1)
+    # risk lookup (state -> district -> crop -> year), every record scored out-of-fold
+    oof, auc = ml.oof_predict(df)
+    index, docs = ml.lookup_tables(oof, auc)
+    lk = J("model", "lookup"); os.makedirs(lk, exist_ok=True)
+    for f in glob.glob(os.path.join(lk, "*.json")): os.remove(f)
+    for slug, d in docs.items(): json.dump(d, open(os.path.join(lk, slug + ".json"), "w"), separators=(",", ":"))
+    json.dump(index, open(os.path.join(lk, "index.json"), "w"), separators=(",", ":"))
+    tab["metrics"]["oof_roc_auc"] = round(auc, 4); json.dump(tab, open(J("model", "risk_india.json"), "w"), indent=1)
     net = json.load(open(J("static", "network_inputs.json"))); upd = {x["state"]: x for x in tab["network"]}
     for o in net["origins"]:
         if o["state"] in upd: o["p_disrupt"], o["sev"] = upd[o["state"]]["p_disrupt"], upd[o["state"]]["sev"]
