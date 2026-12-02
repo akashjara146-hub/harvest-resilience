@@ -1,0 +1,7 @@
+{
+  "india": {
+    "files": ["data/raw/*.csv"],
+    "columns": {"state": "State", "district": "District", "crop": "Crop", "season": "Season", "year": "Year", "area": "Area", "production": "Production"},
+    "temporal_from": 2016
+  }
+}

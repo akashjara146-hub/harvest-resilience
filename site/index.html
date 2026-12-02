@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Harvest Resilience — live data layer</title>
+<style>
+:root{--bg:#f6f5ef;--surface:#fff;--s2:#eeede5;--text:#1c2a21;--mute:#6c776f;--border:#dcdacb;--accent:#2f6b4f;--warn:#b7791f;--crit:#c0392b;--good:#2f7d4f}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:1180px;margin:0 auto;padding:24px 18px 60px}h1{font:600 26px Georgia,serif;margin:0 0 4px}h2{font:600 19px Georgia,serif;margin:0}
+.sub{color:var(--mute);margin-bottom:18px}section{margin-top:28px}.panel{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:16px 18px;margin-top:12px;overflow-x:auto}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chip{border:1px solid var(--border);border-radius:999px;padding:4px 11px;font-size:12.5px;background:var(--surface)}
+.chip b{font-weight:600}.ok{border-color:var(--good);color:var(--good)}.stale{border-color:var(--warn);color:var(--warn)}.error{border-color:var(--crit);color:var(--crit)}.not_configured,.none{color:var(--mute)}
+table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--border);font-size:13px;vertical-align:top}th{font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--mute)}
+.mono{font-family:ui-monospace,Menlo,monospace}.callout{background:var(--s2);border-left:3px solid var(--accent);padding:11px 14px;border-radius:0 8px 8px 0;margin-top:12px;font-size:13px}.callout.warn{border-left-color:var(--warn)}
+.tag{display:inline-block;border-radius:6px;padding:1px 7px;font-size:12px;background:#f3e2c8;color:#7a4f0e;margin-right:4px}.tag.hv{background:#f2c9c4;color:#8a2a1f}.tag.sg{background:#cfe3f1;color:#1d4e73}
+select{font:inherit;padding:6px 9px;border:1px solid var(--border);border-radius:8px;background:#fff}label{font-size:12px;color:var(--mute);display:block;margin-bottom:3px}.row{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+.empty{color:var(--mute);font-style:italic}
+</style></head><body><main>
+<h1>Harvest Resilience — live data layer</h1>
+<div class="sub">Every number on this page is read from <span class="mono">data/*.json</span>, written by a scheduled job that calls the source APIs. Nothing is typed in by hand. If a source has not been fetched, its panel says so.</div>
+<div class="chips" id="status"></div>
+<div class="callout warn" id="load-msg" style="display:none"></div>
+
+<section><h2>1. Live conditions by state</h2>
+<div class="panel"><table><thead><tr><th>State</th><th>ML risk</th><th>Rain, past 7 d</th><th>Rain, next 7 d</th><th>Wettest day ahead</th><th>River surge</th><th>Alerts</th></tr></thead><tbody id="cond"></tbody></table><div id="cond-note" class="empty"></div></div>
+<div class="callout" id="thr"></div></section>
+
+<section><h2>2. What the supply-chain simulation says about each alert</h2>
+<div class="panel"><div class="row"><div><label for="st">State</label><select id="st"></select></div><div><label for="rt">Road distances</label><select id="rt"><option value="live">Live road routes (OSRM)</option><option value="gc">Great-circle estimate</option></select></div></div>
+<table><thead><tr><th>Plan</th><th>Farmer offtake</th><th>Days rice waits</th><th>Unmet hub demand</th></tr></thead><tbody id="plans"></tbody></table><div id="plan-note" class="empty"></div></div>
+<div class="callout" id="reco"></div></section>
+
+<section><h2>3. Live road routes</h2><div class="panel"><div id="routes"></div></div></section>
+<section><h2>4. Mandi prices</h2><div class="panel"><div id="mandi"></div></div></section>
+<section><h2>5. Latest official crop reports and national indicators</h2><div class="panel"><div id="reports"></div></div><div class="panel"><div id="wb"></div></div></section>
+
+
+<section><h2>6. Model results (ML risk and supply-chain simulation)</h2>
+<div class="sub" id="model-src"></div>
+<div class="panel"><h3>Scenarios</h3><table><thead><tr><th>Scenario</th><th>Unmet hub demand</th><th>Worst 7-day fill</th><th>Hub stockout-days</th></tr></thead><tbody id="m-scn"></tbody></table><div id="m-mc" class="callout"></div></div>
+<div class="panel"><h3>Compare the decisions</h3><div class="row"><div><label for="m-sel">Disruption</label><select id="m-sel"></select></div></div>
+<table><thead><tr><th>Decision</th><th>Unmet hub demand</th><th>Worst 7-day fill</th><th>Stockout-days</th><th>Farmer offtake (normal)</th></tr></thead><tbody id="m-mit"></tbody></table></div>
+<div class="panel"><h3>How the ML risk reaches the farmer</h3><table><thead><tr><th>State</th><th>ML probability</th><th>Typical shortfall</th><th>Expected farm-gate loss</th><th>Hub unmet if hit (now &rarr; buffer + surge)</th></tr></thead><tbody id="m-farm"></tbody></table></div>
+<div class="panel"><h3>ML risk by state (held-out predictions)</h3><div id="m-risk"></div></div>
+<div class="callout warn" id="m-note"></div></section>
+<section><h2>What is not live, and why</h2>
+<div class="callout warn" id="static-note"></div></section>
+</main>
+<script>
+function AgriSim(origins, hubs, P) {
+  P = Object.assign({ T: 150, K: 0.67, DRAW: 0.95, COVER: 7, THRU: 1.25, D0: 10, SPEED: 400, CIRC: 1.3, REROUTE: true }, P || {});
+  const T = P.T, O = origins.length, H = hubs.length;
+  const hav = (a, b, c, d) => {
+    const R = 6371, r = Math.PI / 180; a *= r; b *= r; c *= r; d *= r;
+    const h = Math.sin((c - a) / 2) ** 2 + Math.cos(a) * Math.cos(c) * Math.sin((d - b) / 2) ** 2;
+    return 2 * R * Math.asin(Math.sqrt(h));
+  };
+  const hw = hubs.map(h => h.w != null ? h.w : 1 / H);
+  let dist = origins.map(o => hubs.map(h => hav(o.lat, o.lon, h.lat, h.lon) * P.CIRC));
+  let lag = dist.map(r => r.map(d => Math.max(1, Math.round(d / P.SPEED))));
+  if (P.DIST) { dist = P.DIST; lag = P.LAG || lag; }
+  const estT = origins.map(o => o.est_lmt * 1e5 * P.K);
+  const totalEst = estT.reduce((a, b) => a + b, 0);
+  const curve = new Array(T).fill(0);
+  for (let i = 0; i < 90; i++) curve[i] = Math.min(i + 1, 20) * Math.min(90 - i, 20);
+  const cs = curve.reduce((a, b) => a + b, 0); for (let i = 0; i < T; i++) curve[i] /= cs;
+  const arrive = estT.map(e => curve.map(c => e * c));
+  const peak = arrive.map(r => Math.max(...r));
+  const demandDay = hw.map(w => totalEst * P.DRAW / (120 - P.D0) * w);
+  // A[o][h]: hub h sources from origin o in proportion to volume / distance
+  const A = origins.map((o, i) => hubs.map((_, j) => o.est_lmt / dist[i][j]));
+  for (let j = 0; j < H; j++) { let s = 0; for (let i = 0; i < O; i++) s += A[i][j]; for (let i = 0; i < O; i++) A[i][j] /= s; }
+  function boosted(i, w) { const B = A.map(r => r.slice()); for (let j = 0; j < H; j++) { B[i][j] *= w[j]; let s = 0; for (let k = 0; k < O; k++) s += B[k][j]; for (let k = 0; k < O; k++) B[k][j] /= s; } return B; }
+
+  function run(cuts, X) {
+    X = X || {}; const edges = X.edges || [], bo = X.boost || null, thr = X.thruO || null; const AB = bo ? boosted(bo.i, bo.w) : null;
+    const ec = (i, j, t) => { let f = 1; for (const e of edges) if (e.i === i && e.j === j && t >= e.start && t < e.start + e.dur) f *= (1 - e.cut); return f; };
+    const cap = origins.map(() => new Array(T).fill(1)), sup = origins.map(() => new Array(T).fill(1));
+    for (const c of cuts) { const arr = c.kind === 'harvest' ? sup[c.i] : cap[c.i];
+      for (let t = c.start; t < Math.min(T, c.start + c.dur); t++) arr[t] *= (1 - c.cut); }
+    const stock = new Array(O).fill(0), inv = demandDay.map(d => d * P.COVER);
+    const pipe = hubs.map(() => new Array(T + 80).fill(0));
+    const served = hubs.map(() => new Array(T).fill(0)); const dwellO = new Array(O).fill(0), shippedO = new Array(O).fill(0), procO = new Array(O).fill(0);
+    for (let t = 0; t < T; t++) {
+      for (let i = 0; i < O; i++) { stock[i] += arrive[i][t] * sup[i][t]; procO[i] += arrive[i][t] * sup[i][t]; }
+      let need = hubs.map((_, j) => { if (t >= 120) return 0; let inf = 0; for (let k = t; k < T + 80; k++) inf += pipe[j][k];
+        return Math.max(0, demandDay[j] * P.COVER - inv[j] - inf); });
+      let room = origins.map((_, i) => Math.min(stock[i], P.THRU * ((thr && thr.i === i && t >= thr.start && t < thr.start + thr.dur) ? thr.mult : 1) * peak[i] * cap[i][t]));
+      const ship = origins.map(() => new Array(H).fill(0));
+      const Au = (bo && t >= bo.start && t < bo.start + bo.dur) ? AB : A;
+      for (let i = 0; i < O; i++) { let tot = 0; for (let j = 0; j < H; j++) tot += Au[i][j] * need[j] * ec(i, j, t);
+        const f = tot > 0 ? Math.min(1, room[i] / Math.max(tot, 1e-9)) : 0;
+        for (let j = 0; j < H; j++) ship[i][j] = Au[i][j] * need[j] * ec(i, j, t) * f; }
+      const sh1 = ship.map(r => r.reduce((a, b) => a + b, 0));
+      room = room.map((r, i) => r - sh1[i]);
+      for (let j = 0; j < H; j++) { let s = 0; for (let i = 0; i < O; i++) s += ship[i][j]; need[j] -= s; }
+      const room2 = room.map((r, i) => P.REROUTE ? Math.min(r, stock[i] - sh1[i]) : 0);
+      const w2 = origins.map((_, i) => hubs.map((_, j) => ec(i, j, t) * room2[i] / Math.max(dist[i][j], 1)));
+      for (let j = 0; j < H; j++) { let s = 0; for (let i = 0; i < O; i++) s += w2[i][j]; s = Math.max(s, 1e-9); for (let i = 0; i < O; i++) w2[i][j] /= s; }
+      for (let i = 0; i < O; i++) { let tot2 = 0; for (let j = 0; j < H; j++) tot2 += w2[i][j] * need[j];
+        const f2 = tot2 > 0 ? Math.min(1, room2[i] / Math.max(tot2, 1e-9)) : 0;
+        for (let j = 0; j < H; j++) ship[i][j] += w2[i][j] * need[j] * f2; }
+      for (let i = 0; i < O; i++) { let s = 0; for (let j = 0; j < H; j++) { s += ship[i][j]; pipe[j][t + lag[i][j]] += ship[i][j]; } stock[i] -= s; shippedO[i] += s; }
+      for (let i = 0; i < O; i++) dwellO[i] += stock[i];
+      for (let j = 0; j < H; j++) { inv[j] += pipe[j][t]; const dm = (t >= P.D0 && t < 120) ? demandDay[j] : 0;
+        const sv = Math.min(inv[j], dm); served[j][t] = sv; inv[j] -= sv; }
+    }
+    let dTot = 0, sTot = 0, minFill = 1, stockoutDays = 0; const dayD = [], dayS = [];
+    for (let t = P.D0; t < 120; t++) { let d = 0, s = 0; for (let j = 0; j < H; j++) { d += demandDay[j]; s += served[j][t]; if (demandDay[j] - served[j][t] > 1e-6) stockoutDays++; } dayD.push(d); dayS.push(s); dTot += d; sTot += s; }
+    const hubFill = [];
+    for (let j = 0; j < H; j++) { let s = 0; for (let t = P.D0; t < 120; t++) s += served[j][t]; const f = s / (demandDay[j] * (120 - P.D0)); hubFill.push(f); minFill = Math.min(minFill, f); }
+    let minRoll = 1; const fill = dayS.map((s, k) => s / dayD[k]);
+    for (let k = 6; k < fill.length; k++) { let m = 0; for (let q = 0; q < 7; q++) m += fill[k - q]; minRoll = Math.min(minRoll, m / 7); }
+    const offtake = shippedO.map((x, i) => procO[i] > 0 ? x / procO[i] : 1);
+    return { dwell_days: dwellO.map((d, i) => procO[i] > 0 ? d / procO[i] : 0), offtake, shipped_o: shippedO, proc_o: procO, unmet_pct: 100 * (dTot - sTot) / dTot, min_hub_fill: minFill, min_roll7: minRoll, stockout_hub_days: stockoutDays,
+             fill_series: fill, hub_fill: hubFill, days: dayD.length };
+  }
+  function rng(seed) { return function () { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed);
+    t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+  function monteCarlo(n, seed) {
+    const g = rng(seed || 2026), res = [];
+    for (let r = 0; r < n; r++) { const cuts = []; origins.forEach((o, i) => { if (g() < o.p_disrupt) cuts.push({ i, start: 0, dur: 90, cut: o.sev, kind: 'harvest' }); });
+      const m = run(cuts); m.n_disrupted = cuts.length; res.push(m); }
+    const u = res.map(x => x.unmet_pct).sort((a, b) => a - b);
+    return { mean_unmet_pct: u.reduce((a, b) => a + b, 0) / n, p90: u[Math.floor(0.9 * (n - 1))], p_over_1pct: u.filter(x => x > 1).length / n,
+             mean_states: res.reduce((a, x) => a + x.n_disrupted, 0) / n, samples: u };
+  }
+  return { run, monteCarlo, rng, dist, lag, A, params: P, origins, hubs };
+}
+
+
+</script>
+<script>
+(async function(){
+const $=id=>document.getElementById(id), esc=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+const get=async p=>{ try{ const r=await fetch(p,{cache:'no-store'}); if(!r.ok) return null; return await r.json(); }catch(e){ return null; } };
+const [status,weather,routesD,mandi,reports,wb,net,stateLive,netLive]=await Promise.all(['live/status','live/weather','live/routes','live/mandi','live/reports','live/worldbank','static/network_inputs','derived/state_live','derived/network_live'].map(n=>get('data/'+n+'.json')));
+if(!status||!net){ const m=$('load-msg'); m.style.display='block'; m.textContent='No data files found. Open this page from the deployed site (GitHub Pages), not from disk, and run the "live data" workflow once so it writes data/live/*.json.'; }
+const when=t=>t?new Date(t).toLocaleString('en-IN',{dateStyle:'medium',timeStyle:'short'}):'never';
+const NAMES={weather:'Rain forecast',flood:'River flow',routes:'Road routes',mandi:'Mandi prices',reports:'Crop reports',worldbank:'World Bank'};
+const st=status||{};
+$('status').innerHTML=Object.keys(NAMES).map(k=>{ const s=st[k]; const c=s?s.status:'none'; const txt={ok:'live',stale:'stale (last good data kept)',error:'failed',not_configured:'needs setup',none:'not fetched yet'}[c];
+  return `<span class="chip ${c}" title="${esc(s&&s.error||'')}"><b>${NAMES[k]}</b> · ${txt}${s&&s.last_ok?' · '+when(s.last_ok):''}</span>`; }).join('');
+
+/* 1 */
+const rows=(stateLive&&stateLive.states)||[];
+const fm=(v,u)=>v==null?'<span class="empty">n/a</span>':v+u;
+$('cond').innerHTML=rows.map(r=>`<tr><td><b>${r.state}</b></td><td class="mono">${(100*r.p_disrupt).toFixed(1)}%</td><td class="mono">${fm(r.rain_past7_mm,' mm')}</td><td class="mono">${fm(r.rain_next7_mm,' mm')}</td><td class="mono">${fm(r.max_day_next7_mm,' mm')}</td><td class="mono">${fm(r.river_surge_ratio,'×')}</td><td>${r.alerts.map(a=>`<span class="tag ${a.type==='river_surge'?'sg':(a.level==='very heavy'?'hv':'')}" title="${esc(a.detail)}">${a.type==='river_surge'?'river surge':a.level+' rain'+(a.days_ahead!=null?' in '+a.days_ahead+' d':'')}</span>`).join('')||'<span class="empty">none</span>'}</td></tr>`).join('');
+if(!rows.length) $('cond-note').textContent='No weather or river data yet.';
+$('thr').innerHTML=stateLive?`<b>Thresholds.</b> Heavy rain is ${stateLive.thresholds.heavy_rain_mm_per_day} mm or more in a day and very heavy is ${stateLive.thresholds.very_heavy_mm_per_day} mm (IMD categories). River surge means forecast discharge at least ${stateLive.thresholds.river_surge_ratio}× the past-week mean. ${esc(stateLive.thresholds.note)} Forecast data © Open-Meteo.com (CC BY 4.0). River flow is the nearest GloFAS river cell to the state centre, so it is a rough signal.`:'';
+
+/* 2 */
+let sim=null;
+function build(mode){
+  if(!net) return null; const O=net.origins,H=net.hubs; const P={};
+  if(mode==='live'&&netLive&&netLive.missing_pairs===0){ P.DIST=netLive.km; P.LAG=netLive.lag_days; }
+  return AgriSim(O,H,P);
+}
+const O=net?net.origins:[], H=net?net.hubs:[];
+const alerted=rows.filter(r=>r.alerts.length).map(r=>r.state);
+$('st').innerHTML=O.map(o=>`<option ${alerted.includes(o.state)?'':''} value="${o.state}">${o.state}${alerted.includes(o.state)?'  ⚠ alert':''}</option>`).join('');
+if(alerted.length) $('st').value=alerted[0];
+function plan(){
+  if(!net) return; const mode=$('rt').value, sm=build(mode), i=O.findIndex(o=>o.state===$('st').value); const row=rows.find(r=>r.state===O[i].state)||{alerts:[]};
+  const a=row.alerts[0]; const lvl=a?(a.level==='very heavy'?1.0:(a.type==='river_surge'?0.7:0.5)):0.5, dur=a?(a.level==='very heavy'?10:(a.type==='river_surge'?7:5)):5;
+  let top=0; H.forEach((_,j)=>{ if(sm.A[i][j]>sm.A[i][top]) top=j; });
+  const edges=[{i,j:top,start:40,dur,cut:lvl}], base=sm.run([],{}), w=H.map((_,j)=>j===top?0.2:3);
+  const plans=[['Keep the usual route',{edges}],['Switch buyers away from '+H[top].hub+' while it is affected',{edges,boost:{i,w,start:40,dur}}],['Switch, then hire extra trucks after',{edges,boost:{i,w,start:40,dur},thruO:{i,mult:2,start:40,dur:dur+30}}]];
+  const res=plans.map(([n,x])=>({n,r:sm.run([],x)}));
+  $('plans').innerHTML=res.map(p=>`<tr><td>${p.n}</td><td class="mono">${(100*p.r.offtake[i]).toFixed(1)}%</td><td class="mono">${p.r.dwell_days[i].toFixed(0)} d</td><td class="mono">${p.r.unmet_pct.toFixed(2)}%</td></tr>`).join('');
+  const b=res.slice().sort((x,y)=>Math.round(y.r.offtake[i]*200)-Math.round(x.r.offtake[i]*200)||x.r.dwell_days[i]-y.r.dwell_days[i])[0];
+  $('plan-note').textContent='Normal conditions: offtake '+(100*base.offtake[i]).toFixed(1)+'%, rice waits '+base.dwell_days[i].toFixed(0)+' days. '+(a?'Scenario from the live alert: ':'No live alert for this state; showing a default scenario: ')+'the corridor to '+H[top].hub+' loses '+Math.round(100*lvl)+'% of its capacity for '+dur+' days at mid-season ('+(mode==='live'&&netLive&&netLive.missing_pairs===0?'live road routes':'great-circle distances')+').';
+  $('reco').innerHTML=(a?'<b>'+O[i].state+': '+(a.type==='river_surge'?'river surge':a.level+' rain')+' forecast.</b> ':'')+'Best plan in the model: <b>'+b.n+'</b> (offtake '+(100*res[0].r.offtake[i]).toFixed(1)+'% → '+(100*b.r.offtake[i]).toFixed(1)+'%). Illustrative and not validated: the mapping from an alert to a blocked corridor, and the 3× / 0.2× buyer shift, are assumptions.';
+}
+$('st').onchange=plan; $('rt').onchange=plan; plan();
+
+/* 3 */
+if(routesD&&routesD.data&&netLive){ const gc=AgriSim(O,H,{}); let n=0,s=0; const rowsR=[];
+  O.forEach((o,i)=>H.forEach((h,j)=>{ const k=netLive.km[i][j]; if(k!=null){ n++; s+=k/(gc.dist[i][j]/1.3); } }));
+  const top=O.map((o,i)=>{ let j=0; H.forEach((_,q)=>{ if(gc.A[i][q]>gc.A[i][j]) j=q; }); return `<tr><td>${o.state}</td><td>${H[j].hub}</td><td class="mono">${netLive.km[i][j]??'n/a'} km</td><td class="mono">${(gc.dist[i][j]).toFixed(0)} km</td><td class="mono">${netLive.lag_days[i][j]??'n/a'} d</td></tr>`; }).join('');
+  $('routes').innerHTML=`<div class="callout">Real driving distance is on average <b>${(s/n).toFixed(2)}×</b> the great-circle distance across ${n} state–hub pairs (the earlier model assumed 1.3×). Transit days assume ${esc(netLive.assumption)}. Routing © OpenStreetMap contributors via the OSRM demo server.</div><table><thead><tr><th>State</th><th>Main hub</th><th>Road distance</th><th>Model used before (1.3 × straight line)</th><th>Transit</th></tr></thead><tbody>${top}</tbody></table>`;
+} else $('routes').innerHTML='<span class="empty">Road routes not fetched yet.</span>';
+
+/* 4 */
+const md=mandi&&mandi.data; $('mandi').innerHTML=md&&md.length?`<table><thead><tr><th>State</th><th>Commodity</th><th>Markets</th><th>Median modal price</th><th>Latest date</th></tr></thead><tbody>${md.map(r=>`<tr><td>${esc(r.state)}</td><td>${esc(r.commodity)}</td><td class="mono">${r.n_markets}</td><td class="mono">₹${r.median_modal_rs_per_quintal.toFixed(0)} / quintal</td><td>${esc(r.latest_date)}</td></tr>`).join('')}</tbody></table>`:`<span class="empty">${mandi&&mandi.status==='not_configured'?esc(mandi.error):'Not fetched yet.'}</span>`;
+/* 5 */
+const rp=reports&&reports.data&&reports.data.cwwg; $('reports').innerHTML=rp&&rp.length?'<table><thead><tr><th>Newest Crop Situation reports (Dept. of Agriculture)</th><th>Published</th></tr></thead><tbody>'+rp.map(r=>`<tr><td>${esc(r.title||'')}</td><td>${esc(r.published||'')}</td></tr>`).join('')+'</tbody></table>':'<span class="empty">Not fetched yet.</span>';
+const w=wb&&wb.data; $('wb').innerHTML=w?'<table><thead><tr><th>India, World Bank</th><th>Year</th><th>Value</th></tr></thead><tbody>'+Object.values(w).map(r=>`<tr><td>${esc(r.label)}</td><td>${r.year}</td><td class="mono">${(+r.value).toFixed(2)}</td></tr>`).join('')+'</tbody></table>':'<span class="empty">Not fetched yet.</span>';
+
+/* 6: model results written by the pipeline */
+const [abs,risk]=await Promise.all([get('data/model/abs_results.json'),get('data/model/risk_india.json')]);
+if(abs){
+  $('model-src').textContent='Generated '+when(abs.generated_at)+' by the pipeline. Distances: '+abs.routes+'.';
+  $('m-scn').innerHTML=abs.scenarios.map(r=>`<tr><td>${esc(r.scenario)}</td><td class="mono">${r.unmet_pct.toFixed(2)}%</td><td class="mono">${(100*r.min_roll7).toFixed(1)}%</td><td class="mono">${r.stockout_hub_days}</td></tr>`).join('');
+  const mc=abs.montecarlo; $('m-mc').innerHTML=`<b>Risk-driven season (${mc.n} random seasons).</b> Every state is disrupted with its own ML probability. Average unmet hub demand ${mc.mean_unmet_pct.toFixed(2)}%, bad season (90th percentile) ${mc.p90_unmet_pct.toFixed(2)}%, ${(100*mc.p_over_1pct).toFixed(1)}% of seasons above 1%, ${mc.mean_states_disrupted.toFixed(1)} states disrupted on average.`;
+  const names=Object.keys(abs.mitigation); $('m-sel').innerHTML=names.map(n=>`<option>${esc(n)}</option>`).join('');
+  const showMit=()=>{ const rows=abs.mitigation[$('m-sel').value]; $('m-mit').innerHTML=rows.map(r=>`<tr><td>${esc(r.strategy)}</td><td class="mono">${r.unmet_pct.toFixed(2)}%</td><td class="mono">${(100*r.min_roll7).toFixed(1)}%</td><td class="mono">${r.stockout_hub_days}</td><td class="mono">${(100*r.farmer_offtake).toFixed(1)}% <span style="color:var(--mute)">(${(100*r.farmer_offtake_normal).toFixed(1)}%)</span></td></tr>`).join(''); };
+  $('m-sel').onchange=showMit; showMit();
+  $('m-farm').innerHTML=abs.ml_to_farmer.slice(0,8).map(r=>`<tr><td><b>${esc(r.state)}</b></td><td class="mono">${(100*r.p_disrupt).toFixed(1)}%</td><td class="mono">${(100*r.sev).toFixed(1)}%</td><td class="mono">${(r.expected_farm_loss_t/1e3).toFixed(0)} kt</td><td class="mono">${r.hub_unmet_now_pct.toFixed(2)}% &rarr; ${r.hub_unmet_buffer_surge_pct.toFixed(2)}%</td></tr>`).join('');
+} else $('model-src').textContent='Model results not generated yet: run the pipeline workflow.';
+$('m-risk').innerHTML=risk?`<div class="sub">${esc(JSON.stringify(risk.metrics||{}))}</div><table><thead><tr><th>State</th><th>Held-out records</th><th>Disrupted</th><th>Model risk</th></tr></thead><tbody>${risk.states.slice(0,15).map(r=>`<tr><td>${esc(r.state)}</td><td class="mono">${r.n}</td><td class="mono">${r.disruptions}</td><td class="mono">${(100*r.mean_p).toFixed(1)}%</td></tr>`).join('')}</tbody></table>`:'<span class="empty">The ML step has not run yet: it needs the UPAg exports in data/raw/ (see README). The probabilities used above are the stored India v4.1 outputs.</span>';
+$('m-note').innerHTML='<b>Read the ranking, not the percentages.</b> The simulation is illustrative and not validated against real flows. A larger buffer is free in the model (no storage or spoilage cost), so it always looks best. Risk scores are held-out values, not forecasts, and are mostly place identity (geography), not weather.';
+$('static-note').innerHTML=`<b>Procurement volumes</b> (how much rice each state supplies) have no public API: the CFPP portal only offers a manual download. The simulation therefore uses a dated snapshot, ${net?esc(net.note):''} <b>ML risk</b> comes from the trained India v4.1 model and changes only when it is retrained. Both are clearly separate from the live layers above.`;
+})();
+</script></body></html>

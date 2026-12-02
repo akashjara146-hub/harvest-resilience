@@ -1,0 +1,25 @@
+{
+ "source": "worldbank",
+ "url": "https://api.worldbank.org/v2/country/IND",
+ "fetched_at": "2026-12-02T10:14:42Z",
+ "status": "ok",
+ "error": null,
+ "last_ok": "2026-12-02T10:14:42Z",
+ "data": {
+  "LP.LPI.OVRL.XQ": {
+   "label": "Logistics Performance Index (1-5)",
+   "year": 2022,
+   "value": 3.4
+  },
+  "LP.LPI.INFR.XQ": {
+   "label": "LPI: infrastructure quality",
+   "year": 2022,
+   "value": 3.2
+  },
+  "SP.RUR.TOTL.ZS": {
+   "label": "Rural population, % of total",
+   "year": 2025,
+   "value": 64.310844227604
+  }
+ }
+}

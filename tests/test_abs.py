@@ -1,0 +1,39 @@
+import os, sys, json
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "src"))
+import numpy as np
+from agri_scm.network import Network
+from agri_scm import abs_export
+HERE = os.path.dirname(__file__)
+NET = json.load(open(os.path.join(HERE, "..", "site", "data", "static", "network_inputs.json")))
+REF = json.load(open(os.path.join(HERE, "ref_js.json")))     # produced by the dashboard's JavaScript engine
+O, H = NET["origins"], NET["hubs"]; IDX = {o["state"]: i for i, o in enumerate(O)}; PH = ["Punjab", "Haryana"]
+
+def close(r, ref):
+    assert abs(r["unmet_pct"] - ref["u"]) < 1e-9 and r["stockout_hub_days"] == ref["so"]
+    assert np.abs(r["offtake"] - np.array(ref["off"])).max() < 1e-9 and np.abs(r["dwell_days"] - np.array(ref["dw"])).max() < 1e-8
+
+def test_python_matches_javascript_engine():
+    n = Network(O, H); w = [.2 if j == 0 else 3 for j in range(len(H))]; ip = IDX["Punjab"]; ed = [dict(i=ip, j=0, start=40, dur=30, cut=1)]
+    close(n.run(), REF["base"])
+    close(n.run([dict(i=IDX[s], start=0, dur=90, cut=.35, kind="harvest") for s in PH]), REF["harvest"])
+    close(n.run([dict(i=IDX[s], start=40, dur=30, cut=1, kind="transport") for s in PH]), REF["transport"])
+    close(n.run(edges=ed), REF["edge"])
+    close(n.run(edges=ed, boost=dict(i=ip, w=w, start=30, dur=50)), REF["boost"])
+    close(n.run(edges=ed, boost=dict(i=ip, w=w, start=40, dur=30), thru_o=dict(i=ip, mult=2, start=40, dur=60)), REF["thru"])
+    close(Network(O, H, REROUTE=False).run(), REF["norr"])
+
+def test_reported_headlines():
+    n = Network(O, H)
+    assert abs(n.run([dict(i=IDX[s], start=0, dur=90, cut=.35, kind="harvest") for s in PH])["unmet_pct"] - 2.4983) < 5e-4      # project's reported figure
+    assert n.run()["unmet_pct"] == 0
+
+def test_export_shapes_and_monotone_mitigation():
+    out = abs_export.build(NET, None, mc_seasons=30)
+    assert out["scenarios"][0]["unmet_pct"] == 0 and out["montecarlo"]["n"] == 30
+    rows = {r["strategy"]: r for r in out["mitigation"]["Punjab + Haryana roads shut 30 days"]}
+    assert rows["Buffer + surge"]["unmet_pct"] <= rows["Current practice"]["unmet_pct"] <= rows["No rerouting"]["unmet_pct"]
+    assert len(out["ml_to_farmer"]) == len(O)
+
+def test_live_routes_are_used():
+    live = dict(km=[[1000.0] * len(H) for _ in O], lag_days=[[3] * len(H) for _ in O], missing_pairs=0)
+    assert abs_export.build(NET, live, 5)["routes"] == "live road routes"

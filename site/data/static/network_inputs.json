@@ -1,0 +1,157 @@
+{
+ "note": "Static snapshot. p_disrupt and sev are India v4.1 model outputs (held-out rice predictions); est_lmt is the CFPP KMS 2026-27 paddy estimate downloaded 27 Oct 2026 (no public API exists for it); hub coordinates are city centres.",
+ "origins": [
+  {
+   "state": "Andhra Pradesh",
+   "lat": 16.2816,
+   "lon": 80.8343,
+   "p_disrupt": 0.0608,
+   "sev": 0.2806,
+   "est_lmt": 25.0
+  },
+  {
+   "state": "Assam",
+   "lat": 26.4344,
+   "lon": 92.7337,
+   "p_disrupt": 0.0838,
+   "sev": 0.2779,
+   "est_lmt": 8.49
+  },
+  {
+   "state": "Bihar",
+   "lat": 25.6028,
+   "lon": 85.8091,
+   "p_disrupt": 0.2484,
+   "sev": 0.3445,
+   "est_lmt": 35.0
+  },
+  {
+   "state": "Chhattisgarh",
+   "lat": 20.9886,
+   "lon": 81.8934,
+   "p_disrupt": 0.0693,
+   "sev": 0.3161,
+   "est_lmt": 109.0
+  },
+  {
+   "state": "Haryana",
+   "lat": 29.1411,
+   "lon": 76.5642,
+   "p_disrupt": 0.0263,
+   "sev": 0.2119,
+   "est_lmt": 58.0
+  },
+  {
+   "state": "Jharkhand",
+   "lat": 23.811,
+   "lon": 85.643,
+   "p_disrupt": 0.3012,
+   "sev": 0.432,
+   "est_lmt": 1.96
+  },
+  {
+   "state": "Kerala",
+   "lat": 10.4201,
+   "lon": 76.3887,
+   "p_disrupt": 0.0617,
+   "sev": 0.2436,
+   "est_lmt": 2.34
+  },
+  {
+   "state": "Madhya Pradesh",
+   "lat": 23.7575,
+   "lon": 78.2717,
+   "p_disrupt": 0.0527,
+   "sev": 0.2626,
+   "est_lmt": 46.0
+  },
+  {
+   "state": "Maharashtra",
+   "lat": 19.4821,
+   "lon": 76.0637,
+   "p_disrupt": 0.1298,
+   "sev": 0.2895,
+   "est_lmt": 10.0
+  },
+  {
+   "state": "Odisha",
+   "lat": 20.5103,
+   "lon": 84.624,
+   "p_disrupt": 0.1077,
+   "sev": 0.3326,
+   "est_lmt": 64.0
+  },
+  {
+   "state": "Punjab",
+   "lat": 30.9023,
+   "lon": 75.4233,
+   "p_disrupt": 0.0089,
+   "sev": 0.25,
+   "est_lmt": 180.0
+  },
+  {
+   "state": "Tamil Nadu",
+   "lat": 11.1717,
+   "lon": 78.6317,
+   "p_disrupt": 0.1239,
+   "sev": 0.2701,
+   "est_lmt": 28.29
+  },
+  {
+   "state": "Telangana",
+   "lat": 17.7204,
+   "lon": 78.8275,
+   "p_disrupt": 0.0632,
+   "sev": 0.2082,
+   "est_lmt": 57.0
+  },
+  {
+   "state": "Uttarakhand",
+   "lat": 30.0088,
+   "lon": 79.148,
+   "p_disrupt": 0.0286,
+   "sev": 0.2184,
+   "est_lmt": 7.0
+  },
+  {
+   "state": "West Bengal",
+   "lat": 24.18,
+   "lon": 88.092,
+   "p_disrupt": 0.0603,
+   "sev": 0.2369,
+   "est_lmt": 24.0
+  }
+ ],
+ "hubs": [
+  {
+   "hub": "Delhi NCR",
+   "lat": 28.61,
+   "lon": 77.21
+  },
+  {
+   "hub": "Mumbai",
+   "lat": 19.08,
+   "lon": 72.88
+  },
+  {
+   "hub": "Kolkata",
+   "lat": 22.57,
+   "lon": 88.36
+  },
+  {
+   "hub": "Chennai",
+   "lat": 13.08,
+   "lon": 80.27
+  },
+  {
+   "hub": "Bengaluru",
+   "lat": 12.97,
+   "lon": 77.59
+  },
+  {
+   "hub": "Hyderabad",
+   "lat": 17.39,
+   "lon": 78.49
+  }
+ ]
+}
