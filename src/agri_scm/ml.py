@@ -23,7 +23,8 @@ def load_panel(paths, colmap):
     df = pd.concat(frames, ignore_index=True).rename(columns={v: k for k, v in colmap.items()})
     for c in ("state", "district", "crop", "season"):
         df[c] = df[c].astype(str).str.strip().str.title()
-    df["year"] = pd.to_numeric(df["year"], errors="coerce"); df["area"] = pd.to_numeric(df["area"], errors="coerce"); df["production"] = pd.to_numeric(df["production"], errors="coerce")
+    df["year"] = pd.to_numeric(df["year"].astype(str).str.extract(r"(\d{4})")[0], errors="coerce")  # "2013-2014" -> 2013
+    df["area"] = pd.to_numeric(df["area"], errors="coerce"); df["production"] = pd.to_numeric(df["production"], errors="coerce")
     df = df.dropna(subset=["year", "area", "production"]); df = df[(df.area > 0) & (df.production >= 0)].copy()
     df["yield"] = df["production"] / df["area"]
     return df.drop_duplicates(["state", "district", "crop", "season", "year"]).reset_index(drop=True)

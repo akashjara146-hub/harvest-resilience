@@ -1,7 +1,7 @@
 {
   "india": {
-    "files": ["data/raw/*.csv"],
-    "columns": {"state": "State", "district": "District", "crop": "Crop", "season": "Season", "year": "Year", "area": "Area", "production": "Production"},
-    "temporal_from": 2016
+    "files": ["data/raw/cropwise-area-production-yield-upag.csv"],
+    "columns": {"state": "state_name", "district": "district_name", "crop": "crop_name", "season": "season", "year": "year", "area": "area", "production": "production"},
+    "temporal_from": 2020
   }
 }
