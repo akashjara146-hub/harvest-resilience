@@ -418,7 +418,7 @@ const m=(risk&&risk.metrics)||{};
 $('hero-meta').innerHTML=[ m.n?`<div><b>${m.n.toLocaleString('en-IN')}</b> labelled district-crop-season records (UPAg)</div>`:'',
   net?`<div><b>${net.origins.length}</b> paddy states → <b>${net.hubs.length}</b> consumption hubs</div>`:'',
   abs?`<div>Monte Carlo: <b>${abs.montecarlo.n.toLocaleString('en-IN')}</b> seasons · simulation ${when(abs.generated_at)}</div>`:'' ].join('');
-const NAMES={weather:'Rain forecast',imd:'IMD rainfall',flood:'River flow',routes:'Road routes',mandi:'Mandi prices',reports:'Crop reports',worldbank:'World Bank'};
+const NAMES={weather:'Rain forecast (next 7 d)',imd:'IMD rain (observed)',flood:'River flow',routes:'Road routes',mandi:'Mandi prices',reports:'Crop reports',worldbank:'World Bank'};
 const st=status||{}; let newest=null;
 $('src-strip').innerHTML=Object.keys(NAMES).map(k=>{ const s=st[k]||{status:'none'}; if(s.last_ok&&(!newest||s.last_ok>newest)) newest=s.last_ok;
   const age=s.last_ok?(Date.now()-new Date(s.last_ok))/36e5:1e9; const cls=s.status==='ok'&&age<30?'fresh':(s.last_ok&&age<24*8?'aging':'stale');
