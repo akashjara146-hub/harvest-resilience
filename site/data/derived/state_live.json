@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-02T12:27:17Z",
+ "generated_at": "2026-12-02T12:31:27Z",
  "thresholds": {
   "heavy_rain_mm_per_day": 64.5,
   "very_heavy_mm_per_day": 115.6,
@@ -67,14 +67,14 @@
      "type": "river_surge",
      "level": "watch",
      "days_ahead": null,
-     "detail": "forecast river discharge 6.8x the past-week mean"
+     "detail": "forecast river discharge 7.0x the past-week mean"
     }
    ],
    "rain_past7_mm": 0.0,
    "rain_next7_mm": 0.0,
    "max_day_next7_mm": 0.0,
    "tmax_next7_c": 24.0,
-   "river_surge_ratio": 6.8
+   "river_surge_ratio": 7.0
   },
   {
    "state": "Jharkhand",
