@@ -1,9 +1,9 @@
 {
  "source": "weather",
  "url": "https://api.open-meteo.com/v1/forecast",
- "fetched_at": "2026-12-02T14:31:46Z",
- "status": "ok",
- "error": null,
+ "fetched_at": "2026-12-02T15:20:18Z",
+ "status": "stale",
+ "error": "https://api.open-meteo.com/v1/forecast: <urlopen error _ssl.c:994: The handshake operation timed out>",
  "last_ok": "2026-12-02T14:31:46Z",
  "data": {
   "Andhra Pradesh": {
