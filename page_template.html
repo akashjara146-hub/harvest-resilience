@@ -128,9 +128,21 @@ svg text{font-family:"IBM Plex Mono",monospace;font-size:11px;fill:var(--text-mu
 footer{border-top:1px solid var(--border);padding-top:20px;font-size:12.5px;color:var(--text-mute);line-height:1.7}
 footer a{color:var(--accent)}
 .err-banner{display:none;margin-bottom:20px}
+.abs-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:16px}
+.abs-card{display:flex;flex-direction:column;gap:10px}
+.abs-card .benefit{font-size:13.5px;color:var(--text-2);margin:0}
+.abs-card .result{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;padding:10px 12px;background:var(--surface-2);border-radius:8px}
+.abs-card .result .big{font-family:"IBM Plex Mono",monospace;font-size:19px;font-weight:600;color:var(--good)}
+.abs-card .result .what{font-size:12.5px;color:var(--text-2);flex:1 1 160px}
+.abs-card .gap{font-size:12px;color:var(--warn);margin:0}
+.abs-card .foot{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:auto;font-size:12px}
+.abs-card .foot a{color:var(--accent);font-weight:600;text-decoration:none}
+.badge{font-size:11px;font-weight:600;padding:2px 8px;border-radius:999px}
+.badge.full{background:color-mix(in srgb,var(--good) 18%,transparent);color:var(--good)}
+.badge.part{background:color-mix(in srgb,var(--warn) 20%,transparent);color:var(--warn)}
 </style></head><body>
 <nav class="topnav" aria-label="Sections"><div class="in">
-  <a href="#now">Now</a><a href="#explore">Simulator</a><a href="#ml">ML risk</a><a href="#network">Network</a><a href="#mandi">Mandi</a><a href="#routes">Routes</a><a href="#reports">Reports</a><a href="#limits">Limits</a>
+  <a href="#now">Now</a><a href="#explore">Simulator</a><a href="#ml">ML risk</a><a href="#network">Network</a><a href="#farmers">Farmers</a><a href="#mandi">Mandi</a><a href="#routes">Routes</a><a href="#reports">Reports</a><a href="#limits">Limits</a>
   <button class="theme-btn" id="theme-btn" type="button" aria-label="Toggle dark mode">◐ Theme</button>
 </div></nav>
 <main>
@@ -258,6 +270,13 @@ footer a{color:var(--accent)}
   </div>
   <div class="panel"><h3>How the ML risk reaches the farmer</h3><div class="panel-sub">Expected farm-gate loss = volume × probability × typical shortfall</div>
     <div class="table-wrap"><table><thead><tr><th>State</th><th class="num">ML probability</th><th class="num">Typical shortfall</th><th class="num">Expected loss</th><th class="num">Hub unmet if hit</th></tr></thead><tbody id="m-farm"></tbody></table></div></div>
+</section>
+
+<!-- FARMER BENEFITS -->
+<section id="farmers">
+  <div class="section-head"><div><div class="stage-tag"><span class="dot" style="background:var(--good)"></span>Stage 2 — what it means for farmers</div><h2>What the simulation does for farmers</h2></div>
+    <div class="desc">Each function of the agent-based simulation, the benefit it is meant to bring, and what this week's model run actually shows. Figures update with the weekly pipeline; read them as rankings, not forecasts.</div></div>
+  <div class="abs-grid" id="abs-fn"></div>
 </section>
 
 <!-- MANDI -->
@@ -471,6 +490,34 @@ if(abs){ $('net-kpis').innerHTML=[kpi('States → hubs',O.length+' → '+H.lengt
   $('m-farm').innerHTML=abs.ml_to_farmer.slice(0,10).map(r=>`<tr><td><b>${esc(r.state)}</b></td><td class="num">${pct(100*r.p_disrupt)}</td><td class="num">${pct(100*r.sev)}</td><td class="num">${(r.expected_farm_loss_t/1e3).toFixed(0)} kt</td><td class="num">${pct(r.hub_unmet_now_pct,2)} → ${pct(r.hub_unmet_buffer_surge_pct,2)}</td></tr>`).join('');
   $('foot-gen').textContent='Simulation generated '+when(abs.generated_at)+'.';
 } else $('net-kpis').innerHTML='<div class="empty">Simulation results not generated yet.</div>';
+
+/* ABS functions -> farmer benefit, backed by this week's run */
+if(abs){ const M=abs.mitigation||{}, sc=n=>(abs.scenarios||[]).find(s=>s.scenario===n), st=(d,s)=>(M[d]||[]).find(r=>r.strategy===s);
+  const RS='Punjab + Haryana roads shut 30 days', HV='Punjab + Haryana harvest -35%', CG='Chhattisgarh harvest -50%';
+  const p2=v=>v==null?'–':pct(v,2), p1=v=>v==null?'–':pct(100*v);
+  const hv=sc(HV), nr=st(RS,'No rerouting'), cp=st(RS,'Current practice'), ds=st(RS,'Dispatch surge'), hb=st(HV,'Larger hub buffer'), hc=st(HV,'Current practice'),
+        cgn=st(CG,'No rerouting'), cgc=st(CG,'Current practice'), bsAll=Object.keys(M).every(k=>{ const r=st(k,'Buffer + surge'); return r&&r.unmet_pct===0; });
+  const topLoss=(abs.ml_to_farmer||[])[0];
+  const cards=[
+    {fn:'Disruption management',benefit:'Identifies the impact of floods, transport delays and warehouse failures.',full:false,
+     big:hv?p2(hv.unmet_pct):'–',what:hv?`of hub demand goes unmet if Punjab and Haryana harvests fall 35%, with ${hv.stockout_hub_days} hub stockout-days. A 30-day road closure there is absorbed (${p2((sc('Punjab + Haryana roads shut 30 days')||{}).unmet_pct)}).`:'',
+     gap:'Floods and transport delays are modelled (live alerts, road closures). Warehouse failures are not modelled yet.',link:['#explore','Try a shock']},
+    {fn:'Inventory management',benefit:'Helps determine how much produce should be stored as buffer stock.',full:true,
+     big:hc&&hb?p2(hc.unmet_pct)+' → '+p2(hb.unmet_pct):'–',what:`unmet demand when hubs hold 14 days of buffer instead of ${abs.assumptions.hub_cover_days}, in the Punjab + Haryana −35% harvest shortfall.`,
+     gap:'The buffer is consumer-hub stock and costs nothing in the model, so a bigger buffer always looks better.',link:['#explore','Change the buffer']},
+    {fn:'Alternative routing',benefit:'Evaluates alternative transportation routes during disruptions.',full:true,
+     big:nr&&cp?p2(nr.unmet_pct)+' → '+p2(cp.unmet_pct):'–',what:nr&&cp?`unmet demand without vs with rerouting when Punjab and Haryana roads shut for 30 days; farmer offtake rises ${p1(nr.farmer_offtake)} → ${p1(cp.farmer_offtake)}.${cgn&&cgc?` Chhattisgarh −50%: ${p2(cgn.unmet_pct)} → ${p2(cgc.unmet_pct)}.`:''}`:'',
+     gap:'',link:['#routes','See real road routes']},
+    {fn:'Demand and supply coordination',benefit:'Reduces mismatch between agricultural production and market demand.',full:true,
+     big:cp&&ds?p1(cp.farmer_offtake)+' → '+p1(ds.farmer_offtake):'–',what:'of procured paddy that leaves the state during the road closure, current practice vs a dispatch surge (more trucks), so less grain waits at the farm gate.'+(topLoss?` Largest expected farm-gate loss: ${esc(topLoss.state)}, ${(topLoss.expected_farm_loss_t/1e3).toFixed(0)} kt a season.`:''),
+     gap:'',link:['#explore','Plan an alert response']},
+    {fn:'Recovery planning',benefit:'Identifies strategies to restore supply-chain operations faster.',full:false,
+     big:bsAll?'100%':'–',what:bsAll?`worst-week hub fill with buffer + dispatch surge in all ${Object.keys(M).length} tested disruptions, against ${p1((hc||{}).min_roll7)} under current practice in the harvest shortfall.`:'worst-week fill under each strategy is in the Network section.',
+     gap:'Strategies are ranked by unmet demand and worst-week fill; time-to-recover in days is not measured yet.',link:['#network','Compare strategies']}];
+  $('abs-fn').innerHTML=cards.map(c=>`<div class="panel abs-card"><div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start"><h3>${c.fn}</h3><span class="badge ${c.full?'full':'part'}">${c.full?'modelled':'partly modelled'}</span></div>
+    <p class="benefit">${c.benefit}</p><div class="result"><span class="big">${c.big}</span><span class="what">${c.what}</span></div>${c.gap?`<p class="gap">${c.gap}</p>`:''}
+    <div class="foot"><span class="muted">Pipeline run ${when(abs.generated_at)}</span><a href="${c.link[0]}">${c.link[1]} →</a></div></div>`).join('');
+} else $('abs-fn').innerHTML='<div class="empty">Simulation results not generated yet.</div>';
 
 /* mandi */
 const md=(mandi&&mandi.data)||[];
