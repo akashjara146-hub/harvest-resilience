@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-03T03:38:55Z",
+ "generated_at": "2026-12-03T04:35:04Z",
  "routes": "live road routes",
  "assumptions": {
   "hub_cover_days": 7,
@@ -916,9 +916,9 @@
   }
  },
  "provenance": {
-  "generated_at": "2026-12-03T03:39:00Z",
-  "code_commit": "ddd480f973e66201926af4545f012c21ba71f6ae",
-  "run": "https://github.com/akashjara146-hub/harvest-resilience/actions/runs/47028784689",
+  "generated_at": "2026-12-03T04:35:12Z",
+  "code_commit": "8365223865b642d21281e1c5a7aaa1c025189352",
+  "run": "https://github.com/akashjara146-hub/harvest-resilience/actions/runs/47036011226",
   "machine": "Linux x86_64, Python 3.12.16",
   "libraries": {
    "numpy": "2.5.5",
@@ -936,7 +936,7 @@
    },
    {
     "file": "site/data/derived/network_live.json",
-    "sha256_lf": "445e54e8a54b316438b3effbf17dbe301ab3e8a7fda6ab7a5d224ad2c8e0bed5",
+    "sha256_lf": "39814876b09ac570272f97e7de24d534f991b32d73ca658c9b4d25966cdcb27b",
     "bytes": 2259,
     "rows": 273
    }
