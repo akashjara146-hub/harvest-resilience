@@ -47,5 +47,12 @@
   "last_ok": "2026-12-02T12:24:54Z",
   "error": null,
   "url": "https://imdpune.gov.in/ (imdlib gridded rainfall)"
+ },
+ "cwc": {
+  "status": "ok",
+  "fetched_at": "2026-12-03T02:19:20Z",
+  "last_ok": "2026-12-03T02:19:20Z",
+  "error": null,
+  "url": "https://rsms.cwc.gov.in/admin/storage/bulletins/"
  }
 }

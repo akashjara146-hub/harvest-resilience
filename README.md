@@ -20,7 +20,7 @@
 |---|---|---|
 | `live.yml` | every 6 h, and on a push that changes the page or live data | tests, live APIs, simulation with live routes (500 seasons; keeps the weekly experiment results), deploy, then commit the data |
 | `pipeline.yml` | Mondays or on demand | tests, live APIs, **ML retrain on the UPAg data**, simulation and experiments (4,000 seasons), phone-width check, deploy, then commit the data |
-| `scripts/refresh_local.ps1` | daily on a PC in India (Task Scheduler) | sources that block cloud runners: data.gov.in mandi prices, CWWG reports, IMD gridded rain and the district rain features |
+| `scripts/refresh_local.ps1` | daily on a PC in India (Task Scheduler) | sources that block cloud runners: data.gov.in mandi prices, CWWG reports, IMD gridded rain and the district rain features, CWC weekly reservoir storage |
 
 Both workflows commit through `scripts/commit_data.sh`, which retries the push and turns the run red if the data never reaches the repository. The commit runs after the deploy, so a failed push cannot publish a half-merged file.
 
@@ -55,6 +55,7 @@ Run it all locally: `pip install -r requirements.txt && python scripts/run_all.p
 * Labels use only earlier years (changing a future value cannot change an earlier label).
 * The Python simulation equals the dashboard's JavaScript engine to 1e-9 on 7 scenarios (`tests/ref_js.json`), and reproduces the reported 2.4983% (Punjab + Haryana harvest -35%).
 * More mitigation never makes unmet demand worse; live routes are picked up.
+* The CWC bulletin parser reads Table-01 (states, all-India row, date) and refuses a table it cannot read; the bulletin finder tries only later numbers, keeps the last bulletin until a newer one appears, and reports an error once it is over 16 days old.
 * Fetchers parse mocked API responses; a failed source keeps its last good data and shows as stale; a missing key shows "needs setup", never zeros.
 * Naive baselines and rain features use earlier years only; evaluation output has no NaN or infinity.
 * Risk-vs-uniform arms lose the same expected tonnage; risk-aware agents with risk aversion 0 equal today's agents, and hub arms share the same total stock.
@@ -62,6 +63,14 @@ Run it all locally: `pip install -r requirements.txt && python scripts/run_all.p
 
 ## Live sources
 They run every 6 hours on GitHub (and daily from the PC for the ones that block cloud runners). The status chips at the top of the page show each source's last good update; a failing source keeps its last good data and is marked stale.
+
+CWC reservoir storage (`fetch/cwc.py`, needs `pdfplumber`): CWC posts a PDF bulletin every Thursday at
+`rsms.cwc.gov.in/admin/storage/bulletins/bulletin-DD-MM-YYYY-NN.pdf`, where NN is a running number. There is no public
+list or plain API (the RSMS portal's own API is encrypted and signed, so it is not used), so the script tries the few names
+a bulletin since the last one could have and reads Table-01 (live storage by state against capacity, last year and the
+10-year normal). If CWC's numbering jumps and nothing is found for 16 days, the source shows an error: set `KNOWN` in
+`fetch/cwc.py` to a recent bulletin's date and number. Storage is shown as an early warning for rabi paddy; the risk model
+does not use it.
 
 ## Limits that stay
 The simulation is illustrative and unvalidated (no real node-to-node flow data; read rankings and comparisons, not percentages). Risk scores are held-out values, not
