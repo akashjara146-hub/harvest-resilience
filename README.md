@@ -58,7 +58,7 @@ Run it all locally: `pip install -r requirements.txt && python scripts/run_all.p
 * All four use the same seeded random draws in every arm and report paired 95% bootstrap intervals. The 6-hourly refresh keeps the weekly results (`--keep-experiments`).
 
 ## What is included and what is not
-* **Included:** live fetchers, Python simulation (with its JavaScript twin for the page), the India ML model on UPAg data, workflows, the PC refresh, the dashboard (Simple and Full views, seven languages; four sections: risk prediction, risk mitigation analysis, the in-browser simulator with mitigation switches, and this week's conditions), 40 tests.
+* **Included:** live fetchers, Python simulation (with its JavaScript twin for the page), the India ML model on UPAg data, workflows, the PC refresh, the dashboard (Simple and Full views, seven languages; four sections: risk prediction with its validation and severity check, risk mitigation analysis with the sensitivity table, the in-browser simulator with mitigation switches, and this week's conditions), 40 tests.
 * **Not included:** the global (FAO country) model.
 * **Not live:** CFPP procurement volumes (no API; dated snapshot in `site/data/static/network_inputs.json`).
 * **Not validated:** the network against a real past episode (needs FCI stock or movement data for, for example, 2015–16).

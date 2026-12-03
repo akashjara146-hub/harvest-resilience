@@ -290,6 +290,18 @@ tr[data-row]{cursor:pointer}tr.sel{background:var(--surface-2)}
     <div class="panel"><h3>Are the probabilities honest?</h3><div class="panel-sub">Predicted risk vs how often it happened, out-of-time records in 10 equal groups</div>
       <div class="chart-box" id="ev-rel"></div><div class="kpi-row tight" id="ev-kpis" style="margin-top:10px"></div></div>
   </div>
+  <div id="sev" hidden>
+  <h3 class="sub-h">Is the typical shortfall (severity) predictable?</h3>
+  <p class="panel-sub" id="sev-sub"></p>
+  <div class="kpi-row tight mb" id="sev-kpis"></div>
+  <div class="grid-2b mb">
+    <div class="panel"><h3>How big will a shortfall be?</h3><div class="panel-sub">Error against the shortfalls actually seen, % of normal yield</div>
+      <div class="table-wrap"><table><thead><tr><th>Severity estimate</th><th class="num">Average error</th><th class="num">Bias</th></tr></thead><tbody id="sev-tab"></tbody></table></div></div>
+    <div class="panel"><h3>Risk = probability × severity</h3><div class="panel-sub">The network's input against the loss seen in each state and year</div>
+      <div class="table-wrap"><table><thead><tr><th>Expected loss</th><th class="num">Rank ρ</th><th class="num">Error</th><th class="num">Mean</th></tr></thead><tbody id="sev-el"></tbody></table></div></div>
+  </div>
+  <div class="callout mb" id="sev-read"></div>
+  </div>
   <div class="panel"><h3>Predicted vs observed</h3><div class="panel-sub">How often each state was actually disrupted in the held-out set</div>
       <div class="table-wrap tall"><table><thead><tr><th>State</th><th class="num">Records</th><th class="num">Disrupted</th><th class="num">Observed</th><th class="num">Model</th></tr></thead><tbody id="ml-table"></tbody></table></div></div>
   <div class="callout" style="margin-top:16px" id="ml-note"></div>
@@ -311,12 +323,17 @@ tr[data-row]{cursor:pointer}tr.sel{background:var(--surface-2)}
     <div class="cmp-grid mb" id="mit-cards"></div>
     <div class="grid-2b mb">
       <div class="panel"><h3>Improvement over no mitigation</h3><div class="panel-sub" id="mit-bars-sub"></div><div id="mit-bars"></div>
-        <div class="legend"><span class="sw"><i style="background:var(--good)"></i>Significantly better</span><span class="sw"><i style="background:var(--crit)"></i>Significantly worse</span><span class="sw"><i style="background:var(--text-mute)"></i>Not significant</span></div></div>
+        <div class="legend"><span class="sw"><i style="background:var(--good)"></i>Significantly better</span><span class="sw"><i style="background:var(--crit)"></i>Significantly worse</span><span class="sw"><i style="background:var(--warn)"></i>Mixed: most seasons one way, average unclear</span><span class="sw"><i style="background:var(--text-mute)"></i>Not significant</span></div></div>
       <div class="panel"><h3>Best single response in each scenario</h3><div class="panel-sub">Lowest unmet demand · tap a row to open that scenario</div>
         <div class="table-wrap"><table><thead><tr><th>Scenario</th><th>Best response</th><th class="num">Unmet demand</th><th class="num">All five</th></tr></thead><tbody id="mit-best"></tbody></table></div></div>
     </div>
     <div class="panel mb"><h3>Paired test, every response</h3><div class="panel-sub" id="mit-tab-sub"></div>
       <div class="table-wrap"><table><thead><tr><th>Response</th><th class="num">Mean</th><th class="num">Change</th><th class="num">With − without, 95% CI</th><th class="num">Holm p</th><th class="num">Effect r</th><th class="num">Seasons better / worse</th><th class="num">Moved a season</th><th>Result</th></tr></thead><tbody id="mit-tab"></tbody></table></div></div>
+    <div class="panel mb" id="sens" hidden><h3>Do the results hold under other assumptions?</h3><div class="panel-sub" id="sens-sub"></div>
+      <div class="row-ctrls"><div class="ctrl"><label for="sens-p"><span>Assumption</span></label><select id="sens-p"></select></div></div>
+      <div class="table-wrap"><table><thead id="sens-head"></thead><tbody id="sens-tab"></tbody></table></div>
+      <div class="legend"><span class="sw"><i style="background:var(--good)"></i>Better, 95% CI excludes 0</span><span class="sw"><i style="background:var(--crit)"></i>Worse</span><span class="sw"><i style="background:var(--text-mute)"></i>Unclear</span></div>
+      <div class="callout" style="margin-top:12px" id="sens-read"></div></div>
     <h3 class="sub-h">How each agent responds</h3>
     <div class="agents mb" id="mit-agents"></div>
     <div class="grid-2b mb">
@@ -847,6 +864,23 @@ if(risk&&risk.states){ const sts=risk.states.filter(r=>r.n>=100).sort((a,b)=>b.m
         kpi('Average risk',pct(100*C.mean_pred,1)+' vs '+pct(100*C.observed_rate,1),'predicted vs observed'),
         kpi('Riskiest 10%',pct(100*top.pred,0)+' vs '+pct(100*top.obs,0),'predicted vs observed',Math.abs(top.pred-top.obs)>0.05?'var(--warn)':null),
         kpi('Calibration error',C.ece.toFixed(3)+' → '+Rc.ece_recal.toFixed(3),'after recalibration')].join(''); } }
+  /* Module 1: is severity predictable, and does probability x severity (the network input) match the losses seen? */
+  { const SC=m.evaluation&&m.evaluation.severity_check;
+    if(SC){ $('sev').hidden=false; const Rr=SC.records, E=SC.expected_loss, Y=Object.keys(E.by_year), f1=v=>v==null?'–':v.toFixed(1), f2=v=>v==null?'–':v.toFixed(2), sg=v=>v==null?'–':(v>0?'+':'')+v.toFixed(1);
+      $('sev-sub').innerHTML=S_(SC.crop)+`, ${Y[0]}–${Y[Y.length-1]}. `+S_('Severity is the median shortfall of a state\'s disrupted records; here it is re-estimated each year from earlier years only.')+` ${SC.n_disrupted_records.toLocaleString('en-IN')} `+S_('disrupted records')+', '+E.n_state_years+' '+S_('state-years')+'.';
+      const ks=['state_est','pooled','fixed'], best=ks.reduce((a,b)=>Rr[b].mae<Rr[a].mae?b:a);
+      $('sev-tab').innerHTML=ks.map(k=>`<tr${k===best?' style="font-weight:700"':''}><td>${S_(Rr.labels[k])}</td><td class="num">${f1(Rr[k].mae)} pts</td><td class="num">${sg(Rr[k].bias)} pts</td></tr>`).join('');
+      $('sev-el').innerHTML=['model_x_sev','history_x_sev'].map(k=>`<tr><td>${S_(E.labels[k])}</td><td class="num">${f2(E[k].spearman)}</td><td class="num">${f1(E[k].mae_pct_points)} pts</td><td class="num">${pct(E[k].mean,1)}</td></tr>`).join('')
+        +`<tr style="font-weight:600"><td>${S_('Observed loss')}</td><td class="num">–</td><td class="num">–</td><td class="num">${pct(E.observed_mean,1)}</td></tr>`;
+      const T=SC.state_years;
+      $('sev-kpis').innerHTML=[kpi(S_('Severity, year to year'),'ρ '+f2(T.spearman),T.n_state_years+' '+S_('state-years'),T.spearman!=null&&T.spearman<0.3?'var(--warn)':null),
+        kpi(S_('Risk ranks states'),'ρ '+f2(SC.state_rank_spearman),SC.n_states+' '+S_('states, model × severity vs loss seen')),
+        kpi(S_('Expected vs observed loss'),pct(E.model_x_sev.mean,1)+' vs '+pct(E.observed_mean,1),S_('average state-year, % of normal yield'),E.model_x_sev.mean<0.85*E.observed_mean?'var(--warn)':null)].join('');
+      const noSkill=Rr.state_est.mae>=Math.min(Rr.pooled.mae,Rr.fixed.mae), better=E.model_x_sev.spearman>E.history_x_sev.spearman;
+      $('sev-read').innerHTML='<b>'+S_('Reading.')+'</b> '+S_(noSkill?'A state\'s own past severity predicts the size of its next shortfall no better than one figure for all states. The skill of the risk score comes from the probability, not the severity.':'A state\'s own past severity predicts the size of its next shortfall better than one figure for all states.')+' '
+        +(better?S_('Model probability × severity ranks state-years better than the past disruption rate × severity')+` (ρ ${f2(E.model_x_sev.spearman)} vs ${f2(E.history_x_sev.spearman)}). `:'')
+        +(E.model_x_sev.mean<0.85*E.observed_mean?S_('It underestimates how much is lost, so read it as a ranking, not a size.')+' ':'')
+        +S_('The network itself uses severities from all years.'); } }
   /* Module 1: XGBoost vs Random Forest (same out-of-time records), permutation importance, SHAP */
   { const M=m.evaluation&&m.evaluation.models, Sp=m.shap, S_=s=>`<span>${esc(s)}</span>`;
     if(M){ $('mc').hidden=false; const X=M.metrics.model, R=M.metrics.random_forest, f3=v=>v.toFixed(3);
@@ -889,7 +923,8 @@ if(risk&&risk.states){ const sts=risk.states.filter(r=>r.n>=100).sort((a,b)=>b.m
     const sg=v=>(v>0?'+':'')+v, KD={fill_rate:v=>sg(v.toFixed(3))+' pts',unmet_t:v=>sg((v/1e3).toFixed(1))+' kt',stockout_hub_days:v=>sg(v.toFixed(2)),recovery_days:v=>sg(v.toFixed(2))+' d',stock_lost_t:v=>sg((v/1e3).toFixed(1))+' kt'};
     const SH={sourcing:'Other-state sourcing',route:'Alternative routes',transfer:'Stock transfer',rebalance:'Hub rebalancing',farmer:'Nearby centres',all:'All five'};
     const SC=k=>MA.scenarios.find(s=>s.scenario===k), A=(s,a)=>s.arms.find(x=>x.arm===a), K=(arm,kk)=>arm.kpis.find(x=>x.kpi===kk);
-    const verdict=x=>x.seasons_better+x.seasons_worse===0?['no effect','ns']:x.p_holm!=null&&x.p_holm<0.05?(x.effect_r>0?['better','best']:['worse','worse']):['not significant','ns'];
+    const mixed=x=>x.diff_ci&&x.diff_ci[1]<=0&&x.diff_ci[2]>=0;
+    const verdict=x=>x.seasons_better+x.seasons_worse===0?['no effect','ns']:x.p_holm!=null&&x.p_holm<0.05?(mixed(x)?[x.effect_r>0?'mostly better':'mostly worse','heavy']:x.effect_r>0?['better','best']:['worse','worse']):['not significant','ns'];
     const impTxt=v=>v==null?'–':Math.abs(v)<0.05?'0%':`<span style="color:${v>0?'var(--good)':'var(--crit)'}">${Math.abs(v).toFixed(Math.abs(v)<10?1:0)}% ${S_(v>0?'better':'worse')}</span>`;
     const pf=p=>p==null?'–':p<0.001?'&lt;0.001':p.toFixed(3);
     let sk=MA.scenarios[0].scenario, kk='unmet_t';
@@ -902,7 +937,7 @@ if(risk&&risk.states){ const sts=risk.states.filter(r=>r.n>=100).sort((a,b)=>b.m
         return `<dt>${S_(q.label)}</dt><dd>${KF[q.kpi](x.mean)}${arm.arm==='none'?'':' <span style="font-size:12px">('+impTxt(x.improvement_pct)+')</span>'}</dd>`; }).join('')}</dl></div>`;
       $('mit-cards').innerHTML=card(S_('No mitigation'),'var(--crit)',S_(s.label)+', '+S_('no response'),A(s,'none'))+card(S_('Best single response'),'var(--blue)',S_(bs.label),A(s,bs.arm))+card(S_('All five together'),'var(--good)',S_('every response at once'),A(s,'all'));
       $('mit-bars-sub').innerHTML=S_(kl.label)+': '+S_('change vs no mitigation, %, right is better');
-      $('mit-bars').innerHTML=arms.map(a=>{ const x=K(a,kk), v=x.improvement_pct, vc=verdict(x)[1], w=v==null?0:Math.min(Math.abs(v),100)/2, col=vc==='best'?'var(--good)':vc==='worse'?'var(--crit)':'var(--text-mute)';
+      $('mit-bars').innerHTML=arms.map(a=>{ const x=K(a,kk), v=x.improvement_pct, vc=verdict(x)[1], w=v==null?0:Math.min(Math.abs(v),100)/2, col=vc==='best'?'var(--good)':vc==='worse'?'var(--crit)':vc==='heavy'?'var(--warn)':'var(--text-mute)';
         return `<div class="bar-row"><div class="bar-label" title="${esc(a.label)}">${esc(SH[a.arm]||a.label)}</div><div class="bar-track div"><div class="bar-fill" style="left:${v<0?50-w:50}%;width:${w}%;background:${col}"></div></div><div class="bar-val">${v==null?'–':(v>0?'+':'')+v.toFixed(Math.abs(v)<10?1:0)+'%'}</div></div>`; }).join('');
       $('mit-best').innerHTML=MA.scenarios.map(t=>{ const b=MA.best_single.find(x=>x.scenario===t.scenario);
         return `<tr data-row="${esc(t.scenario)}"${t.scenario===sk?' class="sel"':''}><td><b>${S_(t.label)}</b></td><td>${S_(b.label)}</td><td class="num">${impTxt(K(A(t,b.arm),'unmet_t').improvement_pct)}</td><td class="num">${impTxt(K(A(t,'all'),'unmet_t').improvement_pct)}</td></tr>`; }).join('');
@@ -917,14 +952,39 @@ if(risk&&risk.states){ const sts=risk.states.filter(r=>r.n>=100).sort((a,b)=>b.m
     const RL=MA.risk_levels, LC={High:'worse',Medium:'heavy',Low:'best'};
     $('mit-risk-sub').innerHTML=S_('Thirds of the ML probability: the risk that decides which states are hit in each season')+` · ${S_('High')} &gt; ${pct(100*RL.thresholds[1])}, ${S_('Low')} ≤ ${pct(100*RL.thresholds[0])}`;
     $('mit-risk').innerHTML=RL.states.slice().sort((a,b)=>b.p_disrupt-a.p_disrupt).map(r=>`<tr><td>${esc(r.state)}</td><td class="num">${pct(100*r.p_disrupt)}</td><td class="num">${pct(100*r.sev,0)}</td><td><span class="pill ${LC[r.level]||'ns'}">${S_(r.level)}</span></td></tr>`).join('');
-    const fills=MA.scenarios.map(s=>K(A(s,'none'),'fill_rate').mean), worse=[];
-    MA.scenarios.forEach(s=>s.arms.forEach(a=>{ if(a.arm!=='none'&&verdict(K(a,'unmet_t'))[1]==='worse') worse.push([a,s]); }));
+    const fills=MA.scenarios.map(s=>K(A(s,'none'),'fill_rate').mean), worse=[], mix=[];
+    MA.scenarios.forEach(s=>s.arms.forEach(a=>{ if(a.arm==='none') return; const v=verdict(K(a,'unmet_t'))[1]; if(v==='worse') worse.push([a,s]); else if(v==='heavy') mix.push([a,s]); }));
     const cnt={}; MA.best_single.forEach(b=>{ cnt[b.label]=(cnt[b.label]||0)+1; }); const top=Object.entries(cnt).sort((a,b)=>b[1]-a[1])[0];
     $('mit-read').innerHTML='<b>'+S_('Reading.')+'</b> '+S_(top[0])+' '+S_('cuts unmet demand most in')+` <b>${top[1]} / ${MA.scenarios.length}</b> `+S_('scenarios')+'. '
       +(worse.length?worse.map(([a,s])=>S_(a.label)+' '+S_('makes')+' '+S_(s.label)+' '+S_('worse')).join('; ')+(worse.some(([a])=>a.arm==='route')?': '+S_('a detour takes longer than waiting for a short road closure to end'):'')+'. ':'')
+      +(mix.length?mix.map(([a,s])=>S_(a.label)+' ('+S_(s.label)+')').join('; ')+': '+S_('more seasons change one way, but the average change is not clearly different from 0, so it is not a firm result')+'. ':'')
       +S_('Without any mitigation the network already meets')+` ${Math.min(...fills).toFixed(1)}–${Math.max(...fills).toFixed(1)}% `+S_('of hub demand, so the percentages are large changes to a small shortfall: read the ranking, not the size.');
     const As=MA.assumptions;
-    $('mit-method').innerHTML=S_(MA.method)+' '+S_('Assumptions (not measured)')+`: ${S_('detour')} ×${As.detour_x}, ${S_('alternative route capacity')} ${pct(100*As.alt_route_capacity,0)}, ${S_('stock moved before a failure')} ${pct(100*As.transfer_share,0)} (${As.transfer_warning_days} ${S_('days warning')}), ${S_('share farmers can sell next door')} ${pct(100*As.farmer_share,0)}.`; } }
+    $('mit-method').innerHTML=S_(MA.method)+' '+S_('Assumptions (not measured)')+`: ${S_('detour')} ×${As.detour_x}, ${S_('alternative route capacity')} ${pct(100*As.alt_route_capacity,0)}, ${S_('stock moved before a failure')} ${pct(100*As.transfer_share,0)} (${As.transfer_warning_days} ${S_('days warning')}), ${S_('share farmers can sell next door')} ${pct(100*As.farmer_share,0)}.`;
+    /* sensitivity: one assumption at a time, same seasons */
+    const SE=abs.sensitivity;
+    if(SE){ $('sens').hidden=false; const SL=k=>(MA.scenarios.find(x=>x.scenario===k)||{label:k}).label, AL=k=>(MA.arms.find(x=>x.arm===k)||{label:k}).label;
+      const UNIT={THRU:v=>v+'×',COVER:v=>v+' d',ALT_CAP:v=>Math.round(100*v)+'%',DETOUR:v=>v+'×',TRANSFER_SHARE:v=>Math.round(100*v)+'%',FARM_SHARE:v=>Math.round(100*v)+'%'};
+      const vd=r=>r.base_unmet_t<1000?'none':r.diff_ci_t[1]>0?'better':r.diff_ci_t[2]<0?'worse':'unclear';
+      const cell=r=>{ if(!r) return '<td class="num">–</td>'; const v=vd(r); if(v==='none') return `<td class="num muted">${S_('no shortfall')}</td>`;
+        const c=v==='better'?'var(--good)':v==='worse'?'var(--crit)':'var(--text-mute)';
+        return `<td class="num" style="color:${c}${r.default?';font-weight:700':''}">${r.improvement_pct==null?'–':(r.improvement_pct>0?'+':'')+r.improvement_pct.toFixed(Math.abs(r.improvement_pct)<10?1:0)+'%'}${v==='unclear'?' ?':''}</td>`; };
+      let pk=SE.params[0].param;
+      $('sens-sub').innerHTML=S_('Each assumption changed on its own, the others at their defaults')+` · ${SE.seasons} `+S_('seasons per value, the same seasons as above')+' · '+S_('cell: change in unmet demand vs no mitigation; bold = the value used above');
+      $('sens-p').innerHTML=SE.params.map(p=>`<option value="${esc(p.param)}">${esc(p.label)}</option>`).join('');
+      function showSens(){ const P=SE.params.find(p=>p.param===pk), R=SE.rows.filter(r=>r.param===pk), fu=UNIT[pk]||(v=>v);
+        $('sens-head').innerHTML=`<tr><th>${S_('Scenario')}</th><th>${S_('Response')}</th>${P.values.map(v=>`<th class="num">${esc(fu(v))}${v===P.default?' *':''}</th>`).join('')}</tr>`;
+        let h='';
+        P.scenarios.forEach(sc=>{ const arms=[...new Set(R.filter(r=>r.scenario===sc).map(r=>r.arm))]; if(!arms.length) return;
+          arms.forEach((a,i)=>{ h+=`<tr><td>${i?'':'<b>'+S_(SL(sc))+'</b>'}</td><td>${S_(SH[a]||AL(a))}</td>${P.values.map(v=>cell(R.find(r=>r.scenario===sc&&r.arm===a&&r.value===v))).join('')}</tr>`; });
+          if(P.arms==='*') h+=`<tr style="font-style:italic"><td></td><td>${S_('Best single response')}</td>${P.values.map(v=>{ const b=SE.best_single.find(x=>x.param===pk&&x.scenario===sc&&x.value===v); return `<td class="num">${b?S_(SH[b.arm]||AL(b.arm)):'–'}</td>`; }).join('')}</tr>`; });
+        $('sens-tab').innerHTML=h;
+        const real=P.verdict_changes.filter(c=>c.real), gone=P.verdict_changes.some(c=>!c.real)||R.some(r=>r.base_unmet_t<1000);
+        const pairs=new Set(R.map(r=>r.scenario+'|'+r.arm)).size;
+        $('sens-read').innerHTML='<b>'+S_(P.label)+'.</b> '+(real.length?real.map(c=>S_(SH[c.arm]||AL(c.arm))+' ('+S_(SL(c.scenario))+'): '+Object.entries(c.verdicts).map(([v,x])=>esc(fu(+v))+' '+S_(x)).join(', ')).join('; ')+'. ':S_('Every result keeps the same verdict at every value tested')+` (${pairs}). `)
+          +(P.best_arm_changes.length?P.best_arm_changes.map(c=>S_('Best response in')+' '+S_(SL(c.scenario))+': '+Object.entries(c.best).map(([v,a])=>esc(fu(+v))+' '+S_(SH[a]||AL(a))).join(', ')).join('; ')+'. ':(P.arms==='*'?S_('The best single response does not change.')+' ':''))
+          +(gone?S_('With more stock the network has no shortfall left, so there is nothing for a response to fix.'):''); }
+      $('sens-p').onchange=()=>{ pk=$('sens-p').value; showSens(); }; showSens(); } } }
 if(abs){ $('mit-old').hidden=!(abs.risk_vs_uniform||abs.risk_aware);
   /* Module 4: does Stage 1 change Stage 2? (risk-driven vs uniform shocks, same expected tonnage) */
   { const R=abs.risk_vs_uniform;
@@ -1125,12 +1185,16 @@ if(md.length){ const comms=[...new Set(md.map(r=>r.commodity))]; let cur=comms.f
 { const d=m.backtest_mean&&m.backtest_mean_no_rain?m.backtest_mean-m.backtest_mean_no_rain:null, wfa=abs&&abs.assumptions.warehouse_failure;
   $('limits-open').innerHTML=[`<b>ML signal</b>: mostly place and crop history. Seasonal rainfall ${m.uses_rain?`is an input but adds only ${d!=null?(d>=0?'+':'')+d.toFixed(3):'–'} ROC-AUC`:'is not an input yet'}, so a risk score says where shortfalls recur, not why. The current season's rain enters once IMD publishes its yearly archive.`,
     `<b>Network</b>: illustrative. Hub demand, buffer cover and dispatch limits are assumptions, and there is no public state-to-hub flow data to validate it. Rank states and strategies; do not read the percentages literally.`,
-    `<b>Costs</b>: no storage, spoilage or trucking costs, so the model cannot say whether a bigger buffer or extra trucks pay for themselves.`].join('<br><br>');
+    m.evaluation&&m.evaluation.severity_check?`<b>Severity</b>: a state's typical shortfall, measured out-of-time, is no better than one figure for all states (average error ${m.evaluation.severity_check.records.state_est.mae.toFixed(1)} vs ${m.evaluation.severity_check.records.fixed.mae.toFixed(1)} points for a fixed ${m.evaluation.severity_check.default}%). The risk ranking rests on the probability.`:'',
+    abs&&abs.sensitivity?`<b>Assumptions matter</b>: hub stock target and dispatch capacity change how much every response helps; with 14 days of hub stock there is almost no shortfall left. Warehouse transfer and the flood result for alternative routes are not robust (see Module 2).`:'',
+    `<b>Costs</b>: no storage, spoilage or trucking costs, so the model cannot say whether a bigger buffer or extra trucks pay for themselves.`].filter(Boolean).join('<br><br>');
   $('limits-done').innerHTML=[bt.length?`<b>Testing</b>: one future-years split replaced by a year-by-year backtest (${bt.map(x=>x[0]+': '+x[1].toFixed(2)).join(', ')}).`:'',
     m.uses_rain?`<b>Weather in the ML</b>: IMD gridded rainfall per district and season (total, wettest 3 days, dry spell) for ${pct(100*(m.rain_coverage||0),1)} of records, measured with and without.`:'',
     wfa?`<b>Warehouse failures</b>: a shock in the pipeline and the simulator (${esc(wfa)}).`:'',
     abs?'<b>Time to recover</b>: every scenario reports the days the network runs short (7-day hub fill under 99%).':'',
     abs&&abs.mitigation_analysis?`<b>Mitigation</b>: five agent responses, each tested against no mitigation on the same ${abs.mitigation_analysis.seasons} seasons per scenario, with a paired test and a correction for ${abs.mitigation_analysis.n_tests} comparisons.`:'',
+    abs&&abs.sensitivity?`<b>Sensitivity</b>: six assumptions changed one at a time (${abs.sensitivity.params.map(p=>esc(p.label.split(',')[0].toLowerCase())).join(', ')}), ${abs.sensitivity.seasons} seasons per value.`:'',
+    m.evaluation&&m.evaluation.severity_check?'<b>Severity check</b>: typical shortfall and probability × severity tested out-of-time against the losses seen.':'',
     m.oof_roc_auc?'<b>Place detail</b>: every record scored out-of-fold for the district and crop lookup.':''].filter(Boolean).join('<br>'); }
 /* Simple / full view */
 { const vb=$('view-btn'); const setView=v=>{ document.body.classList.toggle('simple',v==='simple'); vb.textContent=v==='simple'?'Full view':'Simple view'; try{ localStorage.setItem('hr-view',v); }catch(e){} };
