@@ -44,3 +44,13 @@ def test_export_shapes_and_monotone_mitigation():
 def test_live_routes_are_used():
     live = dict(km=[[1000.0] * len(H) for _ in O], lag_days=[[3] * len(H) for _ in O], missing_pairs=0)
     assert abs_export.build(NET, live, 5)["routes"] == "live road routes"
+
+def test_risk_vs_uniform_matches_tonnage_and_shares_random_numbers():
+    r = abs_export.risk_vs_uniform(O, H, {}, seasons=40)
+    vol = Network(O, H).est_t; p = np.array([o["p_disrupt"] for o in O]); s = np.array([o["sev"] for o in O])
+    assert abs(r["uniform_p"] * r["uniform_sev"] * vol.sum() - (p * s * vol).sum()) / (p * s * vol).sum() < 1e-3   # same expected tonnage lost
+    assert abs(sum(x["risk_pct"] for x in r["loss_share"]) - 100) < 0.5 and abs(sum(x["uniform_pct"] for x in r["loss_share"]) - 100) < 0.5
+    assert len(r["levers"]) == 3 and all(x["diff_unmet_ci"][1] <= x["diff_unmet_ci"][0] <= x["diff_unmet_ci"][2] for x in r["levers"])
+    flat = [dict(o, p_disrupt=0.15, sev=0.3) for o in O]       # identical states: both arms must give the same seasons
+    f = abs_export.risk_vs_uniform(flat, H, {}, seasons=40)
+    assert f["diff_unmet_ci"][0] == 0 and f["diff_stockout_ci"][0] == 0 and f["risk"] == f["uniform"]

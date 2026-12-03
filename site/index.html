@@ -193,6 +193,7 @@ body.simple .focus-bar{margin-bottom:16px}
 body.simple #f-note,body.simple .fb-title .muted{display:none}
 .focus-box b{color:var(--text)}
 .sub-h{font-size:16px;margin:4px 0 12px}
+.rvu-k .kpi .value{font-size:18px;line-height:1.3}
 .focus-wrap .fw-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px}
 .focus-wrap .fw-head h3{font-size:17px}
 .tag-focus{font-size:11px;font-weight:600;padding:2px 9px;border-radius:999px;background:var(--accent);color:var(--accent-ink)}
@@ -360,6 +361,18 @@ tr[data-row]{cursor:pointer}tr.sel{background:var(--surface-2)}
       <div class="table-wrap"><table><thead><tr><th>Scenario</th><th class="num">Unmet</th><th class="num">Worst 7-day fill</th><th class="num">Stockout-days</th></tr></thead><tbody id="net-scn"></tbody></table></div></div>
     <div class="panel"><h3>Compare the responses</h3><div class="panel-sub">Same disruption, five strategies</div>
       <div class="table-wrap"><table><thead><tr><th>Strategy</th><th class="num">Unmet</th><th class="num">Worst 7-d</th><th class="num">Farmer offtake</th></tr></thead><tbody id="m-mit"></tbody></table></div></div>
+  </div>
+  <div id="rvu" hidden>
+    <h3 class="sub-h" style="margin-top:22px">Does the risk model change the answer?</h3>
+    <p class="panel-sub" id="rvu-sub"></p>
+    <div class="kpi-row mb rvu-k" id="rvu-kpis"></div>
+    <div class="grid-2b mb">
+      <div class="panel"><h3>Where the expected paddy loss comes from</h3><div class="panel-sub">Share of expected tonnage lost: model risk vs the same risk everywhere</div>
+        <div class="table-wrap"><table><thead><tr><th>State</th><th class="num">Model risk</th><th class="num">Uniform</th><th class="num">Change</th></tr></thead><tbody id="rvu-share"></tbody></table></div></div>
+      <div class="panel"><h3>Which lever helps</h3><div class="panel-sub">Simulated with the model's risk; the same extra stock in the first two rows</div>
+        <div class="table-wrap"><table><thead><tr><th>Lever</th><th class="num">Unmet</th><th class="num">Change</th></tr></thead><tbody id="rvu-lev"></tbody></table></div></div>
+    </div>
+    <div class="callout" id="rvu-read"></div>
   </div>
 </section>
 
@@ -763,6 +776,27 @@ if(abs){ $('net-kpis').innerHTML=[kpi('States → hubs',O.length+' → '+H.lengt
   const ex=abs.criticality.slice().sort((a,b)=>b.expected_loss_index-a.expected_loss_index).slice(0,8);
   $('net-exp').innerHTML=bars(ex.map(r=>({l:r.state,v:r.expected_loss_index,c:'var(--crit)'})),{fmt:v=>v.toFixed(3)});
   $('net-scn').innerHTML=abs.scenarios.map(r=>`<tr><td>${esc(r.scenario)}</td><td class="num" style="color:${r.unmet_pct>1?'var(--crit)':r.unmet_pct>0?'var(--accent-2)':'inherit'}">${pct(r.unmet_pct,2)}</td><td class="num">${pct(100*r.min_roll7)}</td><td class="num">${r.stockout_hub_days}</td></tr>`).join('');
+
+  /* Module 4: does Stage 1 change Stage 2? (risk-driven vs uniform shocks, same expected tonnage) */
+  { const R=abs.risk_vs_uniform;
+    if(R){ $('rvu').hidden=false; const sg=v=>(v>0?'+':'')+v; const ci=c=>`95% CI ${sg(c[1].toFixed(3))} to ${sg(c[2].toFixed(3))}`;
+      const so=R.diff_stockout_ci, un=R.diff_unmet_ci, sameH=R.top_hubs_risk.join()===R.top_hubs_uniform.join();
+      $('rvu-sub').innerHTML=`<span>${R.seasons.toLocaleString('en-IN')} simulated seasons.</span> <span>Model risk: each state is hit with its own odds and severity.</span> <span>Uniform: every state has the same odds, and the same total paddy is lost.</span> <span>Both use the same random draws.</span>`;
+      const rel=(a,b)=>b>0?Math.round(100*(a/b-1))+'%':'–';
+      $('rvu-kpis').innerHTML=[
+        kpi('Stockout hub-days',R.risk.mean_stockout_hub_days.toFixed(2)+' vs '+R.uniform.mean_stockout_hub_days.toFixed(2),(so[1]>0?'+'+rel(R.risk.mean_stockout_hub_days,R.uniform.mean_stockout_hub_days)+' · ':'')+'<span>'+ci(so)+'</span>',so[1]>0?'var(--crit)':null),
+        kpi('Unmet demand',pct(R.risk.mean_unmet_pct,3)+' vs '+pct(R.uniform.mean_unmet_pct,3),ci(un),un[1]>0?'var(--crit)':null),
+        kpi('Most exposed hubs',R.top_hubs_risk.join(', '),sameH?'Same under both':'Uniform: '+R.top_hubs_uniform.join(', ')),
+        kpi('Rank agreement',R.spearman_expected_loss.toFixed(2),'expected loss by state')].join('');
+      $('rvu-share').innerHTML=R.loss_share.slice(0,6).map(r=>{ const d=r.risk_pct-r.uniform_pct; return `<tr><td>${esc(r.state)}</td><td class="num">${pct(r.risk_pct,1)}</td><td class="num">${pct(r.uniform_pct,1)}</td><td class="num" style="color:${d>0?'var(--crit)':'var(--good)'}">${sg(d.toFixed(1))} pts</td></tr>`; }).join('');
+      const best=R.levers.slice().sort((a,b)=>b.unmet_cut_pct-a.unmet_cut_pct)[0];
+      $('rvu-lev').innerHTML=`<tr><td>No change</td><td class="num">${pct(R.risk.mean_unmet_pct,3)}</td><td class="num">–</td></tr>`+R.levers.map(l=>{ const sig=l.diff_unmet_ci[2]<0, bad=l.diff_unmet_ci[1]>0;
+        return `<tr><td>${esc(l.lever)} ${l===best?'<span class="pill best">best</span>':''}</td><td class="num">${pct(l.mean_unmet_pct,3)}</td><td class="num" style="color:${sig?'var(--good)':bad?'var(--crit)':'inherit'}">${l.unmet_cut_pct==null?'–':(l.unmet_cut_pct>0?'−':'+')+Math.abs(l.unmet_cut_pct).toFixed(0)+'%'}${sig||bad?'':' <span class="muted">(n.s.)</span>'}</td></tr>`; }).join('');
+      const up=R.loss_share.filter(r=>r.risk_pct>r.uniform_pct).slice(0,2).map(r=>r.state), dn=R.loss_share.filter(r=>r.risk_pct<r.uniform_pct).slice(0,2).map(r=>r.state);
+      $('rvu-read').innerHTML=`<b>Reading.</b> `+(so[1]>0?`<span>With the same total loss, the model's risk pattern puts more stress on the hubs than a uniform shock.</span> `:`<span>With the same total loss, the model's risk pattern and a uniform shock stress the hubs about equally.</span> `)
+        +`<span>It moves expected loss towards</span> ${up.map(s=>'<span>'+esc(s)+'</span>').join(' &amp; ')}, <span>and away from</span> ${dn.map(s=>'<span>'+esc(s)+'</span>').join(' &amp; ')}. `
+        +(sameH?`<span>It does not change which hubs need protecting.</span> `:`<span>It changes which hubs need protecting.</span> `)
+        +`<span>Best lever:</span> <span>${esc(best.lever)}</span>. <span>Absolute numbers are small because a 7-day hub buffer absorbs most single-state shocks; read the comparison, not the levels.</span>`; } }
   /* Module 2: tiers + normal flows */
   const totL=O.reduce((a,o)=>a+o.est_lmt,0);
   $('tier-farm').textContent=O.length+' states · '+Math.round(totL).toLocaleString('en-IN')+' LMT paddy (CFPP est.)';
