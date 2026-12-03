@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-03T01:39:30Z",
+ "generated_at": "2026-12-03T02:32:01Z",
  "routes": "live road routes",
  "assumptions": {
   "hub_cover_days": 7,
@@ -66,11 +66,11 @@
   }
  ],
  "montecarlo": {
-  "n": 4000,
-  "mean_unmet_pct": 0.037028970303017335,
+  "n": 500,
+  "mean_unmet_pct": 0.01784387788907448,
   "p90_unmet_pct": 0.0,
-  "p_over_1pct": 0.01325,
-  "mean_states_disrupted": 1.79425
+  "p_over_1pct": 0.006,
+  "mean_states_disrupted": 1.716
  },
  "criticality": [
   {
@@ -916,9 +916,9 @@
   }
  },
  "provenance": {
-  "generated_at": "2026-12-03T01:45:28Z",
-  "code_commit": "3409b7b8374a00d75d8ca2b031a7a966415ae0bf",
-  "run": "https://github.com/akashjara146-hub/harvest-resilience/actions/runs/47012774102",
+  "generated_at": "2026-12-03T02:32:06Z",
+  "code_commit": "02caf2d2524c8e7c58491c94e1600ea3367dc294",
+  "run": "https://github.com/akashjara146-hub/harvest-resilience/actions/runs/47020088199",
   "machine": "Linux x86_64, Python 3.12.16",
   "libraries": {
    "numpy": "2.5.5",
@@ -936,7 +936,7 @@
    },
    {
     "file": "site/data/derived/network_live.json",
-    "sha256_lf": "0636cf64ff52ef81a343c83bd5081a436aff1c5be29cac4111c64f6a7b5b18dd",
+    "sha256_lf": "e8d40c92e40d591d79b72c9a684b48a381c423a1bce70dda525a5f04e13bef1b",
     "bytes": 2259,
     "rows": 273
    }
@@ -945,8 +945,8 @@
    "montecarlo": 2026,
    "experiments": 2026,
    "bootstrap": 1,
-   "mc_seasons": 4000,
-   "experiments_from": "this run"
+   "mc_seasons": 500,
+   "experiments_from": "previous file"
   }
  }
 }
