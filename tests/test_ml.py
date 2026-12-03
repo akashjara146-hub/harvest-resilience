@@ -72,3 +72,23 @@ def test_lookup_has_no_nan_or_infinity():
     lab = ml.add_labels(df).assign(pred=0.1)
     index, docs = ml.lookup_tables(lab, 0.5)
     json.dumps(docs, allow_nan=False)            # raises if any value is NaN or Infinity
+
+def test_naive_baselines_use_only_earlier_years():
+    d = synth(3); d["yield"] = d["production"] / d["area"]; lab = ml.add_baselines(ml.add_labels(d))
+    s = lab[lab.district == "D0"].sort_values("year")
+    hist = s["disrupted"].expanding().mean().shift(1).values; assert np.allclose(s["history_rate"].values, hist, equal_nan=True)
+    assert np.allclose(s["last_year_fell_short"].values[1:], s["disrupted"].values[:-1])
+    d2 = d.copy(); d2.loc[(d2.district == "D0") & (d2.year == 2019), "yield"] = 0.01        # change the last year only
+    s2 = ml.add_baselines(ml.add_labels(d2)); s2 = s2[s2.district == "D0"].sort_values("year")
+    assert np.allclose(s2["history_rate"].values, s["history_rate"].values, equal_nan=True)  # nothing earlier moves
+
+def test_evaluate_reports_baselines_cis_and_calibration():
+    import json
+    d = synth(4, n_series=80); d["yield"] = d["production"] / d["area"]
+    ev = ml.evaluate(ml.add_labels(d), 2014, boot=60)
+    assert set(ev["pooled"]) == {"model", *ml.BASELINES} and ev["n_years"] == len(ev["per_year"]) >= 4
+    for k, (lo, hi) in ev["ci"].items(): assert lo <= ev["pooled"][k] <= hi
+    c = ev["calibration"]; assert sum(r["n"] for r in c["reliability"]) == ev["n"] and 0 <= c["ece"] < 1
+    assert 0 <= c["brier_model"] < 1 and 0 <= c["brier_climatology"] < 1 and ev["pooled"]["history_rate"] > 0.6   # synthetic risk is history-driven
+    assert c["recalibrated"]["years"] == sorted(ev["per_year"])[1:]      # first test year has no earlier year to calibrate on
+    json.dumps(ev, allow_nan=False)

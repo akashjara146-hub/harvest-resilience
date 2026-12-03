@@ -430,6 +430,238 @@
    "2024": 0.7444
   },
   "backtest_mean_no_rain": 0.7083,
+  "evaluation": {
+   "from_year": 2020,
+   "n": 59393,
+   "clusters": "state-year",
+   "labels": {
+    "last_year_fell_short": "Fell short last year",
+    "last_year_yield": "Last year's yield vs normal",
+    "history_rate": "Share of past seasons short"
+   },
+   "per_year": {
+    "2020": {
+     "model": 0.7045,
+     "last_year_fell_short": 0.6318,
+     "last_year_yield": 0.6417,
+     "history_rate": 0.6713
+    },
+    "2021": {
+     "model": 0.6896,
+     "last_year_fell_short": 0.6412,
+     "last_year_yield": 0.6735,
+     "history_rate": 0.672
+    },
+    "2022": {
+     "model": 0.7078,
+     "last_year_fell_short": 0.652,
+     "last_year_yield": 0.6677,
+     "history_rate": 0.6795
+    },
+    "2023": {
+     "model": 0.7029,
+     "last_year_fell_short": 0.6219,
+     "last_year_yield": 0.6707,
+     "history_rate": 0.654
+    },
+    "2024": {
+     "model": 0.7436,
+     "last_year_fell_short": 0.6477,
+     "last_year_yield": 0.6939,
+     "history_rate": 0.6579
+    }
+   },
+   "pooled": {
+    "model": 0.705,
+    "last_year_fell_short": 0.6379,
+    "last_year_yield": 0.6678,
+    "history_rate": 0.6676
+   },
+   "ci": {
+    "model": [
+     0.6798,
+     0.7291
+    ],
+    "last_year_fell_short": [
+     0.6221,
+     0.653
+    ],
+    "last_year_yield": [
+     0.6428,
+     0.6872
+    ],
+    "history_rate": [
+     0.6482,
+     0.6875
+    ]
+   },
+   "gap_ci": {
+    "last_year_fell_short": [
+     0.0488,
+     0.0814
+    ],
+    "last_year_yield": [
+     0.0185,
+     0.056
+    ],
+    "history_rate": [
+     0.0204,
+     0.0535
+    ]
+   },
+   "years_model_wins": {
+    "last_year_fell_short": 5,
+    "last_year_yield": 5,
+    "history_rate": 5
+   },
+   "n_years": 5,
+   "calibration": {
+    "brier_model": 0.11746,
+    "brier_climatology": 0.12878,
+    "mean_pred": 0.1535,
+    "observed_rate": 0.1509,
+    "ece": 0.0195,
+    "reliability": [
+     {
+      "pred": 0.0244,
+      "obs": 0.049,
+      "n": 5940
+     },
+     {
+      "pred": 0.0495,
+      "obs": 0.0672,
+      "n": 5939
+     },
+     {
+      "pred": 0.0671,
+      "obs": 0.0855,
+      "n": 5939
+     },
+     {
+      "pred": 0.083,
+      "obs": 0.0973,
+      "n": 5939
+     },
+     {
+      "pred": 0.0995,
+      "obs": 0.1059,
+      "n": 5939
+     },
+     {
+      "pred": 0.1188,
+      "obs": 0.121,
+      "n": 5940
+     },
+     {
+      "pred": 0.1434,
+      "obs": 0.1448,
+      "n": 5939
+     },
+     {
+      "pred": 0.1844,
+      "obs": 0.1768,
+      "n": 5939
+     },
+     {
+      "pred": 0.272,
+      "obs": 0.2479,
+      "n": 5939
+     },
+     {
+      "pred": 0.4927,
+      "obs": 0.414,
+      "n": 5940
+     }
+    ],
+    "by_year": {
+     "2020": {
+      "mean_pred": 0.1588,
+      "observed": 0.1469
+     },
+     "2021": {
+      "mean_pred": 0.1456,
+      "observed": 0.1656
+     },
+     "2022": {
+      "mean_pred": 0.1639,
+      "observed": 0.134
+     },
+     "2023": {
+      "mean_pred": 0.1344,
+      "observed": 0.1649
+     },
+     "2024": {
+      "mean_pred": 0.1646,
+      "observed": 0.1436
+     }
+    },
+    "recalibrated": {
+     "years": [
+      2021,
+      2022,
+      2023,
+      2024
+     ],
+     "brier_raw": 0.11755,
+     "brier_recal": 0.11755,
+     "ece_raw": 0.0177,
+     "ece_recal": 0.0084,
+     "reliability": [
+      {
+       "pred": 0.0433,
+       "obs": 0.0643,
+       "n": 4569
+      },
+      {
+       "pred": 0.0683,
+       "obs": 0.0643,
+       "n": 4620
+      },
+      {
+       "pred": 0.0823,
+       "obs": 0.0847,
+       "n": 5007
+      },
+      {
+       "pred": 0.1012,
+       "obs": 0.0953,
+       "n": 4283
+      },
+      {
+       "pred": 0.1139,
+       "obs": 0.1084,
+       "n": 4845
+      },
+      {
+       "pred": 0.1213,
+       "obs": 0.1199,
+       "n": 3571
+      },
+      {
+       "pred": 0.1381,
+       "obs": 0.1281,
+       "n": 6013
+      },
+      {
+       "pred": 0.167,
+       "obs": 0.174,
+       "n": 5011
+      },
+      {
+       "pred": 0.2418,
+       "obs": 0.2598,
+       "n": 4723
+      },
+      {
+       "pred": 0.4022,
+       "obs": 0.4091,
+       "n": 4803
+      }
+     ]
+    },
+    "brier_skill": 0.0879
+   }
+  },
   "oof_roc_auc": 0.7887
  }
 }

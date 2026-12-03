@@ -74,6 +74,76 @@ def backtest(df, from_year, seed=42, rain=True):
         out[int(y)] = round(float(roc_auc_score(b["disrupted"], m.predict_proba(Xb)[:, 1])), 4)
     return out
 
+BASELINES = {"last_year_fell_short": "Fell short last year", "last_year_yield": "Last year's yield vs normal", "history_rate": "Share of past seasons short"}
+
+def add_baselines(df, keys=("state", "district", "crop", "season")):
+    """Naive rules a farmer or officer could apply without a model. Each uses earlier years of the same series only.
+    NaN (no earlier labelled year) is filled with the training base rate at evaluation time."""
+    df = df.sort_values(list(keys) + ["year"]).copy(); g = df.groupby(list(keys), sort=False)["disrupted"]
+    df["last_year_fell_short"] = g.shift(1)
+    df["last_year_yield"] = -df["prev_ratio"].clip(0, 5)                        # lower yield last year -> higher risk; capped as in design()
+    df["history_rate"] = g.transform(lambda s: s.expanding().mean().shift(1))
+    return df.sort_index()
+
+def _cluster_boot(y, scores, clusters, B=400, seed=7):
+    """95% interval for ROC-AUC of each score and for the model-minus-baseline gaps, resampling whole state-years
+    (a drought hits many districts at once, so records are not independent)."""
+    g = np.random.default_rng(seed); ids, inv = np.unique(clusters, return_inverse=True)
+    members = [np.where(inv == k)[0] for k in range(len(ids))]; res = {k: [] for k in scores}
+    for _ in range(B):
+        idx = np.concatenate([members[k] for k in g.integers(0, len(ids), len(ids))])
+        if y[idx].min() == y[idx].max(): continue
+        for k, s in scores.items(): res[k].append(roc_auc_score(y[idx], s[idx]))
+    res = {k: np.array(v) for k, v in res.items()}
+    ci = lambda a: [round(float(np.quantile(a, .025)), 4), round(float(np.quantile(a, .975)), 4)]
+    return {k: ci(v) for k, v in res.items()}, {k: ci(res["model"] - v) for k, v in res.items() if k != "model"}
+
+def reliability(y, p, bins=10):
+    """Calibration on out-of-time predictions: equal-count bins of predicted risk vs the observed rate."""
+    q = np.unique(np.quantile(p, np.linspace(0, 1, bins + 1))); b = np.clip(np.searchsorted(q, p, side="right") - 1, 0, len(q) - 2)
+    rows = [dict(pred=round(float(p[b == k].mean()), 4), obs=round(float(y[b == k].mean()), 4), n=int((b == k).sum())) for k in range(len(q) - 1) if (b == k).any()]
+    ece = float(sum(r["n"] * abs(r["pred"] - r["obs"]) for r in rows) / len(y))
+    return rows, round(ece, 4)
+
+def evaluate(df, from_year, seed=42, boot=400):
+    """Out-of-time check of the model against naive baselines, plus calibration.
+    Rolling origin as in backtest(); every score is computed for records of year Y from years before Y only.
+    Recalibration: for year Y, an isotonic map is fitted on the out-of-time predictions of earlier test years."""
+    from sklearn.isotonic import IsotonicRegression
+    df = add_baselines(df); rows = []
+    for y in sorted(df.loc[df.year >= from_year, "year"].unique()):
+        a, b = df[df.year < y], df[df.year == y]
+        if not len(a) or b["disrupted"].nunique() < 2: continue
+        Xa, e = design(a); m = _model(seed).fit(Xa, a["disrupted"]); Xb, _ = design(b, e)
+        base = float(a["disrupted"].mean())
+        r = pd.DataFrame(dict(year=int(y), state=b["state"].values, y=b["disrupted"].values, model=m.predict_proba(Xb)[:, 1], climatology=base))
+        for k in BASELINES:
+            r[k] = b[k].fillna(base if k != "last_year_yield" else -1.0).values
+        rows.append(r)
+    P = pd.concat(rows, ignore_index=True); yv = P["y"].values
+    names = ["model"] + list(BASELINES)
+    per_year = {int(yr): {k: round(float(roc_auc_score(g["y"], g[k])), 4) for k in names} for yr, g in P.groupby("year")}
+    pooled = {k: round(float(roc_auc_score(yv, P[k])), 4) for k in names}
+    ci, gap_ci = _cluster_boot(yv, {k: P[k].values for k in names}, (P["state"] + "|" + P["year"].astype(str)).values, B=boot)
+    years_won = {k: int(sum(per_year[yr]["model"] > per_year[yr][k] for yr in per_year)) for k in BASELINES}
+    # calibration of the raw model and of a rolling isotonic recalibration (fitted on earlier test years only)
+    P["recal"] = np.nan
+    for yr in sorted(P["year"].unique())[1:]:
+        past = P[P["year"] < yr]; iso = IsotonicRegression(out_of_bounds="clip", y_min=0, y_max=1).fit(past["model"], past["y"])
+        P.loc[P["year"] == yr, "recal"] = iso.predict(P.loc[P["year"] == yr, "model"])
+    Q = P.dropna(subset=["recal"]); yq = Q["y"].values
+    brier = lambda yy, pp: round(float(np.mean((pp - yy) ** 2)), 5)
+    rel_raw, ece_raw = reliability(yv, P["model"].values); rel_cal, ece_cal = reliability(yq, Q["recal"].values)
+    _, ece_raw_q = reliability(yq, Q["model"].values)
+    cal = dict(brier_model=brier(yv, P["model"].values), brier_climatology=brier(yv, P["climatology"].values),
+               mean_pred=round(float(P["model"].mean()), 4), observed_rate=round(float(yv.mean()), 4), ece=ece_raw, reliability=rel_raw,
+               by_year={int(yr): dict(mean_pred=round(float(g["model"].mean()), 4), observed=round(float(g["y"].mean()), 4)) for yr, g in P.groupby("year")},
+               recalibrated=dict(years=sorted(int(v) for v in Q["year"].unique()), brier_raw=brier(yq, Q["model"].values), brier_recal=brier(yq, Q["recal"].values),
+                                 ece_raw=ece_raw_q, ece_recal=ece_cal, reliability=rel_cal))
+    cal["brier_skill"] = round(1 - cal["brier_model"] / cal["brier_climatology"], 4)
+    return dict(from_year=int(from_year), n=int(len(P)), clusters="state-year", labels=BASELINES, per_year=per_year, pooled=pooled, ci=ci,
+                gap_ci=gap_ci, years_model_wins=years_won, n_years=len(per_year), calibration=cal)
+
 def _model(seed):
     return XGBClassifier(n_estimators=300, max_depth=6, learning_rate=0.1, subsample=0.8, colsample_bytree=0.8, tree_method="hist", eval_metric="auc", random_state=seed, n_jobs=2)
 
@@ -97,6 +167,7 @@ def train(df, seed=42, temporal_from=None):
             out["metrics"]["rain_coverage"] = round(float(df[RAIN[0]].notna().mean()), 4)
             b0 = backtest(df, temporal_from, seed, rain=False)
             out["metrics"]["backtest_by_year_no_rain"] = b0; out["metrics"]["backtest_mean_no_rain"] = round(float(np.mean(list(b0.values()))), 4) if b0 else None
+        out["metrics"]["evaluation"] = evaluate(df, temporal_from, seed)     # naive baselines with CIs, and calibration
     out["preds"] = preds
     return out
 

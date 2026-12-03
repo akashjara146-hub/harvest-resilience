@@ -257,6 +257,12 @@ tr[data-row]{cursor:pointer}tr.sel{background:var(--surface-2)}
     <div class="panel"><h3>Predicted vs observed</h3><div class="panel-sub">How often each state was actually disrupted in the held-out set</div>
       <div class="table-wrap tall"><table><thead><tr><th>State</th><th class="num">Records</th><th class="num">Disrupted</th><th class="num">Observed</th><th class="num">Model</th></tr></thead><tbody id="ml-table"></tbody></table></div></div>
   </div>
+  <div class="grid-2b mb" id="ev" hidden style="margin-top:16px">
+    <div class="panel"><h3>Better than simple rules?</h3><div class="panel-sub" id="ev-sub"></div>
+      <div class="table-wrap"><table><thead><tr><th>Method</th><th class="num">ROC-AUC</th><th class="num">95% CI</th><th class="num">Model wins</th></tr></thead><tbody id="ev-tab"></tbody></table></div></div>
+    <div class="panel"><h3>Are the probabilities honest?</h3><div class="panel-sub">Predicted risk vs how often it happened, out-of-time records in 10 equal groups</div>
+      <div class="chart-box" id="ev-rel"></div><div class="kpi-row tight" id="ev-kpis" style="margin-top:10px"></div></div>
+  </div>
   <div class="callout" style="margin-top:16px" id="ml-note"></div>
 </section>
 
@@ -671,6 +677,26 @@ if(risk&&risk.states){ const sts=risk.states.filter(r=>r.n>=100).sort((a,b)=>b.m
   $('ml-states').innerHTML=bars(sts.slice(0,15).map(r=>({l:r.state,v:100*r.mean_p,c:ramp(r.mean_p,.15,.25)})),{fmt:v=>v.toFixed(1)+'%'});
   $('ml-table').innerHTML=sts.map(r=>`<tr><td>${esc(r.state)}</td><td class="num">${r.n.toLocaleString('en-IN')}</td><td class="num">${r.disruptions}</td><td class="num">${pct(100*r.disruptions/r.n)}</td><td class="num">${pct(100*r.mean_p)}</td></tr>`).join('');
   $('ml-note').innerHTML=`<b>Reading this.</b> The random-split score (${m.roc_auc_random_split?m.roc_auc_random_split.toFixed(2):'–'}) is optimistic. The year-by-year score (${m.backtest_mean?m.backtest_mean.toFixed(2):'–'}) trains only on earlier years and scores each later year in turn, the way the model would meet a new season.`+(m.uses_rain?` The model also sees the season's IMD rainfall in each district (total, wettest 3 days, longest dry spell). It changes the year-by-year score by ${m.backtest_mean_no_rain?(m.backtest_mean-m.backtest_mean_no_rain>=0?'+':'')+(m.backtest_mean-m.backtest_mean_no_rain).toFixed(3):'–'}: in this data, yield shortfalls are explained far more by place and crop history than by how much it rained.`:'')+' These are held-out probabilities, not forecasts for this season.';
+  /* Module 1: model vs naive rules, and calibration (out-of-time, rolling origin) */
+  { const E=m.evaluation;
+    if(E){ $('ev').hidden=false; const yrs=Object.keys(E.per_year), y0=yrs[0], y1=yrs[yrs.length-1];
+      $('ev-sub').innerHTML=`<span>Each year from ${y0} to ${y1} is scored by rules and a model built only from earlier years.</span> <span>Intervals resample whole state-years.</span>`;
+      const rows=[['model','XGBoost model']].concat(Object.entries(E.labels));
+      $('ev-tab').innerHTML=rows.map(([k,l])=>{ const isM=k==='model', g=E.gap_ci[k];
+        return `<tr${isM?' style="font-weight:600"':''}><td>${esc(l)}</td><td class="num">${E.pooled[k].toFixed(3)}</td><td class="num">${E.ci[k][0].toFixed(3)}–${E.ci[k][1].toFixed(3)}</td><td class="num">${isM?'–':E.years_model_wins[k]+' / '+E.n_years}</td></tr>`; }).join('');
+      const C=E.calibration, Rc=C.recalibrated, W=360,Hh=250,L=38,R=10,T=10,B=30, mx=Math.min(1,Math.ceil(10*Math.max(...C.reliability.map(r=>Math.max(r.pred,r.obs)),...Rc.reliability.map(r=>Math.max(r.pred,r.obs))))/10);
+      const X=v=>L+(W-L-R)*v/mx, Y=v=>Hh-B-(Hh-B-T)*v/mx; let g='';
+      for(let v=0;v<=mx+1e-9;v+=0.1){ g+=`<line x1="${X(v)}" x2="${X(v)}" y1="${T}" y2="${Hh-B}" stroke="var(--border)"/><line x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--border)"/><text x="${X(v)}" y="${Hh-B+14}" font-size="10" text-anchor="middle" fill="var(--text-mute)">${Math.round(100*v)}%</text><text x="${L-5}" y="${Y(v)+3}" font-size="10" text-anchor="end" fill="var(--text-mute)">${Math.round(100*v)}%</text>`; }
+      g+=`<line x1="${X(0)}" y1="${Y(0)}" x2="${X(mx)}" y2="${Y(mx)}" stroke="var(--text-mute)" stroke-dasharray="4 4"/>`;
+      const ser=(rs,c)=>`<polyline fill="none" stroke="${c}" stroke-width="2" points="${rs.map(r=>X(r.pred)+','+Y(r.obs)).join(' ')}"/>`+rs.map(r=>`<circle cx="${X(r.pred)}" cy="${Y(r.obs)}" r="3.5" fill="${c}"><title>${(100*r.pred).toFixed(1)}% → ${(100*r.obs).toFixed(1)}% (n=${r.n})</title></circle>`).join('');
+      g+=ser(C.reliability,'var(--accent)')+ser(Rc.reliability,'var(--blue)');
+      g+=`<text x="${(L+W-R)/2}" y="${Hh-4}" font-size="11" text-anchor="middle" fill="var(--text-2)">Predicted</text><text transform="translate(11,${(T+Hh-B)/2}) rotate(-90)" font-size="11" text-anchor="middle" fill="var(--text-2)">Observed</text>`;
+      $('ev-rel').innerHTML=`<svg viewBox="0 0 ${W} ${Hh}" role="img" aria-label="Calibration of predicted disruption risk">${g}</svg><div class="legend" style="display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--text-2);margin-top:4px"><span><span style="color:var(--accent)">●</span> <span>Model</span></span><span><span style="color:var(--blue)">●</span> <span>Recalibrated on earlier years</span></span><span>- - <span>Perfect</span></span></div>`;
+      const top=C.reliability[C.reliability.length-1];
+      $('ev-kpis').innerHTML=[kpi('Brier skill',(C.brier_skill>=0?'+':'')+pct(100*C.brier_skill,1),'vs always the base rate'),
+        kpi('Average risk',pct(100*C.mean_pred,1)+' vs '+pct(100*C.observed_rate,1),'predicted vs observed'),
+        kpi('Riskiest 10%',pct(100*top.pred,0)+' vs '+pct(100*top.obs,0),'predicted vs observed',Math.abs(top.pred-top.obs)>0.05?'var(--warn)':null),
+        kpi('Calibration error',C.ece.toFixed(3)+' → '+Rc.ece_recal.toFixed(3),'after recalibration')].join(''); } }
 } else { $('ml-kpis').innerHTML=''; $('ml-states').innerHTML='<div class="empty">The ML step has not run yet.</div>'; }
 /* Module 1: probability + likely type from live signals */
 { const imdBy={}; ((imd&&imd.states)||[]).forEach(r=>{ imdBy[r.state]=r; });
