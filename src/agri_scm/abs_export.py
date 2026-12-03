@@ -3,7 +3,7 @@ import json, os, datetime as dt
 import numpy as np
 from .network import Network
 
-EXPERIMENTS = ("risk_vs_uniform", "risk_aware", "mitigation_analysis")
+EXPERIMENTS = ("risk_vs_uniform", "risk_aware", "mitigation_analysis", "sensitivity")
 STRATS = [("No rerouting", dict(REROUTE=False)), ("Current practice", {}), ("Larger hub buffer", dict(COVER=14)),
           ("Dispatch surge", dict(THRU=2.0)), ("Buffer + surge", dict(COVER=14, THRU=2.0))]
 
@@ -203,6 +203,76 @@ def mitigation_analysis(O, H, kw, seasons=500, seed=2026):
                 assumptions=dict(detour_x=nets["route"].P["DETOUR"], alt_route_capacity=nets["route"].P["ALT_CAP"], transfer_share=nets["transfer"].P["TRANSFER_SHARE"],
                                  transfer_warning_days=nets["transfer"].P["TRANSFER_LEAD"], rebalance_gap=nets["rebalance"].P["REB_GAP"], farmer_share=nets["farmer"].P["FARM_SHARE"]))
 
+# --- Sensitivity of the mitigation results to the assumed parameters ------------------------------------------------
+# One parameter at a time, the others at their defaults. "arms" = the arms the parameter can change ("*" = every arm,
+# because it changes the network all arms share); "scen" = the scenarios where those arms can act at all (elsewhere the
+# arm does nothing whatever the value, which the main experiment shows as 0 seasons better or worse).
+SENS = [("THRU", "Dispatch capacity, x peak harvest day", [1.0, 1.25, 1.5], "*", None),
+        ("COVER", "Hub stock target, days of demand", [4, 7, 14], "*", None),
+        ("ALT_CAP", "Alternative route capacity, share of lost capacity", [0.3, 0.5, 0.7], ["route"], ["flood", "transport"]),
+        ("DETOUR", "Alternative route length, x normal", [1.2, 1.5, 2.0], ["route"], ["flood", "transport"]),
+        ("TRANSFER_SHARE", "Warehouse transfer, share of stock moved", [0.25, 0.5, 0.75], ["transfer"], ["warehouse"]),
+        ("FARM_SHARE", "Farmers' share sold next door", [0.2, 0.3, 0.5], ["farmer"], ["flood", "transport"])]
+
+NO_SHORTFALL_T = 1000      # mean unmet demand below this (t per season, under 0.01% of demand): nothing for an arm to fix
+ACTS = {"route": ("flood", "transport"), "transfer": ("warehouse",), "farmer": ("flood", "transport")}   # where the arm can act at all
+
+def sensitivity(O, H, kw, seasons=200, seed=2026):
+    """Do the mitigation conclusions survive other plausible parameter values? For every value: each affected arm vs
+    no mitigation on the same seasons as mitigation_analysis (same seeds, common random numbers), unmet demand only.
+    Reports improvement % with a 95% bootstrap interval of the paired difference, and per scenario the best single
+    arm, so a change of winner or a change of sign is visible."""
+    from .network import DEFAULTS
+    singles = [(k, l, P) for k, l, P in ARMS if k not in ("none", "all")]
+    specs = {sk: _seasons(sk, O, H, seasons, seed + si) for si, (sk, _, _) in enumerate(MIT_SCEN)}
+    cache = {}
+    def unmet(arm_P, extra, sk):
+        key = (tuple(sorted(arm_P.items())), tuple(sorted(extra.items())), sk)
+        if key not in cache:
+            n = Network(O, H, **kw, **arm_P, **extra); cache[key] = np.array([n.run(c, dem=d)["unmet_t"] for c, d in specs[sk]], float)
+        return cache[key]
+    noneP = dict(ARMS[0][2]); rows, best, summary = [], [], []
+    for pk, pl, vals, arms, scen in SENS:
+        default = DEFAULTS[pk]; flips = []; winners_changed = []
+        use = singles if arms == "*" else [a for a in singles if a[0] in arms]
+        for v in vals:
+            extra = {pk: v}
+            for sk, sl, _ in MIT_SCEN:
+                if scen is not None and sk not in scen: continue
+                base = unmet(noneP, extra if arms == "*" else {}, sk); b0 = base.mean(); res = {}   # a one-arm parameter leaves "none" unchanged
+                for ak, al, aP in use:
+                    if sk not in ACTS.get(ak, (sk,)): continue
+                    d = base - unmet(aP, extra, sk)                      # + = less unmet demand with the arm
+                    imp = None if b0 < 1e-9 else round(100 * d.mean() / b0, 2)
+                    ci = _ci(d)
+                    rows.append(dict(param=pk, value=v, default=v == default, scenario=sk, arm=ak, base_unmet_t=round(float(b0)), improvement_pct=imp,
+                                     diff_ci_t=ci, significant=bool(ci[1] > 0 or ci[2] < 0)))
+                    res[ak] = (imp, ci)
+                if arms == "*" and b0 >= NO_SHORTFALL_T:       # no winner when there is nothing to fix
+                    b = max(res, key=lambda a: res[a][0] if res[a][0] is not None else -1e9)
+                    best.append(dict(param=pk, value=v, scenario=sk, arm=b, default=v == default))
+        # does any arm's verdict (better / worse / no clear effect) change across the values?
+        R = [r for r in rows if r["param"] == pk]
+        verdict = lambda r: ("no shortfall" if r["base_unmet_t"] < NO_SHORTFALL_T else
+                             "better" if r["diff_ci_t"][1] > 0 else "worse" if r["diff_ci_t"][2] < 0 else "unclear")
+        for sk in {r["scenario"] for r in R}:
+            for ak in {r["arm"] for r in R if r["scenario"] == sk}:
+                vs = {r["value"]: verdict(r) for r in R if r["scenario"] == sk and r["arm"] == ak}
+                if len(set(vs.values())) > 1:
+                    flips.append(dict(scenario=sk, arm=ak, verdicts={str(k): x for k, x in vs.items()},
+                                      real=len(set(vs.values()) - {"no shortfall"}) > 1))
+        if arms == "*":
+            for sk, _, _ in MIT_SCEN:
+                ws = {b["value"]: b["arm"] for b in best if b["param"] == pk and b["scenario"] == sk}
+                if len(set(ws.values())) > 1: winners_changed.append(dict(scenario=sk, best={str(k): a for k, a in ws.items()}))
+        summary.append(dict(param=pk, label=pl, values=vals, default=default, arms=arms, scenarios=scen or [s for s, _, _ in MIT_SCEN],
+                            verdict_changes=flips, best_arm_changes=winners_changed))
+    return dict(seasons=seasons, seed=seed, rows=rows, best_single=best, params=summary,
+                method="One parameter at a time, others at defaults; same simulated seasons for every value and arm (common random numbers); "
+                       "improvement = (unmet without - unmet with) / unmet without; 95% bootstrap interval of the paired difference in tonnes. "
+                       "A verdict is better or worse when the interval excludes 0, else unclear; 'no shortfall' when mean unmet demand without mitigation is under 1,000 t. "
+                       "verdict_changes lists every arm whose verdict differs across the values; real = it changes between better, worse and unclear, not only to 'no shortfall'.")
+
 def build(net_inputs, live=None, mc_seasons=1000, experiments=True):
     O, H = net_inputs["origins"], net_inputs["hubs"]; idx = {o["state"]: i for i, o in enumerate(O)}
     kw = {}
@@ -246,4 +316,5 @@ def build(net_inputs, live=None, mc_seasons=1000, experiments=True):
         out["risk_vs_uniform"] = risk_vs_uniform(O, H, kw, mc_seasons)
         out["risk_aware"] = risk_aware(O, H, kw, mc_seasons)
         out["mitigation_analysis"] = mitigation_analysis(O, H, kw, min(mc_seasons, 600))
+        out["sensitivity"] = sensitivity(O, H, kw, min(mc_seasons, 200))
     return out

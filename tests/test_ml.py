@@ -119,3 +119,17 @@ def test_shap_groups_add_up_to_the_model_output():
     assert S["share"]["place"] > 0.1 and S["share"]["area"] < 0.01                  # risk is set per district; area is constant in synth()
     b = S["by_state"][0]; assert abs(S["base_logit"] + sum(b[g] for g in S["share"]) - b["mean_logit"]) < 1e-3   # state means add up too
     assert {x["state"] for x in S["by_state"]} <= set(d["state"]) and S["dependence"]["last_year"]
+
+def test_severity_check_is_out_of_time():
+    df = ml.add_labels(synth(seed=5, n_series=80).assign(**{"yield": lambda d: d.production / d.area}))
+    ev = ml.evaluate(df, 2012, boot=20, compare=False)
+    sc = ev["severity_check"]
+    assert sc and sc["crop"] == "Rice" and sc["n_disrupted_records"] > 0
+    assert set(sc["records"]) >= {"state_est", "pooled", "fixed"} and all(sc["records"][k]["mae"] >= 0 for k in ("state_est", "pooled", "fixed"))
+    # synthetic disruptions cut yield by 40%: the earlier-years estimate should beat a fixed 25%
+    assert sc["records"]["state_est"]["mae"] < sc["records"]["fixed"]["mae"]
+    # changing a FUTURE year's shortfall must not change the estimate used for an earlier year
+    df2 = df.copy(); df2.loc[df2.year == df2.year.max(), "shortfall_pct"] = 99.0
+    sc2 = ml.evaluate(df2, 2012, boot=20, compare=False)["severity_check"]
+    y0 = min(sc["expected_loss"]["by_year"]); assert sc["expected_loss"]["by_year"][y0] == sc2["expected_loss"]["by_year"][y0]
+    import json; json.dumps(sc, allow_nan=False)

@@ -156,7 +156,8 @@ def evaluate(df, from_year, seed=42, boot=400, compare=True):
         if not len(a) or b["disrupted"].nunique() < 2: continue
         t = time.perf_counter(); Xa, e = design(a); m = _model(seed).fit(Xa, a["disrupted"]); secs["model"].append(time.perf_counter() - t)
         Xb, _ = design(b, e); base = float(a["disrupted"].mean())
-        r = pd.DataFrame(dict(year=int(y), state=b["state"].values, y=b["disrupted"].values, model=m.predict_proba(Xb)[:, 1], climatology=base))
+        r = pd.DataFrame(dict(year=int(y), state=b["state"].values, crop=b["crop"].values, shortfall=b["shortfall_pct"].values,
+                              y=b["disrupted"].values, model=m.predict_proba(Xb)[:, 1], climatology=base))
         if compare:
             t = time.perf_counter(); rf = _rf(seed).fit(design(a, e, impute=True)[0], a["disrupted"]); secs["random_forest"].append(time.perf_counter() - t)
             r["random_forest"] = rf.predict_proba(design(b, e, impute=True)[0])[:, 1]
@@ -189,6 +190,7 @@ def evaluate(df, from_year, seed=42, boot=400, compare=True):
     cal["brier_skill"] = round(1 - cal["brier_model"] / cal["brier_climatology"], 4)
     out = dict(from_year=int(from_year), n=int(len(P)), clusters="state-year", labels=BASELINES, per_year=per_year, pooled=pooled, ci=ci,
                gap_ci=gap_ci, years_model_wins=years_won, n_years=len(per_year), calibration=cal)
+    out["severity_check"] = severity_check(df, P)
     if compare:
         mods = {}
         for k in ("model", "random_forest"):
@@ -207,6 +209,67 @@ def evaluate(df, from_year, seed=42, boot=400, compare=True):
                              settings=dict(model="XGBoost: 300 trees, depth 6, learning rate 0.1, row and column subsample 0.8",
                                            random_forest="Random Forest: 300 trees, min 5 records per leaf, sqrt(features) per split; missing rain set to 0 with a missing flag"))
     return out
+
+SEV_CLIP, SEV_DEFAULT, SEV_MIN_N = (15, 60), 25.0, 5
+
+def _sev_table(rec, by="state"):
+    """Severity as the network uses it: median shortfall % of disrupted records, clipped to SEV_CLIP."""
+    d = rec[rec["disrupted"] == 1]
+    return d.groupby(by)["shortfall_pct"].median().clip(*SEV_CLIP)
+
+def severity_check(df, P, crop="Rice"):
+    """Out-of-time check of the severity step and of risk = probability x severity (the ABS input), for one crop.
+    For each test year Y: severity per state is estimated from disrupted records of years before Y only (as
+    risk_tables() does, median shortfall clipped to SEV_CLIP; fallback the pooled median of earlier years) and compared
+    with the shortfall actually seen in year Y. Baselines: one pooled median for all states, and the fixed SEV_DEFAULT.
+    Expected loss: out-of-time model probability x estimated severity, per state-year, against the observed mean loss
+    (share of records disrupted x their mean shortfall); compared with the state's past disruption rate x severity."""
+    from scipy.stats import spearmanr
+    r = df[(df["crop"].str.lower() == crop.lower()) & np.isfinite(df["shortfall_pct"])]
+    Pc = P[(P["crop"].str.lower() == crop.lower()) & np.isfinite(P["shortfall"])]
+    rec, sy = [], []
+    for yr in sorted(Pc["year"].unique()):
+        past, now = r[r["year"] < yr], Pc[Pc["year"] == yr]
+        pooled = float(np.clip(past.loc[past["disrupted"] == 1, "shortfall_pct"].median(), *SEV_CLIP)) if (past["disrupted"] == 1).any() else SEV_DEFAULT
+        sev = _sev_table(past).reindex(now["state"].unique()).fillna(pooled)
+        rate = past.groupby("state")["disrupted"].mean().reindex(now["state"].unique()).fillna(past["disrupted"].mean())
+        d = now[now["y"] == 1]
+        if len(d):
+            rec.append(pd.DataFrame(dict(year=int(yr), state=d["state"].values, actual=d["shortfall"].values,
+                                         state_est=sev.reindex(d["state"]).values, pooled=pooled, fixed=SEV_DEFAULT)))
+        for st, g in now.groupby("state"):
+            if len(g) < SEV_MIN_N: continue
+            hit = g[g["y"] == 1]
+            sy.append(dict(year=int(yr), state=st, n=int(len(g)), observed_loss=float(g["y"].mean() * (hit["shortfall"].mean() if len(hit) else 0.0)),
+                           model_x_sev=float(g["model"].mean() * sev[st]), history_x_sev=float(rate[st] * sev[st]),
+                           sev_est=float(sev[st]), sev_actual=float(np.clip(hit["shortfall"].median(), *SEV_CLIP)) if len(hit) >= SEV_MIN_N else None))
+    R = pd.concat(rec, ignore_index=True) if rec else pd.DataFrame(); S = pd.DataFrame(sy)
+    if R.empty or S.empty: return None
+    mae = lambda e: round(float(np.mean(np.abs(e))), 2)
+    sev_rec = {k: dict(mae=mae(R[k] - R["actual"]), bias=round(float(np.mean(R[k] - R["actual"])), 2)) for k in ("state_est", "pooled", "fixed")}
+    T = S.dropna(subset=["sev_actual"])
+    rho = lambda a, b: round(float(spearmanr(a, b)[0]), 3) if len(a) >= 5 and np.std(a) > 0 and np.std(b) > 0 else None
+    sev_sy = dict(n_state_years=int(len(T)), mae=mae(T["sev_est"] - T["sev_actual"]), spearman=rho(T["sev_est"], T["sev_actual"]),
+                  mae_pooled=mae(T["sev_actual"] - T["sev_actual"].median()))
+    by_year = {int(y): dict(spearman=rho(g["sev_est"], g["sev_actual"]), n=int(len(g))) for y, g in T.groupby("year")}
+    el = {k: dict(spearman=rho(S[k], S["observed_loss"]), mae_pct_points=mae(S[k] - S["observed_loss"]), mean=round(float(S[k].mean()), 3))
+          for k in ("model_x_sev", "history_x_sev")}
+    el_year = {int(y): dict(model_x_sev=rho(g["model_x_sev"], g["observed_loss"]), history_x_sev=rho(g["history_x_sev"], g["observed_loss"]), n=int(len(g)))
+               for y, g in S.groupby("year")}
+    ranks = S.groupby("state")[["model_x_sev", "observed_loss"]].mean()
+    return _nan_none(dict(crop=crop, clip=list(SEV_CLIP), default=SEV_DEFAULT, min_records=SEV_MIN_N, n_disrupted_records=int(len(R)),
+                records=dict(labels={"state_est": "State median of earlier years (used)", "pooled": "One median for all states", "fixed": f"Fixed {SEV_DEFAULT:g}%"}, **sev_rec),
+                state_years=dict(**sev_sy, by_year=by_year),
+                expected_loss=dict(n_state_years=int(len(S)), observed_mean=round(float(S["observed_loss"].mean()), 3), by_year=el_year,
+                                   labels={"model_x_sev": "Model probability x severity (ABS input)", "history_x_sev": "Past disruption rate x severity"}, **el),
+                state_rank_spearman=rho(ranks["model_x_sev"], ranks["observed_loss"]), n_states=int(len(ranks)),
+                note="Severity is estimated from earlier years only; losses are % of the normal yield. The network itself uses severities from all years (risk_tables)."))
+
+def _nan_none(o):
+    """NaN (too few records for a statistic) -> None, so the JSON stays valid."""
+    if isinstance(o, dict): return {k: _nan_none(v) for k, v in o.items()}
+    if isinstance(o, list): return [_nan_none(v) for v in o]
+    return None if isinstance(o, float) and not math.isfinite(o) else o
 
 def _model(seed):
     return XGBClassifier(n_estimators=300, max_depth=6, learning_rate=0.1, subsample=0.8, colsample_bytree=0.8, tree_method="hist", eval_metric="auc", random_state=seed, n_jobs=2)
@@ -309,7 +372,7 @@ def risk_tables(preds, crop_for_network="Rice"):
     st = preds.groupby("state").agg(n=("pred", "size"), disruptions=("disrupted", "sum"), mean_p=("pred", "mean")).reset_index().sort_values("mean_p", ascending=False)
     r = preds[preds["crop"].str.lower() == crop_for_network.lower()]
     net = r.groupby("state").agg(p_disrupt=("pred", "mean"), n=("pred", "size"))
-    sev = (r[r["disrupted"] == 1].groupby("state")["shortfall_pct"].median().clip(15, 60) / 100).rename("sev")
-    net = net.join(sev); net["sev"] = net["sev"].fillna(0.25)
+    sev = (_sev_table(r) / 100).rename("sev")
+    net = net.join(sev); net["sev"] = net["sev"].fillna(SEV_DEFAULT / 100)
     return dict(states=json.loads(st.round(4).to_json(orient="records")), network=json.loads(net.round(4).reset_index().to_json(orient="records")),
                 global_mean_p=float(preds["pred"].mean()))

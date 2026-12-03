@@ -123,3 +123,18 @@ def test_mitigation_experiment_is_paired_and_adjusted():
     assert a == b                                                                                             # same seeds, same seasons for every arm
     assert {r["level"] for r in M["risk_levels"]["states"]} == {"Low", "Medium", "High"}
     json.dumps(M, allow_nan=False)
+
+def test_sensitivity_sweep_shapes_and_defaults_match_main_experiment():
+    O, H = NET["origins"], NET["hubs"]
+    S = abs_export.sensitivity(O, H, {}, seasons=12)
+    assert {p["param"] for p in S["params"]} == {k for k, *_ in abs_export.SENS}
+    from agri_scm.network import DEFAULTS
+    assert all(p["default"] in p["values"] for p in S["params"])
+    # at the default value, every row equals the main experiment on the same seasons
+    M = abs_export.mitigation_analysis(O, H, {}, seasons=12)
+    main = {(sc["scenario"], a["arm"]): a["kpis"][1]["improvement_pct"] for sc in M["scenarios"] for a in sc["arms"]}
+    for r in S["rows"]:
+        if r["default"]: assert r["improvement_pct"] == main[(r["scenario"], r["arm"])], r
+    # arms only appear where they can act
+    assert not [r for r in S["rows"] if r["arm"] == "transfer" and r["scenario"] != "warehouse"]
+    import json; json.dumps(S, allow_nan=False)
