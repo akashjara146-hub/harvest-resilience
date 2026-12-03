@@ -1,15 +1,15 @@
 {
  "weather": {
-  "status": "ok",
-  "fetched_at": "2026-12-03T02:44:30Z",
+  "status": "stale",
+  "fetched_at": "2026-12-03T03:36:22Z",
   "last_ok": "2026-12-03T02:44:30Z",
-  "error": null,
+  "error": "https://api.open-meteo.com/v1/forecast: <urlopen error _ssl.c:994: The handshake operation timed out>",
   "url": "https://api.open-meteo.com/v1/forecast"
  },
  "flood": {
   "status": "ok",
-  "fetched_at": "2026-12-03T02:44:30Z",
-  "last_ok": "2026-12-03T02:44:30Z",
+  "fetched_at": "2026-12-03T03:38:31Z",
+  "last_ok": "2026-12-03T03:38:31Z",
   "error": null,
   "url": "https://flood-api.open-meteo.com/v1/flood"
  },
@@ -22,22 +22,22 @@
  },
  "mandi": {
   "status": "stale",
-  "fetched_at": "2026-12-03T02:44:31Z",
+  "fetched_at": "2026-12-03T03:38:32Z",
   "last_ok": "2026-12-02T12:02:10Z",
-  "error": "https://api.data.gov.in/resource/9ef84268-d588-465a-a308-a864a43d0070: <urlopen error timed out>",
+  "error": "https://api.data.gov.in/resource/9ef84268-d588-465a-a308-a864a43d0070: <urlopen error [Errno 111] Connection refused>",
   "url": "https://api.data.gov.in/resource/9ef84268-d588-465a-a308-a864a43d0070"
  },
  "reports": {
   "status": "stale",
-  "fetched_at": "2026-12-03T02:45:22Z",
+  "fetched_at": "2026-12-03T03:38:43Z",
   "last_ok": "2026-12-02T12:02:12Z",
   "error": "https://agriwelfare.gov.in/api/cwwg/crop-situation: HTTP Error 403: Forbidden",
   "url": "https://agriwelfare.gov.in/api/cwwg/crop-situation"
  },
  "worldbank": {
   "status": "ok",
-  "fetched_at": "2026-12-03T02:45:34Z",
-  "last_ok": "2026-12-03T02:45:34Z",
+  "fetched_at": "2026-12-03T03:38:55Z",
+  "last_ok": "2026-12-03T03:38:55Z",
   "error": null,
   "url": "https://api.worldbank.org/v2/country/IND"
  },
