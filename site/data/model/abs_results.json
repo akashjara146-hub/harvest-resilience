@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-03T00:08:34Z",
+ "generated_at": "2026-12-03T00:10:56Z",
  "routes": "live road routes",
  "assumptions": {
   "hub_cover_days": 7,
@@ -66,11 +66,11 @@
   }
  ],
  "montecarlo": {
-  "n": 1000,
-  "mean_unmet_pct": 0.023059789007764623,
+  "n": 500,
+  "mean_unmet_pct": 0.01955476776740961,
   "p90_unmet_pct": 0.0,
-  "p_over_1pct": 0.008,
-  "mean_states_disrupted": 1.718
+  "p_over_1pct": 0.006,
+  "mean_states_disrupted": 1.696
  },
  "criticality": [
   {
@@ -547,7 +547,7 @@
   }
  ],
  "risk_vs_uniform": {
-  "seasons": 1000,
+  "seasons": 500,
   "uniform_p": 0.1182,
   "uniform_sev": 0.2172,
   "note": "Same random numbers and the same expected tonnage lost in both arms; only where the losses fall differs.",
@@ -630,55 +630,55 @@
    }
   ],
   "risk": {
-   "mean_unmet_pct": 0.02306,
-   "mean_stockout_hub_days": 0.328,
-   "seasons_with_stockout": 0.046
+   "mean_unmet_pct": 0.01955,
+   "mean_stockout_hub_days": 0.278,
+   "seasons_with_stockout": 0.042
   },
   "uniform": {
-   "mean_unmet_pct": 0.01424,
-   "mean_stockout_hub_days": 0.212,
-   "seasons_with_stockout": 0.031
+   "mean_unmet_pct": 0.0127,
+   "mean_stockout_hub_days": 0.198,
+   "seasons_with_stockout": 0.032
   },
   "diff_unmet_ci": [
-   0.00882,
-   -0.00137,
-   0.01921
+   0.00685,
+   -0.00805,
+   0.02022
   ],
   "diff_stockout_ci": [
-   0.116,
-   0.00798,
-   0.222
+   0.08,
+   -0.078,
+   0.22005
   ],
   "hub_unmet": [
    {
     "hub": "Delhi NCR",
-    "risk_pct": 0.0117,
-    "uniform_pct": 0.006
+    "risk_pct": 0.0094,
+    "uniform_pct": 0.0044
    },
    {
     "hub": "Mumbai",
-    "risk_pct": 0.0113,
-    "uniform_pct": 0.0064
+    "risk_pct": 0.0094,
+    "uniform_pct": 0.005
    },
    {
     "hub": "Kolkata",
-    "risk_pct": 0.0071,
-    "uniform_pct": 0.0038
+    "risk_pct": 0.0065,
+    "uniform_pct": 0.0047
    },
    {
     "hub": "Chennai",
-    "risk_pct": 0.0344,
-    "uniform_pct": 0.022
+    "risk_pct": 0.0297,
+    "uniform_pct": 0.0199
    },
    {
     "hub": "Bengaluru",
-    "risk_pct": 0.0225,
-    "uniform_pct": 0.0133
+    "risk_pct": 0.0186,
+    "uniform_pct": 0.0113
    },
    {
     "hub": "Hyderabad",
-    "risk_pct": 0.0514,
-    "uniform_pct": 0.034
+    "risk_pct": 0.0437,
+    "uniform_pct": 0.031
    }
   ],
   "top_hubs_risk": [
@@ -692,35 +692,35 @@
   "levers": [
    {
     "lever": "+2 days of cover at every hub",
-    "mean_unmet_pct": 0.00347,
-    "mean_stockout_hub_days": 0.049,
-    "unmet_cut_pct": 84.9,
+    "mean_unmet_pct": 0.00222,
+    "mean_stockout_hub_days": 0.032,
+    "unmet_cut_pct": 88.7,
     "diff_unmet_ci": [
-     -0.01959,
-     -0.02859,
-     -0.0119
+     -0.01734,
+     -0.02902,
+     -0.00775
     ]
    },
    {
     "lever": "+6 days of cover at the 2 most exposed hubs (Hyderabad and Chennai)",
-    "mean_unmet_pct": 0.00886,
-    "mean_stockout_hub_days": 0.117,
-    "unmet_cut_pct": 61.6,
+    "mean_unmet_pct": 0.00736,
+    "mean_stockout_hub_days": 0.098,
+    "unmet_cut_pct": 62.4,
     "diff_unmet_ci": [
-     -0.0142,
-     -0.02058,
-     -0.00865
+     -0.01219,
+     -0.01987,
+     -0.00573
     ]
    },
    {
     "lever": "2x dispatch in the 3 highest-risk states (Punjab, Chhattisgarh, Madhya Pradesh)",
-    "mean_unmet_pct": 0.02908,
-    "mean_stockout_hub_days": 0.318,
-    "unmet_cut_pct": -26.1,
+    "mean_unmet_pct": 0.02652,
+    "mean_stockout_hub_days": 0.284,
+    "unmet_cut_pct": -35.6,
     "diff_unmet_ci": [
-     0.00602,
-     -0.00245,
-     0.01464
+     0.00696,
+     -0.00324,
+     0.01729
     ]
    }
   ]
