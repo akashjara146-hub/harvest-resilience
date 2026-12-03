@@ -74,3 +74,52 @@ def test_risk_aware_experiment_output():
     assert abs(sum(h["ml_cover_days"] for h in r["hubs"]) - (7 * len(H) + r["extra_hub_days"])) < 0.05
     json.dumps(r, allow_nan=False)
     out = abs_export.build(NET, None, mc_seasons=20, experiments=False); assert not any(k in out for k in abs_export.EXPERIMENTS)
+
+# --- mitigation behaviours: Python twin = browser engine (cases in ref_js.json, produced by sim_live.js) -----------------
+def _mit_cases():
+    ip, PHi, AP = IDX["Punjab"], [IDX[s] for s in PH], [IDX["Andhra Pradesh"], IDX["Telangana"]]
+    tr = lambda st, d: [dict(i=i, start=st, dur=d, cut=1, kind="transport") for i in PHi]
+    return {"m_alt": (dict(REROUTE=False, ALT_ROUTE=True), dict(cuts=tr(40, 30), edges=[dict(i=ip, j=0, start=40, dur=30, cut=1)])),
+            "m_wh": (dict(REROUTE=False, WH_TRANSFER=True), dict(cuts=[dict(i=i, start=60, dur=30, cut=.6, kind="storage") for i in PHi])),
+            "m_farm": (dict(REROUTE=False, FARMER_ALT=True), dict(cuts=tr(40, 30))),
+            "m_reb": (dict(REROUTE=False, HUB_REBALANCE=True), dict(cuts=[dict(i=i, start=0, dur=90, cut=.5, kind="harvest") for i in AP])),
+            "m_dem": (dict(HUB_REBALANCE=True), dict(dem=[dict(j=2, start=40, dur=30, mult=1.8)])),
+            "m_all": (dict(ALT_ROUTE=True, WH_TRANSFER=True, HUB_REBALANCE=True, FARMER_ALT=True, COVER=np.array([7, 9, 5, 7, 8, 6.])),
+                      dict(cuts=[dict(i=i, start=0, dur=90, cut=.2, kind="harvest") for i in PHi] + [dict(i=PHi[0], start=35, dur=20, cut=1, kind="transport"),
+                           dict(i=IDX["Chhattisgarh"], start=55, dur=30, cut=.5, kind="storage")],
+                           dem=[dict(j=0, start=50, dur=20, mult=1.4)], edges=[dict(i=IDX["Odisha"], j=2, start=30, dur=25, cut=.7)]))}
+
+def test_mitigation_behaviours_match_javascript():
+    for k, (P, x) in _mit_cases().items():
+        r = Network(O, H, **P).run(x.get("cuts", ()), edges=x.get("edges", ()), dem=x.get("dem", ())); ref = REF[k]
+        close(r, ref); assert r["recovery_days"] == ref["rec"] and abs(r["unmet_t"] - ref["ut"]) < 1e-3, k
+        assert np.abs(r["lost_o"] - np.array(ref["lost"])).max() < 1e-3 and np.abs(r["hub_fill"] - np.array(ref["hf"])).max() < 1e-9, k
+        assert np.allclose([r["alt_route_t"], r["transferred_t"], r["rebalanced_t"], r["diverted_t"]], ref["mv"], atol=0.06), k
+
+def test_behaviours_do_what_they_say():
+    PHi = [IDX[s] for s in PH]; roads = [dict(i=i, start=40, dur=30, cut=1, kind="transport") for i in PHi]
+    none = Network(O, H, REROUTE=False)
+    r0, r1 = none.run(roads), Network(O, H, REROUTE=False, ALT_ROUTE=True).run(roads)
+    assert r1["unmet_pct"] < r0["unmet_pct"] and r1["alt_route_t"] > 0 and r1["haul_km"] > r0["haul_km"]      # detour: more supply, longer haul
+    wf = [dict(i=i, start=60, dur=30, cut=.6, kind="storage") for i in PHi]
+    w0, w1 = none.run(wf), Network(O, H, REROUTE=False, WH_TRANSFER=True).run(wf)
+    assert w1["lost_o"].sum() < 0.6 * w0["lost_o"].sum() and w1["transferred_t"] > 0                          # transfer saves stock
+    f1 = Network(O, H, REROUTE=False, FARMER_ALT=True).run(roads)
+    assert f1["diverted_t"] > 0 and abs(f1["proc_o"].sum() - r0["proc_o"].sum()) < 1                         # diverted paddy is procured elsewhere, not lost
+    assert Network(O, H, REROUTE=False, FARMER_ALT=True).run(wf)["diverted_t"] == 0                           # farmers react to roads, not warehouse failure
+    for k in ("ALT_ROUTE", "WH_TRANSFER", "HUB_REBALANCE", "FARMER_ALT"):                                     # no disruption: nothing moves, nothing changes
+        r = Network(O, H, **{k: True}).run(); assert r["unmet_pct"] == 0 and r["alt_route_t"] == r["transferred_t"] == r["diverted_t"] == 0
+
+def test_mitigation_experiment_is_paired_and_adjusted():
+    import json
+    M = abs_export.mitigation_analysis(O, H, {}, seasons=25)
+    assert [s["scenario"] for s in M["scenarios"]] == [s[0] for s in abs_export.MIT_SCEN] and M["n_tests"] == 5 * 6 * 5
+    for sc in M["scenarios"]:
+        none = sc["arms"][0]; assert none["arm"] == "none" and all(k["seasons_better"] == k["seasons_worse"] == 0 for k in none["kpis"])
+        for a in sc["arms"][1:]:
+            for k in a["kpis"]:
+                assert k["p"] <= k["p_holm"] <= 1 and -1 <= k["effect_r"] <= 1 and k["diff_ci"][1] <= k["diff_ci"][0] <= k["diff_ci"][2]
+    a, b = abs_export._seasons("drought", O, H, 10, 3), abs_export._seasons("drought", O, H, 10, 3)
+    assert a == b                                                                                             # same seeds, same seasons for every arm
+    assert {r["level"] for r in M["risk_levels"]["states"]} == {"Low", "Medium", "High"}
+    json.dumps(M, allow_nan=False)

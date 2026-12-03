@@ -45,7 +45,15 @@ Run it all locally: `pip install -r requirements.txt && python scripts/run_all.p
 ## Simulation experiments (Module 4, `abs_results.json`)
 * **Risk-driven vs uniform shocks:** the same expected tonnage lost, drawn from the ML probabilities or spread evenly; shows whether the ML pattern changes the stress on hubs.
 * **Risk-aware agents:** hubs that share extra cover by ML exposure, and buyers that move standing orders away from flagged states, against fixed-rule agents at equal stock, with a dispatch-limit mechanism check.
-* Both use the same seeded random draws in every arm and report paired 95% bootstrap intervals. The 6-hourly refresh keeps the weekly results (`--keep-experiments`).
+* **Risk mitigation analysis (`mitigation_analysis`):** five scenarios (drought, flood, transport disruption, warehouse failure, demand surge) x seven arms (no mitigation, each of five agent responses alone, all together), 600 seasons each. A state is hit with its ML probability and harvest losses use its ML severity; for roads and warehouses this is an assumption (the model predicts yield shortfalls, not transport or storage failures). KPIs: fill rate, unmet demand, stockout hub-days, recovery time, stock lost. Each arm is compared with no mitigation season by season: improvement %, 95% bootstrap interval, Wilcoxon signed-rank test with Holm adjustment over all 150 tests, rank-biserial effect size, seasons better and worse. States are also labelled Low, Medium or High risk by thirds of the ML probability.
+* **Agent responses** (`src/agri_scm/network.py`, mirrored in `sim_live.js`; all off by default, tested to 1e-9 against the browser engine):
+  * alternative regional sourcing (hubs fill unmet orders from any state with spare stock; the existing reroute);
+  * route diversification (distributors: half the cut capacity comes back over a route 1.5x longer, at least a day slower);
+  * warehouse stock transfer (warned 3 days ahead, a failing warehouse moves half its stock to the 3 nearest working warehouses, split by their dispatch capacity);
+  * hub inventory rebalancing (hubs more than 0.1 above the average cover send stock to hubs more than 0.1 below it);
+  * farmers use other collection centres (while their state's roads are cut, 30% of the day's harvest goes to the 3 nearest working states).
+  Price fluctuation and market diversification are not modelled: the simulation has no prices.
+* All three use the same seeded random draws in every arm and report paired 95% bootstrap intervals. The 6-hourly refresh keeps the weekly results (`--keep-experiments`).
 
 ## What is included and what is not
 * **Included:** live fetchers, Python simulation (with its JavaScript twin for the page), the India ML model on UPAg data, workflows, the PC refresh, the dashboard (Simple and Full views, seven languages), 27 tests.
@@ -60,6 +68,7 @@ Run it all locally: `pip install -r requirements.txt && python scripts/run_all.p
 * The CWC bulletin parser reads Table-01 (states, all-India row, date) and refuses a table it cannot read; the bulletin finder tries only later numbers, keeps the last bulletin until a newer one appears, and reports an error once it is over 16 days old.
 * Fetchers parse mocked API responses; a failed source keeps its last good data and shows as stale; a missing key shows "needs setup", never zeros.
 * Naive baselines and rain features use earlier years only; evaluation output has no NaN or infinity.
+* Every mitigation behaviour matches the browser engine to 1e-9 on six cases; each does what it says (detours add supply and haul distance, transfers cut stock lost, diverted paddy is procured elsewhere, nothing moves without a disruption); the experiment uses the same seasons in every arm and Holm-adjusts its p-values.
 * The Random Forest is scored on the same records as XGBoost, its design matrix has no NaN and flags missing rain; permutation importance of year is 0; SHAP groups add up to the model output, also for state averages.
 * Risk-vs-uniform arms lose the same expected tonnage; risk-aware agents with risk aversion 0 equal today's agents, and hub arms share the same total stock.
 * The built page opens at phone width without errors or sideways scrolling.

@@ -3,7 +3,7 @@ import json, os, datetime as dt
 import numpy as np
 from .network import Network
 
-EXPERIMENTS = ("risk_vs_uniform", "risk_aware")
+EXPERIMENTS = ("risk_vs_uniform", "risk_aware", "mitigation_analysis")
 STRATS = [("No rerouting", dict(REROUTE=False)), ("Current practice", {}), ("Larger hub buffer", dict(COVER=14)),
           ("Dispatch surge", dict(THRU=2.0)), ("Buffer + surge", dict(COVER=14, THRU=2.0))]
 
@@ -101,6 +101,108 @@ def risk_aware(O, H, kw, seasons=1000, seed=2026, extra_hub_days=None):
                 hubs=[dict(hub=hubs[j], exposure=round(float(base.exposure()[j]), 4), ml_cover_days=round(float(rc[j]), 2)) for j in range(len(H))],
                 arms=rows, mechanism=mech)
 
+# --- Risk mitigation experiment ---------------------------------------------------------------------------------------
+ARMS = [("none", "No mitigation", dict(REROUTE=False)),
+        ("sourcing", "Alternative regional sourcing", dict(REROUTE=True)),
+        ("route", "Route diversification", dict(REROUTE=False, ALT_ROUTE=True)),
+        ("transfer", "Warehouse stock transfer", dict(REROUTE=False, WH_TRANSFER=True)),
+        ("rebalance", "Hub inventory rebalancing", dict(REROUTE=False, HUB_REBALANCE=True)),
+        ("farmer", "Farmers use other collection centres", dict(REROUTE=False, FARMER_ALT=True)),
+        ("all", "All five together", dict(REROUTE=True, ALT_ROUTE=True, WH_TRANSFER=True, HUB_REBALANCE=True, FARMER_ALT=True))]
+AGENTS = {"sourcing": "Hubs (distributors) fill unmet orders from any state with spare stock",
+          "route": "Distributors ship over a longer route when a state's roads or a corridor are cut",
+          "transfer": "Warned warehouses move half their stock to nearby working warehouses before failing",
+          "rebalance": "Hubs with more cover than average send stock to hubs below average",
+          "farmer": "Farmers sell part of their harvest to working collection centres next door while their roads are cut",
+          "all": "Every response above at once"}
+MIT_SCEN = [("drought", "Drought", "Harvest falls by the state's typical shortfall (ML severity) for the whole season"),
+            ("flood", "Flood", "Half the typical shortfall, plus the state's roads shut for 10-30 days mid-season"),
+            ("transport", "Transport disruption", "The state's roads shut for 15-40 days"),
+            ("warehouse", "Warehouse failure", "40-80% of the state's stored paddy is lost and dispatch drops to the same share for 30 days"),
+            ("demand", "Demand surge", "Each hub has a 30% chance of 30-80% more demand for 30 days (not from the ML model)")]
+KPIS = [("fill_rate", "Fill rate, %", 1), ("unmet_t", "Unmet demand, t", -1), ("stockout_hub_days", "Stockout hub-days", -1),
+        ("recovery_days", "Recovery time, days", -1), ("stock_lost_t", "Stock lost, t", -1)]
+
+def _seasons(kind, O, H, n, seed):
+    """Disruption events for n seasons. A state is hit with its ML probability (p_disrupt); harvest losses use its ML
+    severity (sev). The ML model predicts yield shortfalls, so using p_disrupt for roads and warehouses too is an
+    assumption: it ranks states by how often things go wrong there, it is not a transport or storage forecast."""
+    g = np.random.default_rng(seed); p = np.array([o["p_disrupt"] for o in O]); sev = np.array([o["sev"] for o in O]); out = []
+    for _ in range(n):
+        u = g.random(len(O)); hit = np.where(u < p)[0]; cuts, dem = [], []
+        a = g.integers(0, 10 ** 6, size=(len(O), 3)); b = g.random((max(len(O), len(H)), 2))     # same draws for every kind
+        for i in hit:
+            i = int(i)
+            if kind == "drought": cuts.append(dict(i=i, start=0, dur=90, cut=float(sev[i]), kind="harvest"))
+            elif kind == "flood":
+                cuts += [dict(i=i, start=0, dur=90, cut=float(sev[i]) / 2, kind="harvest"),
+                         dict(i=i, start=30 + int(a[i, 0] % 31), dur=10 + int(a[i, 1] % 21), cut=1.0, kind="transport")]
+            elif kind == "transport": cuts.append(dict(i=i, start=20 + int(a[i, 0] % 61), dur=15 + int(a[i, 1] % 26), cut=1.0, kind="transport"))
+            elif kind == "warehouse": cuts.append(dict(i=i, start=50 + int(a[i, 0] % 41), dur=30, cut=round(0.4 + 0.4 * float(b[i, 0]), 3), kind="storage"))
+        if kind == "demand":
+            for j in range(len(H)):
+                if b[j, 1] < 0.3: dem.append(dict(j=j, start=20 + int(a[j % len(O), 2] % 61), dur=30, mult=round(1.3 + 0.5 * float(b[j, 0]), 3)))
+        out.append((cuts, dem))
+    return out
+
+def _holm(ps):
+    """Holm-Bonferroni adjusted p-values (controls the chance of any false positive across all tests)."""
+    ps = np.asarray(ps, float); o = np.argsort(ps); adj = np.empty(len(ps)); run = 0.0
+    for r, k in enumerate(o): run = max(run, min(1.0, (len(ps) - r) * ps[k])); adj[k] = run
+    return adj
+
+def mitigation_analysis(O, H, kw, seasons=500, seed=2026):
+    """Every scenario x every mitigation arm on the SAME simulated seasons (common random numbers), so each arm is
+    compared with no mitigation season by season. Per KPI: mean, improvement % vs no mitigation, 95% bootstrap interval
+    of the paired difference, Wilcoxon signed-rank test (Holm-adjusted over all tests), rank-biserial effect size, and
+    how many seasons got better or worse."""
+    from scipy.stats import rankdata, wilcoxon
+    levels = np.quantile([o["p_disrupt"] for o in O], [1 / 3, 2 / 3])
+    risk = [dict(state=o["state"], p_disrupt=o["p_disrupt"], sev=o["sev"],
+                 level="High" if o["p_disrupt"] > levels[1] else "Medium" if o["p_disrupt"] > levels[0] else "Low") for o in O]
+    nets = {k: Network(O, H, **kw, **P) for k, _, P in ARMS}; out = []; tests = []
+    for si, (sk, sl, sd) in enumerate(MIT_SCEN):
+        specs = _seasons(sk, O, H, seasons, seed + si)
+        R = {}
+        for ak, _, _ in ARMS:
+            rows = []
+            for cuts, dem in specs:
+                r = nets[ak].run(cuts, dem=dem)
+                rows.append([100 - r["unmet_pct"], r["unmet_t"], r["stockout_hub_days"], r["recovery_days"], float(r["lost_o"].sum()),
+                             r["alt_route_t"] + r["transferred_t"] + r["rebalanced_t"] + r["diverted_t"]])
+            R[ak] = np.array(rows, float)
+        base = R["none"]; arms = []
+        for ak, al, _ in ARMS:
+            X = R[ak]; k_out = []
+            for q, (kk, kl, sign) in enumerate(KPIS):
+                d = X[:, q] - base[:, q]; b0 = base[:, q].mean(); good = sign * d > 1e-9; bad = sign * d < -1e-9
+                imp = None if abs(b0) < 1e-9 else round(100 * sign * d.mean() / abs(b0), 2)   # (without - with) / without; fill rate reversed
+                p = 1.0
+                if ak != "none" and np.any(np.abs(d) > 1e-9):
+                    try: p = float(wilcoxon(d[np.abs(d) > 1e-9]).pvalue)
+                    except ValueError: p = 1.0
+                nz = d[np.abs(d) > 1e-9]
+                if len(nz):
+                    rk = rankdata(np.abs(nz)); rb = float((rk[nz * sign > 0].sum() - rk[nz * sign < 0].sum()) / rk.sum())
+                else: rb = 0.0
+                row = dict(kpi=kk, mean=round(float(X[:, q].mean()), 4), improvement_pct=imp, diff_ci=_ci(d), p=p, effect_r=round(rb, 3),
+                           seasons_better=int(good.sum()), seasons_worse=int(bad.sum()))
+                if ak != "none": tests.append(row)
+                k_out.append(row)
+            arms.append(dict(arm=ak, label=al, moved_t=round(float(X[:, 5].mean())), kpis=k_out))
+        out.append(dict(scenario=sk, label=sl, description=sd, seasons_with_shortfall=int((base[:, 1] > 1e-6).sum()), arms=arms))
+    for row, a in zip(tests, _holm([t["p"] for t in tests])):
+        row["p_holm"] = float(f"{a:.3g}"); row["p"] = float(f"{row['p']:.3g}")
+    best = []
+    for sc in out:      # best single arm by mean unmet demand; "all" is reported but not counted as a single strategy
+        singles = [a for a in sc["arms"] if a["arm"] not in ("none", "all")]
+        b = min(singles, key=lambda a: a["kpis"][1]["mean"]); best.append(dict(scenario=sc["scenario"], arm=b["arm"], label=b["label"]))
+    return dict(seasons=seasons, seed=seed, arms=[dict(arm=k, label=l) for k, l, _ in ARMS], agents=AGENTS, kpis=[dict(kpi=k, label=l, higher_is_better=s > 0) for k, l, s in KPIS],
+                risk_levels=dict(thresholds=[round(float(x), 4) for x in levels], states=risk), scenarios=out, best_single=best,
+                n_tests=len(tests), method="Common random numbers; Wilcoxon signed-rank on paired season differences (seasons with no difference left out); Holm adjustment over all arm x scenario x KPI tests; rank-biserial effect size (+ = mitigation better).",
+                assumptions=dict(detour_x=nets["route"].P["DETOUR"], alt_route_capacity=nets["route"].P["ALT_CAP"], transfer_share=nets["transfer"].P["TRANSFER_SHARE"],
+                                 transfer_warning_days=nets["transfer"].P["TRANSFER_LEAD"], rebalance_gap=nets["rebalance"].P["REB_GAP"], farmer_share=nets["farmer"].P["FARM_SHARE"]))
+
 def build(net_inputs, live=None, mc_seasons=1000, experiments=True):
     O, H = net_inputs["origins"], net_inputs["hubs"]; idx = {o["state"]: i for i, o in enumerate(O)}
     kw = {}
@@ -143,4 +245,5 @@ def build(net_inputs, live=None, mc_seasons=1000, experiments=True):
     if experiments:   # slow; the 6-hourly live refresh keeps the weekly results instead
         out["risk_vs_uniform"] = risk_vs_uniform(O, H, kw, mc_seasons)
         out["risk_aware"] = risk_aware(O, H, kw, mc_seasons)
+        out["mitigation_analysis"] = mitigation_analysis(O, H, kw, min(mc_seasons, 600))
     return out
