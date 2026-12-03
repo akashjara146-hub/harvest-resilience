@@ -380,6 +380,12 @@ tr[data-row]{cursor:pointer}tr.sel{background:var(--surface-2)}
     </div>
     <div class="callout" id="rvu-read"></div>
   </div>
+  <div id="raw" hidden>
+    <h3 class="sub-h" style="margin-top:22px">Do agents that act on the risk model do better?</h3>
+    <p class="panel-sub" id="raw-sub"></p>
+    <div class="panel mb"><div class="table-wrap"><table><thead><tr><th>Agents</th><th class="num">Unmet</th><th class="num">vs today (95% CI)</th><th class="num">Stockout hub-days</th><th class="num" id="raw-off-h">Farmer sales, riskiest states</th></tr></thead><tbody id="raw-tab"></tbody></table></div></div>
+    <div class="callout" id="raw-read"></div>
+  </div>
 </section>
 
 <!-- MODULE 5: FARMER IMPACT -->
@@ -736,6 +742,25 @@ if(abs){ $('net-kpis').innerHTML=[kpi('States → hubs',O.length+' → '+H.lengt
         +`<span>It moves expected loss towards</span> ${up.map(s=>'<span>'+esc(s)+'</span>').join(' &amp; ')}, <span>and away from</span> ${dn.map(s=>'<span>'+esc(s)+'</span>').join(' &amp; ')}. `
         +(sameH?`<span>It does not change which hubs need protecting.</span> `:`<span>It changes which hubs need protecting.</span> `)
         +`<span>Best lever:</span> <span>${esc(best.lever)}</span>. <span>Absolute numbers are small because a 7-day hub buffer absorbs most single-state shocks; read the comparison, not the levels.</span>`; } }
+
+  /* Module 4: do agents that act on the ML output do better than fixed-rule agents? */
+  { const A=abs.risk_aware;
+    if(A){ $('raw').hidden=false; const S_=s=>`<span>${esc(s)}</span>`, by=k=>A.arms.find(a=>a.key===k);
+      $('raw-sub').innerHTML=S_(A.seasons.toLocaleString('en-IN')+' simulated seasons.')+' '+S_('Shocks come from the model’s risk; every row sees the same seasons.')+' '+S_('Hub rows add the same extra stock; only where it goes differs.')+' '+S_('Buyers move standing orders away from states the model flags.');
+      $('raw-off-h').innerHTML=S_('Farmer sales, riskiest states')+'<div class="muted" style="font-weight:400;text-transform:none">'+A.top_risk_states.map(s=>S_(s)).join(', ')+'</div>';
+      const sg=v=>(v>0?'+':'')+v.toFixed(3), fx=by('fixed');
+      $('raw-tab').innerHTML=A.arms.map(a=>{ const c=a.vs_fixed_unmet_ci, better=c&&c[2]<0, worse=c&&c[1]>0;
+        return `<tr${a.key==='fixed'?' style="font-weight:600"':''}><td>${S_(a.label)}</td><td class="num">${pct(a.mean_unmet_pct,3)}</td><td class="num" style="color:${better?'var(--good)':worse?'var(--crit)':'inherit'}">${c?sg(c[0])+' <span class="muted">('+sg(c[1])+' to '+sg(c[2])+')</span>':'–'}</td><td class="num">${a.mean_stockout_hub_days.toFixed(2)}</td><td class="num">${pct(100*a.offtake_top_risk_states,0)}</td></tr>`; }).join('');
+      const ev=by('even'), mh=by('ml_hubs'), b1=by('ml_buyers_1'), M=A.mechanism, ex=A.hubs.map(h=>h.exposure), lo=Math.min(...ex), hi=Math.max(...ex);
+      const hubSame=mh.vs_even_unmet_ci&&Math.abs(mh.mean_unmet_pct-ev.mean_unmet_pct)<0.25*Math.max(ev.mean_unmet_pct,1e-6);
+      const buyHarm=b1&&b1.vs_fixed_unmet_ci[1]>0, mechGone=M&&M.diff_unmet_ci[1]<=0&&M.diff_unmet_ci[2]>=0;
+      let r='<b>'+S_('Reading.')+'</b> ';
+      r+=hubSame?S_('Sharing the extra stock by the model’s exposure does about as well as spreading it evenly, because every hub draws from many states.')+' '+S_('Hub exposure ranges only')+` ${(100*lo).toFixed(1)}–${(100*hi).toFixed(1)}%. `
+                :S_('Sharing the extra stock by the model’s exposure changes the result compared with spreading it evenly.')+' ';
+      if(buyHarm){ r+=S_('Moving orders away from flagged states raises unmet demand')+` (${pct(fx.mean_unmet_pct,3)} → ${pct(b1.mean_unmet_pct,3)}) `+S_('and cuts farmer sales in')+' '+A.top_risk_states.map(s=>S_(s)).join(', ')+` (${pct(100*fx.offtake_top_risk_states,0)} → ${pct(100*b1.offtake_top_risk_states,0)}). `;
+        if(mechGone) r+=S_('Without a dispatch limit the harm disappears, so it comes from loading low-risk states up to their dispatch limits, which removes the spare capacity that rerouting needs.')+' '; }
+      if(hubSame&&buyHarm) r+=S_('In this network the risk model is most useful for deciding how much buffer to hold and where to watch, not for steering procurement.');
+      $('raw-read').innerHTML=r; } }
   /* Module 2: tiers + normal flows */
   const totL=O.reduce((a,o)=>a+o.est_lmt,0);
   $('tier-farm').textContent=O.length+' states · '+Math.round(totL).toLocaleString('en-IN')+' LMT paddy (CFPP est.)';

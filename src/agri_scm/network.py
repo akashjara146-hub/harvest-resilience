@@ -6,7 +6,7 @@ per-origin dispatch surge, farmer offtake and waiting-time metrics, optional rea
 import math
 import numpy as np
 
-DEFAULTS = dict(T=150, K=0.67, DRAW=0.95, COVER=7, THRU=1.25, D0=10, SPEED=400, CIRC=1.3, REROUTE=True)
+DEFAULTS = dict(T=150, K=0.67, DRAW=0.95, COVER=7, THRU=1.25, D0=10, SPEED=400, CIRC=1.3, REROUTE=True, SOURCING="fixed", RISK_AVERSION=1.0)
 
 def _hav(a, b, c, d):
     R = 6371.0; a, b, c, d = map(math.radians, (a, b, c, d))
@@ -36,7 +36,22 @@ class Network:
         self.arrive = self.est_t[:, None] * curve[None, :]
         self.peak = self.arrive.max(1)
         self.demand_day = self.est_t.sum() * p["DRAW"] / (120 - p["D0"]) * hw
-        A = est[:, None] / dist; self.A = A / A.sum(0, keepdims=True)
+        self.risk = np.array([o.get("p_disrupt", 0.0) * o.get("sev", 0.0) for o in origins], float)   # ML: expected share of harvest lost
+        A = est[:, None] / dist
+        if p["SOURCING"] == "risk":
+            # risk-aware buyers: each hub spreads its standing orders away from states the ML model expects to fall short.
+            # weight x exp(-a * risk / mean risk); a = 0 gives the fixed-rule buyers back.
+            A = A * np.exp(-p["RISK_AVERSION"] * self.risk / max(self.risk.mean(), 1e-12))[:, None]
+        self.A = A / A.sum(0, keepdims=True)
+
+    def exposure(self):
+        """Each hub's ML-expected loss of supply: sum over states of (share of the hub's orders) x p_disrupt x severity."""
+        return (self.A * self.risk[:, None]).sum(0)
+
+    def risk_cover(self, extra_days_total):
+        """Risk-aware hubs: share a fixed budget of extra cover-days in proportion to each hub's ML exposure."""
+        e = self.exposure(); base = np.broadcast_to(np.asarray(self.P["COVER"], float), (self.H,))
+        return base + (extra_days_total * e / e.sum() if e.sum() > 0 else extra_days_total / self.H)
 
     def boosted(self, i, w):
         B = self.A.copy(); B[i] *= np.asarray(w); return B / B.sum(0, keepdims=True)
@@ -55,7 +70,7 @@ class Network:
         AB = self.boosted(boost["i"], boost["w"]) if boost else None
         stock = np.zeros(O); inv = self.demand_day * p["COVER"]
         pipe = np.zeros((H, T + 80)); served = np.zeros((H, T))
-        shipped = np.zeros(O); proc = np.zeros(O); dwell = np.zeros(O); lost = np.zeros(O)
+        shipped = np.zeros(O); proc = np.zeros(O); dwell = np.zeros(O); lost = np.zeros(O); flow = np.zeros((O, H))
         for t in range(T):
             for c in spoil:
                 if c["start"] == t: x = stock[c["i"]] * c["cut"]; lost[c["i"]] += x; stock[c["i"]] -= x
@@ -76,7 +91,7 @@ class Network:
             w2 = w2 / np.maximum(w2.sum(0, keepdims=True), 1e-9)
             req2 = w2 * need[None, :]; tot2 = req2.sum(1)
             f2 = np.where(tot2 > 0, np.minimum(1, room2 / np.maximum(tot2, 1e-9)), 0)
-            ship = ship + req2 * f2[:, None]
+            ship = ship + req2 * f2[:, None]; flow += ship
             s = ship.sum(1)
             for j in range(H):
                 np.add.at(pipe[j], t + self.lag[:, j], ship[:, j])
@@ -94,7 +109,7 @@ class Network:
         return dict(unmet_pct=100 * (dd.sum() - ss.sum()) / dd.sum(), min_hub_fill=float(fill_h.min()), min_roll7=float(min(1.0, roll)),
                     stockout_hub_days=int(((dd - ss) > 1e-6).sum()), hub_fill=fill_h,
                     offtake=np.where(proc > 0, shipped / np.maximum(proc, 1e-12), 1.0), dwell_days=np.where(proc > 0, dwell / np.maximum(proc, 1e-12), 0.0),
-                    shipped_o=shipped, proc_o=proc, lost_o=lost, recovery_days=rec, recovered=bool(not len(below) or below[-1] < len(rolls) - 1))
+                    shipped_o=shipped, proc_o=proc, lost_o=lost, recovery_days=rec, flow_od=flow, haul_km=float((flow * self.dist).sum() / max(flow.sum(), 1e-9)), recovered=bool(not len(below) or below[-1] < len(rolls) - 1))
 
     def monte_carlo(self, n=4000, seed=2026):
         g = np.random.default_rng(seed); res = []

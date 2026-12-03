@@ -2,6 +2,8 @@
 "_name": "தமிழ்",
 "_note": "இயந்திர மொழிபெயர்ப்பு. எண்களும் சில தொழில்நுட்பக் குறிப்புகளும் ஆங்கிலத்திலேயே இருக்கும்.",
 "_re": [
+["ML-aware buyers \\(risk aversion ([\\d.]+)\\)", "ML-அறிந்த வாங்குபவர்கள் (அபாய வெறுப்பு $1)"],
+["\\((\\S+) to (\\S+)\\)", "($1 முதல் $2)"],
 ["Each year from (\\d+) to (\\d+) is scored by rules and a model built only from earlier years\\.", "$1 முதல் $2 வரை ஒவ்வொரு ஆண்டும் முந்தைய ஆண்டுகளிலிருந்து மட்டுமே உருவான விதிகள் மற்றும் மாதிரியால் சோதிக்கப்பட்டது."],
 ["([\\d,]+) simulated seasons\\.", "$1 உருவகப் பருவங்கள்."],
 ["95% CI (\\S+) to (\\S+)", "95% CI $1 முதல் $2"],
@@ -146,5 +148,22 @@
 "Riskiest 10%": "அதிக அபாயமுள்ள 10%",
 "Calibration error": "அளவீட்டுப் பிழை",
 "after recalibration": "மறுஅளவீட்டுக்குப் பின்",
-"Intervals resample whole state-years.": "இடைவெளிகள் முழு மாநில-ஆண்டுகளை மீண்டும் தேர்ந்தெடுத்துக் கணக்கிடப்பட்டன."
+"Intervals resample whole state-years.": "இடைவெளிகள் முழு மாநில-ஆண்டுகளை மீண்டும் தேர்ந்தெடுத்துக் கணக்கிடப்பட்டன.",
+"Do agents that act on the risk model do better?": "அபாய மாதிரியைப் பின்பற்றும் முகவர்கள் சிறப்பாகச் செயல்படுகின்றனவா?",
+"Agents": "முகவர்கள்",
+"vs today (95% CI)": "இன்றுடன் ஒப்பிட (95% CI)",
+"Farmer sales, riskiest states": "விவசாயி விற்பனை, அதிக அபாய மாநிலங்கள்",
+"Fixed rules (today)": "நிலையான விதிகள் (இன்று)",
+"ML-aware hubs: the same extra stock, shared by exposure": "ML-அறிந்த மையங்கள்: அதே கூடுதல் இருப்பு, அபாயத்தின்படி பகிர்வு",
+"ML-aware hubs and buyers (aversion 1)": "ML-அறிந்த மையங்களும் வாங்குபவர்களும் (அபாய வெறுப்பு 1)",
+"Shocks come from the model’s risk; every row sees the same seasons.": "அதிர்ச்சிகள் மாதிரியின் அபாயத்திலிருந்து வருகின்றன; ஒவ்வொரு வரிசையும் அதே பருவங்களைப் பார்க்கிறது.",
+"Hub rows add the same extra stock; only where it goes differs.": "மைய வரிசைகளில் கூடுதல் இருப்பு சமம்; அது இருக்கும் இடம் மட்டுமே மாறுகிறது.",
+"Buyers move standing orders away from states the model flags.": "வாங்குபவர்கள் வழக்கமான ஆர்டர்களை மாதிரி குறிக்கும் மாநிலங்களிலிருந்து விலக்குகிறார்கள்.",
+"Sharing the extra stock by the model’s exposure does about as well as spreading it evenly, because every hub draws from many states.": "கூடுதல் இருப்பை மாதிரியின் அபாயப்படி பகிர்வது சமமாகப் பகிர்வதைப் போலவே பலன் தருகிறது, ஏனெனில் ஒவ்வொரு மையமும் பல மாநிலங்களிலிருந்து பெறுகிறது.",
+"Hub exposure ranges only": "மைய அபாயம் இந்த வரம்பில் மட்டுமே:",
+"Sharing the extra stock by the model’s exposure changes the result compared with spreading it evenly.": "கூடுதல் இருப்பை மாதிரியின் அபாயப்படி பகிர்வது சமப் பகிர்வுடன் ஒப்பிட முடிவை மாற்றுகிறது.",
+"Moving orders away from flagged states raises unmet demand": "குறிக்கப்பட்ட மாநிலங்களிலிருந்து ஆர்டர்களை விலக்கினால் பூர்த்தியாகாத தேவை அதிகரிக்கிறது",
+"and cuts farmer sales in": "இந்த மாநிலங்களில் விவசாயி விற்பனை குறைகிறது:",
+"Without a dispatch limit the harm disappears, so it comes from loading low-risk states up to their dispatch limits, which removes the spare capacity that rerouting needs.": "அனுப்புதல் வரம்பு இல்லாவிட்டால் தீங்கு மறைகிறது; ஆக இது குறைந்த அபாய மாநிலங்களை அவற்றின் அனுப்புதல் வரம்பு வரை நிரப்புவதால் வருகிறது, இது வழிமாற்றத்துக்குத் தேவையான உபரித் திறனை நீக்குகிறது.",
+"In this network the risk model is most useful for deciding how much buffer to hold and where to watch, not for steering procurement.": "இந்த வலையமைப்பில் அபாய மாதிரி எவ்வளவு இருப்பு வைப்பது, எங்கே கவனிப்பது என்று முடிவெடுக்கவே அதிகம் பயன்படுகிறது, கொள்முதலைத் திசை திருப்ப அல்ல."
 }

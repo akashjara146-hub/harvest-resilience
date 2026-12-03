@@ -2,6 +2,8 @@
 "_name": "తెలుగు",
 "_note": "యంత్ర అనువాదం. సంఖ్యలు మరియు కొన్ని సాంకేతిక గమనికలు ఇంగ్లీషులోనే ఉంటాయి.",
 "_re": [
+["ML-aware buyers \\(risk aversion ([\\d.]+)\\)", "ML-అవగాహన కొనుగోలుదారులు (ప్రమాద విముఖత $1)"],
+["\\((\\S+) to (\\S+)\\)", "($1 నుంచి $2)"],
 ["Each year from (\\d+) to (\\d+) is scored by rules and a model built only from earlier years\\.", "$1 నుంచి $2 వరకు ప్రతి సంవత్సరాన్ని గత సంవత్సరాల నుంచే రూపొందించిన నియమాలు, మోడల్‌తో పరీక్షించారు."],
 ["([\\d,]+) simulated seasons\\.", "$1 అనుకరించిన సీజన్లు."],
 ["95% CI (\\S+) to (\\S+)", "95% CI $1 నుంచి $2"],
@@ -146,5 +148,22 @@
 "Riskiest 10%": "అత్యధిక ప్రమాద 10%",
 "Calibration error": "క్యాలిబ్రేషన్ లోపం",
 "after recalibration": "మళ్లీ క్యాలిబ్రేషన్ తర్వాత",
-"Intervals resample whole state-years.": "విరామాలు మొత్తం రాష్ట్ర-సంవత్సరాలను మళ్లీ ఎంచుకుని లెక్కించారు."
+"Intervals resample whole state-years.": "విరామాలు మొత్తం రాష్ట్ర-సంవత్సరాలను మళ్లీ ఎంచుకుని లెక్కించారు.",
+"Do agents that act on the risk model do better?": "ప్రమాద మోడల్‌ను అనుసరించే ఏజెంట్లు మెరుగ్గా చేస్తాయా?",
+"Agents": "ఏజెంట్లు",
+"vs today (95% CI)": "నేటితో పోలిస్తే (95% CI)",
+"Farmer sales, riskiest states": "రైతుల అమ్మకాలు, అత్యధిక ప్రమాద రాష్ట్రాలు",
+"Fixed rules (today)": "స్థిర నియమాలు (నేడు)",
+"ML-aware hubs: the same extra stock, shared by exposure": "ML-అవగాహన హబ్‌లు: అదే అదనపు నిల్వ, ప్రమాదం ప్రకారం పంపిణీ",
+"ML-aware hubs and buyers (aversion 1)": "ML-అవగాహన హబ్‌లు, కొనుగోలుదారులు (ప్రమాద విముఖత 1)",
+"Shocks come from the model’s risk; every row sees the same seasons.": "దెబ్బలు మోడల్ ప్రమాదం నుంచి వస్తాయి; ప్రతి వరుస అవే సీజన్లను చూస్తుంది.",
+"Hub rows add the same extra stock; only where it goes differs.": "హబ్ వరుసల్లో అదనపు నిల్వ సమానం; దాని స్థానం మాత్రమే మారుతుంది.",
+"Buyers move standing orders away from states the model flags.": "కొనుగోలుదారులు తమ సాధారణ ఆర్డర్లను మోడల్ గుర్తించిన రాష్ట్రాల నుంచి మళ్లిస్తారు.",
+"Sharing the extra stock by the model’s exposure does about as well as spreading it evenly, because every hub draws from many states.": "అదనపు నిల్వను మోడల్ ప్రమాదం ప్రకారం పంచడం సమానంగా పంచినంత బాగానే పనిచేస్తుంది, ఎందుకంటే ప్రతి హబ్ చాలా రాష్ట్రాల నుంచి సరుకు తీసుకుంటుంది.",
+"Hub exposure ranges only": "హబ్ ప్రమాదం ఈ పరిధిలోనే ఉంది:",
+"Sharing the extra stock by the model’s exposure changes the result compared with spreading it evenly.": "అదనపు నిల్వను మోడల్ ప్రమాదం ప్రకారం పంచితే సమానంగా పంచడంతో పోలిస్తే ఫలితం మారుతుంది.",
+"Moving orders away from flagged states raises unmet demand": "గుర్తించిన రాష్ట్రాల నుంచి ఆర్డర్లు మళ్లిస్తే తీరని డిమాండ్ పెరుగుతుంది",
+"and cuts farmer sales in": "ఈ రాష్ట్రాల్లో రైతుల అమ్మకాలు తగ్గుతాయి:",
+"Without a dispatch limit the harm disappears, so it comes from loading low-risk states up to their dispatch limits, which removes the spare capacity that rerouting needs.": "రవాణా పరిమితి లేకపోతే నష్టం మాయమవుతుంది, అంటే ఇది తక్కువ-ప్రమాద రాష్ట్రాలను వాటి రవాణా పరిమితి వరకు నింపడం వల్ల వస్తుంది, దీనితో మార్గం మార్చడానికి కావలసిన అదనపు సామర్థ్యం పోతుంది.",
+"In this network the risk model is most useful for deciding how much buffer to hold and where to watch, not for steering procurement.": "ఈ నెట్‌వర్క్‌లో ప్రమాద మోడల్ ఎంత నిల్వ ఉంచాలి, ఎక్కడ గమనించాలి అని నిర్ణయించడానికే ఎక్కువ ఉపయోగపడుతుంది, కొనుగోళ్లను మళ్లించడానికి కాదు."
 }

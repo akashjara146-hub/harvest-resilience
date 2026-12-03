@@ -2,7 +2,8 @@
 
 fetch : live APIs -> site/data/live, site/data/derived
 ml    : retrain from data/raw (needs config.json) -> site/data/model/risk_india.json, and refresh p_disrupt / sev in the network inputs
-abs   : network scenarios, mitigation, Monte Carlo -> site/data/model/abs_results.json
+abs   : network scenarios, mitigation, Monte Carlo, risk-vs-uniform and risk-aware agents -> site/data/model/abs_results.json
+        (--keep-experiments reuses the last two from the previous file; the 6-hourly refresh uses it)
 A step that cannot run says why and leaves the previous outputs untouched."""
 import argparse, json, os, sys, glob
 ROOT = os.path.join(os.path.dirname(__file__), "..")
@@ -40,17 +41,23 @@ def step_ml():
     json.dump(net, open(J("static", "network_inputs.json"), "w"), indent=1)
     print("ml:", r["metrics"])
 
-def step_abs(mc):
+def step_abs(mc, keep_experiments=False):
     from agri_scm import abs_export
     net = json.load(open(J("static", "network_inputs.json")))
     live = json.load(open(J("derived", "network_live.json"))) if os.path.exists(J("derived", "network_live.json")) else None
-    out = abs_export.build(net, live, mc)
+    out = abs_export.build(net, live, mc, experiments=not keep_experiments)
+    prev = J("model", "abs_results.json")
+    if keep_experiments and os.path.exists(prev):          # carry the weekly 4000-season experiments over unchanged
+        old = json.load(open(prev))
+        for k in abs_export.EXPERIMENTS:
+            if k in old: out[k] = old[k]
     os.makedirs(J("model"), exist_ok=True); json.dump(out, open(J("model", "abs_results.json"), "w"), indent=1)
     print("abs: routes =", out["routes"], "| Monte Carlo mean unmet", round(out["montecarlo"]["mean_unmet_pct"], 3), "%")
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(); ap.add_argument("--steps", default="fetch,ml,abs"); ap.add_argument("--mc", type=int, default=1000)
+    ap.add_argument("--keep-experiments", action="store_true", help="abs: reuse the risk-vs-uniform and risk-aware results already in abs_results.json")
     a = ap.parse_args(); steps = a.steps.split(",")
     if "fetch" in steps: step_fetch()
     if "ml" in steps: step_ml()
-    if "abs" in steps: step_abs(a.mc)
+    if "abs" in steps: step_abs(a.mc, a.keep_experiments)

@@ -54,3 +54,23 @@ def test_risk_vs_uniform_matches_tonnage_and_shares_random_numbers():
     flat = [dict(o, p_disrupt=0.15, sev=0.3) for o in O]       # identical states: both arms must give the same seasons
     f = abs_export.risk_vs_uniform(flat, H, {}, seasons=40)
     assert f["diff_unmet_ci"][0] == 0 and f["diff_stockout_ci"][0] == 0 and f["risk"] == f["uniform"]
+
+def test_risk_aware_agents_reduce_to_fixed_rules_and_share_stock_fairly():
+    fixed = Network(O, H); zero = Network(O, H, SOURCING="risk", RISK_AVERSION=0.0)
+    assert np.allclose(fixed.A, zero.A)                                         # aversion 0 = today's buyers
+    cut = [dict(i=IDX[s], start=0, dur=90, cut=.35, kind="harvest") for s in PH]
+    assert abs(fixed.run(cut)["unmet_pct"] - zero.run(cut)["unmet_pct"]) < 1e-12
+    rc = fixed.risk_cover(12); assert abs(rc.sum() - (7 * len(H) + 12)) < 1e-9 and (rc >= 7).all()   # same total stock, only placement differs
+    flat = Network([dict(o, p_disrupt=.1, sev=.3) for o in O], H); assert np.allclose(flat.risk_cover(12), 9.0)   # equal risk -> even cover
+    aware = Network(O, H, SOURCING="risk", RISK_AVERSION=2.0); worst = int(np.argmax(fixed.risk))
+    assert (aware.A[worst] < fixed.A[worst]).all()                              # buyers order less from the riskiest state
+
+def test_risk_aware_experiment_output():
+    import json
+    r = abs_export.risk_aware(O, H, {}, seasons=30)
+    keys = [a["key"] for a in r["arms"]]; assert keys[:3] == ["fixed", "even", "ml_hubs"] and "ml_both" in keys
+    fx = r["arms"][0]; assert fx["vs_fixed_unmet_ci"] is None and fx["normal_season_unmet_pct"] == 0
+    assert all(a["vs_fixed_unmet_ci"][1] <= a["vs_fixed_unmet_ci"][0] <= a["vs_fixed_unmet_ci"][2] for a in r["arms"][1:])
+    assert abs(sum(h["ml_cover_days"] for h in r["hubs"]) - (7 * len(H) + r["extra_hub_days"])) < 0.05
+    json.dumps(r, allow_nan=False)
+    out = abs_export.build(NET, None, mc_seasons=20, experiments=False); assert not any(k in out for k in abs_export.EXPERIMENTS)

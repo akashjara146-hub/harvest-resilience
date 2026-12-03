@@ -2,6 +2,8 @@
 "_name": "ਪੰਜਾਬੀ",
 "_note": "ਮਸ਼ੀਨ ਅਨੁਵਾਦ। ਅੰਕ ਅਤੇ ਕੁਝ ਤਕਨੀਕੀ ਨੋਟ ਅੰਗਰੇਜ਼ੀ ਵਿੱਚ ਰਹਿੰਦੇ ਹਨ।",
 "_re": [
+["ML-aware buyers \\(risk aversion ([\\d.]+)\\)", "ML-ਜਾਣੂ ਖ਼ਰੀਦਦਾਰ (ਜੋਖਮ-ਪਰਹੇਜ਼ $1)"],
+["\\((\\S+) to (\\S+)\\)", "($1 ਤੋਂ $2)"],
 ["Each year from (\\d+) to (\\d+) is scored by rules and a model built only from earlier years\\.", "$1 ਤੋਂ $2 ਤੱਕ ਹਰ ਸਾਲ ਨੂੰ ਸਿਰਫ਼ ਪਿਛਲੇ ਸਾਲਾਂ ਤੋਂ ਬਣੇ ਨਿਯਮਾਂ ਅਤੇ ਮਾਡਲ ਨਾਲ ਜਾਂਚਿਆ ਗਿਆ।"],
 ["([\\d,]+) simulated seasons\\.", "$1 ਸਿਮੂਲੇਟ ਕੀਤੇ ਮੌਸਮ।"],
 ["95% CI (\\S+) to (\\S+)", "95% CI $1 ਤੋਂ $2"],
@@ -146,5 +148,22 @@
 "Riskiest 10%": "ਸਭ ਤੋਂ ਵੱਧ ਜੋਖਮ ਵਾਲੇ 10%",
 "Calibration error": "ਕੈਲੀਬ੍ਰੇਸ਼ਨ ਗਲਤੀ",
 "after recalibration": "ਮੁੜ ਕੈਲੀਬ੍ਰੇਸ਼ਨ ਤੋਂ ਬਾਅਦ",
-"Intervals resample whole state-years.": "ਅੰਤਰਾਲ ਪੂਰੇ ਰਾਜ-ਸਾਲ ਮੁੜ ਚੁਣ ਕੇ ਬਣੇ ਹਨ।"
+"Intervals resample whole state-years.": "ਅੰਤਰਾਲ ਪੂਰੇ ਰਾਜ-ਸਾਲ ਮੁੜ ਚੁਣ ਕੇ ਬਣੇ ਹਨ।",
+"Do agents that act on the risk model do better?": "ਕੀ ਜੋਖਮ ਮਾਡਲ 'ਤੇ ਚੱਲਣ ਵਾਲੇ ਏਜੰਟ ਵਧੀਆ ਕਰਦੇ ਹਨ?",
+"Agents": "ਏਜੰਟ",
+"vs today (95% CI)": "ਅੱਜ ਦੇ ਮੁਕਾਬਲੇ (95% CI)",
+"Farmer sales, riskiest states": "ਕਿਸਾਨਾਂ ਦੀ ਵਿਕਰੀ, ਸਭ ਤੋਂ ਵੱਧ ਜੋਖਮ ਵਾਲੇ ਰਾਜ",
+"Fixed rules (today)": "ਤੈਅ ਨਿਯਮ (ਅੱਜ)",
+"ML-aware hubs: the same extra stock, shared by exposure": "ML-ਜਾਣੂ ਹੱਬ: ਓਨਾ ਹੀ ਵਾਧੂ ਭੰਡਾਰ, ਜੋਖਮ ਦੇ ਅਨੁਪਾਤ ਵਿੱਚ",
+"ML-aware hubs and buyers (aversion 1)": "ML-ਜਾਣੂ ਹੱਬ ਅਤੇ ਖ਼ਰੀਦਦਾਰ (ਜੋਖਮ-ਪਰਹੇਜ਼ 1)",
+"Shocks come from the model’s risk; every row sees the same seasons.": "ਝਟਕੇ ਮਾਡਲ ਦੇ ਜੋਖਮ ਤੋਂ ਆਉਂਦੇ ਹਨ; ਹਰ ਕਤਾਰ ਉਹੀ ਮੌਸਮ ਵੇਖਦੀ ਹੈ।",
+"Hub rows add the same extra stock; only where it goes differs.": "ਹੱਬ ਵਾਲੀਆਂ ਕਤਾਰਾਂ ਵਿੱਚ ਵਾਧੂ ਭੰਡਾਰ ਬਰਾਬਰ ਹੈ; ਸਿਰਫ਼ ਉਸਦੀ ਥਾਂ ਬਦਲਦੀ ਹੈ।",
+"Buyers move standing orders away from states the model flags.": "ਖ਼ਰੀਦਦਾਰ ਆਪਣੇ ਨਿਯਮਤ ਆਰਡਰ ਮਾਡਲ ਵੱਲੋਂ ਚਿੰਨ੍ਹਿਤ ਰਾਜਾਂ ਤੋਂ ਹਟਾਉਂਦੇ ਹਨ।",
+"Sharing the extra stock by the model’s exposure does about as well as spreading it evenly, because every hub draws from many states.": "ਵਾਧੂ ਭੰਡਾਰ ਨੂੰ ਮਾਡਲ ਦੇ ਜੋਖਮ ਅਨੁਸਾਰ ਵੰਡਣਾ ਲਗਭਗ ਓਨਾ ਹੀ ਚੰਗਾ ਹੈ ਜਿੰਨਾ ਬਰਾਬਰ ਵੰਡਣਾ, ਕਿਉਂਕਿ ਹਰ ਹੱਬ ਕਈ ਰਾਜਾਂ ਤੋਂ ਮਾਲ ਲੈਂਦਾ ਹੈ।",
+"Hub exposure ranges only": "ਹੱਬ ਦਾ ਜੋਖਮ ਬੱਸ ਇਸ ਦਾਇਰੇ ਵਿੱਚ ਹੈ:",
+"Sharing the extra stock by the model’s exposure changes the result compared with spreading it evenly.": "ਵਾਧੂ ਭੰਡਾਰ ਨੂੰ ਮਾਡਲ ਦੇ ਜੋਖਮ ਅਨੁਸਾਰ ਵੰਡਣ ਨਾਲ ਨਤੀਜਾ ਬਰਾਬਰ ਵੰਡਣ ਦੇ ਮੁਕਾਬਲੇ ਬਦਲਦਾ ਹੈ।",
+"Moving orders away from flagged states raises unmet demand": "ਚਿੰਨ੍ਹਿਤ ਰਾਜਾਂ ਤੋਂ ਆਰਡਰ ਹਟਾਉਣ ਨਾਲ ਅਧੂਰੀ ਮੰਗ ਵਧਦੀ ਹੈ",
+"and cuts farmer sales in": "ਅਤੇ ਇਨ੍ਹਾਂ ਰਾਜਾਂ ਵਿੱਚ ਕਿਸਾਨਾਂ ਦੀ ਵਿਕਰੀ ਘਟਦੀ ਹੈ:",
+"Without a dispatch limit the harm disappears, so it comes from loading low-risk states up to their dispatch limits, which removes the spare capacity that rerouting needs.": "ਡਿਸਪੈਚ ਸੀਮਾ ਨਾ ਹੋਵੇ ਤਾਂ ਨੁਕਸਾਨ ਗ਼ਾਇਬ ਹੋ ਜਾਂਦਾ ਹੈ, ਯਾਨੀ ਇਹ ਘੱਟ-ਜੋਖਮ ਰਾਜਾਂ ਨੂੰ ਉਨ੍ਹਾਂ ਦੀ ਡਿਸਪੈਚ ਸੀਮਾ ਤੱਕ ਭਰਨ ਨਾਲ ਆਉਂਦਾ ਹੈ, ਜਿਸ ਨਾਲ ਰਸਤਾ ਬਦਲਣ ਲਈ ਲੋੜੀਂਦੀ ਵਾਧੂ ਸਮਰੱਥਾ ਖ਼ਤਮ ਹੋ ਜਾਂਦੀ ਹੈ।",
+"In this network the risk model is most useful for deciding how much buffer to hold and where to watch, not for steering procurement.": "ਇਸ ਨੈੱਟਵਰਕ ਵਿੱਚ ਜੋਖਮ ਮਾਡਲ ਸਭ ਤੋਂ ਵੱਧ ਇਹ ਤੈਅ ਕਰਨ ਵਿੱਚ ਕੰਮ ਆਉਂਦਾ ਹੈ ਕਿ ਕਿੰਨਾ ਭੰਡਾਰ ਰੱਖਣਾ ਹੈ ਅਤੇ ਕਿੱਥੇ ਨਜ਼ਰ ਰੱਖਣੀ ਹੈ, ਖ਼ਰੀਦ ਦੀ ਦਿਸ਼ਾ ਮੋੜਨ ਵਿੱਚ ਨਹੀਂ।"
 }

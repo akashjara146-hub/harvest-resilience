@@ -2,6 +2,8 @@
 "_name": "বাংলা",
 "_note": "যন্ত্র অনুবাদ। সংখ্যা ও কিছু প্রযুক্তিগত টীকা ইংরেজিতে থাকে।",
 "_re": [
+["ML-aware buyers \\(risk aversion ([\\d.]+)\\)", "ML-সচেতন ক্রেতা (ঝুঁকি-বিমুখতা $1)"],
+["\\((\\S+) to (\\S+)\\)", "($1 থেকে $2)"],
 ["Each year from (\\d+) to (\\d+) is scored by rules and a model built only from earlier years\\.", "$1 থেকে $2 পর্যন্ত প্রতিটি বছর শুধু আগের বছরগুলি থেকে তৈরি নিয়ম ও মডেল দিয়ে যাচাই করা হয়েছে।"],
 ["([\\d,]+) simulated seasons\\.", "$1টি সিমুলেটেড মরসুম।"],
 ["95% CI (\\S+) to (\\S+)", "95% CI $1 থেকে $2"],
@@ -146,5 +148,22 @@
 "Riskiest 10%": "সবচেয়ে ঝুঁকিপূর্ণ 10%",
 "Calibration error": "ক্যালিব্রেশন ত্রুটি",
 "after recalibration": "পুনঃক্যালিব্রেশনের পরে",
-"Intervals resample whole state-years.": "ব্যবধানগুলি পুরো রাজ্য-বছর পুনর্নির্বাচন করে তৈরি।"
+"Intervals resample whole state-years.": "ব্যবধানগুলি পুরো রাজ্য-বছর পুনর্নির্বাচন করে তৈরি।",
+"Do agents that act on the risk model do better?": "ঝুঁকি মডেল মেনে চলা এজেন্টরা কি ভালো করে?",
+"Agents": "এজেন্ট",
+"vs today (95% CI)": "আজকের তুলনায় (95% CI)",
+"Farmer sales, riskiest states": "কৃষকের বিক্রি, সবচেয়ে ঝুঁকিপূর্ণ রাজ্য",
+"Fixed rules (today)": "নির্দিষ্ট নিয়ম (আজ)",
+"ML-aware hubs: the same extra stock, shared by exposure": "ML-সচেতন হাব: একই বাড়তি মজুত, ঝুঁকির অনুপাতে",
+"ML-aware hubs and buyers (aversion 1)": "ML-সচেতন হাব ও ক্রেতা (ঝুঁকি-বিমুখতা 1)",
+"Shocks come from the model’s risk; every row sees the same seasons.": "ধাক্কাগুলি মডেলের ঝুঁকি থেকে আসে; প্রতিটি সারি একই মরসুম দেখে।",
+"Hub rows add the same extra stock; only where it goes differs.": "হাবের সারিগুলিতে বাড়তি মজুত সমান; শুধু তার জায়গা বদলায়।",
+"Buyers move standing orders away from states the model flags.": "ক্রেতারা নিয়মিত অর্ডার মডেলের চিহ্নিত রাজ্য থেকে সরিয়ে নেয়।",
+"Sharing the extra stock by the model’s exposure does about as well as spreading it evenly, because every hub draws from many states.": "বাড়তি মজুত মডেলের ঝুঁকি অনুযায়ী ভাগ করা সমানভাবে ভাগ করার মতোই কাজ করে, কারণ প্রতিটি হাব অনেক রাজ্য থেকে মাল নেয়।",
+"Hub exposure ranges only": "হাবের ঝুঁকি শুধু এই সীমার মধ্যে:",
+"Sharing the extra stock by the model’s exposure changes the result compared with spreading it evenly.": "বাড়তি মজুত মডেলের ঝুঁকি অনুযায়ী ভাগ করলে সমান ভাগের তুলনায় ফল বদলায়।",
+"Moving orders away from flagged states raises unmet demand": "চিহ্নিত রাজ্য থেকে অর্ডার সরালে অপূর্ণ চাহিদা বাড়ে",
+"and cuts farmer sales in": "এবং এই রাজ্যগুলিতে কৃষকের বিক্রি কমে:",
+"Without a dispatch limit the harm disappears, so it comes from loading low-risk states up to their dispatch limits, which removes the spare capacity that rerouting needs.": "প্রেরণ-সীমা না থাকলে ক্ষতি মিলিয়ে যায়, অর্থাৎ এটি কম-ঝুঁকির রাজ্যগুলিকে তাদের প্রেরণ-সীমা পর্যন্ত ভরানো থেকে আসে, যা পথ বদলের জন্য দরকারি বাড়তি ক্ষমতা শেষ করে দেয়।",
+"In this network the risk model is most useful for deciding how much buffer to hold and where to watch, not for steering procurement.": "এই নেটওয়ার্কে ঝুঁকি মডেল সবচেয়ে কাজে লাগে কতটা মজুত রাখতে হবে ও কোথায় নজর রাখতে হবে তা ঠিক করতে, ক্রয়ের দিক ঘোরাতে নয়।"
 }

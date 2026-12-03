@@ -358,6 +358,8 @@
 "Farmers + stock": "किसान + भंडार",
 "Distributors": "वितरक",
 "_re": [
+["ML-aware buyers \\(risk aversion ([\\d.]+)\\)", "ML-जानकार ख़रीदार (जोखिम-परहेज़ $1)"],
+["\\((\\S+) to (\\S+)\\)", "($1 से $2)"],
 ["Each year from (\\d+) to (\\d+) is scored by rules and a model built only from earlier years\\.", "$1 से $2 तक हर साल को सिर्फ़ पिछले वर्षों से बने नियमों और मॉडल से जाँचा गया।"],
 ["([\\d,]+) simulated seasons\\.", "$1 सिम्युलेटेड मौसम।"],
 ["95% CI (\\S+) to (\\S+)", "95% CI $1 से $2"],
@@ -541,5 +543,22 @@
 "Riskiest 10%": "सबसे जोखिम वाले 10%",
 "Calibration error": "कैलिब्रेशन त्रुटि",
 "after recalibration": "दोबारा कैलिब्रेशन के बाद",
-"Intervals resample whole state-years.": "अंतराल पूरे राज्य-वर्ष दोबारा चुनकर बने हैं।"
+"Intervals resample whole state-years.": "अंतराल पूरे राज्य-वर्ष दोबारा चुनकर बने हैं।",
+"Do agents that act on the risk model do better?": "क्या जोखिम मॉडल पर चलने वाले एजेंट बेहतर करते हैं?",
+"Agents": "एजेंट",
+"vs today (95% CI)": "आज की तुलना में (95% CI)",
+"Farmer sales, riskiest states": "किसानों की बिक्री, सबसे जोखिम वाले राज्य",
+"Fixed rules (today)": "तय नियम (आज)",
+"ML-aware hubs: the same extra stock, shared by exposure": "ML-जानकार हब: उतना ही अतिरिक्त भंडार, जोखिम के अनुपात में",
+"ML-aware hubs and buyers (aversion 1)": "ML-जानकार हब और ख़रीदार (जोखिम-परहेज़ 1)",
+"Shocks come from the model’s risk; every row sees the same seasons.": "झटके मॉडल के जोखिम से आते हैं; हर पंक्ति वही मौसम देखती है।",
+"Hub rows add the same extra stock; only where it goes differs.": "हब वाली पंक्तियों में अतिरिक्त भंडार बराबर है; सिर्फ़ उसकी जगह बदलती है।",
+"Buyers move standing orders away from states the model flags.": "ख़रीदार अपने नियमित ऑर्डर मॉडल द्वारा चिह्नित राज्यों से हटाते हैं।",
+"Sharing the extra stock by the model’s exposure does about as well as spreading it evenly, because every hub draws from many states.": "अतिरिक्त भंडार को मॉडल के जोखिम के अनुपात में बाँटना लगभग उतना ही अच्छा है जितना बराबर बाँटना, क्योंकि हर हब कई राज्यों से माल लेता है।",
+"Hub exposure ranges only": "हब का जोखिम बस इतने दायरे में है:",
+"Sharing the extra stock by the model’s exposure changes the result compared with spreading it evenly.": "अतिरिक्त भंडार को मॉडल के जोखिम के अनुपात में बाँटने से नतीजा बराबर बाँटने की तुलना में बदलता है।",
+"Moving orders away from flagged states raises unmet demand": "चिह्नित राज्यों से ऑर्डर हटाने से अपूर्ण माँग बढ़ती है",
+"and cuts farmer sales in": "और इन राज्यों में किसानों की बिक्री घटती है:",
+"Without a dispatch limit the harm disappears, so it comes from loading low-risk states up to their dispatch limits, which removes the spare capacity that rerouting needs.": "डिस्पैच सीमा न हो तो नुकसान ग़ायब हो जाता है, यानी यह कम-जोखिम राज्यों को उनकी डिस्पैच सीमा तक भरने से आता है, जिससे रास्ता बदलने के लिए ज़रूरी अतिरिक्त क्षमता ख़त्म हो जाती है।",
+"In this network the risk model is most useful for deciding how much buffer to hold and where to watch, not for steering procurement.": "इस नेटवर्क में जोखिम मॉडल सबसे ज़्यादा यह तय करने में काम आता है कि कितना भंडार रखें और कहाँ नज़र रखें, ख़रीद की दिशा मोड़ने में नहीं।"
 }

@@ -23,14 +23,12 @@ jobs:
         env: { DATA_GOV_IN_API_KEY: "${{ secrets.DATA_GOV_IN_API_KEY }}" }
         run: |
           if [ "$(date +%u)" = "1" ]; then export REFRESH_ROUTES=1; fi
-          python scripts/run_all.py --steps fetch,abs --mc 500
-      - name: Keep the newest data in the repository (last good copy for failed sources)
-        run: |
-          git config user.name "pipeline bot"; git config user.email "bot@users.noreply.github.com"
-          git add site/data && (git diff --cached --quiet || git commit -m "live refresh $(date -u +%FT%TZ)") && git pull --rebase -q && git push || true
+          python scripts/run_all.py --steps fetch,abs --mc 500 --keep-experiments
       - run: python build_site.py
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v4
         with: { path: site }
       - id: deploy
         uses: actions/deploy-pages@v4
+      - name: Keep the newest data in the repository (last good copy for failed sources)
+        run: bash scripts/commit_data.sh "live refresh"

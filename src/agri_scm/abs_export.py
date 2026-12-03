@@ -3,6 +3,7 @@ import json, os, datetime as dt
 import numpy as np
 from .network import Network
 
+EXPERIMENTS = ("risk_vs_uniform", "risk_aware")
 STRATS = [("No rerouting", dict(REROUTE=False)), ("Current practice", {}), ("Larger hub buffer", dict(COVER=14)),
           ("Dispatch surge", dict(THRU=2.0)), ("Buffer + surge", dict(COVER=14, THRU=2.0))]
 
@@ -58,7 +59,49 @@ def risk_vs_uniform(O, H, kw, seasons=1000, seed=2026):
                 hub_unmet=[dict(hub=hubs[j], risk_pct=round(float(h_r[j]), 4), uniform_pct=round(float(h_u[j]), 4)) for j in range(len(H))],
                 top_hubs_risk=[hubs[j] for j in top2], top_hubs_uniform=[hubs[j] for j in np.argsort(-h_u)[:2]], levers=levers)
 
-def build(net_inputs, live=None, mc_seasons=1000):
+def risk_aware(O, H, kw, seasons=1000, seed=2026, extra_hub_days=None):
+    """Do agents that ACT on the ML output do better than fixed-rule agents? Same seasons (shocks drawn from the ML
+    probabilities and severities) for every arm. Hub arms get the same total extra stock, so only its placement differs.
+    Buyers: standing orders weighted by exp(-a x risk / mean risk), risk = p_disrupt x severity from the ML step."""
+    base = Network(O, H, **kw); names = [o["state"] for o in O]; hubs = [h["hub"] for h in H]
+    p = np.array([o["p_disrupt"] for o in O], float); sev = np.array([o["sev"] for o in O], float)
+    extra = 2.0 * len(H) if extra_hub_days is None else float(extra_hub_days)
+    U = np.random.default_rng(seed).random((seasons, len(O))); top3 = [int(i) for i in np.argsort(-base.risk)[:3]]
+    def mc(net, n=None):
+        m = []
+        for u in U[:n]:
+            hit = np.where(u < p)[0]; r = net.run([dict(i=int(i), start=0, dur=90, cut=float(sev[i]), kind="harvest") for i in hit])
+            m.append((r["unmet_pct"], r["stockout_hub_days"], r["haul_km"], r["shipped_o"].sum() / r["proc_o"].sum(), r["shipped_o"][top3].sum() / r["proc_o"][top3].sum()))
+        return np.array(m, float)
+    rc = base.risk_cover(extra)
+    arms = [("fixed", "Fixed rules (today)", base),
+            ("even", f"+{extra / len(H):g} days of cover at every hub", Network(O, H, **kw, COVER=float(base.P["COVER"]) + extra / len(H))),
+            ("ml_hubs", "ML-aware hubs: the same extra stock, shared by exposure", Network(O, H, **kw, COVER=rc))]
+    for a in (0.5, 1.0, 2.0):
+        arms.append((f"ml_buyers_{a:g}", f"ML-aware buyers (risk aversion {a:g})", Network(O, H, **kw, SOURCING="risk", RISK_AVERSION=a)))
+    nb = Network(O, H, **kw, SOURCING="risk", RISK_AVERSION=1.0)
+    arms.append(("ml_both", "ML-aware hubs and buyers (aversion 1)", Network(O, H, **kw, SOURCING="risk", RISK_AVERSION=1.0, COVER=nb.risk_cover(extra))))
+    res = {k: mc(n) for k, _, n in arms}; F, E = res["fixed"], res["even"]
+    rows = []
+    for k, label, n in arms:
+        A = res[k]; normal = n.run()
+        rows.append(dict(key=k, label=label, mean_unmet_pct=round(float(A[:, 0].mean()), 5), mean_stockout_hub_days=round(float(A[:, 1].mean()), 4),
+                         seasons_with_stockout=round(float((A[:, 1] > 0).mean()), 4), haul_km=round(float(A[:, 2].mean()), 1),
+                         farmer_offtake=round(float(A[:, 3].mean()), 4), offtake_top_risk_states=round(float(A[:, 4].mean()), 4),
+                         normal_season_unmet_pct=round(float(normal["unmet_pct"]), 5),
+                         vs_fixed_unmet_ci=None if k == "fixed" else _ci(A[:, 0] - F[:, 0]),
+                         vs_even_unmet_ci=None if k in ("fixed", "even") else _ci(A[:, 0] - E[:, 0])))
+    # mechanism: is the buyers' harm caused by the dispatch limit of the states they shift towards?
+    nm = min(seasons, 1000); free = dict(THRU=10.0)
+    f0, b0 = mc(Network(O, H, **kw, **free), nm), mc(Network(O, H, **kw, **free, SOURCING="risk", RISK_AVERSION=1.0), nm)
+    mech = dict(seasons=nm, dispatch_limit_x_peak=10.0, fixed_unmet_pct=round(float(f0[:, 0].mean()), 5), ml_buyers_unmet_pct=round(float(b0[:, 0].mean()), 5),
+                diff_unmet_ci=_ci(b0[:, 0] - f0[:, 0]))
+    return dict(seasons=seasons, extra_hub_days=extra, top_risk_states=[names[i] for i in top3],
+                note="Shocks drawn from the ML probabilities and severities; the same random draws for every arm.",
+                hubs=[dict(hub=hubs[j], exposure=round(float(base.exposure()[j]), 4), ml_cover_days=round(float(rc[j]), 2)) for j in range(len(H))],
+                arms=rows, mechanism=mech)
+
+def build(net_inputs, live=None, mc_seasons=1000, experiments=True):
     O, H = net_inputs["origins"], net_inputs["hubs"]; idx = {o["state"]: i for i, o in enumerate(O)}
     kw = {}
     if live and live.get("missing_pairs") == 0:
@@ -97,5 +140,7 @@ def build(net_inputs, live=None, mc_seasons=1000):
         farm.append(dict(state=s, p_disrupt=o["p_disrupt"], sev=o["sev"], volume_t=round(vol), expected_farm_loss_t=round(o["p_disrupt"] * o["sev"] * vol),
                          hub_unmet_now_pct=round(float(cp.run(hit)["unmet_pct"]), 4), hub_unmet_buffer_surge_pct=round(float(bs.run(hit)["unmet_pct"]), 4)))
     out["ml_to_farmer"] = sorted(farm, key=lambda x: -x["expected_farm_loss_t"])
-    out["risk_vs_uniform"] = risk_vs_uniform(O, H, kw, mc_seasons)
+    if experiments:   # slow; the 6-hourly live refresh keeps the weekly results instead
+        out["risk_vs_uniform"] = risk_vs_uniform(O, H, kw, mc_seasons)
+        out["risk_aware"] = risk_aware(O, H, kw, mc_seasons)
     return out

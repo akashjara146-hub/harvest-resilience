@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-03T00:26:49Z",
+ "generated_at": "2026-12-03T00:54:57Z",
  "routes": "live road routes",
  "assumptions": {
   "hub_cover_days": 7,
@@ -724,5 +724,195 @@
     ]
    }
   ]
+ },
+ "risk_aware": {
+  "seasons": 4000,
+  "extra_hub_days": 12.0,
+  "top_risk_states": [
+   "Tamil Nadu",
+   "Madhya Pradesh",
+   "Kerala"
+  ],
+  "note": "Shocks drawn from the ML probabilities and severities; the same random draws for every arm.",
+  "hubs": [
+   {
+    "hub": "Delhi NCR",
+    "exposure": 0.0203,
+    "ml_cover_days": 8.57
+   },
+   {
+    "hub": "Mumbai",
+    "exposure": 0.0263,
+    "ml_cover_days": 9.04
+   },
+   {
+    "hub": "Kolkata",
+    "exposure": 0.0266,
+    "ml_cover_days": 9.07
+   },
+   {
+    "hub": "Chennai",
+    "exposure": 0.0293,
+    "ml_cover_days": 9.27
+   },
+   {
+    "hub": "Bengaluru",
+    "exposure": 0.0295,
+    "ml_cover_days": 9.29
+   },
+   {
+    "hub": "Hyderabad",
+    "exposure": 0.0226,
+    "ml_cover_days": 8.76
+   }
+  ],
+  "arms": [
+   {
+    "key": "fixed",
+    "label": "Fixed rules (today)",
+    "mean_unmet_pct": 0.03703,
+    "mean_stockout_hub_days": 0.4482,
+    "seasons_with_stockout": 0.0467,
+    "haul_km": 1079.5,
+    "farmer_offtake": 0.9536,
+    "offtake_top_risk_states": 1.0,
+    "normal_season_unmet_pct": 0.0,
+    "vs_fixed_unmet_ci": null,
+    "vs_even_unmet_ci": null
+   },
+   {
+    "key": "even",
+    "label": "+2 days of cover at every hub",
+    "mean_unmet_pct": 0.00792,
+    "mean_stockout_hub_days": 0.0938,
+    "seasons_with_stockout": 0.014,
+    "haul_km": 1079.5,
+    "farmer_offtake": 0.9536,
+    "offtake_top_risk_states": 1.0,
+    "normal_season_unmet_pct": 0.0,
+    "vs_fixed_unmet_ci": [
+     -0.02911,
+     -0.03514,
+     -0.02352
+    ],
+    "vs_even_unmet_ci": null
+   },
+   {
+    "key": "ml_hubs",
+    "label": "ML-aware hubs: the same extra stock, shared by exposure",
+    "mean_unmet_pct": 0.00827,
+    "mean_stockout_hub_days": 0.0955,
+    "seasons_with_stockout": 0.0165,
+    "haul_km": 1079.5,
+    "farmer_offtake": 0.9536,
+    "offtake_top_risk_states": 1.0,
+    "normal_season_unmet_pct": 0.0,
+    "vs_fixed_unmet_ci": [
+     -0.02876,
+     -0.03467,
+     -0.02323
+    ],
+    "vs_even_unmet_ci": [
+     0.00035,
+     0.00022,
+     0.0005
+    ]
+   },
+   {
+    "key": "ml_buyers_0.5",
+    "label": "ML-aware buyers (risk aversion 0.5)",
+    "mean_unmet_pct": 0.05215,
+    "mean_stockout_hub_days": 0.642,
+    "seasons_with_stockout": 0.0648,
+    "haul_km": 1086.3,
+    "farmer_offtake": 0.9586,
+    "offtake_top_risk_states": 0.9365,
+    "normal_season_unmet_pct": 0.0,
+    "vs_fixed_unmet_ci": [
+     0.01513,
+     0.01083,
+     0.01948
+    ],
+    "vs_even_unmet_ci": [
+     0.04424,
+     0.03598,
+     0.0524
+    ]
+   },
+   {
+    "key": "ml_buyers_1",
+    "label": "ML-aware buyers (risk aversion 1)",
+    "mean_unmet_pct": 0.09492,
+    "mean_stockout_hub_days": 1.2015,
+    "seasons_with_stockout": 0.0755,
+    "haul_km": 1094.6,
+    "farmer_offtake": 0.9588,
+    "offtake_top_risk_states": 0.8777,
+    "normal_season_unmet_pct": 0.0,
+    "vs_fixed_unmet_ci": [
+     0.05789,
+     0.04872,
+     0.06708
+    ],
+    "vs_even_unmet_ci": [
+     0.087,
+     0.07442,
+     0.09938
+    ]
+   },
+   {
+    "key": "ml_buyers_2",
+    "label": "ML-aware buyers (risk aversion 2)",
+    "mean_unmet_pct": 0.13452,
+    "mean_stockout_hub_days": 1.7523,
+    "seasons_with_stockout": 0.0835,
+    "haul_km": 1105.6,
+    "farmer_offtake": 0.944,
+    "offtake_top_risk_states": 0.8074,
+    "normal_season_unmet_pct": 0.0,
+    "vs_fixed_unmet_ci": [
+     0.09749,
+     0.0844,
+     0.1105
+    ],
+    "vs_even_unmet_ci": [
+     0.1266,
+     0.11035,
+     0.14296
+    ]
+   },
+   {
+    "key": "ml_both",
+    "label": "ML-aware hubs and buyers (aversion 1)",
+    "mean_unmet_pct": 0.02991,
+    "mean_stockout_hub_days": 0.3483,
+    "seasons_with_stockout": 0.0435,
+    "haul_km": 1094.6,
+    "farmer_offtake": 0.9588,
+    "offtake_top_risk_states": 0.8777,
+    "normal_season_unmet_pct": 0.0,
+    "vs_fixed_unmet_ci": [
+     -0.00712,
+     -0.01115,
+     -0.0031
+    ],
+    "vs_even_unmet_ci": [
+     0.02199,
+     0.01684,
+     0.02709
+    ]
+   }
+  ],
+  "mechanism": {
+   "seasons": 1000,
+   "dispatch_limit_x_peak": 10.0,
+   "fixed_unmet_pct": 0.00583,
+   "ml_buyers_unmet_pct": 0.00582,
+   "diff_unmet_ci": [
+    -1e-05,
+    -2e-05,
+    0.0
+   ]
+  }
  }
 }

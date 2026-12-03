@@ -2,6 +2,8 @@
 "_name": "ଓଡ଼ିଆ",
 "_note": "ଯାନ୍ତ୍ରିକ ଅନୁବାଦ। ସଂଖ୍ୟା ଓ କିଛି ବୈଷୟିକ ଟିପ୍ପଣୀ ଇଂରାଜୀରେ ରହେ।",
 "_re": [
+["ML-aware buyers \\(risk aversion ([\\d.]+)\\)", "ML-ସଚେତନ କ୍ରେତା (ବିପଦ-ବିମୁଖତା $1)"],
+["\\((\\S+) to (\\S+)\\)", "($1 ରୁ $2)"],
 ["Each year from (\\d+) to (\\d+) is scored by rules and a model built only from earlier years\\.", "$1 ରୁ $2 ପର୍ଯ୍ୟନ୍ତ ପ୍ରତି ବର୍ଷକୁ କେବଳ ପୂର୍ବ ବର୍ଷରୁ ତିଆରି ନିୟମ ଓ ମଡେଲ ଦ୍ୱାରା ଯାଞ୍ଚ କରାଯାଇଛି।"],
 ["([\\d,]+) simulated seasons\\.", "$1ଟି ସିମୁଲେଟ୍ ଋତୁ।"],
 ["95% CI (\\S+) to (\\S+)", "95% CI $1 ରୁ $2"],
@@ -146,5 +148,22 @@
 "Riskiest 10%": "ସର୍ବାଧିକ ବିପଦ 10%",
 "Calibration error": "କ୍ୟାଲିବ୍ରେସନ୍ ତ୍ରୁଟି",
 "after recalibration": "ପୁନଃ କ୍ୟାଲିବ୍ରେସନ୍ ପରେ",
-"Intervals resample whole state-years.": "ବ୍ୟବଧାନଗୁଡ଼ିକ ସମ୍ପୂର୍ଣ୍ଣ ରାଜ୍ୟ-ବର୍ଷ ପୁନଃ ବାଛି ତିଆରି।"
+"Intervals resample whole state-years.": "ବ୍ୟବଧାନଗୁଡ଼ିକ ସମ୍ପୂର୍ଣ୍ଣ ରାଜ୍ୟ-ବର୍ଷ ପୁନଃ ବାଛି ତିଆରି।",
+"Do agents that act on the risk model do better?": "ବିପଦ ମଡେଲ ମାନି ଚାଲୁଥିବା ଏଜେଣ୍ଟ କ'ଣ ଭଲ କରନ୍ତି?",
+"Agents": "ଏଜେଣ୍ଟ",
+"vs today (95% CI)": "ଆଜି ତୁଳନାରେ (95% CI)",
+"Farmer sales, riskiest states": "କୃଷକ ବିକ୍ରି, ସର୍ବାଧିକ ବିପଦ ରାଜ୍ୟ",
+"Fixed rules (today)": "ସ୍ଥିର ନିୟମ (ଆଜି)",
+"ML-aware hubs: the same extra stock, shared by exposure": "ML-ସଚେତନ ହବ୍: ସମାନ ଅତିରିକ୍ତ ମହଜୁଦ, ବିପଦ ଅନୁପାତରେ",
+"ML-aware hubs and buyers (aversion 1)": "ML-ସଚେତନ ହବ୍ ଓ କ୍ରେତା (ବିପଦ-ବିମୁଖତା 1)",
+"Shocks come from the model’s risk; every row sees the same seasons.": "ଧକ୍କା ମଡେଲର ବିପଦରୁ ଆସେ; ପ୍ରତ୍ୟେକ ଧାଡ଼ି ସମାନ ଋତୁ ଦେଖେ।",
+"Hub rows add the same extra stock; only where it goes differs.": "ହବ୍ ଧାଡ଼ିରେ ଅତିରିକ୍ତ ମହଜୁଦ ସମାନ; କେବଳ ଏହାର ସ୍ଥାନ ବଦଳେ।",
+"Buyers move standing orders away from states the model flags.": "କ୍ରେତାମାନେ ନିୟମିତ ଅର୍ଡର ମଡେଲ ଚିହ୍ନିତ ରାଜ୍ୟରୁ ହଟାନ୍ତି।",
+"Sharing the extra stock by the model’s exposure does about as well as spreading it evenly, because every hub draws from many states.": "ଅତିରିକ୍ତ ମହଜୁଦକୁ ମଡେଲର ବିପଦ ଅନୁଯାୟୀ ବାଣ୍ଟିବା ସମାନ ଭାବେ ବାଣ୍ଟିବା ପରି କାମ କରେ, କାରଣ ପ୍ରତ୍ୟେକ ହବ୍ ଅନେକ ରାଜ୍ୟରୁ ମାଲ ନିଏ।",
+"Hub exposure ranges only": "ହବ୍ ବିପଦ କେବଳ ଏହି ସୀମା ମଧ୍ୟରେ:",
+"Sharing the extra stock by the model’s exposure changes the result compared with spreading it evenly.": "ଅତିରିକ୍ତ ମହଜୁଦକୁ ମଡେଲର ବିପଦ ଅନୁଯାୟୀ ବାଣ୍ଟିଲେ ସମାନ ବଣ୍ଟନ ତୁଳନାରେ ଫଳ ବଦଳେ।",
+"Moving orders away from flagged states raises unmet demand": "ଚିହ୍ନିତ ରାଜ୍ୟରୁ ଅର୍ଡର ହଟାଇଲେ ଅପୂରଣ ଚାହିଦା ବଢ଼େ",
+"and cuts farmer sales in": "ଓ ଏହି ରାଜ୍ୟଗୁଡ଼ିକରେ କୃଷକ ବିକ୍ରି କମେ:",
+"Without a dispatch limit the harm disappears, so it comes from loading low-risk states up to their dispatch limits, which removes the spare capacity that rerouting needs.": "ପ୍ରେରଣ ସୀମା ନଥିଲେ କ୍ଷତି ଲୋପ ପାଏ, ଅର୍ଥାତ୍ ଏହା କମ୍-ବିପଦ ରାଜ୍ୟଗୁଡ଼ିକୁ ସେମାନଙ୍କ ପ୍ରେରଣ ସୀମା ପର୍ଯ୍ୟନ୍ତ ଭରିବାରୁ ଆସେ, ଯାହା ରାସ୍ତା ବଦଳ ପାଇଁ ଦରକାରୀ ଅତିରିକ୍ତ କ୍ଷମତା ଶେଷ କରେ।",
+"In this network the risk model is most useful for deciding how much buffer to hold and where to watch, not for steering procurement.": "ଏହି ନେଟୱାର୍କରେ ବିପଦ ମଡେଲ କେତେ ମହଜୁଦ ରଖିବେ ଓ କେଉଁଠି ନଜର ରଖିବେ ତାହା ସ୍ଥିର କରିବାରେ ସବୁଠୁ ବେଶି କାମରେ ଆସେ, କିଣାର ଦିଗ ବଦଳାଇବାରେ ନୁହେଁ।"
 }
