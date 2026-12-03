@@ -4,432 +4,432 @@
    "state": "Andaman And Nicobar Islands",
    "n": 31,
    "disruptions": 12,
-   "mean_p": 0.4248999953
+   "mean_p": 0.4291000068
   },
   {
    "state": "Tamil Nadu",
    "n": 1291,
    "disruptions": 413,
-   "mean_p": 0.2973999977
+   "mean_p": 0.2971000075
   },
   {
    "state": "Andhra Pradesh",
    "n": 667,
    "disruptions": 205,
-   "mean_p": 0.2849999964
+   "mean_p": 0.2872999907
   },
   {
    "state": "Mizoram",
    "n": 146,
    "disruptions": 32,
-   "mean_p": 0.2318000048
+   "mean_p": 0.2256000042
   },
   {
    "state": "Karnataka",
    "n": 1418,
    "disruptions": 311,
-   "mean_p": 0.2039999962
-  },
-  {
-   "state": "Maharashtra",
-   "n": 1065,
-   "disruptions": 234,
-   "mean_p": 0.2028000057
+   "mean_p": 0.2036000043
   },
   {
    "state": "Madhya Pradesh",
    "n": 1508,
    "disruptions": 322,
-   "mean_p": 0.2002999932
+   "mean_p": 0.2008000016
+  },
+  {
+   "state": "Maharashtra",
+   "n": 1065,
+   "disruptions": 234,
+   "mean_p": 0.2008000016
   },
   {
    "state": "Chhattisgarh",
    "n": 995,
    "disruptions": 201,
-   "mean_p": 0.1949999928
+   "mean_p": 0.1941999942
   },
   {
    "state": "Himachal Pradesh",
    "n": 248,
    "disruptions": 45,
-   "mean_p": 0.1941000074
+   "mean_p": 0.1872999966
   },
   {
    "state": "Kerala",
    "n": 112,
    "disruptions": 16,
-   "mean_p": 0.1750999987
+   "mean_p": 0.1788000017
   },
   {
    "state": "Goa",
    "n": 20,
    "disruptions": 2,
-   "mean_p": 0.1746000051
-  },
-  {
-   "state": "Bihar",
-   "n": 1246,
-   "disruptions": 221,
-   "mean_p": 0.1731999964
+   "mean_p": 0.1780000031
   },
   {
    "state": "Telangana",
    "n": 899,
    "disruptions": 166,
-   "mean_p": 0.1729000062
+   "mean_p": 0.1741999984
+  },
+  {
+   "state": "Bihar",
+   "n": 1246,
+   "disruptions": 221,
+   "mean_p": 0.1714999974
   },
   {
    "state": "Odisha",
    "n": 763,
    "disruptions": 109,
-   "mean_p": 0.1659999937
+   "mean_p": 0.1674000025
   },
   {
    "state": "Rajasthan",
    "n": 1038,
    "disruptions": 166,
-   "mean_p": 0.1611000001
+   "mean_p": 0.1632000059
   },
   {
    "state": "Ladakh",
    "n": 6,
    "disruptions": 0,
-   "mean_p": 0.1595000029
+   "mean_p": 0.1623000056
   },
   {
    "state": "Jharkhand",
    "n": 557,
    "disruptions": 59,
-   "mean_p": 0.1432999969
+   "mean_p": 0.1458999962
   },
   {
    "state": "The Dadra And Nagar Haveli And Daman And Diu",
    "n": 17,
    "disruptions": 2,
-   "mean_p": 0.1409000009
-  },
-  {
-   "state": "Gujarat",
-   "n": 1056,
-   "disruptions": 116,
-   "mean_p": 0.1370999962
-  },
-  {
-   "state": "Assam",
-   "n": 1029,
-   "disruptions": 133,
-   "mean_p": 0.1360999942
-  },
-  {
-   "state": "West Bengal",
-   "n": 790,
-   "disruptions": 94,
-   "mean_p": 0.1344999969
-  },
-  {
-   "state": "Haryana",
-   "n": 396,
-   "disruptions": 41,
-   "mean_p": 0.1278000027
+   "mean_p": 0.1450999975
   },
   {
    "state": "Puducherry",
    "n": 51,
    "disruptions": 7,
-   "mean_p": 0.1271000057
+   "mean_p": 0.1430999935
   },
   {
-   "state": "Manipur",
-   "n": 109,
-   "disruptions": 9,
-   "mean_p": 0.1237000003
+   "state": "West Bengal",
+   "n": 790,
+   "disruptions": 94,
+   "mean_p": 0.1361999959
   },
   {
-   "state": "Jammu And Kashmir",
-   "n": 187,
-   "disruptions": 20,
-   "mean_p": 0.1231999993
+   "state": "Gujarat",
+   "n": 1056,
+   "disruptions": 116,
+   "mean_p": 0.1359000057
   },
   {
-   "state": "Punjab",
-   "n": 265,
-   "disruptions": 32,
-   "mean_p": 0.1215000004
+   "state": "Assam",
+   "n": 1029,
+   "disruptions": 133,
+   "mean_p": 0.1347000003
+  },
+  {
+   "state": "Haryana",
+   "n": 396,
+   "disruptions": 41,
+   "mean_p": 0.1270000041
   },
   {
    "state": "Uttarakhand",
    "n": 346,
    "disruptions": 42,
-   "mean_p": 0.121299997
+   "mean_p": 0.121100001
+  },
+  {
+   "state": "Manipur",
+   "n": 109,
+   "disruptions": 9,
+   "mean_p": 0.1208999977
+  },
+  {
+   "state": "Jammu And Kashmir",
+   "n": 187,
+   "disruptions": 20,
+   "mean_p": 0.1208999977
+  },
+  {
+   "state": "Punjab",
+   "n": 265,
+   "disruptions": 32,
+   "mean_p": 0.1191999987
   },
   {
    "state": "Arunachal Pradesh",
    "n": 409,
    "disruptions": 45,
-   "mean_p": 0.1159000024
+   "mean_p": 0.1181999967
   },
   {
    "state": "Chandigarh",
    "n": 7,
    "disruptions": 0,
-   "mean_p": 0.0904000029
+   "mean_p": 0.0961999968
   },
   {
    "state": "Uttar Pradesh",
    "n": 2687,
    "disruptions": 255,
-   "mean_p": 0.0888999999
+   "mean_p": 0.0904000029
   },
   {
    "state": "Sikkim",
    "n": 52,
    "disruptions": 2,
-   "mean_p": 0.0645999983
+   "mean_p": 0.0669
   },
   {
    "state": "Nagaland",
    "n": 402,
    "disruptions": 20,
-   "mean_p": 0.0644000024
+   "mean_p": 0.066200003
   },
   {
    "state": "Tripura",
    "n": 306,
    "disruptions": 16,
-   "mean_p": 0.0560000017
+   "mean_p": 0.0537
   },
   {
    "state": "Meghalaya",
    "n": 198,
    "disruptions": 7,
-   "mean_p": 0.0452000014
+   "mean_p": 0.0480000004
   }
  ],
  "network": [
   {
    "state": "Andaman And Nicobar Islands",
-   "p_disrupt": 0.3855000138,
+   "p_disrupt": 0.3856999874,
    "n": 7,
    "sev": 0.6
   },
   {
    "state": "Andhra Pradesh",
-   "p_disrupt": 0.0974999964,
+   "p_disrupt": 0.1110000014,
    "n": 64,
    "sev": 0.2742
   },
   {
    "state": "Arunachal Pradesh",
-   "p_disrupt": 0.0286999997,
+   "p_disrupt": 0.0225000009,
    "n": 46,
    "sev": 0.25
   },
   {
    "state": "Assam",
-   "p_disrupt": 0.1071999967,
+   "p_disrupt": 0.1093000025,
    "n": 154,
    "sev": 0.234
   },
   {
    "state": "Bihar",
-   "p_disrupt": 0.1529999971,
+   "p_disrupt": 0.1544000059,
    "n": 138,
    "sev": 0.253
   },
   {
    "state": "Chandigarh",
-   "p_disrupt": 0.1055999994,
+   "p_disrupt": 0.1093000025,
    "n": 3,
    "sev": 0.25
   },
   {
    "state": "Chhattisgarh",
-   "p_disrupt": 0.0965000018,
+   "p_disrupt": 0.0960000008,
    "n": 61,
    "sev": 0.2458
   },
   {
    "state": "Goa",
-   "p_disrupt": 0.1049000025,
+   "p_disrupt": 0.1120000035,
    "n": 10,
    "sev": 0.1601
   },
   {
    "state": "Gujarat",
-   "p_disrupt": 0.123999998,
+   "p_disrupt": 0.121299997,
    "n": 60,
    "sev": 0.2372
   },
   {
    "state": "Haryana",
-   "p_disrupt": 0.0795999989,
+   "p_disrupt": 0.0803000033,
    "n": 41,
    "sev": 0.1826
   },
   {
    "state": "Himachal Pradesh",
-   "p_disrupt": 0.1492000073,
+   "p_disrupt": 0.1449999958,
    "n": 17,
    "sev": 0.2033
   },
   {
    "state": "Jammu And Kashmir",
-   "p_disrupt": 0.0900000036,
+   "p_disrupt": 0.0890000015,
    "n": 22,
    "sev": 0.4646
   },
   {
    "state": "Jharkhand",
-   "p_disrupt": 0.1228,
+   "p_disrupt": 0.1290999949,
    "n": 56,
    "sev": 0.2893
   },
   {
    "state": "Karnataka",
-   "p_disrupt": 0.1536999941,
+   "p_disrupt": 0.1534000039,
    "n": 110,
    "sev": 0.2571
   },
   {
    "state": "Kerala",
-   "p_disrupt": 0.1396999955,
+   "p_disrupt": 0.1524000019,
    "n": 78,
    "sev": 0.2971
   },
   {
    "state": "Madhya Pradesh",
-   "p_disrupt": 0.1598999947,
+   "p_disrupt": 0.1657000035,
    "n": 91,
    "sev": 0.2925
   },
   {
    "state": "Maharashtra",
-   "p_disrupt": 0.1351999938,
+   "p_disrupt": 0.135800004,
    "n": 55,
    "sev": 0.2594
   },
   {
    "state": "Manipur",
-   "p_disrupt": 0.3373999894,
+   "p_disrupt": 0.2944000065,
    "n": 17,
    "sev": 0.3073
   },
   {
    "state": "Meghalaya",
-   "p_disrupt": 0.0623999983,
+   "p_disrupt": 0.056400001,
    "n": 41,
    "sev": 0.3339
   },
   {
    "state": "Mizoram",
-   "p_disrupt": 0.121799998,
+   "p_disrupt": 0.1296000034,
    "n": 22,
    "sev": 0.2034
   },
   {
    "state": "Nagaland",
-   "p_disrupt": 0.2161999941,
+   "p_disrupt": 0.2207999974,
    "n": 26,
    "sev": 0.2656
   },
   {
    "state": "Odisha",
-   "p_disrupt": 0.1142000034,
+   "p_disrupt": 0.1077999994,
    "n": 126,
    "sev": 0.292
   },
   {
    "state": "Puducherry",
-   "p_disrupt": 0.142900005,
+   "p_disrupt": 0.1792999953,
    "n": 13,
    "sev": 0.6
   },
   {
    "state": "Punjab",
-   "p_disrupt": 0.0733999982,
+   "p_disrupt": 0.0711999983,
    "n": 45,
    "sev": 0.25
   },
   {
    "state": "Rajasthan",
-   "p_disrupt": 0.1190000027,
+   "p_disrupt": 0.124499999,
    "n": 38,
    "sev": 0.3177
   },
   {
    "state": "Sikkim",
-   "p_disrupt": 0.1489000022,
+   "p_disrupt": 0.1675000042,
    "n": 8,
    "sev": 0.3231
   },
   {
    "state": "Tamil Nadu",
-   "p_disrupt": 0.2381000072,
+   "p_disrupt": 0.2314999998,
    "n": 117,
    "sev": 0.2115
   },
   {
    "state": "Telangana",
-   "p_disrupt": 0.0961999968,
+   "p_disrupt": 0.1013000011,
    "n": 81,
    "sev": 0.1799
   },
   {
    "state": "The Dadra And Nagar Haveli And Daman And Diu",
-   "p_disrupt": 0.1002999991,
+   "p_disrupt": 0.1128999963,
    "n": 5,
    "sev": 0.25
   },
   {
    "state": "Tripura",
-   "p_disrupt": 0.1036999971,
+   "p_disrupt": 0.1080000028,
    "n": 32,
    "sev": 0.2337
   },
   {
    "state": "Uttar Pradesh",
-   "p_disrupt": 0.0438000001,
+   "p_disrupt": 0.0524999984,
    "n": 173,
    "sev": 0.2559
   },
   {
    "state": "Uttarakhand",
-   "p_disrupt": 0.075000003,
+   "p_disrupt": 0.0734999999,
    "n": 29,
    "sev": 0.25
   },
   {
    "state": "West Bengal",
-   "p_disrupt": 0.0851999968,
+   "p_disrupt": 0.0838999972,
    "n": 120,
    "sev": 0.2618
   }
  ],
- "global_mean_p": 0.164541557431221,
+ "global_mean_p": 0.16472846269607544,
  "metrics": {
   "n": 101582,
   "disruption_rate": 0.16512768010080525,
-  "roc_auc_random_split": 0.7997729912976336,
-  "roc_auc_temporal": 0.6811978067850741,
+  "roc_auc_random_split": 0.7990579011452091,
+  "roc_auc_temporal": 0.6795427979772567,
   "temporal_from": 2020,
   "backtest_by_year": {
-   "2020": 0.7045,
-   "2021": 0.6896,
-   "2022": 0.7078,
-   "2023": 0.7029,
+   "2020": 0.7028,
+   "2021": 0.686,
+   "2022": 0.708,
+   "2023": 0.7069,
    "2024": 0.7436
   },
-  "backtest_mean": 0.7097,
+  "backtest_mean": 0.7095,
   "uses_rain": true,
   "rain_coverage": 0.9974,
   "backtest_by_year_no_rain": {
-   "2020": 0.6911,
-   "2021": 0.6947,
-   "2022": 0.7089,
-   "2023": 0.7024,
-   "2024": 0.7444
+   "2020": 0.6902,
+   "2021": 0.693,
+   "2022": 0.7046,
+   "2023": 0.7,
+   "2024": 0.7434
   },
-  "backtest_mean_no_rain": 0.7083,
+  "backtest_mean_no_rain": 0.7062,
   "evaluation": {
    "from_year": 2020,
    "n": 59393,
@@ -441,25 +441,25 @@
    },
    "per_year": {
     "2020": {
-     "model": 0.7045,
+     "model": 0.7028,
      "last_year_fell_short": 0.6318,
      "last_year_yield": 0.6417,
      "history_rate": 0.6713
     },
     "2021": {
-     "model": 0.6896,
+     "model": 0.686,
      "last_year_fell_short": 0.6412,
      "last_year_yield": 0.6735,
      "history_rate": 0.672
     },
     "2022": {
-     "model": 0.7078,
+     "model": 0.708,
      "last_year_fell_short": 0.652,
      "last_year_yield": 0.6677,
      "history_rate": 0.6795
     },
     "2023": {
-     "model": 0.7029,
+     "model": 0.7069,
      "last_year_fell_short": 0.6219,
      "last_year_yield": 0.6707,
      "history_rate": 0.654
@@ -472,15 +472,15 @@
     }
    },
    "pooled": {
-    "model": 0.705,
+    "model": 0.7044,
     "last_year_fell_short": 0.6379,
     "last_year_yield": 0.6678,
     "history_rate": 0.6676
    },
    "ci": {
     "model": [
-     0.6798,
-     0.7291
+     0.6794,
+     0.7288
     ],
     "last_year_fell_short": [
      0.6221,
@@ -497,16 +497,16 @@
    },
    "gap_ci": {
     "last_year_fell_short": [
-     0.0488,
-     0.0814
+     0.0494,
+     0.0801
     ],
     "last_year_yield": [
      0.0185,
      0.056
     ],
     "history_rate": [
-     0.0204,
-     0.0535
+     0.0198,
+     0.0512
     ]
    },
    "years_model_wins": {
@@ -516,82 +516,82 @@
    },
    "n_years": 5,
    "calibration": {
-    "brier_model": 0.11746,
+    "brier_model": 0.11779,
     "brier_climatology": 0.12878,
-    "mean_pred": 0.1535,
+    "mean_pred": 0.1532,
     "observed_rate": 0.1509,
-    "ece": 0.0195,
+    "ece": 0.0202,
     "reliability": [
      {
-      "pred": 0.0244,
-      "obs": 0.049,
+      "pred": 0.0238,
+      "obs": 0.0503,
       "n": 5940
      },
      {
-      "pred": 0.0495,
-      "obs": 0.0672,
+      "pred": 0.0488,
+      "obs": 0.0642,
       "n": 5939
      },
      {
-      "pred": 0.0671,
-      "obs": 0.0855,
+      "pred": 0.0669,
+      "obs": 0.0854,
       "n": 5939
      },
      {
-      "pred": 0.083,
-      "obs": 0.0973,
+      "pred": 0.0831,
+      "obs": 0.1024,
       "n": 5939
      },
      {
-      "pred": 0.0995,
-      "obs": 0.1059,
+      "pred": 0.099,
+      "obs": 0.1068,
       "n": 5939
      },
      {
-      "pred": 0.1188,
-      "obs": 0.121,
+      "pred": 0.1174,
+      "obs": 0.1197,
       "n": 5940
      },
      {
-      "pred": 0.1434,
-      "obs": 0.1448,
+      "pred": 0.1424,
+      "obs": 0.1392,
       "n": 5939
      },
      {
-      "pred": 0.1844,
-      "obs": 0.1768,
+      "pred": 0.1838,
+      "obs": 0.1771,
       "n": 5939
      },
      {
-      "pred": 0.272,
-      "obs": 0.2479,
+      "pred": 0.2737,
+      "obs": 0.2465,
       "n": 5939
      },
      {
-      "pred": 0.4927,
-      "obs": 0.414,
+      "pred": 0.4926,
+      "obs": 0.4178,
       "n": 5940
      }
     ],
     "by_year": {
      "2020": {
-      "mean_pred": 0.1588,
+      "mean_pred": 0.1546,
       "observed": 0.1469
      },
      "2021": {
-      "mean_pred": 0.1456,
+      "mean_pred": 0.1432,
       "observed": 0.1656
      },
      "2022": {
-      "mean_pred": 0.1639,
+      "mean_pred": 0.1663,
       "observed": 0.134
      },
      "2023": {
-      "mean_pred": 0.1344,
+      "mean_pred": 0.1362,
       "observed": 0.1649
      },
      "2024": {
-      "mean_pred": 0.1646,
+      "mean_pred": 0.1652,
       "observed": 0.1436
      }
     },
@@ -602,66 +602,66 @@
       2023,
       2024
      ],
-     "brier_raw": 0.11755,
-     "brier_recal": 0.11755,
-     "ece_raw": 0.0177,
-     "ece_recal": 0.0084,
+     "brier_raw": 0.11796,
+     "brier_recal": 0.1177,
+     "ece_raw": 0.0183,
+     "ece_recal": 0.0081,
      "reliability": [
       {
-       "pred": 0.0433,
-       "obs": 0.0643,
-       "n": 4569
+       "pred": 0.0432,
+       "obs": 0.0604,
+       "n": 4486
       },
       {
-       "pred": 0.0683,
-       "obs": 0.0643,
-       "n": 4620
+       "pred": 0.0693,
+       "obs": 0.0585,
+       "n": 4324
       },
       {
-       "pred": 0.0823,
-       "obs": 0.0847,
-       "n": 5007
+       "pred": 0.0892,
+       "obs": 0.0852,
+       "n": 5410
       },
       {
-       "pred": 0.1012,
-       "obs": 0.0953,
-       "n": 4283
+       "pred": 0.1063,
+       "obs": 0.0986,
+       "n": 4504
       },
       {
-       "pred": 0.1139,
-       "obs": 0.1084,
-       "n": 4845
+       "pred": 0.1164,
+       "obs": 0.1195,
+       "n": 4972
       },
       {
-       "pred": 0.1213,
-       "obs": 0.1199,
-       "n": 3571
+       "pred": 0.127,
+       "obs": 0.1082,
+       "n": 4427
       },
       {
-       "pred": 0.1381,
-       "obs": 0.1281,
-       "n": 6013
+       "pred": 0.1353,
+       "obs": 0.1434,
+       "n": 4492
       },
       {
-       "pred": 0.167,
-       "obs": 0.174,
-       "n": 5011
+       "pred": 0.1628,
+       "obs": 0.1646,
+       "n": 5182
       },
       {
-       "pred": 0.2418,
-       "obs": 0.2598,
-       "n": 4723
+       "pred": 0.2405,
+       "obs": 0.2518,
+       "n": 4655
       },
       {
-       "pred": 0.4022,
-       "obs": 0.4091,
-       "n": 4803
+       "pred": 0.4066,
+       "obs": 0.4084,
+       "n": 4993
       }
      ]
     },
-    "brier_skill": 0.0879
+    "brier_skill": 0.0853
    }
   },
-  "oof_roc_auc": 0.7887
+  "oof_roc_auc": 0.7899
  }
 }

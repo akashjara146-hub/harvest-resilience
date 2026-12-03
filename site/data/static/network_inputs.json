@@ -5,7 +5,7 @@
    "state": "Andhra Pradesh",
    "lat": 16.2816,
    "lon": 80.8343,
-   "p_disrupt": 0.0974999964,
+   "p_disrupt": 0.1110000014,
    "sev": 0.2742,
    "est_lmt": 25.0
   },
@@ -13,7 +13,7 @@
    "state": "Assam",
    "lat": 26.4344,
    "lon": 92.7337,
-   "p_disrupt": 0.1071999967,
+   "p_disrupt": 0.1093000025,
    "sev": 0.234,
    "est_lmt": 8.49
   },
@@ -21,7 +21,7 @@
    "state": "Bihar",
    "lat": 25.6028,
    "lon": 85.8091,
-   "p_disrupt": 0.1529999971,
+   "p_disrupt": 0.1544000059,
    "sev": 0.253,
    "est_lmt": 35.0
   },
@@ -29,7 +29,7 @@
    "state": "Chhattisgarh",
    "lat": 20.9886,
    "lon": 81.8934,
-   "p_disrupt": 0.0965000018,
+   "p_disrupt": 0.0960000008,
    "sev": 0.2458,
    "est_lmt": 109.0
   },
@@ -37,7 +37,7 @@
    "state": "Haryana",
    "lat": 29.1411,
    "lon": 76.5642,
-   "p_disrupt": 0.0795999989,
+   "p_disrupt": 0.0803000033,
    "sev": 0.1826,
    "est_lmt": 58.0
   },
@@ -45,7 +45,7 @@
    "state": "Jharkhand",
    "lat": 23.811,
    "lon": 85.643,
-   "p_disrupt": 0.1228,
+   "p_disrupt": 0.1290999949,
    "sev": 0.2893,
    "est_lmt": 1.96
   },
@@ -53,7 +53,7 @@
    "state": "Kerala",
    "lat": 10.4201,
    "lon": 76.3887,
-   "p_disrupt": 0.1396999955,
+   "p_disrupt": 0.1524000019,
    "sev": 0.2971,
    "est_lmt": 2.34
   },
@@ -61,7 +61,7 @@
    "state": "Madhya Pradesh",
    "lat": 23.7575,
    "lon": 78.2717,
-   "p_disrupt": 0.1598999947,
+   "p_disrupt": 0.1657000035,
    "sev": 0.2925,
    "est_lmt": 46.0
   },
@@ -69,7 +69,7 @@
    "state": "Maharashtra",
    "lat": 19.4821,
    "lon": 76.0637,
-   "p_disrupt": 0.1351999938,
+   "p_disrupt": 0.135800004,
    "sev": 0.2594,
    "est_lmt": 10.0
   },
@@ -77,7 +77,7 @@
    "state": "Odisha",
    "lat": 20.5103,
    "lon": 84.624,
-   "p_disrupt": 0.1142000034,
+   "p_disrupt": 0.1077999994,
    "sev": 0.292,
    "est_lmt": 64.0
   },
@@ -85,7 +85,7 @@
    "state": "Punjab",
    "lat": 30.9023,
    "lon": 75.4233,
-   "p_disrupt": 0.0733999982,
+   "p_disrupt": 0.0711999983,
    "sev": 0.25,
    "est_lmt": 180.0
   },
@@ -93,7 +93,7 @@
    "state": "Tamil Nadu",
    "lat": 11.1717,
    "lon": 78.6317,
-   "p_disrupt": 0.2381000072,
+   "p_disrupt": 0.2314999998,
    "sev": 0.2115,
    "est_lmt": 28.29
   },
@@ -101,7 +101,7 @@
    "state": "Telangana",
    "lat": 17.7204,
    "lon": 78.8275,
-   "p_disrupt": 0.0961999968,
+   "p_disrupt": 0.1013000011,
    "sev": 0.1799,
    "est_lmt": 57.0
   },
@@ -109,7 +109,7 @@
    "state": "Uttarakhand",
    "lat": 30.0088,
    "lon": 79.148,
-   "p_disrupt": 0.075000003,
+   "p_disrupt": 0.0734999999,
    "sev": 0.25,
    "est_lmt": 7.0
   },
@@ -117,7 +117,7 @@
    "state": "West Bengal",
    "lat": 24.18,
    "lon": 88.092,
-   "p_disrupt": 0.0851999968,
+   "p_disrupt": 0.0838999972,
    "sev": 0.2618,
    "est_lmt": 24.0
   }

@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-03T00:21:20Z",
+ "generated_at": "2026-12-03T00:26:49Z",
  "routes": "live road routes",
  "assumptions": {
   "hub_cover_days": 7,
@@ -30,7 +30,7 @@
   },
   {
    "scenario": "Punjab + Haryana harvest -35%",
-   "unmet_pct": 2.3236,
+   "unmet_pct": 2.3237,
    "min_roll7": 0.6349,
    "stockout_hub_days": 21,
    "recovery_days": 4,
@@ -62,120 +62,120 @@
    "stockout_hub_days": 0,
    "recovery_days": 0,
    "recovered": true,
-   "stock_lost_t": 3501986
+   "stock_lost_t": 3501997
   }
  ],
  "montecarlo": {
-  "n": 500,
-  "mean_unmet_pct": 0.01955476776740961,
+  "n": 4000,
+  "mean_unmet_pct": 0.037028970303017335,
   "p90_unmet_pct": 0.0,
-  "p_over_1pct": 0.006,
-  "mean_states_disrupted": 1.696
+  "p_over_1pct": 0.01325,
+  "mean_states_disrupted": 1.79425
  },
  "criticality": [
   {
    "state": "Punjab",
    "est_lmt": 180.0,
    "unmet_pct_harvest_minus50": 3.2793,
-   "p_disrupt": 0.0733999982,
-   "expected_loss_index": 0.2407
+   "p_disrupt": 0.0711999983,
+   "expected_loss_index": 0.23349
   },
   {
    "state": "Chhattisgarh",
    "est_lmt": 109.0,
    "unmet_pct_harvest_minus50": 0.1337,
-   "p_disrupt": 0.0965000018,
-   "expected_loss_index": 0.0129
+   "p_disrupt": 0.0960000008,
+   "expected_loss_index": 0.01284
   },
   {
    "state": "Andhra Pradesh",
    "est_lmt": 25.0,
    "unmet_pct_harvest_minus50": 0.0,
-   "p_disrupt": 0.0974999964,
+   "p_disrupt": 0.1110000014,
    "expected_loss_index": 0.0
   },
   {
    "state": "Assam",
    "est_lmt": 8.49,
    "unmet_pct_harvest_minus50": 0.0,
-   "p_disrupt": 0.1071999967,
+   "p_disrupt": 0.1093000025,
    "expected_loss_index": 0.0
   },
   {
    "state": "Bihar",
    "est_lmt": 35.0,
    "unmet_pct_harvest_minus50": 0.0,
-   "p_disrupt": 0.1529999971,
+   "p_disrupt": 0.1544000059,
    "expected_loss_index": 0.0
   },
   {
    "state": "Haryana",
    "est_lmt": 58.0,
    "unmet_pct_harvest_minus50": 0.0,
-   "p_disrupt": 0.0795999989,
+   "p_disrupt": 0.0803000033,
    "expected_loss_index": 0.0
   },
   {
    "state": "Jharkhand",
    "est_lmt": 1.96,
    "unmet_pct_harvest_minus50": 0.0,
-   "p_disrupt": 0.1228,
+   "p_disrupt": 0.1290999949,
    "expected_loss_index": 0.0
   },
   {
    "state": "Kerala",
    "est_lmt": 2.34,
    "unmet_pct_harvest_minus50": 0.0,
-   "p_disrupt": 0.1396999955,
+   "p_disrupt": 0.1524000019,
    "expected_loss_index": 0.0
   },
   {
    "state": "Madhya Pradesh",
    "est_lmt": 46.0,
    "unmet_pct_harvest_minus50": 0.0,
-   "p_disrupt": 0.1598999947,
+   "p_disrupt": 0.1657000035,
    "expected_loss_index": 0.0
   },
   {
    "state": "Maharashtra",
    "est_lmt": 10.0,
    "unmet_pct_harvest_minus50": 0.0,
-   "p_disrupt": 0.1351999938,
+   "p_disrupt": 0.135800004,
    "expected_loss_index": 0.0
   },
   {
    "state": "Odisha",
    "est_lmt": 64.0,
    "unmet_pct_harvest_minus50": 0.0,
-   "p_disrupt": 0.1142000034,
+   "p_disrupt": 0.1077999994,
    "expected_loss_index": 0.0
   },
   {
    "state": "Tamil Nadu",
    "est_lmt": 28.29,
    "unmet_pct_harvest_minus50": 0.0,
-   "p_disrupt": 0.2381000072,
+   "p_disrupt": 0.2314999998,
    "expected_loss_index": 0.0
   },
   {
    "state": "Telangana",
    "est_lmt": 57.0,
    "unmet_pct_harvest_minus50": 0.0,
-   "p_disrupt": 0.0961999968,
+   "p_disrupt": 0.1013000011,
    "expected_loss_index": 0.0
   },
   {
    "state": "Uttarakhand",
    "est_lmt": 7.0,
    "unmet_pct_harvest_minus50": 0.0,
-   "p_disrupt": 0.075000003,
+   "p_disrupt": 0.0734999999,
    "expected_loss_index": 0.0
   },
   {
    "state": "West Bengal",
    "est_lmt": 24.0,
    "unmet_pct_harvest_minus50": 0.0,
-   "p_disrupt": 0.0851999968,
+   "p_disrupt": 0.0838999972,
    "expected_loss_index": 0.0
   }
  ],
@@ -240,7 +240,7 @@
   "Punjab + Haryana harvest -35%": [
    {
     "strategy": "No rerouting",
-    "unmet_pct": 2.7361,
+    "unmet_pct": 2.7362,
     "min_roll7": 0.57,
     "stockout_hub_days": 25,
     "recovery_days": 6,
@@ -251,7 +251,7 @@
    },
    {
     "strategy": "Current practice",
-    "unmet_pct": 2.3236,
+    "unmet_pct": 2.3237,
     "min_roll7": 0.6349,
     "stockout_hub_days": 21,
     "recovery_days": 4,
@@ -302,7 +302,7 @@
     "stockout_hub_days": 1,
     "recovery_days": 0,
     "recovered": true,
-    "stock_lost_t": 3515912,
+    "stock_lost_t": 3515924,
     "farmer_offtake": 0.7795,
     "farmer_offtake_normal": 0.8293
    },
@@ -313,7 +313,7 @@
     "stockout_hub_days": 0,
     "recovery_days": 0,
     "recovered": true,
-    "stock_lost_t": 3501986,
+    "stock_lost_t": 3501997,
     "farmer_offtake": 0.7804,
     "farmer_offtake_normal": 0.8602
    },
@@ -324,7 +324,7 @@
     "stockout_hub_days": 0,
     "recovery_days": 0,
     "recovered": true,
-    "stock_lost_t": 3501986,
+    "stock_lost_t": 3501997,
     "farmer_offtake": 0.7804,
     "farmer_offtake_normal": 0.8602
    },
@@ -335,7 +335,7 @@
     "stockout_hub_days": 0,
     "recovery_days": 0,
     "recovered": true,
-    "stock_lost_t": 3509207,
+    "stock_lost_t": 3509218,
     "farmer_offtake": 0.7799,
     "farmer_offtake_normal": 0.8665
    },
@@ -346,7 +346,7 @@
     "stockout_hub_days": 0,
     "recovery_days": 0,
     "recovered": true,
-    "stock_lost_t": 3509207,
+    "stock_lost_t": 3509218,
     "farmer_offtake": 0.7799,
     "farmer_offtake_normal": 0.8665
    }
@@ -354,7 +354,7 @@
   "Chhattisgarh harvest -50%": [
    {
     "strategy": "No rerouting",
-    "unmet_pct": 1.4617,
+    "unmet_pct": 1.4618,
     "min_roll7": 0.8272,
     "stockout_hub_days": 32,
     "recovery_days": 18,
@@ -412,186 +412,191 @@
  "ml_to_farmer": [
   {
    "state": "Punjab",
-   "p_disrupt": 0.0733999982,
+   "p_disrupt": 0.0711999983,
    "sev": 0.25,
    "volume_t": 12060000,
-   "expected_farm_loss_t": 221301,
+   "expected_farm_loss_t": 214668,
    "hub_unmet_now_pct": 0.0,
    "hub_unmet_buffer_surge_pct": 0.0
   },
   {
    "state": "Chhattisgarh",
-   "p_disrupt": 0.0965000018,
+   "p_disrupt": 0.0960000008,
    "sev": 0.2458,
    "volume_t": 7303000,
-   "expected_farm_loss_t": 173225,
+   "expected_farm_loss_t": 172327,
    "hub_unmet_now_pct": 0.0,
    "hub_unmet_buffer_surge_pct": 0.0
   },
   {
    "state": "Madhya Pradesh",
-   "p_disrupt": 0.1598999947,
+   "p_disrupt": 0.1657000035,
    "sev": 0.2925,
    "volume_t": 3082000,
-   "expected_farm_loss_t": 144147,
+   "expected_farm_loss_t": 149376,
    "hub_unmet_now_pct": 0.0,
    "hub_unmet_buffer_surge_pct": 0.0
   },
   {
    "state": "Odisha",
-   "p_disrupt": 0.1142000034,
+   "p_disrupt": 0.1077999994,
    "sev": 0.292,
    "volume_t": 4288000,
-   "expected_farm_loss_t": 142989,
+   "expected_farm_loss_t": 134976,
    "hub_unmet_now_pct": 0.0,
    "hub_unmet_buffer_surge_pct": 0.0
   },
   {
    "state": "Tamil Nadu",
-   "p_disrupt": 0.2381000072,
+   "p_disrupt": 0.2314999998,
    "sev": 0.2115,
    "volume_t": 1895430,
-   "expected_farm_loss_t": 95450,
+   "expected_farm_loss_t": 92805,
    "hub_unmet_now_pct": 0.0,
    "hub_unmet_buffer_surge_pct": 0.0
   },
   {
    "state": "Bihar",
-   "p_disrupt": 0.1529999971,
+   "p_disrupt": 0.1544000059,
    "sev": 0.253,
    "volume_t": 2345000,
-   "expected_farm_loss_t": 90773,
+   "expected_farm_loss_t": 91603,
    "hub_unmet_now_pct": 0.0,
    "hub_unmet_buffer_surge_pct": 0.0
   },
   {
    "state": "Telangana",
-   "p_disrupt": 0.0961999968,
+   "p_disrupt": 0.1013000011,
    "sev": 0.1799,
    "volume_t": 3819000,
-   "expected_farm_loss_t": 66093,
+   "expected_farm_loss_t": 69597,
    "hub_unmet_now_pct": 0.0,
    "hub_unmet_buffer_surge_pct": 0.0
   },
   {
    "state": "Haryana",
-   "p_disrupt": 0.0795999989,
+   "p_disrupt": 0.0803000033,
    "sev": 0.1826,
    "volume_t": 3886000,
-   "expected_farm_loss_t": 56483,
+   "expected_farm_loss_t": 56980,
    "hub_unmet_now_pct": 0.0,
    "hub_unmet_buffer_surge_pct": 0.0
   },
   {
    "state": "Andhra Pradesh",
-   "p_disrupt": 0.0974999964,
+   "p_disrupt": 0.1110000014,
    "sev": 0.2742,
    "volume_t": 1675000,
-   "expected_farm_loss_t": 44780,
+   "expected_farm_loss_t": 50981,
    "hub_unmet_now_pct": 0.0,
    "hub_unmet_buffer_surge_pct": 0.0
   },
   {
    "state": "West Bengal",
-   "p_disrupt": 0.0851999968,
+   "p_disrupt": 0.0838999972,
    "sev": 0.2618,
    "volume_t": 1608000,
-   "expected_farm_loss_t": 35867,
+   "expected_farm_loss_t": 35320,
    "hub_unmet_now_pct": 0.0,
    "hub_unmet_buffer_surge_pct": 0.0
   },
   {
    "state": "Maharashtra",
-   "p_disrupt": 0.1351999938,
+   "p_disrupt": 0.135800004,
    "sev": 0.2594,
    "volume_t": 670000,
-   "expected_farm_loss_t": 23497,
+   "expected_farm_loss_t": 23602,
    "hub_unmet_now_pct": 0.0,
    "hub_unmet_buffer_surge_pct": 0.0
   },
   {
    "state": "Assam",
-   "p_disrupt": 0.1071999967,
+   "p_disrupt": 0.1093000025,
    "sev": 0.234,
    "volume_t": 568830,
-   "expected_farm_loss_t": 14269,
+   "expected_farm_loss_t": 14549,
    "hub_unmet_now_pct": 0.0,
    "hub_unmet_buffer_surge_pct": 0.0
   },
   {
    "state": "Uttarakhand",
-   "p_disrupt": 0.075000003,
+   "p_disrupt": 0.0734999999,
    "sev": 0.25,
    "volume_t": 469000,
-   "expected_farm_loss_t": 8794,
+   "expected_farm_loss_t": 8618,
    "hub_unmet_now_pct": 0.0,
    "hub_unmet_buffer_surge_pct": 0.0
   },
   {
    "state": "Kerala",
-   "p_disrupt": 0.1396999955,
+   "p_disrupt": 0.1524000019,
    "sev": 0.2971,
    "volume_t": 156780,
-   "expected_farm_loss_t": 6507,
+   "expected_farm_loss_t": 7099,
    "hub_unmet_now_pct": 0.0,
    "hub_unmet_buffer_surge_pct": 0.0
   },
   {
    "state": "Jharkhand",
-   "p_disrupt": 0.1228,
+   "p_disrupt": 0.1290999949,
    "sev": 0.2893,
    "volume_t": 131320,
-   "expected_farm_loss_t": 4665,
+   "expected_farm_loss_t": 4905,
    "hub_unmet_now_pct": 0.0,
    "hub_unmet_buffer_surge_pct": 0.0
   }
  ],
  "risk_vs_uniform": {
-  "seasons": 500,
-  "uniform_p": 0.1182,
-  "uniform_sev": 0.2172,
+  "seasons": 4000,
+  "uniform_p": 0.1202,
+  "uniform_sev": 0.2134,
   "note": "Same random numbers and the same expected tonnage lost in both arms; only where the losses fall differs.",
   "spearman_expected_loss": 0.929,
   "loss_share": [
    {
     "state": "Punjab",
-    "risk_pct": 19.6,
+    "risk_pct": 19.0,
     "uniform_pct": 27.4
    },
    {
     "state": "Madhya Pradesh",
-    "risk_pct": 12.8,
+    "risk_pct": 13.2,
     "uniform_pct": 7.0
    },
    {
     "state": "Tamil Nadu",
-    "risk_pct": 8.5,
+    "risk_pct": 8.2,
     "uniform_pct": 4.3
    },
    {
     "state": "Haryana",
-    "risk_pct": 5.0,
+    "risk_pct": 5.1,
     "uniform_pct": 8.8
    },
    {
-    "state": "Odisha",
-    "risk_pct": 12.7,
-    "uniform_pct": 9.8
+    "state": "Bihar",
+    "risk_pct": 8.1,
+    "uniform_pct": 5.3
    },
    {
     "state": "Telangana",
-    "risk_pct": 5.9,
+    "risk_pct": 6.2,
     "uniform_pct": 8.7
    },
    {
-    "state": "Bihar",
-    "risk_pct": 8.0,
-    "uniform_pct": 5.3
+    "state": "Odisha",
+    "risk_pct": 12.0,
+    "uniform_pct": 9.8
    },
    {
     "state": "Chhattisgarh",
     "risk_pct": 15.3,
     "uniform_pct": 16.6
+   },
+   {
+    "state": "Andhra Pradesh",
+    "risk_pct": 4.5,
+    "uniform_pct": 3.8
    },
    {
     "state": "Maharashtra",
@@ -600,18 +605,13 @@
    },
    {
     "state": "West Bengal",
-    "risk_pct": 3.2,
+    "risk_pct": 3.1,
     "uniform_pct": 3.7
    },
    {
     "state": "Uttarakhand",
     "risk_pct": 0.8,
     "uniform_pct": 1.1
-   },
-   {
-    "state": "Andhra Pradesh",
-    "risk_pct": 4.0,
-    "uniform_pct": 3.8
    },
    {
     "state": "Kerala",
@@ -630,55 +630,55 @@
    }
   ],
   "risk": {
-   "mean_unmet_pct": 0.01955,
-   "mean_stockout_hub_days": 0.278,
-   "seasons_with_stockout": 0.042
+   "mean_unmet_pct": 0.03703,
+   "mean_stockout_hub_days": 0.4482,
+   "seasons_with_stockout": 0.0467
   },
   "uniform": {
-   "mean_unmet_pct": 0.0127,
-   "mean_stockout_hub_days": 0.198,
-   "seasons_with_stockout": 0.032
+   "mean_unmet_pct": 0.02167,
+   "mean_stockout_hub_days": 0.2755,
+   "seasons_with_stockout": 0.034
   },
   "diff_unmet_ci": [
-   0.00685,
-   -0.00805,
-   0.02022
+   0.01536,
+   0.00752,
+   0.02304
   ],
   "diff_stockout_ci": [
-   0.08,
-   -0.078,
-   0.22005
+   0.17275,
+   0.10148,
+   0.24451
   ],
   "hub_unmet": [
    {
     "hub": "Delhi NCR",
-    "risk_pct": 0.0094,
-    "uniform_pct": 0.0044
+    "risk_pct": 0.026,
+    "uniform_pct": 0.0137
    },
    {
     "hub": "Mumbai",
-    "risk_pct": 0.0094,
-    "uniform_pct": 0.005
+    "risk_pct": 0.0247,
+    "uniform_pct": 0.0148
    },
    {
     "hub": "Kolkata",
-    "risk_pct": 0.0065,
-    "uniform_pct": 0.0047
+    "risk_pct": 0.0153,
+    "uniform_pct": 0.0082
    },
    {
     "hub": "Chennai",
-    "risk_pct": 0.0297,
-    "uniform_pct": 0.0199
+    "risk_pct": 0.0495,
+    "uniform_pct": 0.0292
    },
    {
     "hub": "Bengaluru",
-    "risk_pct": 0.0186,
-    "uniform_pct": 0.0113
+    "risk_pct": 0.0372,
+    "uniform_pct": 0.022
    },
    {
     "hub": "Hyderabad",
-    "risk_pct": 0.0437,
-    "uniform_pct": 0.031
+    "risk_pct": 0.0695,
+    "uniform_pct": 0.0422
    }
   ],
   "top_hubs_risk": [
@@ -692,35 +692,35 @@
   "levers": [
    {
     "lever": "+2 days of cover at every hub",
-    "mean_unmet_pct": 0.00222,
-    "mean_stockout_hub_days": 0.032,
-    "unmet_cut_pct": 88.7,
+    "mean_unmet_pct": 0.00792,
+    "mean_stockout_hub_days": 0.0938,
+    "unmet_cut_pct": 78.6,
     "diff_unmet_ci": [
-     -0.01734,
-     -0.02902,
-     -0.00775
+     -0.02911,
+     -0.03514,
+     -0.02352
     ]
    },
    {
     "lever": "+6 days of cover at the 2 most exposed hubs (Hyderabad and Chennai)",
-    "mean_unmet_pct": 0.00736,
-    "mean_stockout_hub_days": 0.098,
-    "unmet_cut_pct": 62.4,
+    "mean_unmet_pct": 0.01737,
+    "mean_stockout_hub_days": 0.196,
+    "unmet_cut_pct": 53.1,
     "diff_unmet_ci": [
-     -0.01219,
-     -0.01987,
-     -0.00573
+     -0.01966,
+     -0.02364,
+     -0.01589
     ]
    },
    {
     "lever": "2x dispatch in the 3 highest-risk states (Punjab, Chhattisgarh, Madhya Pradesh)",
-    "mean_unmet_pct": 0.02652,
-    "mean_stockout_hub_days": 0.284,
-    "unmet_cut_pct": -35.6,
+    "mean_unmet_pct": 0.04464,
+    "mean_stockout_hub_days": 0.478,
+    "unmet_cut_pct": -20.6,
     "diff_unmet_ci": [
-     0.00696,
-     -0.00324,
-     0.01729
+     0.00761,
+     0.00294,
+     0.01198
     ]
    }
   ]
