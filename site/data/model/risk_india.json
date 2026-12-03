@@ -662,6 +662,39 @@
     "brier_skill": 0.0853
    }
   },
-  "oof_roc_auc": 0.7899
+  "oof_roc_auc": 0.7899,
+  "provenance": {
+   "generated_at": "2026-12-03T01:39:30Z",
+   "code_commit": "3409b7b8374a00d75d8ca2b031a7a966415ae0bf",
+   "run": "https://github.com/akashjara146-hub/harvest-resilience/actions/runs/47012774102",
+   "machine": "Linux x86_64, Python 3.12.16",
+   "libraries": {
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "scikit-learn": "1.9.1",
+    "xgboost": "3.4.1",
+    "scipy": "1.18.1"
+   },
+   "inputs": [
+    {
+     "file": "data/raw/cropwise-area-production-yield-upag.csv",
+     "sha256_lf": "e324ab91375f1e04e16e1135838a7ffa4b9df320987366bc1e470e63dfefe5a1",
+     "bytes": 16945448,
+     "rows": 156189
+    },
+    {
+     "file": "data/derived/rain_district_season.csv",
+     "sha256_lf": "ea89d06b7b103dda3661aef2294d13f59a33924f5861480e0277529ec74409fc",
+     "bytes": 1438469,
+     "rows": 21000
+    }
+   ],
+   "seeds": {
+    "model": 42,
+    "oof_folds": 42,
+    "bootstrap": 7,
+    "temporal_from": 2020
+   }
+  }
  }
 }

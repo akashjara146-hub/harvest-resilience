@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-03T01:12:00Z",
+ "generated_at": "2026-12-03T01:39:30Z",
  "routes": "live road routes",
  "assumptions": {
   "hub_cover_days": 7,
@@ -66,11 +66,11 @@
   }
  ],
  "montecarlo": {
-  "n": 500,
-  "mean_unmet_pct": 0.01784387788907448,
+  "n": 4000,
+  "mean_unmet_pct": 0.037028970303017335,
   "p90_unmet_pct": 0.0,
-  "p_over_1pct": 0.006,
-  "mean_states_disrupted": 1.716
+  "p_over_1pct": 0.01325,
+  "mean_states_disrupted": 1.79425
  },
  "criticality": [
   {
@@ -913,6 +913,40 @@
     -2e-05,
     0.0
    ]
+  }
+ },
+ "provenance": {
+  "generated_at": "2026-12-03T01:45:28Z",
+  "code_commit": "3409b7b8374a00d75d8ca2b031a7a966415ae0bf",
+  "run": "https://github.com/akashjara146-hub/harvest-resilience/actions/runs/47012774102",
+  "machine": "Linux x86_64, Python 3.12.16",
+  "libraries": {
+   "numpy": "2.5.5",
+   "pandas": "3.1.2",
+   "scikit-learn": "1.9.1",
+   "xgboost": "3.4.1",
+   "scipy": "1.18.1"
+  },
+  "inputs": [
+   {
+    "file": "site/data/static/network_inputs.json",
+    "sha256_lf": "367e7dec00f33093e7564a0112521a24673d0dd9af60b712edf836ee1c650ed8",
+    "bytes": 2790,
+    "rows": 156
+   },
+   {
+    "file": "site/data/derived/network_live.json",
+    "sha256_lf": "0636cf64ff52ef81a343c83bd5081a436aff1c5be29cac4111c64f6a7b5b18dd",
+    "bytes": 2259,
+    "rows": 273
+   }
+  ],
+  "seeds": {
+   "montecarlo": 2026,
+   "experiments": 2026,
+   "bootstrap": 1,
+   "mc_seasons": 4000,
+   "experiments_from": "this run"
   }
  }
 }
