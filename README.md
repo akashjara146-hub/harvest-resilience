@@ -18,41 +18,52 @@
 ## Workflows
 | File | When | Does |
 |---|---|---|
-| `live.yml` | every 6 h | tests, live APIs, simulation with live routes (500 seasons), deploy |
-| `pipeline.yml` | Mondays or on demand | tests, live APIs, **ML retrain**, simulation (4,000 seasons), phone-width check, deploy |
+| `live.yml` | every 6 h, and on a push that changes the page or live data | tests, live APIs, simulation with live routes (500 seasons; keeps the weekly experiment results), deploy, then commit the data |
+| `pipeline.yml` | Mondays or on demand | tests, live APIs, **ML retrain on the UPAg data**, simulation and experiments (4,000 seasons), phone-width check, deploy, then commit the data |
+| `scripts/refresh_local.ps1` | daily on a PC in India (Task Scheduler) | sources that block cloud runners: data.gov.in mandi prices, CWWG reports, IMD gridded rain and the district rain features |
+
+Both workflows commit through `scripts/commit_data.sh`, which retries the push and turns the run red if the data never reaches the repository. The commit runs after the deploy, so a failed push cannot publish a half-merged file.
 
 ## What runs where
 | Stage | Code | Output (read by the page) |
 |---|---|---|
 | Live APIs | `fetch/` | `site/data/live/*.json`, `site/data/derived/*.json` |
-| ML risk | `src/agri_scm/ml.py` | `site/data/model/risk_india.json`, refreshed `p_disrupt` and `sev` in `site/data/static/network_inputs.json` |
+| ML risk | `src/agri_scm/ml.py` | `site/data/model/risk_india.json`, `site/data/model/lookup/*.json`, refreshed `p_disrupt` and `sev` in `site/data/static/network_inputs.json` |
 | Simulation | `src/agri_scm/network.py`, `abs_export.py` | `site/data/model/abs_results.json` |
 | Dashboard | `page_template.html` + `sim_live.js` → `site/index.html` | static page, no numbers embedded |
 
 Run it all locally: `pip install -r requirements.txt && python scripts/run_all.py && python build_site.py`, then serve `site/` (e.g. `python -m http.server -d site`).
 
-## Turning on the ML step
-1. Put the UPAg district-crop exports in `data/raw/` (stored with Git LFS: `git lfs install` first).
-2. Edit `config.json`: the `columns` map must name YOUR column headers for state, district, crop, season, year, area, production.
-3. Run the pipeline. Until then the page uses the stored India v4.1 probabilities and says so.
+## ML data and validation
+* **Data:** `data/raw/cropwise-area-production-yield-upag.csv` (UPAg district crop panel, about 17 MB, stored with Git LFS; the workflows check out with `lfs: true`). `config.json` maps its column headers. District seasonal rain features come from `data/derived/rain_district_season.csv`, built on the PC by `scripts/build_rain_features.py`.
+* **Every weekly run retrains on this file.** No stored-probability fallback is in use: if the file were missing, the ML step would print that it skipped and keep the previous outputs, and `metrics.provenance` would not change.
+* **Checking a result:** `risk_india.json → metrics.provenance` and `abs_results.json → provenance` record the input files (SHA-256 with line endings normalised, so Windows and GitHub agree; bytes; rows), the code commit, the Actions run, library versions and seeds. The same code and data can differ by about 0.001 ROC-AUC between machines (XGBoost threading and platform maths); the versions explain such gaps.
+* **Validation reported in `risk_india.json` and Module 1:** random split (optimistic); a rolling-origin backtest from `temporal_from` (train on earlier years, score each later year); the same backtest without rain; three naive rules (fell short last year, last year's yield vs normal, share of past seasons short) with 95% intervals from a state-year cluster bootstrap; calibration (Brier skill, reliability curve, isotonic recalibration fitted on earlier test years).
+
+## Simulation experiments (Module 4, `abs_results.json`)
+* **Risk-driven vs uniform shocks:** the same expected tonnage lost, drawn from the ML probabilities or spread evenly; shows whether the ML pattern changes the stress on hubs.
+* **Risk-aware agents:** hubs that share extra cover by ML exposure, and buyers that move standing orders away from flagged states, against fixed-rule agents at equal stock, with a dispatch-limit mechanism check.
+* Both use the same seeded random draws in every arm and report paired 95% bootstrap intervals. The 6-hourly refresh keeps the weekly results (`--keep-experiments`).
 
 ## What is included and what is not
-* **Included:** live fetchers, Python simulation, India ML model, workflows, dashboard, 15 tests.
-* **Not included:** the global (FAO country) model and its weekly upstream check. `ml.py` is generic enough to add it; I did not have the two upstream CSVs to test with.
+* **Included:** live fetchers, Python simulation (with its JavaScript twin for the page), the India ML model on UPAg data, workflows, the PC refresh, the dashboard (Simple and Full views, seven languages), 27 tests.
+* **Not included:** the global (FAO country) model.
 * **Not live:** CFPP procurement volumes (no API; dated snapshot in `site/data/static/network_inputs.json`).
-* **Not your old package:** `ml.py` is a reference implementation written from the documented method, tested on synthetic data only. Before relying on it, compare its India numbers with your earlier package (ROC-AUC about 0.886 on a random split, about 0.78-0.81 on a temporal split). If you have the tested package, drop its modules into `src/agri_scm/` and keep the function names `load_panel`, `add_labels`, `train`, `risk_tables`.
+* **Not validated:** the network against a real past episode (needs FCI stock or movement data for, for example, 2015–16).
 
 ## What the tests check
 * Labels use only earlier years (changing a future value cannot change an earlier label).
 * The Python simulation equals the dashboard's JavaScript engine to 1e-9 on 7 scenarios (`tests/ref_js.json`), and reproduces the reported 2.4983% (Punjab + Haryana harvest -35%).
 * More mitigation never makes unmet demand worse; live routes are picked up.
 * Fetchers parse mocked API responses; a failed source keeps its last good data and shows as stale; a missing key shows "needs setup", never zeros.
+* Naive baselines and rain features use earlier years only; evaluation output has no NaN or infinity.
+* Risk-vs-uniform arms lose the same expected tonnage; risk-aware agents with risk aversion 0 equal today's agents, and hub arms share the same total stock.
 * The built page opens at phone width without errors or sideways scrolling.
 
-## Not verified
-The real APIs (this package was built without internet). Unverified details: the Agmarknet resource id, the field names of the agriwelfare.gov.in index,
-OSRM demo-server limits for a 15x6 table, and the exact column layout of your UPAg exports. The first run may need one round of fixes.
+## Live sources
+They run every 6 hours on GitHub (and daily from the PC for the ones that block cloud runners). The status chips at the top of the page show each source's last good update; a failing source keeps its last good data and is marked stale.
 
 ## Limits that stay
-The simulation is illustrative and unvalidated (no real node-to-node flow data; read rankings, not percentages). Risk scores are held-out values, not
-forecasts, and are mostly place identity (geography), not weather. Weather alerts create scenarios; they do not change the ML probabilities.
+The simulation is illustrative and unvalidated (no real node-to-node flow data; read rankings and comparisons, not percentages). Risk scores are held-out values, not
+forecasts, and are mostly place identity: seasonal rain adds about +0.001 ROC-AUC. Weather alerts create scenarios; they do not change the ML probabilities.
+In the simulation the ML output sets the shocks and can steer the risk-aware agents; the fixed-rule agents ignore it.

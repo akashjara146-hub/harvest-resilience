@@ -11,6 +11,30 @@ sys.path.insert(0, os.path.join(ROOT, "src")); sys.path.insert(0, os.path.join(R
 D = os.path.join(ROOT, "site", "data")
 def J(*p): return os.path.join(D, *p)
 
+def provenance(files, seeds):
+    """What produced this output: input files (SHA-256, bytes, rows), code commit, library versions, seeds.
+    Lets a reader check that a result came from the real data and the stated code, and explains small cross-machine
+    differences (XGBoost results can move by about 0.001 between platforms with the same code and data)."""
+    import hashlib, platform, subprocess, datetime as dt
+    from importlib.metadata import version, PackageNotFoundError
+    def ver(pkg):
+        try: return version(pkg)
+        except PackageNotFoundError: return None
+    def rows(f):
+        with open(f, "rb") as fh: return max(sum(1 for _ in fh) - 1, 0)
+    def sha(f):   # line endings normalised to LF, so a Windows checkout (CRLF) and the GitHub runner give the same hash
+        with open(f, "rb") as fh: return hashlib.sha256(fh.read().replace(b"\r\n", b"\n")).hexdigest()
+    commit = os.environ.get("GITHUB_SHA")
+    if not commit:
+        try: commit = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True, stderr=subprocess.DEVNULL).strip()
+        except Exception: commit = None
+    return dict(generated_at=dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), code_commit=commit,
+                run=os.environ.get("GITHUB_RUN_ID") and f"{os.environ.get('GITHUB_SERVER_URL', 'https://github.com')}/{os.environ.get('GITHUB_REPOSITORY')}/actions/runs/{os.environ['GITHUB_RUN_ID']}",
+                machine=f"{platform.system()} {platform.machine()}, Python {platform.python_version()}",
+                libraries={k: ver(k) for k in ("numpy", "pandas", "scikit-learn", "xgboost", "scipy")},
+                inputs=[dict(file=os.path.relpath(f, ROOT).replace(os.sep, "/"), sha256_lf=sha(f), bytes=os.path.getsize(f), rows=rows(f)) for f in files if os.path.exists(f)],
+                seeds=seeds)
+
 def step_fetch():
     sys.argv = sys.argv[:1]
     import run as live; live.main()
@@ -34,10 +58,15 @@ def step_ml():
     for f in glob.glob(os.path.join(lk, "*.json")): os.remove(f)
     for slug, d in docs.items(): json.dump(d, open(os.path.join(lk, slug + ".json"), "w"), separators=(",", ":"), allow_nan=False)   # browsers reject NaN/Infinity
     json.dump(index, open(os.path.join(lk, "index.json"), "w"), separators=(",", ":"), allow_nan=False)
-    tab["metrics"]["oof_roc_auc"] = round(auc, 4); json.dump(tab, open(J("model", "risk_india.json"), "w"), indent=1)
+    tab["metrics"]["oof_roc_auc"] = round(auc, 4)
+    tab["metrics"]["provenance"] = provenance(files + [rain], dict(model=42, oof_folds=42, bootstrap=7, temporal_from=cfg.get("temporal_from")))
+    json.dump(tab, open(J("model", "risk_india.json"), "w"), indent=1)
     net = json.load(open(J("static", "network_inputs.json"))); upd = {x["state"]: x for x in tab["network"]}
     for o in net["origins"]:
         if o["state"] in upd: o["p_disrupt"], o["sev"] = upd[o["state"]]["p_disrupt"], upd[o["state"]]["sev"]
+    net["note"] = ("p_disrupt and sev come from the ML step of " + tab["metrics"]["provenance"]["generated_at"][:10] + " (UPAg retrain; mean held-out rice "
+                   "probability and median shortfall in disruption years, per state). est_lmt is the CFPP KMS 2026-27 paddy estimate downloaded "
+                   "27 Oct 2026 (no public API exists for it); hub coordinates are city centres.")
     json.dump(net, open(J("static", "network_inputs.json"), "w"), indent=1)
     print("ml:", r["metrics"])
 
@@ -51,6 +80,8 @@ def step_abs(mc, keep_experiments=False):
         old = json.load(open(prev))
         for k in abs_export.EXPERIMENTS:
             if k in old: out[k] = old[k]
+    out["provenance"] = provenance([J("static", "network_inputs.json"), J("derived", "network_live.json")],
+                                   dict(montecarlo=2026, experiments=2026, bootstrap=1, mc_seasons=mc, experiments_from="previous file" if keep_experiments else "this run"))
     os.makedirs(J("model"), exist_ok=True); json.dump(out, open(J("model", "abs_results.json"), "w"), indent=1)
     print("abs: routes =", out["routes"], "| Monte Carlo mean unmet", round(out["montecarlo"]["mean_unmet_pct"], 3), "%")
 

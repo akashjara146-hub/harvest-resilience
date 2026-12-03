@@ -1,4 +1,4 @@
-"""Stage 1: disruption-risk model (reference implementation of the documented method).
+"""Stage 1: disruption-risk model, trained on the UPAg district crop panel (data/raw, Git LFS; ~101,600 labelled records).
 
 Label: a record is a disruption when its yield is more than THR below the median of EARLIER years of the same series
 (series = geography x crop x season). Only earlier years are used, so the label and every feature are leakage-safe.
@@ -7,8 +7,10 @@ Features: one-hot geography / crop / season, calendar year, log area, last year'
 wettest-3-days departure and dry-spell anomaly. Rain of the season itself is known by harvest, so with it the model is a
 harvest-time nowcast, not a pre-season forecast.
 
-NOTE: written from the project's documented method and tested on synthetic data. Compare its numbers with the figures in
-your earlier package (India v4.1: ROC-AUC 0.886 random split, about 0.78-0.81 temporal) before relying on it."""
+Retrained by the weekly GitHub pipeline (scripts/run_all.py --steps ml). Validation it reports in risk_india.json:
+random split (optimistic), a rolling-origin backtest from config temporal_from, the same backtest without rain,
+naive baselines with state-year cluster-bootstrap intervals, and calibration (Brier skill, reliability, isotonic
+recalibration fitted on earlier test years). metrics.provenance records the input file hashes, code commit and versions."""
 import json, math
 import numpy as np, pandas as pd
 from scipy import sparse
