@@ -10,11 +10,18 @@ harvest-time nowcast, not a pre-season forecast.
 Retrained by the weekly GitHub pipeline (scripts/run_all.py --steps ml). Validation it reports in risk_india.json:
 random split (optimistic), a rolling-origin backtest from config temporal_from, the same backtest without rain,
 naive baselines with state-year cluster-bootstrap intervals, and calibration (Brier skill, reliability, isotonic
-recalibration fitted on earlier test years). metrics.provenance records the input file hashes, code commit and versions."""
+recalibration fitted on earlier test years). metrics.provenance records the input file hashes, code commit and versions.
+
+Model comparison: a Random Forest is trained on the same features and scored on the same out-of-time records as XGBoost
+(ROC-AUC and PR-AUC with cluster-bootstrap intervals, Brier score, calibration, grouped permutation importance). Neither
+model is tuned on the test years; both use the fixed settings in _model() and _rf().
+Explanation: SHAP values from XGBoost's exact TreeSHAP (pred_contribs), summed over feature groups (one-hot columns of a
+variable add up, because SHAP values are additive), on the held-out records whose predictions feed the network."""
 import json, math
 import numpy as np, pandas as pd
 from scipy import sparse
-from sklearn.metrics import roc_auc_score
+from sklearn.ensemble import RandomForestClassifier
+from sklearn.metrics import average_precision_score, roc_auc_score
 from sklearn.model_selection import train_test_split
 from sklearn.preprocessing import OneHotEncoder
 from xgboost import XGBClassifier
@@ -57,14 +64,44 @@ def add_rain(df, path):
     r = r.drop_duplicates(["state", "district", "season", "year"])[["state", "district", "season", "year"] + RAIN]
     return df.drop(columns=[c for c in RAIN if c in df], errors="ignore").merge(r, on=["state", "district", "season", "year"], how="left")
 
-def design(df, enc=None, rain=True):
+# Feature groups for explanation. A group is read as one variable: its one-hot columns are summed (SHAP) or
+# shuffled together (permutation), so place, for example, is state and district at once.
+GROUPS = {"place": "Place (state, district)", "crop_season": "Crop and season", "year": "Year (trend)", "area": "Area sown",
+          "last_year": "Last year's yield", "rain": "Season rainfall (IMD)"}
+PERM_COLS = {"place": ["state", "district"], "crop_season": ["crop", "season"], "year": ["year"], "area": ["area"],
+             "last_year": ["prev_ratio"], "rain": RAIN}
+
+def design(df, enc=None, rain=True, impute=False):
+    """Sparse feature matrix. impute=True (Random Forest, which cannot take NaN) sets missing rain to 0 (= a normal season)
+    and adds a 0/1 column marking that it was missing; XGBoost gets the NaN and learns a default branch."""
     if enc is None:
         enc = OneHotEncoder(handle_unknown="ignore", dtype=np.float32).fit(df[CATS])
     cols = [df["year"], np.log1p(df["area"]), df["prev_ratio"].fillna(1.0).clip(0, 5)]
     if rain and all(c in df for c in RAIN):
-        cols += [df[c] for c in RAIN]                      # NaN = missing; XGBoost learns a default branch
+        if impute: cols += [df[c].fillna(0.0) for c in RAIN] + [df[RAIN[0]].isna().astype(float)]
+        else: cols += [df[c] for c in RAIN]
     num = np.column_stack(cols).astype(np.float32)
     return sparse.hstack([enc.transform(df[CATS]), sparse.csr_matrix(num)]).tocsr(), enc
+
+def column_groups(enc, n_cols):
+    """Group name of every column design() makes: one-hot blocks first, then year, area, last year, rain columns."""
+    g = []
+    for name, cats in zip(CATS, enc.categories_): g += ["place" if name in ("state", "district") else "crop_season"] * len(cats)
+    g += ["year", "area", "last_year"]; g += ["rain"] * (n_cols - len(g))
+    return np.array(g)
+
+def _perm_drop(scorers, b, seed):
+    """Grouped permutation importance on one test year: ROC-AUC lost when a group's columns are shuffled across the
+    year's records (rows keep their state-district and crop-season pairs). Year is constant within a test year, so its
+    drop is 0 by construction: the trend shifts every record of a year alike and cannot rank records within it."""
+    rng = np.random.default_rng(seed); y = b["disrupted"].values
+    base = {k: roc_auc_score(y, f(b)) for k, f in scorers.items()}; out = {k: {} for k in scorers}
+    for grp, cols in PERM_COLS.items():
+        cols = [c for c in cols if c in b]
+        if not cols: continue
+        bp = b.copy(); bp[cols] = b[cols].values[rng.permutation(len(b))]
+        for k, f in scorers.items(): out[k][grp] = base[k] - roc_auc_score(y, f(bp))
+    return out
 
 def backtest(df, from_year, seed=42, rain=True):
     """Rolling origin: for each year Y >= from_year, train on all years before Y and score year Y only."""
@@ -107,27 +144,34 @@ def reliability(y, p, bins=10):
     ece = float(sum(r["n"] * abs(r["pred"] - r["obs"]) for r in rows) / len(y))
     return rows, round(ece, 4)
 
-def evaluate(df, from_year, seed=42, boot=400):
-    """Out-of-time check of the model against naive baselines, plus calibration.
+def evaluate(df, from_year, seed=42, boot=400, compare=True):
+    """Out-of-time check of the model against naive baselines and (compare=True) a Random Forest, plus calibration.
     Rolling origin as in backtest(); every score is computed for records of year Y from years before Y only.
     Recalibration: for year Y, an isotonic map is fitted on the out-of-time predictions of earlier test years."""
+    import time
     from sklearn.isotonic import IsotonicRegression
-    df = add_baselines(df); rows = []
+    df = add_baselines(df); rows = []; perm = {"model": [], "random_forest": []}; secs = {"model": [], "random_forest": []}
     for y in sorted(df.loc[df.year >= from_year, "year"].unique()):
         a, b = df[df.year < y], df[df.year == y]
         if not len(a) or b["disrupted"].nunique() < 2: continue
-        Xa, e = design(a); m = _model(seed).fit(Xa, a["disrupted"]); Xb, _ = design(b, e)
-        base = float(a["disrupted"].mean())
+        t = time.perf_counter(); Xa, e = design(a); m = _model(seed).fit(Xa, a["disrupted"]); secs["model"].append(time.perf_counter() - t)
+        Xb, _ = design(b, e); base = float(a["disrupted"].mean())
         r = pd.DataFrame(dict(year=int(y), state=b["state"].values, y=b["disrupted"].values, model=m.predict_proba(Xb)[:, 1], climatology=base))
+        if compare:
+            t = time.perf_counter(); rf = _rf(seed).fit(design(a, e, impute=True)[0], a["disrupted"]); secs["random_forest"].append(time.perf_counter() - t)
+            r["random_forest"] = rf.predict_proba(design(b, e, impute=True)[0])[:, 1]
+            d = _perm_drop({"model": lambda d: m.predict_proba(design(d, e)[0])[:, 1],
+                            "random_forest": lambda d: rf.predict_proba(design(d, e, impute=True)[0])[:, 1]}, b, seed + int(y))
+            for k in perm: perm[k].append(d[k])
         for k in BASELINES:
             r[k] = b[k].fillna(base if k != "last_year_yield" else -1.0).values
         rows.append(r)
     P = pd.concat(rows, ignore_index=True); yv = P["y"].values
-    names = ["model"] + list(BASELINES)
+    names = ["model"] + (["random_forest"] if compare else []) + list(BASELINES)
     per_year = {int(yr): {k: round(float(roc_auc_score(g["y"], g[k])), 4) for k in names} for yr, g in P.groupby("year")}
     pooled = {k: round(float(roc_auc_score(yv, P[k])), 4) for k in names}
     ci, gap_ci = _cluster_boot(yv, {k: P[k].values for k in names}, (P["state"] + "|" + P["year"].astype(str)).values, B=boot)
-    years_won = {k: int(sum(per_year[yr]["model"] > per_year[yr][k] for yr in per_year)) for k in BASELINES}
+    years_won = {k: int(sum(per_year[yr]["model"] > per_year[yr][k] for yr in per_year)) for k in names[1:]}
     # calibration of the raw model and of a rolling isotonic recalibration (fitted on earlier test years only)
     P["recal"] = np.nan
     for yr in sorted(P["year"].unique())[1:]:
@@ -143,11 +187,58 @@ def evaluate(df, from_year, seed=42, boot=400):
                recalibrated=dict(years=sorted(int(v) for v in Q["year"].unique()), brier_raw=brier(yq, Q["model"].values), brier_recal=brier(yq, Q["recal"].values),
                                  ece_raw=ece_raw_q, ece_recal=ece_cal, reliability=rel_cal))
     cal["brier_skill"] = round(1 - cal["brier_model"] / cal["brier_climatology"], 4)
-    return dict(from_year=int(from_year), n=int(len(P)), clusters="state-year", labels=BASELINES, per_year=per_year, pooled=pooled, ci=ci,
-                gap_ci=gap_ci, years_model_wins=years_won, n_years=len(per_year), calibration=cal)
+    out = dict(from_year=int(from_year), n=int(len(P)), clusters="state-year", labels=BASELINES, per_year=per_year, pooled=pooled, ci=ci,
+               gap_ci=gap_ci, years_model_wins=years_won, n_years=len(per_year), calibration=cal)
+    if compare:
+        mods = {}
+        for k in ("model", "random_forest"):
+            p = P[k].values
+            mods[k] = dict(roc_auc=pooled[k], roc_auc_ci=ci[k], pr_auc=round(float(average_precision_score(yv, p)), 4),
+                           brier=brier(yv, p), brier_skill=round(1 - brier(yv, p) / cal["brier_climatology"], 4), ece=reliability(yv, p)[1],
+                           mean_pred=round(float(p.mean()), 4), fit_seconds=round(float(np.mean(secs[k])), 1),
+                           perm_importance={g: round(float(np.mean([d[g] for d in perm[k]])), 4) for g in perm[k][0]})
+        # do the two models rank states alike? (the network uses state means, so this is what matters downstream)
+        sm = P.groupby("state").agg(n=("y", "size"), model=("model", "mean"), random_forest=("random_forest", "mean"))
+        sm = sm[sm["n"] >= 100]
+        out["models"] = dict(labels={"model": "XGBoost", "random_forest": "Random Forest"}, metrics=mods, groups=GROUPS,
+                             pr_auc_base_rate=round(float(yv.mean()), 4), gap_ci=gap_ci["random_forest"],
+                             years_xgb_wins=years_won["random_forest"], n_years=len(per_year),
+                             state_rank_spearman=round(float(sm["model"].rank().corr(sm["random_forest"].rank())), 4) if len(sm) >= 3 else None, n_states=int(len(sm)),
+                             settings=dict(model="XGBoost: 300 trees, depth 6, learning rate 0.1, row and column subsample 0.8",
+                                           random_forest="Random Forest: 300 trees, min 5 records per leaf, sqrt(features) per split; missing rain set to 0 with a missing flag"))
+    return out
 
 def _model(seed):
     return XGBClassifier(n_estimators=300, max_depth=6, learning_rate=0.1, subsample=0.8, colsample_bytree=0.8, tree_method="hist", eval_metric="auc", random_state=seed, n_jobs=2)
+
+def _rf(seed):
+    return RandomForestClassifier(n_estimators=300, min_samples_leaf=5, max_features="sqrt", n_jobs=-1, random_state=seed)
+
+def shap_summary(m, enc, te, X, bins=8):
+    """SHAP explanation of XGBoost on held-out records (log-odds units). Per record, the group values plus the base
+    value add up exactly to the model's log-odds. Returns global importance (mean |SHAP| per group), per-state mean
+    SHAP per group (signed: positive pushes the state's risk above the average record) and binned dependence curves."""
+    from xgboost import DMatrix
+    C = m.get_booster().predict(DMatrix(X), pred_contribs=True)
+    grp = column_groups(enc, X.shape[1])
+    G = pd.DataFrame({g: C[:, :-1][:, grp == g].sum(1) for g in GROUPS if (grp == g).any()}, index=te.index)
+    base = float(C[0, -1]); margin = C.sum(1)
+    imp = G.abs().mean(); share = imp / imp.sum()
+    S = G.assign(state=te["state"].values, margin=margin).groupby("state")
+    by_state = [dict(state=st, n=int(len(g)), mean_logit=round(float(g["margin"].mean()), 4), **{k: round(float(g[k].mean()), 4) for k in G})
+                for st, g in S if len(g) >= 30]
+    def dep(xcol, gcol, lo, hi):
+        if gcol not in G or xcol not in te: return []
+        x = te[xcol].clip(lo, hi); ok = x.notna()
+        if ok.sum() < bins * 20: return []
+        q = pd.qcut(x[ok], bins, duplicates="drop")
+        d = pd.DataFrame(dict(x=x[ok], s=G.loc[ok, gcol])).groupby(q, observed=True).agg(x=("x", "median"), s=("s", "mean"), n=("s", "size"))
+        return [dict(x=round(float(r.x), 3), shap=round(float(r.s), 4), n=int(r.n)) for r in d.itertuples()]
+    return dict(units="log-odds", base_logit=round(base, 4), n=int(len(te)), groups=GROUPS,
+                mean_abs={k: round(float(v), 4) for k, v in imp.items()}, share={k: round(float(v), 4) for k, v in share.items()},
+                additivity_max_err=round(float(np.abs(margin - m.predict(X, output_margin=True)).max()), 6),
+                by_state=sorted(by_state, key=lambda r: -r["mean_logit"]),
+                dependence=dict(last_year=dep("prev_ratio", "last_year", 0, 2), rain=dep("rain_dep_pct", "rain", -100, 200)))
 
 def train(df, seed=42, temporal_from=None):
     """Random 80/20 split (the headline, optimistic) and, if temporal_from is set, train-on-past / test-on-future."""
@@ -155,6 +246,7 @@ def train(df, seed=42, temporal_from=None):
     X, enc = design(tr); m = _model(seed).fit(X, tr["disrupted"])
     Xt, _ = design(te, enc); p = m.predict_proba(Xt)[:, 1]
     out = dict(model=m, enc=enc, metrics=dict(n=len(df), disruption_rate=float(df["disrupted"].mean()), roc_auc_random_split=float(roc_auc_score(te["disrupted"], p))))
+    out["metrics"]["shap"] = shap_summary(m, enc, te, Xt)      # explains the same held-out predictions the network uses
     preds = te.assign(pred=p)
     if temporal_from:
         a, b = df[df.year < temporal_from], df[df.year >= temporal_from]

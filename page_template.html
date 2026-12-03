@@ -265,6 +265,21 @@ tr[data-row]{cursor:pointer}tr.sel{background:var(--surface-2)}
     <div class="panel"><h3>Are the probabilities honest?</h3><div class="panel-sub">Predicted risk vs how often it happened, out-of-time records in 10 equal groups</div>
       <div class="chart-box" id="ev-rel"></div><div class="kpi-row tight" id="ev-kpis" style="margin-top:10px"></div></div>
   </div>
+  <div class="grid-2b mb" id="mc" hidden>
+    <div class="panel"><h3>XGBoost or Random Forest?</h3><div class="panel-sub"><span>Same features, same out-of-time records, fixed settings (no tuning on test years)</span></div>
+      <div class="table-wrap"><table><thead><tr><th>Measure</th><th class="num">XGBoost</th><th class="num">Random Forest</th><th>Better</th></tr></thead><tbody id="mc-tab"></tbody></table></div>
+      <div class="panel-sub" id="mc-read" style="margin:10px 0 0"></div></div>
+    <div class="panel"><h3>What each model relies on</h3><div class="panel-sub"><span>ROC-AUC lost when one input is shuffled within a test year, mean over test years</span></div>
+      <div id="mc-perm"></div>
+      <div class="legend"><span class="sw"><i style="background:var(--accent)"></i>XGBoost</span><span class="sw"><i style="background:var(--blue)"></i>Random Forest</span></div>
+      <div class="panel-sub" style="margin:10px 0 0"><span>Year shows 0 by construction: it is the same for every record of a test year, so it cannot rank records within it.</span></div></div>
+  </div>
+  <div class="grid-2b mb" id="shap" hidden>
+    <div class="panel"><h3>Why the model gives a risk (SHAP)</h3><div class="panel-sub"><span>Share of the explanation, mean absolute SHAP value, held-out records</span></div>
+      <div id="shap-bars"></div><div class="panel-sub" id="shap-note" style="margin:10px 0 0"></div></div>
+    <div class="panel"><h3>Paddy states: what raises or lowers the risk</h3><div class="panel-sub"><span>Mean SHAP value in log-odds; red raises the risk above the average record, blue lowers it</span></div>
+      <div class="table-wrap"><table><thead><tr><th>State</th><th class="num">Total</th><th class="num">Place</th><th class="num">Crop, season</th><th class="num">Last year</th><th class="num">Rain</th><th class="num">Other</th></tr></thead><tbody id="shap-tab"></tbody></table></div></div>
+  </div>
   <div class="callout" style="margin-top:16px" id="ml-note"></div>
 </section>
 
@@ -726,6 +741,32 @@ if(risk&&risk.states){ const sts=risk.states.filter(r=>r.n>=100).sort((a,b)=>b.m
         kpi('Average risk',pct(100*C.mean_pred,1)+' vs '+pct(100*C.observed_rate,1),'predicted vs observed'),
         kpi('Riskiest 10%',pct(100*top.pred,0)+' vs '+pct(100*top.obs,0),'predicted vs observed',Math.abs(top.pred-top.obs)>0.05?'var(--warn)':null),
         kpi('Calibration error',C.ece.toFixed(3)+' → '+Rc.ece_recal.toFixed(3),'after recalibration')].join(''); } }
+  /* Module 1: XGBoost vs Random Forest (same out-of-time records), permutation importance, SHAP */
+  { const M=m.evaluation&&m.evaluation.models, Sp=m.shap, S_=s=>`<span>${esc(s)}</span>`;
+    if(M){ $('mc').hidden=false; const X=M.metrics.model, R=M.metrics.random_forest, f3=v=>v.toFixed(3);
+      const row=(l,a,b,hi,fmt)=>{ const w=a===b?null:(hi?a>b:a<b)?'XGBoost':'Random Forest';
+        return `<tr><td>${S_(l)}</td><td class="num"${w==='XGBoost'?' style="font-weight:700"':''}>${fmt(a)}</td><td class="num"${w==='Random Forest'?' style="font-weight:700"':''}>${fmt(b)}</td><td>${S_(hi?'higher':'lower')}</td></tr>`; };
+      $('mc-tab').innerHTML=row('ROC-AUC',X.roc_auc,R.roc_auc,1,f3)+`<tr><td>${S_('95% CI')}</td><td class="num">${f3(X.roc_auc_ci[0])}–${f3(X.roc_auc_ci[1])}</td><td class="num">${f3(R.roc_auc_ci[0])}–${f3(R.roc_auc_ci[1])}</td><td></td></tr>`
+        +row('PR-AUC',X.pr_auc,R.pr_auc,1,f3)+row('Brier score',X.brier,R.brier,0,v=>v.toFixed(4))+row('Brier skill',X.brier_skill,R.brier_skill,1,v=>(v>=0?'+':'')+pct(100*v,1))
+        +row('Calibration error',X.ece,R.ece,0,f3)+row('Training time per year',X.fit_seconds,R.fit_seconds,0,v=>v.toFixed(1)+' s');
+      const g=M.gap_ci, same=g[0]<=0&&g[1]>=0;
+      $('mc-read').innerHTML=S_('ROC-AUC difference, XGBoost minus Random Forest')+`: <b>${(X.roc_auc-R.roc_auc>=0?'+':'')+f3(X.roc_auc-R.roc_auc)}</b> (95% CI ${f3(g[0])} ${S_('to')} ${f3(g[1])}); `
+        +S_('XGBoost wins')+` <b>${M.years_xgb_wins} / ${M.n_years}</b> `+S_('test years')+'. '
+        +S_(same?'The interval includes 0: neither model is clearly better.':g[0]>0?'XGBoost is better, and the interval excludes 0.':'Random Forest is better, and the interval excludes 0.')+' '
+        +(M.state_rank_spearman!=null?S_('The two models rank the states almost alike')+` (Spearman ρ = <b>${M.state_rank_spearman.toFixed(2)}</b>, ${M.n_states} `+S_('states')+'). '+S_('The network uses state averages, so its inputs do not hinge on the choice of model.'):'')+' '+S_('PR-AUC of a random ranking')+` = ${f3(M.pr_auc_base_rate)}.`;
+      const gs=Object.keys(X.perm_importance).sort((a,b)=>X.perm_importance[b]-X.perm_importance[a]), mx=Math.max(...gs.map(k=>Math.max(X.perm_importance[k],R.perm_importance[k],0)),1e-6);
+      const w=v=>Math.max(0,100*v/mx);
+      $('mc-perm').innerHTML=gs.map(k=>`<div class="bar-row"><div class="bar-label" title="${esc(M.groups[k])}">${esc(M.groups[k])}</div><div style="flex:1;min-width:0"><div class="bar-track" style="height:7px;margin-bottom:2px"><div class="bar-fill" style="width:${w(X.perm_importance[k])}%;background:var(--accent)"></div></div><div class="bar-track" style="height:7px"><div class="bar-fill" style="width:${w(R.perm_importance[k])}%;background:var(--blue)"></div></div></div><div class="bar-val" style="line-height:1.1;font-size:11px">${f3(X.perm_importance[k])}<br>${f3(R.perm_importance[k])}</div></div>`).join(''); }
+    if(Sp){ $('shap').hidden=false; const gs=Object.keys(Sp.share).sort((a,b)=>Sp.share[b]-Sp.share[a]);
+      $('shap-bars').innerHTML=bars(gs.map(k=>({l:Sp.groups[k],v:100*Sp.share[k],c:'var(--accent)'})),{fmt:v=>v.toFixed(1)+'%'});
+      const top=gs[0]; $('shap-note').innerHTML=S_('Largest share')+`: <b>${S_(Sp.groups[top])}</b>, ${pct(100*Sp.share[top],0)}. `
+        +S_('SHAP splits each prediction into parts that add up exactly to the model output; one-hot columns of a variable are added together.')+' '+S_('Explained records')+`: ${Sp.n.toLocaleString('en-IN')}.`;
+      const ly=(Sp.dependence.last_year||[])[0], rn=Sp.dependence.rain||[];
+      if(ly) $('shap-note').innerHTML+='<br>'+S_("When last year's yield was")+` ${Math.round(100*ly.x)}% `+S_('of normal, the risk rises by')+` <b>+${ly.shap.toFixed(2)}</b> `+S_('log-odds: a poor year is often followed by another.');
+      if(rn.length>2) $('shap-note').innerHTML+=' '+S_('Rain works both ways: a deficit of')+` ${Math.round(-rn[0].x)}% `+S_('adds')+` ${(rn[0].shap>0?'+':'')+rn[0].shap.toFixed(2)}, `+S_('an excess of')+` ${Math.round(rn[rn.length-1].x)}% `+S_('adds')+` ${(rn[rn.length-1].shap>0?'+':'')+rn[rn.length-1].shap.toFixed(2)}.`;
+      if(m.backtest_mean_no_rain!=null) $('shap-note').innerHTML+=' '+S_('Yet rain improves out-of-time ROC-AUC by only')+` ${(m.backtest_mean-m.backtest_mean_no_rain>=0?'+':'')+(m.backtest_mean-m.backtest_mean_no_rain).toFixed(3)}: `+S_('SHAP shows what the model uses, not what makes its predictions better.');
+      const pad=new Set(net?net.origins.map(o=>o.state):[]), rs=Sp.by_state.filter(r=>pad.has(r.state)), sv=v=>`<td class="num" style="color:${v>0.05?'var(--crit)':v<-0.05?'var(--blue)':'var(--text-2)'}">${(v>0?'+':'')+v.toFixed(2)}</td>`;
+      $('shap-tab').innerHTML=rs.map(r=>`<tr><td>${esc(r.state)}</td>${sv(r.mean_logit-Sp.base_logit)}${sv(r.place||0)}${sv(r.crop_season||0)}${sv(r.last_year||0)}${sv(r.rain||0)}${sv((r.year||0)+(r.area||0))}</tr>`).join('')||'<tr><td colspan="7" class="empty">No paddy state has enough held-out records.</td></tr>'; } }
 } else { $('ml-kpis').innerHTML=''; $('ml-states').innerHTML='<div class="empty">The ML step has not run yet.</div>'; }
 /* Module 1: probability + likely type from live signals */
 { const imdBy={}; ((imd&&imd.states)||[]).forEach(r=>{ imdBy[r.state]=r; });

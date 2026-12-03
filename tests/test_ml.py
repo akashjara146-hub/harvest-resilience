@@ -86,9 +86,36 @@ def test_evaluate_reports_baselines_cis_and_calibration():
     import json
     d = synth(4, n_series=80); d["yield"] = d["production"] / d["area"]
     ev = ml.evaluate(ml.add_labels(d), 2014, boot=60)
-    assert set(ev["pooled"]) == {"model", *ml.BASELINES} and ev["n_years"] == len(ev["per_year"]) >= 4
+    assert set(ev["pooled"]) == {"model", "random_forest", *ml.BASELINES} and ev["n_years"] == len(ev["per_year"]) >= 4
     for k, (lo, hi) in ev["ci"].items(): assert lo <= ev["pooled"][k] <= hi
     c = ev["calibration"]; assert sum(r["n"] for r in c["reliability"]) == ev["n"] and 0 <= c["ece"] < 1
     assert 0 <= c["brier_model"] < 1 and 0 <= c["brier_climatology"] < 1 and ev["pooled"]["history_rate"] > 0.6   # synthetic risk is history-driven
     assert c["recalibrated"]["years"] == sorted(ev["per_year"])[1:]      # first test year has no earlier year to calibrate on
     json.dumps(ev, allow_nan=False)
+
+def test_random_forest_is_scored_on_the_same_records():
+    import json
+    d = synth(5, n_series=80); d["yield"] = d["production"] / d["area"]
+    ev = ml.evaluate(ml.add_labels(d), 2014, boot=60); M = ev["models"]
+    for k in ("model", "random_forest"):
+        x = M["metrics"][k]; assert 0.5 < x["roc_auc"] <= 1 and x["roc_auc_ci"][0] <= x["roc_auc"] <= x["roc_auc_ci"][1]
+        assert x["pr_auc"] > M["pr_auc_base_rate"] and 0 <= x["ece"] < 1             # both beat a random ranking on this data
+        assert x["perm_importance"]["year"] == 0                                    # constant within a test year
+        assert x["perm_importance"]["place"] > x["perm_importance"]["area"]         # synthetic risk sits in the district
+    assert M["gap_ci"] == ev["gap_ci"]["random_forest"] and 0 <= M["years_xgb_wins"] <= M["n_years"] == ev["n_years"]
+    json.dumps(ev, allow_nan=False)
+
+def test_rf_design_imputes_rain_with_a_missing_flag():
+    d = synth(6); d["yield"] = d["production"] / d["area"]; d = ml.add_labels(d)
+    for c in ml.RAIN: d[c] = np.where(np.arange(len(d)) % 3 == 0, np.nan, 10.0)
+    X, e = ml.design(d); Xi, _ = ml.design(d, e, impute=True)
+    assert np.isnan(X.toarray()).any() and not np.isnan(Xi.toarray()).any() and Xi.shape[1] == X.shape[1] + 1
+    assert (Xi.toarray()[:, -1] == (np.arange(len(d)) % 3 == 0)).all()
+    assert list(ml.column_groups(e, X.shape[1])[-4:]) == ["last_year", "rain", "rain", "rain"]
+
+def test_shap_groups_add_up_to_the_model_output():
+    d = synth(7); d["yield"] = d["production"] / d["area"]; d = ml.add_labels(d); r = ml.train(d)
+    S = r["metrics"]["shap"]; assert S["additivity_max_err"] < 1e-3 and abs(sum(S["share"].values()) - 1) < 1e-6
+    assert S["share"]["place"] > 0.1 and S["share"]["area"] < 0.01                  # risk is set per district; area is constant in synth()
+    b = S["by_state"][0]; assert abs(S["base_logit"] + sum(b[g] for g in S["share"]) - b["mean_logit"]) < 1e-3   # state means add up too
+    assert {x["state"] for x in S["by_state"]} <= set(d["state"]) and S["dependence"]["last_year"]

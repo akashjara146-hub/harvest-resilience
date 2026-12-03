@@ -39,6 +39,8 @@ Run it all locally: `pip install -r requirements.txt && python scripts/run_all.p
 * **Every weekly run retrains on this file.** No stored-probability fallback is in use: if the file were missing, the ML step would print that it skipped and keep the previous outputs, and `metrics.provenance` would not change.
 * **Checking a result:** `risk_india.json → metrics.provenance` and `abs_results.json → provenance` record the input files (SHA-256 with line endings normalised, so Windows and GitHub agree; bytes; rows), the code commit, the Actions run, library versions and seeds. The same code and data can differ by about 0.001 ROC-AUC between machines (XGBoost threading and platform maths); the versions explain such gaps.
 * **Validation reported in `risk_india.json` and Module 1:** random split (optimistic); a rolling-origin backtest from `temporal_from` (train on earlier years, score each later year); the same backtest without rain; three naive rules (fell short last year, last year's yield vs normal, share of past seasons short) with 95% intervals from a state-year cluster bootstrap; calibration (Brier skill, reliability curve, isotonic recalibration fitted on earlier test years).
+* **XGBoost vs Random Forest (`metrics.evaluation.models`):** both models are trained on the same features and scored on the same out-of-time records, with fixed settings (no tuning on the test years). Reported for each: ROC-AUC with its state-year cluster-bootstrap interval, PR-AUC, Brier score and skill, calibration error, training time, and grouped permutation importance (ROC-AUC lost when one input is shuffled within a test year). The interval for the ROC-AUC difference and the number of years each model wins say whether the gap is real; the Spearman correlation of the two models' state averages says whether the choice matters for the network. The Random Forest cannot take missing values, so missing rain is set to 0 (a normal season) with a missing flag.
+* **SHAP (`metrics.shap`):** exact TreeSHAP values from XGBoost (`pred_contribs`, no extra package) on the held-out records whose predictions feed the network. One-hot columns of a variable are summed (SHAP values are additive), giving six groups: place, crop and season, year, area, last year's yield, season rainfall. Reported: each group's share of the mean absolute SHAP value, each state's mean SHAP per group, and binned dependence curves for last year's yield and rain. The additivity check (`additivity_max_err`) confirms the parts add up to the model output.
 
 ## Simulation experiments (Module 4, `abs_results.json`)
 * **Risk-driven vs uniform shocks:** the same expected tonnage lost, drawn from the ML probabilities or spread evenly; shows whether the ML pattern changes the stress on hubs.
@@ -58,6 +60,7 @@ Run it all locally: `pip install -r requirements.txt && python scripts/run_all.p
 * The CWC bulletin parser reads Table-01 (states, all-India row, date) and refuses a table it cannot read; the bulletin finder tries only later numbers, keeps the last bulletin until a newer one appears, and reports an error once it is over 16 days old.
 * Fetchers parse mocked API responses; a failed source keeps its last good data and shows as stale; a missing key shows "needs setup", never zeros.
 * Naive baselines and rain features use earlier years only; evaluation output has no NaN or infinity.
+* The Random Forest is scored on the same records as XGBoost, its design matrix has no NaN and flags missing rain; permutation importance of year is 0; SHAP groups add up to the model output, also for state averages.
 * Risk-vs-uniform arms lose the same expected tonnage; risk-aware agents with risk aversion 0 equal today's agents, and hub arms share the same total stock.
 * The built page opens at phone width without errors or sideways scrolling.
 
@@ -74,5 +77,6 @@ does not use it.
 
 ## Limits that stay
 The simulation is illustrative and unvalidated (no real node-to-node flow data; read rankings and comparisons, not percentages). Risk scores are held-out values, not
-forecasts, and are mostly place identity: seasonal rain adds about +0.001 ROC-AUC. Weather alerts create scenarios; they do not change the ML probabilities.
+forecasts. They rest mostly on last year's yield and place (SHAP and permutation importance agree on this); seasonal rain gets
+about an eighth of the SHAP explanation but adds only about +0.001 out-of-time ROC-AUC. Weather alerts create scenarios; they do not change the ML probabilities.
 In the simulation the ML output sets the shocks and can steer the risk-aware agents; the fixed-rule agents ignore it.
