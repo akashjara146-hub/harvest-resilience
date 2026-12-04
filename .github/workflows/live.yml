@@ -6,7 +6,7 @@ on:
   # The bot's own commits use GITHUB_TOKEN, which never starts workflows, so this cannot loop.
   push:
     branches: [main]
-    paths: ["site/data/live/**", "page_template.html", "sim_live.js", "build_site.py"]
+    paths: ["site/data/live/**", "page_template.html", "sim_live.js", "build_site.py", ".github/workflows/live.yml"]
 permissions: { contents: write, pages: write, id-token: write }
 concurrency: { group: pages, cancel-in-progress: false }
 jobs:
@@ -14,7 +14,9 @@ jobs:
     runs-on: ubuntu-latest
     environment: { name: github-pages, url: "${{ steps.deploy.outputs.page_url }}" }
     steps:
+      # Build the newest main, not the commit that queued this run: a delayed run must not deploy an older page.
       - uses: actions/checkout@v6
+        with: { ref: main }
       - uses: actions/setup-python@v6
         with: { python-version: "3.12", cache: pip }
       - run: pip install -r requirements.txt

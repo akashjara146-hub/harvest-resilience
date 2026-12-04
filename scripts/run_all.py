@@ -24,10 +24,10 @@ def provenance(files, seeds):
         with open(f, "rb") as fh: return max(sum(1 for _ in fh) - 1, 0)
     def sha(f):   # line endings normalised to LF, so a Windows checkout (CRLF) and the GitHub runner give the same hash
         with open(f, "rb") as fh: return hashlib.sha256(fh.read().replace(b"\r\n", b"\n")).hexdigest()
-    commit = os.environ.get("GITHUB_SHA")
-    if not commit:
-        try: commit = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True, stderr=subprocess.DEVNULL).strip()
-        except Exception: commit = None
+    # the commit actually checked out (the workflows check out the newest main, which can be newer than GITHUB_SHA)
+    try: commit = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True, stderr=subprocess.DEVNULL).strip() or None
+    except Exception: commit = None
+    commit = commit or os.environ.get("GITHUB_SHA")
     return dict(generated_at=dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), code_commit=commit,
                 run=os.environ.get("GITHUB_RUN_ID") and f"{os.environ.get('GITHUB_SERVER_URL', 'https://github.com')}/{os.environ.get('GITHUB_REPOSITORY')}/actions/runs/{os.environ['GITHUB_RUN_ID']}",
                 machine=f"{platform.system()} {platform.machine()}, Python {platform.python_version()}",

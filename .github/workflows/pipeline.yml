@@ -13,7 +13,7 @@ jobs:
     environment: { name: github-pages, url: "${{ steps.deploy.outputs.page_url }}" }
     steps:
       - uses: actions/checkout@v6
-        with: { lfs: true }
+        with: { lfs: true, ref: main }   # newest main, even if the run was queued earlier
       - uses: actions/setup-python@v6
         with: { python-version: "3.12", cache: pip }
       - run: pip install -r requirements.txt
