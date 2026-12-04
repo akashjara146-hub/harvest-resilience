@@ -1,43 +1,43 @@
 {
  "weather": {
-  "status": "ok",
-  "fetched_at": "2026-12-04T00:37:01Z",
+  "status": "stale",
+  "fetched_at": "2026-12-04T01:16:50Z",
   "last_ok": "2026-12-04T00:37:01Z",
-  "error": null,
+  "error": "https://api.open-meteo.com/v1/forecast: <urlopen error _ssl.c:994: The handshake operation timed out>",
   "url": "https://api.open-meteo.com/v1/forecast"
  },
  "flood": {
   "status": "ok",
-  "fetched_at": "2026-12-04T00:37:01Z",
-  "last_ok": "2026-12-04T00:37:01Z",
+  "fetched_at": "2026-12-04T01:18:59Z",
+  "last_ok": "2026-12-04T01:18:59Z",
   "error": null,
   "url": "https://flood-api.open-meteo.com/v1/flood"
  },
  "routes": {
   "status": "ok",
-  "fetched_at": "2026-12-04T00:37:24Z",
-  "last_ok": "2026-12-04T00:37:24Z",
+  "fetched_at": "2026-12-04T01:19:22Z",
+  "last_ok": "2026-12-04T01:19:22Z",
   "error": null,
   "url": "https://router.project-osrm.org/table/v1/driving"
  },
  "mandi": {
   "status": "stale",
-  "fetched_at": "2026-12-04T00:37:02Z",
+  "fetched_at": "2026-12-04T01:19:00Z",
   "last_ok": "2026-12-02T12:02:10Z",
   "error": "https://api.data.gov.in/resource/9ef84268-d588-465a-a308-a864a43d0070: <urlopen error [Errno 111] Connection refused>",
   "url": "https://api.data.gov.in/resource/9ef84268-d588-465a-a308-a864a43d0070"
  },
  "reports": {
   "status": "stale",
-  "fetched_at": "2026-12-04T00:37:12Z",
+  "fetched_at": "2026-12-04T01:19:10Z",
   "last_ok": "2026-12-03T05:00:07Z",
   "error": "https://agriwelfare.gov.in/api/cwwg/crop-situation: HTTP Error 403: Forbidden",
   "url": "https://agriwelfare.gov.in/api/cwwg/crop-situation"
  },
  "worldbank": {
   "status": "ok",
-  "fetched_at": "2026-12-04T00:37:24Z",
-  "last_ok": "2026-12-04T00:37:24Z",
+  "fetched_at": "2026-12-04T01:19:22Z",
+  "last_ok": "2026-12-04T01:19:22Z",
   "error": null,
   "url": "https://api.worldbank.org/v2/country/IND"
  },

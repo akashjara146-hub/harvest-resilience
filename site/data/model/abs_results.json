@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-04T00:40:45Z",
+ "generated_at": "2026-12-04T01:22:48Z",
  "routes": "live road routes",
  "assumptions": {
   "hub_cover_days": 7,
@@ -5904,21 +5904,31 @@
     ],
     "verdict_changes": [
      {
-      "scenario": "flood",
-      "arm": "route",
+      "scenario": "demand",
+      "arm": "rebalance",
       "verdicts": {
-       "4": "unclear",
-       "7": "unclear",
+       "4": "better",
+       "7": "better",
+       "14": "no shortfall"
+      },
+      "real": false
+     },
+     {
+      "scenario": "demand",
+      "arm": "sourcing",
+      "verdicts": {
+       "4": "better",
+       "7": "better",
        "14": "no shortfall"
       },
       "real": false
      },
      {
       "scenario": "flood",
-      "arm": "sourcing",
+      "arm": "route",
       "verdicts": {
-       "4": "better",
-       "7": "better",
+       "4": "unclear",
+       "7": "unclear",
        "14": "no shortfall"
       },
       "real": false
@@ -5944,37 +5954,7 @@
       "real": true
      },
      {
-      "scenario": "demand",
-      "arm": "rebalance",
-      "verdicts": {
-       "4": "better",
-       "7": "better",
-       "14": "no shortfall"
-      },
-      "real": false
-     },
-     {
-      "scenario": "demand",
-      "arm": "sourcing",
-      "verdicts": {
-       "4": "better",
-       "7": "better",
-       "14": "no shortfall"
-      },
-      "real": false
-     },
-     {
-      "scenario": "drought",
-      "arm": "rebalance",
-      "verdicts": {
-       "4": "better",
-       "7": "better",
-       "14": "no shortfall"
-      },
-      "real": false
-     },
-     {
-      "scenario": "drought",
+      "scenario": "flood",
       "arm": "sourcing",
       "verdicts": {
        "4": "better",
@@ -5986,16 +5966,6 @@
      {
       "scenario": "warehouse",
       "arm": "rebalance",
-      "verdicts": {
-       "4": "better",
-       "7": "better",
-       "14": "no shortfall"
-      },
-      "real": false
-     },
-     {
-      "scenario": "warehouse",
-      "arm": "sourcing",
       "verdicts": {
        "4": "better",
        "7": "better",
@@ -6014,8 +5984,8 @@
       "real": true
      },
      {
-      "scenario": "transport",
-      "arm": "route",
+      "scenario": "warehouse",
+      "arm": "sourcing",
       "verdicts": {
        "4": "better",
        "7": "better",
@@ -6025,7 +5995,7 @@
      },
      {
       "scenario": "transport",
-      "arm": "sourcing",
+      "arm": "route",
       "verdicts": {
        "4": "better",
        "7": "better",
@@ -6046,6 +6016,36 @@
      {
       "scenario": "transport",
       "arm": "farmer",
+      "verdicts": {
+       "4": "better",
+       "7": "better",
+       "14": "no shortfall"
+      },
+      "real": false
+     },
+     {
+      "scenario": "transport",
+      "arm": "sourcing",
+      "verdicts": {
+       "4": "better",
+       "7": "better",
+       "14": "no shortfall"
+      },
+      "real": false
+     },
+     {
+      "scenario": "drought",
+      "arm": "rebalance",
+      "verdicts": {
+       "4": "better",
+       "7": "better",
+       "14": "no shortfall"
+      },
+      "real": false
+     },
+     {
+      "scenario": "drought",
+      "arm": "sourcing",
       "verdicts": {
        "4": "better",
        "7": "better",
@@ -6154,9 +6154,9 @@
   "method": "One parameter at a time, others at defaults; same simulated seasons for every value and arm (common random numbers); improvement = (unmet without - unmet with) / unmet without; 95% bootstrap interval of the paired difference in tonnes. A verdict is better or worse when the interval excludes 0, else unclear; 'no shortfall' when mean unmet demand without mitigation is under 1,000 t. verdict_changes lists every arm whose verdict differs across the values; real = it changes between better, worse and unclear, not only to 'no shortfall'."
  },
  "provenance": {
-  "generated_at": "2026-12-04T01:05:47Z",
-  "code_commit": "3d39b7025bf20cb59cc2b3449082c8a66894f978",
-  "run": "https://github.com/akashjara146-hub/harvest-resilience/actions/runs/47237049255",
+  "generated_at": "2026-12-04T01:41:25Z",
+  "code_commit": "8e37fcd6458a0d9f7816d6ee239fab2c9eb9fa0e",
+  "run": "https://github.com/akashjara146-hub/harvest-resilience/actions/runs/47241340273",
   "machine": "Linux x86_64, Python 3.12.16",
   "libraries": {
    "numpy": "2.5.5",
@@ -6174,7 +6174,7 @@
    },
    {
     "file": "site/data/derived/network_live.json",
-    "sha256_lf": "8ed35054e807a9ca049961b7d85866b372ede2e969f6b6c6c6ae2caec86089dd",
+    "sha256_lf": "874c41ddc7836e5b5d91baa452e412075da9c2816a7b751b2146b5283aa6ffc5",
     "bytes": 2259,
     "rows": 273
    }

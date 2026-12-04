@@ -1246,7 +1246,7 @@
       "brier_skill": 0.0853,
       "ece": 0.0202,
       "mean_pred": 0.1532,
-      "fit_seconds": 1.0,
+      "fit_seconds": 0.9,
       "perm_importance": {
        "place": 0.0486,
        "crop_season": 0.0304,
@@ -1267,7 +1267,7 @@
       "brier_skill": 0.0969,
       "ece": 0.0228,
       "mean_pred": 0.1626,
-      "fit_seconds": 14.9,
+      "fit_seconds": 18.2,
       "perm_importance": {
        "place": 0.0573,
        "crop_season": 0.0344,
@@ -1303,9 +1303,9 @@
   },
   "oof_roc_auc": 0.7899,
   "provenance": {
-   "generated_at": "2026-12-04T00:40:45Z",
-   "code_commit": "3d39b7025bf20cb59cc2b3449082c8a66894f978",
-   "run": "https://github.com/akashjara146-hub/harvest-resilience/actions/runs/47237049255",
+   "generated_at": "2026-12-04T01:22:48Z",
+   "code_commit": "8e37fcd6458a0d9f7816d6ee239fab2c9eb9fa0e",
+   "run": "https://github.com/akashjara146-hub/harvest-resilience/actions/runs/47241340273",
    "machine": "Linux x86_64, Python 3.12.16",
    "libraries": {
     "numpy": "2.5.5",
