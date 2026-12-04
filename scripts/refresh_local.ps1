@@ -1,4 +1,4 @@
-# Refresh the sources that block GitHub's cloud runners (data.gov.in mandi prices, agriwelfare.gov.in CWWG reports,
+# Refresh the sources that block GitHub's cloud runners (data.gov.in mandi prices and wheat procurement, agriwelfare.gov.in CWWG reports,
 # IMD gridded rainfall from imdpune.gov.in, the CWC weekly reservoir bulletin from rsms.cwc.gov.in)
 # from this PC in India, then push them. The 6-hourly cloud job keeps these files as "last good copy".
 #
@@ -44,7 +44,7 @@ for ($try = 1; $try -le 3; $try++) {
         Invoke-Git fetch -q origin main
         Invoke-Git reset -q --hard origin/main
 
-        $out = & python fetch/run.py mandi reports 2>&1
+        $out = & python fetch/run.py mandi reports wheat 2>&1
         if ($LASTEXITCODE -ne 0) { throw "fetch failed: $out" }
         Write-Log ("fetch: " + (($out | Out-String).Trim() -replace "\r?\n", " | "))
 
@@ -76,7 +76,7 @@ for ($try = 1; $try -le 3; $try++) {
         Invoke-Git add site/data data/derived
         & git diff --cached --quiet
         if ($LASTEXITCODE -eq 0) { Write-Log "no changes to push"; exit 0 }
-        Invoke-Git commit -q -m ("local refresh mandi+reports+imd+cwc " + (Get-Date).ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ssZ"))
+        Invoke-Git commit -q -m ("local refresh mandi+reports+wheat+imd+cwc " + (Get-Date).ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ssZ"))
         if ($DryRun) { Write-Log "dry run: committed locally, not pushed"; & git show --stat --oneline HEAD; exit 0 }
         Invoke-Git push -q origin HEAD:main
         Write-Log "pushed"
