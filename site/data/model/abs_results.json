@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-04T02:13:58Z",
+ "generated_at": "2026-12-04T02:38:58Z",
  "routes": "live road routes",
  "assumptions": {
   "hub_cover_days": 7,
@@ -6154,9 +6154,9 @@
   "method": "One parameter at a time, others at defaults; same simulated seasons for every value and arm (common random numbers); improvement = (unmet without - unmet with) / unmet without; 95% bootstrap interval of the paired difference in tonnes. A verdict is better or worse when the interval excludes 0, else unclear; 'no shortfall' when mean unmet demand without mitigation is under 1,000 t. verdict_changes lists every arm whose verdict differs across the values; real = it changes between better, worse and unclear, not only to 'no shortfall'."
  },
  "provenance": {
-  "generated_at": "2026-12-04T02:14:02Z",
-  "code_commit": "35d87927aa80c2cdc33867ea3a7c0a173a647298",
-  "run": "https://github.com/akashjara146-hub/harvest-resilience/actions/runs/47249625279",
+  "generated_at": "2026-12-04T02:39:03Z",
+  "code_commit": "0218d7ab41ac053ef0ea95c3ed63ab6b883f35b2",
+  "run": "https://github.com/akashjara146-hub/harvest-resilience/actions/runs/47252782668",
   "machine": "Linux x86_64, Python 3.12.16",
   "libraries": {
    "numpy": "2.5.5",
@@ -6174,7 +6174,7 @@
    },
    {
     "file": "site/data/derived/network_live.json",
-    "sha256_lf": "54ab83906d100cee861e261dc366a5cffbaf8c8e24ff88d4631339b82dc0febd",
+    "sha256_lf": "0613ee28edaa9072964fb7426ae5326c6ee1704c61c8c65190e00d1d491dca9d",
     "bytes": 2259,
     "rows": 273
    }
