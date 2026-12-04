@@ -10,7 +10,8 @@ UA = "agri-live-dashboard/1.0 (academic project)"
 def now():
     return dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
-def http_json(url, params=None, headers=None, retries=3, timeout=40):
+def http_json(url, params=None, headers=None, retries=3, timeout=40, backoff=1.5):
+    """GET JSON with retries; waits backoff x 1, 2, 3 ... seconds between attempts."""
     if params:
         url = url + ("&" if "?" in url else "?") + urllib.parse.urlencode(params, safe=",")
     last = None
@@ -21,7 +22,7 @@ def http_json(url, params=None, headers=None, retries=3, timeout=40):
                 return json.loads(r.read().decode("utf-8"))
         except Exception as e:          # network, HTTP status, bad JSON
             last = e
-            time.sleep(1.5 * (k + 1))
+            if k < retries - 1: time.sleep(backoff * (k + 1))
     raise RuntimeError(f"{url.split('?')[0]}: {last}")
 
 def path(kind, name):

@@ -189,3 +189,16 @@ def test_cfpp_d1_parses_table_and_builds_history(tmp_path, monkeypatch):
     h2 = w.add_history(h1, s2)
     assert [(r["state"], r["as_on"], r["progressive_t"]) for r in h2["history"]] == [("Bihar", "2025-05-27", 17941.87), ("Bihar", "2025-05-28", 18000.0), ("Punjab", "2025-05-15", 11919510.1)]
     with pytest.raises(RuntimeError, match="not found"): w.parse_d1("<html>no table</html>")
+
+def test_http_json_retries_until_the_source_answers(monkeypatch):
+    import common, io, json as _j
+    calls = []
+    def flaky(req, timeout=None):
+        calls.append(timeout)
+        if len(calls) < 4: raise TimeoutError("_ssl.c:994: The handshake operation timed out")
+        return io.BytesIO(_j.dumps({"ok": 1}).encode())
+    monkeypatch.setattr(common.urllib.request, "urlopen", flaky); monkeypatch.setattr(common.time, "sleep", lambda s: None)
+    assert common.http_json("https://x", retries=5, timeout=60, backoff=12) == {"ok": 1} and calls == [60] * 4
+    calls.clear()
+    with pytest.raises(RuntimeError): common.http_json("https://x", retries=3)     # still gives up, and says why
+    assert len(calls) == 3

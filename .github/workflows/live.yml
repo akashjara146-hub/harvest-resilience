@@ -33,4 +33,6 @@ jobs:
       - id: deploy
         uses: actions/deploy-pages@v5
       - name: Keep the newest data in the repository (last good copy for failed sources)
+        # also when only the Pages deploy failed (a GitHub-side glitch): the data steps above succeeded, so keep their output
+        if: ${{ !cancelled() && (success() || steps.deploy.outcome == 'failure') }}
         run: bash scripts/commit_data.sh "live refresh"

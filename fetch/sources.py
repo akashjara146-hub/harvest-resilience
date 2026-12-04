@@ -2,12 +2,15 @@
 import os, math, statistics
 from common import http_json, NotConfigured
 
+# Open-Meteo sometimes times out its TLS handshake for a minute or two from GitHub's runners: 5 attempts over about 2 minutes
+SLOW_OK = dict(retries=5, timeout=60, backoff=12)
+
 def weather(points):
     """Open-Meteo forecast: past 7 days + next 16 days of rain, max temperature, reference ET."""
     p = http_json("https://api.open-meteo.com/v1/forecast", {
         "latitude": ",".join(str(x["lat"]) for x in points), "longitude": ",".join(str(x["lon"]) for x in points),
         "daily": "precipitation_sum,temperature_2m_max,et0_fao_evapotranspiration", "past_days": 7, "forecast_days": 16,
-        "timezone": "Asia/Kolkata"})
+        "timezone": "Asia/Kolkata"}, **SLOW_OK)
     p = p if isinstance(p, list) else [p]
     out = {}
     for pt, r in zip(points, p):
@@ -19,7 +22,7 @@ def flood(points):
     """Open-Meteo flood API (GloFAS river discharge at the nearest river cell to the point)."""
     p = http_json("https://flood-api.open-meteo.com/v1/flood", {
         "latitude": ",".join(str(x["lat"]) for x in points), "longitude": ",".join(str(x["lon"]) for x in points),
-        "daily": "river_discharge,river_discharge_max", "past_days": 7, "forecast_days": 16})
+        "daily": "river_discharge,river_discharge_max", "past_days": 7, "forecast_days": 16}, **SLOW_OK)
     p = p if isinstance(p, list) else [p]
     out = {}
     for pt, r in zip(points, p):
