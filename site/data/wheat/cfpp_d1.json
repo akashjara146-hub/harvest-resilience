@@ -1,0 +1,169 @@
+{
+ "source": "cfpp_d1",
+ "url": "https://cfpp.nic.in/cfppui/reports/reportsdata.html",
+ "fetched_at": "2026-12-04T03:42:47Z",
+ "status": "ok",
+ "error": null,
+ "last_ok": "2026-12-04T03:42:47Z",
+ "data": {
+  "unit": "tonnes (estimate in LMT)",
+  "last_updated": "28-05-2025 8:00 AM",
+  "latest": [
+   {
+    "state": "Bihar",
+    "estimate_lmt": 2.0,
+    "day_t": 5.14,
+    "progressive_t": 17941.87,
+    "as_on": "2025-05-27",
+    "rms": "2025-26",
+    "flag": false
+   },
+   {
+    "state": "Chandigarh",
+    "estimate_lmt": null,
+    "day_t": 41.95,
+    "progressive_t": 9065.2,
+    "as_on": "2025-05-15",
+    "rms": "2025-26",
+    "flag": true
+   },
+   {
+    "state": "Gujarat",
+    "estimate_lmt": 1.0,
+    "day_t": 27.2,
+    "progressive_t": 3678.35,
+    "as_on": "2025-05-27",
+    "rms": "2025-26",
+    "flag": false
+   },
+   {
+    "state": "Haryana",
+    "estimate_lmt": 75.0,
+    "day_t": 7.0,
+    "progressive_t": 7205034.76,
+    "as_on": "2025-05-26",
+    "rms": "2025-26",
+    "flag": false
+   },
+   {
+    "state": "Himachal Pradesh",
+    "estimate_lmt": 0.1,
+    "day_t": 1.05,
+    "progressive_t": 2990.95,
+    "as_on": "2025-05-26",
+    "rms": "2025-26",
+    "flag": false
+   },
+   {
+    "state": "Jammu And Kashmir",
+    "estimate_lmt": 0.1,
+    "day_t": 0.0,
+    "progressive_t": 0.0,
+    "as_on": null,
+    "rms": null,
+    "flag": false
+   },
+   {
+    "state": "Madhya Pradesh",
+    "estimate_lmt": 80.0,
+    "day_t": 13049.17,
+    "progressive_t": 7714353.23,
+    "as_on": "2025-05-26",
+    "rms": "2025-26",
+    "flag": false
+   },
+   {
+    "state": "Punjab",
+    "estimate_lmt": 124.0,
+    "day_t": 19706.25,
+    "progressive_t": 11919510.1,
+    "as_on": "2025-05-15",
+    "rms": "2025-26",
+    "flag": true
+   },
+   {
+    "state": "Rajasthan",
+    "estimate_lmt": 20.0,
+    "day_t": 19437.17,
+    "progressive_t": 1921204.38,
+    "as_on": "2025-05-27",
+    "rms": "2025-26",
+    "flag": false
+   },
+   {
+    "state": "Uttarakhand",
+    "estimate_lmt": 0.5,
+    "day_t": 342.5,
+    "progressive_t": 342.5,
+    "as_on": "2025-05-20",
+    "rms": "2025-26",
+    "flag": false
+   }
+  ],
+  "history": [
+   {
+    "state": "Bihar",
+    "rms": "2025-26",
+    "as_on": "2025-05-27",
+    "estimate_lmt": 2.0,
+    "progressive_t": 17941.87
+   },
+   {
+    "state": "Chandigarh",
+    "rms": "2025-26",
+    "as_on": "2025-05-15",
+    "estimate_lmt": null,
+    "progressive_t": 9065.2
+   },
+   {
+    "state": "Gujarat",
+    "rms": "2025-26",
+    "as_on": "2025-05-27",
+    "estimate_lmt": 1.0,
+    "progressive_t": 3678.35
+   },
+   {
+    "state": "Haryana",
+    "rms": "2025-26",
+    "as_on": "2025-05-26",
+    "estimate_lmt": 75.0,
+    "progressive_t": 7205034.76
+   },
+   {
+    "state": "Himachal Pradesh",
+    "rms": "2025-26",
+    "as_on": "2025-05-26",
+    "estimate_lmt": 0.1,
+    "progressive_t": 2990.95
+   },
+   {
+    "state": "Madhya Pradesh",
+    "rms": "2025-26",
+    "as_on": "2025-05-26",
+    "estimate_lmt": 80.0,
+    "progressive_t": 7714353.23
+   },
+   {
+    "state": "Punjab",
+    "rms": "2025-26",
+    "as_on": "2025-05-15",
+    "estimate_lmt": 124.0,
+    "progressive_t": 11919510.1
+   },
+   {
+    "state": "Rajasthan",
+    "rms": "2025-26",
+    "as_on": "2025-05-27",
+    "estimate_lmt": 20.0,
+    "progressive_t": 1921204.38
+   },
+   {
+    "state": "Uttarakhand",
+    "rms": "2025-26",
+    "as_on": "2025-05-20",
+    "estimate_lmt": 0.5,
+    "progressive_t": 342.5
+   }
+  ]
+ }
+}
