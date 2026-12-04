@@ -1,9 +1,395 @@
 {
  "source": "procurement",
  "url": "https://api.data.gov.in/resource/{235a38be-4e75-43f0-9b50-3f5cca09d2ad,4a42ba79-7de9-4a74-87c1-be3aec555019}",
- "fetched_at": "2026-12-04T03:40:37Z",
- "status": "error",
- "error": "https://api.data.gov.in/resource/235a38be-4e75-43f0-9b50-3f5cca09d2ad: <urlopen error timed out>",
- "last_ok": null,
- "data": null
+ "fetched_at": "2026-12-04T03:47:48Z",
+ "status": "ok",
+ "error": null,
+ "last_ok": "2026-12-04T03:47:48Z",
+ "data": {
+  "unit": "LMT (lakh tonnes)",
+  "sources": [
+   {
+    "resource": "235a38be-4e75-43f0-9b50-3f5cca09d2ad",
+    "title": "State/UT-wise Details of Procurement of Wheat RMS 2020-21 to 2023-24",
+    "updated": "2025-03-27T20:11:22Z",
+    "n_records": 14
+   },
+   {
+    "resource": "4a42ba79-7de9-4a74-87c1-be3aec555019",
+    "title": "State/UT-wise Details of Wheat Procured by State Government Agencies and Food Corporation of India (FCI) for Central Pool and MSP value paid to Farmers from RMS 2022-23 to 2024-25",
+    "updated": "2025-08-10T18:02:05Z",
+    "n_records": 10
+   }
+  ],
+  "licence": "Government Open Data License - India",
+  "rows": [
+   {
+    "state": "Bihar",
+    "rms": "2020-21",
+    "lmt": 0.05,
+    "resource": "235a38be-4e75-43f0-9b50-3f5cca09d2ad"
+   },
+   {
+    "state": "Bihar",
+    "rms": "2021-22",
+    "lmt": 4.56,
+    "resource": "235a38be-4e75-43f0-9b50-3f5cca09d2ad"
+   },
+   {
+    "state": "Bihar",
+    "rms": "2022-23",
+    "lmt": 0.04,
+    "resource": "235a38be-4e75-43f0-9b50-3f5cca09d2ad"
+   },
+   {
+    "state": "Bihar",
+    "rms": "2023-24",
+    "lmt": 0.01,
+    "resource": "235a38be-4e75-43f0-9b50-3f5cca09d2ad"
+   },
+   {
+    "state": "Bihar",
+    "rms": "2024-25",
+    "lmt": 0.1,
+    "resource": "4a42ba79-7de9-4a74-87c1-be3aec555019"
+   },
+   {
+    "state": "Chandigarh",
+    "rms": "2020-21",
+    "lmt": 0.11,
+    "resource": "235a38be-4e75-43f0-9b50-3f5cca09d2ad"
+   },
+   {
+    "state": "Chandigarh",
+    "rms": "2021-22",
+    "lmt": 0.17,
+    "resource": "235a38be-4e75-43f0-9b50-3f5cca09d2ad"
+   },
+   {
+    "state": "Chandigarh",
+    "rms": "2022-23",
+    "lmt": 0.03,
+    "resource": "235a38be-4e75-43f0-9b50-3f5cca09d2ad"
+   },
+   {
+    "state": "Chandigarh",
+    "rms": "2023-24",
+    "lmt": 0.1,
+    "resource": "235a38be-4e75-43f0-9b50-3f5cca09d2ad"
+   },
+   {
+    "state": "Chandigarh",
+    "rms": "2024-25",
+    "lmt": 0.08,
+    "resource": "4a42ba79-7de9-4a74-87c1-be3aec555019"
+   },
+   {
+    "state": "Delhi",
+    "rms": "2020-21",
+    "lmt": 0.0,
+    "resource": "235a38be-4e75-43f0-9b50-3f5cca09d2ad"
+   },
+   {
+    "state": "Delhi",
+    "rms": "2021-22",
+    "lmt": 0.06,
+    "resource": "235a38be-4e75-43f0-9b50-3f5cca09d2ad"
+   },
+   {
+    "state": "Delhi",
+    "rms": "2022-23",
+    "lmt": 0.0,
+    "resource": "235a38be-4e75-43f0-9b50-3f5cca09d2ad"
+   },
+   {
+    "state": "Delhi",
+    "rms": "2023-24",
+    "lmt": 0.0,
+    "resource": "235a38be-4e75-43f0-9b50-3f5cca09d2ad"
+   },
+   {
+    "state": "Gujarat",
+    "rms": "2020-21",
+    "lmt": 0.77,
+    "resource": "235a38be-4e75-43f0-9b50-3f5cca09d2ad"
+   },
+   {
+    "state": "Gujarat",
+    "rms": "2021-22",
+    "lmt": 1.71,
+    "resource": "235a38be-4e75-43f0-9b50-3f5cca09d2ad"
+   },
+   {
+    "state": "Gujarat",
+    "rms": "2022-23",
+    "lmt": 0.0,
+    "resource": "235a38be-4e75-43f0-9b50-3f5cca09d2ad"
+   },
+   {
+    "state": "Gujarat",
+    "rms": "2023-24",
+    "lmt": 0.0,
+    "resource": "235a38be-4e75-43f0-9b50-3f5cca09d2ad"
+   },
+   {
+    "state": "Haryana",
+    "rms": "2020-21",
+    "lmt": 74.0,
+    "resource": "235a38be-4e75-43f0-9b50-3f5cca09d2ad"
+   },
+   {
+    "state": "Haryana",
+    "rms": "2021-22",
+    "lmt": 84.93,
+    "resource": "235a38be-4e75-43f0-9b50-3f5cca09d2ad"
+   },
+   {
+    "state": "Haryana",
+    "rms": "2022-23",
+    "lmt": 41.86,
+    "resource": "235a38be-4e75-43f0-9b50-3f5cca09d2ad"
+   },
+   {
+    "state": "Haryana",
+    "rms": "2023-24",
+    "lmt": 63.17,
+    "resource": "235a38be-4e75-43f0-9b50-3f5cca09d2ad"
+   },
+   {
+    "state": "Haryana",
+    "rms": "2024-25",
+    "lmt": 71.5,
+    "resource": "4a42ba79-7de9-4a74-87c1-be3aec555019"
+   },
+   {
+    "state": "Himachal Pradesh",
+    "rms": "2020-21",
+    "lmt": 0.03,
+    "resource": "235a38be-4e75-43f0-9b50-3f5cca09d2ad"
+   },
+   {
+    "state": "Himachal Pradesh",
+    "rms": "2021-22",
+    "lmt": 0.13,
+    "resource": "235a38be-4e75-43f0-9b50-3f5cca09d2ad"
+   },
+   {
+    "state": "Himachal Pradesh",
+    "rms": "2022-23",
+    "lmt": 0.03,
+    "resource": "235a38be-4e75-43f0-9b50-3f5cca09d2ad"
+   },
+   {
+    "state": "Himachal Pradesh",
+    "rms": "2023-24",
+    "lmt": 0.03,
+    "resource": "235a38be-4e75-43f0-9b50-3f5cca09d2ad"
+   },
+   {
+    "state": "Himachal Pradesh",
+    "rms": "2024-25",
+    "lmt": 0.03,
+    "resource": "4a42ba79-7de9-4a74-87c1-be3aec555019"
+   },
+   {
+    "state": "Jammu and Kashmir",
+    "rms": "2020-21",
+    "lmt": 0.0,
+    "resource": "235a38be-4e75-43f0-9b50-3f5cca09d2ad"
+   },
+   {
+    "state": "Jammu and Kashmir",
+    "rms": "2021-22",
+    "lmt": 0.24,
+    "resource": "235a38be-4e75-43f0-9b50-3f5cca09d2ad"
+   },
+   {
+    "state": "Jammu and Kashmir",
+    "rms": "2022-23",
+    "lmt": 0.0,
+    "resource": "235a38be-4e75-43f0-9b50-3f5cca09d2ad"
+   },
+   {
+    "state": "Jammu and Kashmir",
+    "rms": "2023-24",
+    "lmt": 0.0,
+    "resource": "235a38be-4e75-43f0-9b50-3f5cca09d2ad"
+   },
+   {
+    "state": "Madhya Pradesh",
+    "rms": "2020-21",
+    "lmt": 129.42,
+    "resource": "235a38be-4e75-43f0-9b50-3f5cca09d2ad"
+   },
+   {
+    "state": "Madhya Pradesh",
+    "rms": "2021-22",
+    "lmt": 128.16,
+    "resource": "235a38be-4e75-43f0-9b50-3f5cca09d2ad"
+   },
+   {
+    "state": "Madhya Pradesh",
+    "rms": "2022-23",
+    "lmt": 46.03,
+    "resource": "235a38be-4e75-43f0-9b50-3f5cca09d2ad"
+   },
+   {
+    "state": "Madhya Pradesh",
+    "rms": "2023-24",
+    "lmt": 70.97,
+    "resource": "235a38be-4e75-43f0-9b50-3f5cca09d2ad"
+   },
+   {
+    "state": "Madhya Pradesh",
+    "rms": "2024-25",
+    "lmt": 48.39,
+    "resource": "4a42ba79-7de9-4a74-87c1-be3aec555019"
+   },
+   {
+    "state": "Maharashtra",
+    "rms": "2020-21",
+    "lmt": 0.0,
+    "resource": "235a38be-4e75-43f0-9b50-3f5cca09d2ad"
+   },
+   {
+    "state": "Maharashtra",
+    "rms": "2021-22",
+    "lmt": 0.01,
+    "resource": "235a38be-4e75-43f0-9b50-3f5cca09d2ad"
+   },
+   {
+    "state": "Maharashtra",
+    "rms": "2022-23",
+    "lmt": 0.0,
+    "resource": "235a38be-4e75-43f0-9b50-3f5cca09d2ad"
+   },
+   {
+    "state": "Maharashtra",
+    "rms": "2023-24",
+    "lmt": 0.0,
+    "resource": "235a38be-4e75-43f0-9b50-3f5cca09d2ad"
+   },
+   {
+    "state": "Punjab",
+    "rms": "2020-21",
+    "lmt": 127.14,
+    "resource": "235a38be-4e75-43f0-9b50-3f5cca09d2ad"
+   },
+   {
+    "state": "Punjab",
+    "rms": "2021-22",
+    "lmt": 132.22,
+    "resource": "235a38be-4e75-43f0-9b50-3f5cca09d2ad"
+   },
+   {
+    "state": "Punjab",
+    "rms": "2022-23",
+    "lmt": 96.45,
+    "resource": "235a38be-4e75-43f0-9b50-3f5cca09d2ad"
+   },
+   {
+    "state": "Punjab",
+    "rms": "2023-24",
+    "lmt": 121.17,
+    "resource": "235a38be-4e75-43f0-9b50-3f5cca09d2ad"
+   },
+   {
+    "state": "Punjab",
+    "rms": "2024-25",
+    "lmt": 124.56,
+    "resource": "4a42ba79-7de9-4a74-87c1-be3aec555019"
+   },
+   {
+    "state": "Rajasthan",
+    "rms": "2020-21",
+    "lmt": 22.25,
+    "resource": "235a38be-4e75-43f0-9b50-3f5cca09d2ad"
+   },
+   {
+    "state": "Rajasthan",
+    "rms": "2021-22",
+    "lmt": 23.4,
+    "resource": "235a38be-4e75-43f0-9b50-3f5cca09d2ad"
+   },
+   {
+    "state": "Rajasthan",
+    "rms": "2022-23",
+    "lmt": 0.1,
+    "resource": "235a38be-4e75-43f0-9b50-3f5cca09d2ad"
+   },
+   {
+    "state": "Rajasthan",
+    "rms": "2023-24",
+    "lmt": 4.38,
+    "resource": "235a38be-4e75-43f0-9b50-3f5cca09d2ad"
+   },
+   {
+    "state": "Rajasthan",
+    "rms": "2024-25",
+    "lmt": 12.06,
+    "resource": "4a42ba79-7de9-4a74-87c1-be3aec555019"
+   },
+   {
+    "state": "Uttar Pradesh",
+    "rms": "2020-21",
+    "lmt": 35.77,
+    "resource": "235a38be-4e75-43f0-9b50-3f5cca09d2ad"
+   },
+   {
+    "state": "Uttar Pradesh",
+    "rms": "2021-22",
+    "lmt": 56.41,
+    "resource": "235a38be-4e75-43f0-9b50-3f5cca09d2ad"
+   },
+   {
+    "state": "Uttar Pradesh",
+    "rms": "2022-23",
+    "lmt": 3.36,
+    "resource": "235a38be-4e75-43f0-9b50-3f5cca09d2ad"
+   },
+   {
+    "state": "Uttar Pradesh",
+    "rms": "2023-24",
+    "lmt": 2.2,
+    "resource": "235a38be-4e75-43f0-9b50-3f5cca09d2ad"
+   },
+   {
+    "state": "Uttar Pradesh",
+    "rms": "2024-25",
+    "lmt": 9.31,
+    "resource": "4a42ba79-7de9-4a74-87c1-be3aec555019"
+   },
+   {
+    "state": "Uttarakhand",
+    "rms": "2020-21",
+    "lmt": 0.38,
+    "resource": "235a38be-4e75-43f0-9b50-3f5cca09d2ad"
+   },
+   {
+    "state": "Uttarakhand",
+    "rms": "2021-22",
+    "lmt": 1.44,
+    "resource": "235a38be-4e75-43f0-9b50-3f5cca09d2ad"
+   },
+   {
+    "state": "Uttarakhand",
+    "rms": "2022-23",
+    "lmt": 0.02,
+    "resource": "235a38be-4e75-43f0-9b50-3f5cca09d2ad"
+   },
+   {
+    "state": "Uttarakhand",
+    "rms": "2023-24",
+    "lmt": 0.0,
+    "resource": "235a38be-4e75-43f0-9b50-3f5cca09d2ad"
+   },
+   {
+    "state": "Uttarakhand",
+    "rms": "2024-25",
+    "lmt": 0.02,
+    "resource": "4a42ba79-7de9-4a74-87c1-be3aec555019"
+   }
+  ],
+  "conflicts": []
+ }
 }
