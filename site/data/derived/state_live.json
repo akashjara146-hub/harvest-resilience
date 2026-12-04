@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-04T08:44:05Z",
+ "generated_at": "2026-12-04T08:53:23Z",
  "thresholds": {
   "heavy_rain_mm_per_day": 64.5,
   "very_heavy_mm_per_day": 115.6,
@@ -9,7 +9,7 @@
  "states": [
   {
    "state": "Andhra Pradesh",
-   "p_disrupt": 0.1110000014,
+   "p_disrupt": 0.1625,
    "sev": 0.2742,
    "alerts": [],
    "rain_past7_mm": 6.0,
@@ -20,7 +20,7 @@
   },
   {
    "state": "Assam",
-   "p_disrupt": 0.1093000025,
+   "p_disrupt": 0.1277,
    "sev": 0.234,
    "alerts": [
     {
@@ -38,7 +38,7 @@
   },
   {
    "state": "Bihar",
-   "p_disrupt": 0.1544000059,
+   "p_disrupt": 0.1481,
    "sev": 0.253,
    "alerts": [],
    "rain_past7_mm": 0.0,
@@ -49,7 +49,7 @@
   },
   {
    "state": "Chhattisgarh",
-   "p_disrupt": 0.0960000008,
+   "p_disrupt": 0.1199,
    "sev": 0.2458,
    "alerts": [],
    "rain_past7_mm": 0.0,
@@ -60,7 +60,7 @@
   },
   {
    "state": "Haryana",
-   "p_disrupt": 0.0803000033,
+   "p_disrupt": 0.1044,
    "sev": 0.1826,
    "alerts": [
     {
@@ -78,7 +78,7 @@
   },
   {
    "state": "Jharkhand",
-   "p_disrupt": 0.1290999949,
+   "p_disrupt": 0.1538,
    "sev": 0.2893,
    "alerts": [
     {
@@ -96,7 +96,7 @@
   },
   {
    "state": "Kerala",
-   "p_disrupt": 0.1524000019,
+   "p_disrupt": 0.1467,
    "sev": 0.2971,
    "alerts": [],
    "rain_past7_mm": 6.9,
@@ -107,7 +107,7 @@
   },
   {
    "state": "Madhya Pradesh",
-   "p_disrupt": 0.1657000035,
+   "p_disrupt": 0.1719,
    "sev": 0.2925,
    "alerts": [],
    "rain_past7_mm": 0.0,
@@ -118,7 +118,7 @@
   },
   {
    "state": "Maharashtra",
-   "p_disrupt": 0.135800004,
+   "p_disrupt": 0.1431,
    "sev": 0.2594,
    "alerts": [],
    "rain_past7_mm": 0.2,
@@ -128,7 +128,7 @@
   },
   {
    "state": "Odisha",
-   "p_disrupt": 0.1077999994,
+   "p_disrupt": 0.1295,
    "sev": 0.292,
    "alerts": [],
    "rain_past7_mm": 0.7,
@@ -139,7 +139,7 @@
   },
   {
    "state": "Punjab",
-   "p_disrupt": 0.0711999983,
+   "p_disrupt": 0.0909,
    "sev": 0.25,
    "alerts": [
     {
@@ -157,7 +157,7 @@
   },
   {
    "state": "Tamil Nadu",
-   "p_disrupt": 0.2314999998,
+   "p_disrupt": 0.2338,
    "sev": 0.2115,
    "alerts": [
     {
@@ -175,7 +175,7 @@
   },
   {
    "state": "Telangana",
-   "p_disrupt": 0.1013000011,
+   "p_disrupt": 0.1117,
    "sev": 0.1799,
    "alerts": [],
    "rain_past7_mm": 1.0,
@@ -186,7 +186,7 @@
   },
   {
    "state": "Uttarakhand",
-   "p_disrupt": 0.0734999999,
+   "p_disrupt": 0.0791,
    "sev": 0.25,
    "alerts": [],
    "rain_past7_mm": 0.3,
@@ -197,7 +197,7 @@
   },
   {
    "state": "West Bengal",
-   "p_disrupt": 0.0838999972,
+   "p_disrupt": 0.0957,
    "sev": 0.2618,
    "alerts": [
     {

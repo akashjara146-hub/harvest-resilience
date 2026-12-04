@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-04T08:44:05Z",
+ "generated_at": "2026-12-04T08:53:23Z",
  "routes": "live road routes",
  "assumptions": {
   "hub_cover_days": 7,
@@ -66,11 +66,11 @@
   }
  ],
  "montecarlo": {
-  "n": 4000,
-  "mean_unmet_pct": 0.05936629131236413,
+  "n": 500,
+  "mean_unmet_pct": 0.032185434358637535,
   "p90_unmet_pct": 0.0,
-  "p_over_1pct": 0.0205,
-  "mean_states_disrupted": 2.01825
+  "p_over_1pct": 0.012,
+  "mean_states_disrupted": 1.916
  },
  "criticality": [
   {
@@ -6154,9 +6154,9 @@
   "method": "One parameter at a time, others at defaults; same simulated seasons for every value and arm (common random numbers); improvement = (unmet without - unmet with) / unmet without; 95% bootstrap interval of the paired difference in tonnes. A verdict is better or worse when the interval excludes 0, else unclear; 'no shortfall' when mean unmet demand without mitigation is under 1,000 t. verdict_changes lists every arm whose verdict differs across the values; real = it changes between better, worse and unclear, not only to 'no shortfall'."
  },
  "provenance": {
-  "generated_at": "2026-12-04T08:44:11Z",
-  "code_commit": "4b7cffb1952fda3f08d263a261566fece74fc396",
-  "run": "https://github.com/akashjara146-hub/harvest-resilience/actions/runs/47299308856",
+  "generated_at": "2026-12-04T08:53:28Z",
+  "code_commit": "0db3e59728c621867aef7fb817d98ea5f4129d0d",
+  "run": "https://github.com/akashjara146-hub/harvest-resilience/actions/runs/47299581214",
   "machine": "Linux x86_64, Python 3.12.16",
   "libraries": {
    "numpy": "2.5.5",
@@ -6169,12 +6169,12 @@
    {
     "file": "site/data/static/network_inputs.json",
     "sha256_lf": "68a87bbabcad219459219b1c814a2a2a56b639de8c506ba96e21213f1e9b53f7",
-    "bytes": 2857,
+    "bytes": 2701,
     "rows": 156
    },
    {
     "file": "site/data/derived/network_live.json",
-    "sha256_lf": "74814bd421e1479c42f19ffbc9008def6e02131193249ab82ca31623c021aa9d",
+    "sha256_lf": "439e9adb0cfa3e65115f83f8456b9d7ae8a61414990ba2dee7d5b71fa48c7702",
     "bytes": 2259,
     "rows": 273
    }
@@ -6183,8 +6183,8 @@
    "montecarlo": 2026,
    "experiments": 2026,
    "bootstrap": 1,
-   "mc_seasons": 4000,
-   "experiments_from": "this run"
+   "mc_seasons": 500,
+   "experiments_from": "previous file"
   }
  }
 }
