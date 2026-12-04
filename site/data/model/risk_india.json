@@ -1124,6 +1124,111 @@
     },
     "brier_skill": 0.0853
    },
+   "severity_check": {
+    "crop": "Rice",
+    "clip": [
+     15,
+     60
+    ],
+    "default": 25.0,
+    "min_records": 5,
+    "n_disrupted_records": 556,
+    "records": {
+     "labels": {
+      "state_est": "State median of earlier years (used)",
+      "pooled": "One median for all states",
+      "fixed": "Fixed 25%"
+     },
+     "state_est": {
+      "mae": 8.28,
+      "bias": -0.95
+     },
+     "pooled": {
+      "mae": 8.13,
+      "bias": -1.39
+     },
+     "fixed": {
+      "mae": 7.95,
+      "bias": -2.24
+     }
+    },
+    "state_years": {
+     "n_state_years": 40,
+     "mae": 4.47,
+     "spearman": 0.134,
+     "mae_pooled": 3.49,
+     "by_year": {
+      "2020": {
+       "spearman": -0.371,
+       "n": 6
+      },
+      "2021": {
+       "spearman": 0.082,
+       "n": 11
+      },
+      "2022": {
+       "spearman": 0.238,
+       "n": 8
+      },
+      "2023": {
+       "spearman": 0.048,
+       "n": 8
+      },
+      "2024": {
+       "spearman": 0.0,
+       "n": 7
+      }
+     }
+    },
+    "expected_loss": {
+     "n_state_years": 135,
+     "observed_mean": 3.646,
+     "by_year": {
+      "2020": {
+       "model_x_sev": 0.298,
+       "history_x_sev": 0.416,
+       "n": 28
+      },
+      "2021": {
+       "model_x_sev": 0.424,
+       "history_x_sev": 0.242,
+       "n": 27
+      },
+      "2022": {
+       "model_x_sev": 0.13,
+       "history_x_sev": 0.077,
+       "n": 27
+      },
+      "2023": {
+       "model_x_sev": 0.52,
+       "history_x_sev": 0.095,
+       "n": 27
+      },
+      "2024": {
+       "model_x_sev": 0.703,
+       "history_x_sev": 0.53,
+       "n": 26
+      }
+     },
+     "labels": {
+      "model_x_sev": "Model probability x severity (ABS input)",
+      "history_x_sev": "Past disruption rate x severity"
+     },
+     "model_x_sev": {
+      "spearman": 0.374,
+      "mae_pct_points": 3.16,
+      "mean": 2.781
+     },
+     "history_x_sev": {
+      "spearman": 0.277,
+      "mae_pct_points": 3.6,
+      "mean": 3.111
+     }
+    },
+    "state_rank_spearman": 0.735,
+    "n_states": 28,
+    "note": "Severity is estimated from earlier years only; losses are % of the normal yield. The network itself uses severities from all years (risk_tables)."
+   },
    "models": {
     "labels": {
      "model": "XGBoost",
@@ -1141,7 +1246,7 @@
       "brier_skill": 0.0853,
       "ece": 0.0202,
       "mean_pred": 0.1532,
-      "fit_seconds": 0.6,
+      "fit_seconds": 1.0,
       "perm_importance": {
        "place": 0.0486,
        "crop_season": 0.0304,
@@ -1162,7 +1267,7 @@
       "brier_skill": 0.0969,
       "ece": 0.0228,
       "mean_pred": 0.1626,
-      "fit_seconds": 11.4,
+      "fit_seconds": 14.9,
       "perm_importance": {
        "place": 0.0573,
        "crop_season": 0.0344,
@@ -1198,9 +1303,9 @@
   },
   "oof_roc_auc": 0.7899,
   "provenance": {
-   "generated_at": "2026-12-03T05:12:51Z",
-   "code_commit": "e5899f45b01d7bbf392f6960309a1d7411d22dbf",
-   "run": "https://github.com/akashjara146-hub/harvest-resilience/actions/runs/47040442251",
+   "generated_at": "2026-12-04T00:40:45Z",
+   "code_commit": "3d39b7025bf20cb59cc2b3449082c8a66894f978",
+   "run": "https://github.com/akashjara146-hub/harvest-resilience/actions/runs/47237049255",
    "machine": "Linux x86_64, Python 3.12.16",
    "libraries": {
     "numpy": "2.5.5",
