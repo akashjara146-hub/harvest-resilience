@@ -1,10 +1,10 @@
 {
  "source": "flood",
  "url": "https://flood-api.open-meteo.com/v1/flood",
- "fetched_at": "2026-12-04T00:21:05Z",
+ "fetched_at": "2026-12-04T00:24:36Z",
  "status": "ok",
  "error": null,
- "last_ok": "2026-12-04T00:21:05Z",
+ "last_ok": "2026-12-04T00:24:36Z",
  "data": {
   "Andhra Pradesh": {
    "dates": [
