@@ -127,3 +127,65 @@ def test_cwc_latest_finds_the_next_bulletin_and_keeps_the_last_one(monkeypatch):
     assert cwc.latest(_dt.date(2026, 12, 2)) is prev
     with pytest.raises(RuntimeError, match="numbering may have jumped"):       # too old and nothing newer answers: say so
         cwc.latest(_dt.date(2026, 12, 20))
+
+# --- wheat procurement (collected only; not used by the model) --------------------------------------------------------
+# records as data.gov.in returned them on 4 Dec 2026 (cut down)
+W_A = {"total": 3, "title": "RMS 2020-21 to 2023-24", "records": [
+    {"sl__no_": "1", "states_ut": "Punjab", "rms_2020_21": 127.14, "rms_2021_22": 132.22, "rms_2022_23": 96.45, "rms_2023_24": 121.17},
+    {"sl__no_": "2", "states_ut": "Uttrakhand", "rms_2020_21": 0.38, "rms_2021_22": "-", "rms_2022_23": 0.0, "rms_2023_24": 0.1},
+    {"sl__no_": "", "states_ut": "Total", "rms_2020_21": 389.93, "rms_2021_22": 433.44, "rms_2022_23": 187.92, "rms_2023_24": 262.02}]}
+W_B = {"total": 1, "title": "RMS 2022-23 to 2024-25", "records": [
+    {"sl__no_": "1", "state_ut": "Punjab", "rms_2022_23___procurement__lmt_": 96.45, "rms_2022_23___estimated_msp_value___rs_2015_qtl___rs__in_crores_": 19434.68,
+     "rms_2023_24___procurement__lmt_": 121.17, "rms_2024_25___procurement__lmt_": 124.56}]}
+
+def _wheat(tmp_path, monkeypatch):
+    setup(tmp_path, monkeypatch); sys.modules.pop("wheat", None)
+    import wheat; return wheat
+
+def test_wheat_procurement_long_rows_merge_and_no_msp_columns(tmp_path, monkeypatch):
+    w = _wheat(tmp_path, monkeypatch)
+    monkeypatch.setenv("DATA_GOV_IN_API_KEY", "k")
+    ids = list(w.RESOURCES)
+    monkeypatch.setattr(w, "http_json", lambda url, params=None, **k: W_A if url.endswith(ids[0]) else W_B)
+    d = w.procurement()
+    got = {(r["state"], r["rms"]): r["lmt"] for r in d["rows"]}
+    assert got[("Punjab", "2020-21")] == 127.14 and got[("Punjab", "2024-25")] == 124.56
+    assert ("Uttarakhand", "2021-22") not in got and got[("Uttarakhand", "2022-23")] == 0.0   # "-" is missing, not zero; spelling fixed
+    assert not any(s == "Total" for s, _ in got) and all(r["lmt"] < 1000 for r in d["rows"])   # no total row, no MSP crores
+    assert d["conflicts"] == [] and len(d["rows"]) == 8
+
+def test_wheat_procurement_lists_disagreements_and_refuses_partial_pages(tmp_path, monkeypatch):
+    w = _wheat(tmp_path, monkeypatch)
+    rows, conf = w.merge([{"state": "X", "rms": "2023-24", "lmt": 0.10, "resource": "a"}, {"state": "X", "rms": "2023-24", "lmt": 0.09, "resource": "b"},
+                          {"state": "Y", "rms": "2023-24", "lmt": 5.0, "resource": "a"}, {"state": "Y", "rms": "2023-24", "lmt": 5.5, "resource": "b"}])
+    assert len(rows) == 2 and conf == [{"state": "Y", "rms": "2023-24", "values": {"a": 5.0, "b": 5.5}}]   # 0.01 rounding is not a conflict
+    monkeypatch.setenv("DATA_GOV_IN_API_KEY", "k")
+    monkeypatch.setattr(w, "http_json", lambda url, params=None, **k: {"total": 14, "records": W_A["records"]})
+    with pytest.raises(RuntimeError, match="got 3 of 14"): w.procurement()
+
+def test_wheat_procurement_needs_key(tmp_path, monkeypatch):
+    w = _wheat(tmp_path, monkeypatch); import common
+    monkeypatch.delenv("DATA_GOV_IN_API_KEY", raising=False)
+    r = common.write_source("procurement", "u", w.procurement, kind="wheat")
+    assert r["status"] == "not_configured" and r["data"] is None
+
+# markup as cfpp.nic.in/cfppui/reports/reportsdata.html served it (cut down)
+D1 = """<small class="lastupdatetime">Last Updated: <strong>28-05-2025 8:00 AM</strong></small>
+<h3 class="head">Procurement of Rabi Cereals - D1 (Wheat)</h3><table><thead><tr><th>S.No.</th><th>State/U.T.</th></tr>
+<tr><th >1</th><th >2</th><th >3</th><th >4</th><th >5</th></tr></thead><tbody>
+<tr><td class="text-center">1</td><td class="text-start">Bihar</td><td>2.00</td><td>5.14</td><td>17,941.87</td><td class="text-center">27/05/2025</td></tr>
+<tr><td>2</td><td>Punjab *</td><td>124.00</td><td>19,706.25</td><td>1,19,19,510.10</td><td>15/05/2025</td></tr>
+<tr><td>3</td><td>Jammu And Kashmir</td><td>0.10</td><td>0.00</td><td>0.00</td><td>-</td></tr>
+</tbody></table><table><tr><td>9</td><td>Other table</td><td>1</td><td>1</td><td>1</td><td>01/01/2025</td></tr></table>"""
+
+def test_cfpp_d1_parses_table_and_builds_history(tmp_path, monkeypatch):
+    w = _wheat(tmp_path, monkeypatch)
+    s = w.parse_d1(D1)
+    assert s["last_updated"] == "28-05-2025 8:00 AM" and [r["state"] for r in s["rows"]] == ["Bihar", "Punjab", "Jammu And Kashmir"]
+    p = s["rows"][1]; assert p["progressive_t"] == 11919510.1 and p["as_on"] == "2025-05-15" and p["rms"] == "2025-26" and p["flag"]
+    assert s["rows"][2]["as_on"] is None and s["rows"][2]["rms"] is None
+    h1 = w.add_history(None, s); assert len(h1["history"]) == 2                     # a row without a date is not history
+    s2 = w.parse_d1(D1.replace("27/05/2025", "28/05/2025").replace("17,941.87", "18,000.00"))
+    h2 = w.add_history(h1, s2)
+    assert [(r["state"], r["as_on"], r["progressive_t"]) for r in h2["history"]] == [("Bihar", "2025-05-27", 17941.87), ("Bihar", "2025-05-28", 18000.0), ("Punjab", "2025-05-15", 11919510.1)]
+    with pytest.raises(RuntimeError, match="not found"): w.parse_d1("<html>no table</html>")

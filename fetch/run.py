@@ -21,6 +21,9 @@ def main():
         if not r0 or "routes" in only or os.environ.get("REFRESH_ROUTES"):
             r = write_source("routes", "https://router.project-osrm.org/table/v1/driving", lambda: S.routes(pts, [{"hub": h["hub"], "lat": h["lat"], "lon": h["lon"]} for h in net["hubs"]]))
             print(f"{'routes':10s} {r['status']:15s} {r['error'] or ''}")
+    # wheat procurement: collected only, not used by the model (see docs/wheat_data_requirements.md)
+    if not only or "wheat" in only:
+        import wheat; wheat.run()
     derive.run(net)
     # status index the dashboard reads first
     idx = {}
