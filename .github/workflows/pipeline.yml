@@ -10,7 +10,7 @@ jobs:
   pipeline:
     runs-on: ubuntu-latest
     timeout-minutes: 60
-    environment: { name: github-pages, url: "${{ steps.deploy.outputs.page_url }}" }
+    environment: { name: github-pages, url: "${{ steps.deploy.outputs.page_url || steps.deploy2.outputs.page_url }}" }
     steps:
       - uses: actions/checkout@v6
         with: { lfs: true, ref: main }   # newest main, even if the run was queued earlier
@@ -32,9 +32,17 @@ jobs:
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5
         with: { path: site }
+      # deploy-pages sometimes cannot see the artifact just uploaded ("No artifacts named github-pages");
+      # wait and try once more before failing the run
       - id: deploy
+        continue-on-error: true
+        uses: actions/deploy-pages@v5
+      - if: steps.deploy.outcome == 'failure'
+        run: sleep 90
+      - id: deploy2
+        if: steps.deploy.outcome == 'failure'
         uses: actions/deploy-pages@v5
       - name: Commit generated data
         # also when only the Pages deploy failed (a GitHub-side glitch): the data steps above succeeded, so keep their output
-        if: ${{ !cancelled() && (success() || steps.deploy.outcome == 'failure') }}
+        if: ${{ !cancelled() && (success() || steps.deploy2.outcome == 'failure') }}
         run: bash scripts/commit_data.sh "pipeline"
