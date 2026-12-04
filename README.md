@@ -63,6 +63,7 @@ Run it all locally: `pip install -r requirements.txt && python scripts/run_all.p
 * **Included:** live fetchers, Python simulation (with its JavaScript twin for the page), the India ML model on UPAg data, workflows, the PC refresh, the dashboard (Simple and Full views, seven languages; four sections: risk prediction with the district map, its validation and severity check, risk mitigation analysis with the sensitivity table, the in-browser simulator with mitigation switches, and this week's conditions), 40 tests.
 * **Not included:** the global (FAO country) model.
 * **Not live:** CFPP procurement volumes (no API; dated snapshot in `site/data/static/network_inputs.json`).
+* **Simulated crops:** paddy/rice only; risk prediction covers all 30 UPAg crops. What a wheat simulation would need, and where the paddy assumptions sit in the code, is in `docs/wheat_data_requirements.md` (deferred, not implemented).
 * **Not validated:** the network against a real past episode (needs FCI stock or movement data for, for example, 2015–16).
 
 ## What the tests check
