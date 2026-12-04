@@ -58,6 +58,7 @@ def step_ml():
     for f in glob.glob(os.path.join(lk, "*.json")): os.remove(f)
     for slug, d in docs.items(): json.dump(d, open(os.path.join(lk, slug + ".json"), "w"), separators=(",", ":"), allow_nan=False)   # browsers reject NaN/Infinity
     json.dump(index, open(os.path.join(lk, "index.json"), "w"), separators=(",", ":"), allow_nan=False)
+    json.dump(ml.map_table(oof), open(os.path.join(lk, "map.json"), "w"), separators=(",", ":"), allow_nan=False)
     tab["metrics"]["oof_roc_auc"] = round(auc, 4)
     tab["metrics"]["provenance"] = provenance(files + [rain], dict(model=42, oof_folds=42, bootstrap=7, temporal_from=cfg.get("temporal_from")))
     json.dump(tab, open(J("model", "risk_india.json"), "w"), indent=1)

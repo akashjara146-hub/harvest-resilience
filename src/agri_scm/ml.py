@@ -342,6 +342,23 @@ def oof_predict(df, k=5, seed=42):
 def _slug(s):
     return "".join(c if c.isalnum() else "-" for c in str(s).lower()).strip("-")
 
+def _num(x, nd):
+    try: x = float(x)
+    except (TypeError, ValueError): return None
+    if not math.isfinite(x): return None
+    return int(round(x)) if nd == 0 else round(x, nd)
+
+def map_table(oof):
+    """District map summary: for each UPAg district, mean out-of-fold probability and record count per
+    crop-season series. The page weights these by n when a filter covers several series."""
+    crops = sorted(oof["crop"].unique()); seasons = sorted(oof["season"].unique())
+    ci = {c: i for i, c in enumerate(crops)}; si = {s: i for i, s in enumerate(seasons)}
+    g = oof.groupby(["state", "district", "crop", "season"])["pred"].agg(["mean", "size"]).reset_index()
+    d = {}
+    for r in g.itertuples():
+        d.setdefault(f"{r.state}|{r.district}", []).append([ci[r.crop], si[r.season], round(float(r.mean), 4), int(r.size)])
+    return dict(crops=crops, seasons=seasons, mean_p=round(float(oof["pred"].mean()), 4), d=d)
+
 def lookup_tables(oof, auc):
     """Risk lookup for the dashboard: an index of states plus one document per state
     (districts -> crop/season series -> yearly history). Every probability is out-of-fold."""
@@ -355,7 +372,9 @@ def lookup_tables(oof, auc):
             for (cr, se), gc in gd.groupby(["crop", "season"]):
                 gc = gc.sort_values("year"); dy = gc.loc[gc["disrupted"] == 1, "year"]
                 crops.append(dict(crop=cr, season=se, **agg(gc), last_disrupted=int(dy.max()) if len(dy) else None,
-                                  hist=[[int(r.year), round(float(r.shortfall_pct), 1) if math.isfinite(r.shortfall_pct) else None, int(r.disrupted), round(float(r.pred), 3)] for r in gc.itertuples()]))   # None: baseline yield is 0
+                                  hist=[[int(r.year), _num(r.shortfall_pct, 1), int(r.disrupted), round(float(r.pred), 3),   # None: baseline yield is 0
+                                         _num(getattr(r, "yld", None), 2), _num(r.production, 0), _num(getattr(r, "rain_dep_pct", None), 1)] for r in gc.rename(columns={"yield": "yld"}).itertuples()]))
+                # hist row: year, shortfall %, disrupted, out-of-fold p, yield t/ha, production t, season rain departure %
             crops.sort(key=lambda c: -c["mean_p"])
             dists.append(dict(district=dname, **agg(gd), crops=crops))
         dists.sort(key=lambda d: -d["mean_p"])

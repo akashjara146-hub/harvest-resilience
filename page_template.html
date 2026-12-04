@@ -213,6 +213,26 @@ footer a{color:var(--accent)}
 @media (max-width:1100px){.flow{grid-template-columns:repeat(3,minmax(0,1fr))}.flow a:nth-child(3n)::after{display:none}}
 @media (max-width:560px){.flow{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.flow a::after{display:none}.flow .v{font-size:15px}}
 .s-foot{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;font-size:13px;color:var(--text-mute);margin-bottom:28px}
+.map-ctrls{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:10px}.map-ctrls .ctrl{margin:0;flex:1 1 160px;max-width:240px}
+.map-grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:18px;align-items:start}
+@media (max-width:900px){.map-grid{grid-template-columns:minmax(0,1fr)}}
+.dmap{position:relative;z-index:0;height:540px;border:1px solid var(--border);border-radius:10px;background:var(--surface-2);overflow:hidden}
+@media (max-width:600px){.dmap{height:360px}}
+.dmap.leaflet-container{background:var(--surface-2);font:inherit}
+.dmap .leaflet-tooltip{background:var(--surface);color:var(--text);border-color:var(--border);box-shadow:var(--shadow);font-size:12.5px}
+.dmap .leaflet-control-attribution{background:color-mix(in srgb,var(--surface) 85%,transparent);color:var(--text-2);font-size:10.5px}
+.dmap .leaflet-control-attribution a{color:var(--accent)}
+.dmap .leaflet-bar a{background:var(--surface);color:var(--text);border-color:var(--border)}
+.dmap-msg{display:grid;place-items:center;height:100%;padding:20px;text-align:center;color:var(--text-2)}
+.dc h4{margin:0 0 2px;font-size:17px}.dc .kpi-row{margin:10px 0}
+.spark{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin:4px 0 10px}
+.spark .t{font-size:12px;font-weight:600;color:var(--text-2)}.spark svg{width:100%;height:auto;display:block}
+.near{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 0}
+.near button{font:inherit;font-size:12.5px;border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:999px;padding:3px 10px;cursor:pointer}
+.near button:hover{border-color:var(--accent)}.near button b{font-weight:600}
+.state-box{border:1px dashed var(--warn);border-radius:10px;padding:12px 14px;margin-top:14px}
+.sl-tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--warn)}
+.state-box table td{padding:4px 8px}
 body.simple main>section:not(#focus):not(#simple),body.simple .divider,body.simple #src-strip,body.simple #src-note,body.simple #hero-meta,body.simple footer,body.simple .topnav .in>a{display:none!important}
 body:not(.simple) #simple{display:none}
 body.simple .focus-bar{margin-bottom:16px}
@@ -269,6 +289,10 @@ tr[data-row]{cursor:pointer}tr.sel{background:var(--surface-2)}
   <div class="section-head"><div><div class="stage-tag"><span class="dot" style="background:var(--accent)"></span>Module 1 · Risk prediction</div><h2>Where disruption is likely, and of what kind</h2></div>
     <div class="desc">Probability: XGBoost on UPAg district data (a disruption = yield more than 15% below the same district/crop/season's median of <i>earlier</i> years), plus the season's IMD rainfall in each district, retrained weekly. Type: read from this week's live weather, river and IMD signals.</div></div>
   <div class="kpi-row mb" id="ml-kpis"></div>
+  <div class="panel mb" id="map-panel"><h3>District risk map</h3><div class="panel-sub"><span>Colour: the model's out-of-fold disruption risk for each district. Pick a state and district above, or tap the map.</span></div>
+    <div class="map-ctrls"><div class="ctrl"><label for="m-crop"><span>Crop</span></label><select id="m-crop"></select></div><div class="ctrl"><label for="m-season"><span>Season</span></label><select id="m-season"></select></div></div>
+    <div class="map-grid"><div><div class="dmap" id="dmap"><div class="dmap-msg" id="dmap-msg">Loading the map…</div></div><div class="legend" id="map-legend"></div><div class="panel-sub" id="map-cover" style="margin:6px 0 0"></div></div>
+      <div class="dc" id="dcard"></div></div></div>
   <div class="panel mb" id="lk-panel"><h3 id="lk-title">Risk lookup</h3><div class="panel-sub" id="lk-sub">Pick a state above, or a row below</div>
     <div class="kpi-row tight mb" id="lk-kpis"></div>
     <div class="grid-2b">
@@ -1064,13 +1088,102 @@ if(md.length){ const comms=[...new Set(md.map(r=>r.commodity))]; let cur=comms.f
       if(doc){ const names=doc.districts.map(d=>d.district).sort((a,b)=>a.localeCompare(b)); if(F.district&&!names.includes(F.district)) F.district='';
         ds.innerHTML='<option value="">All districts</option>'+names.map(n=>`<option value="${esc(n)}">${esc(n)}</option>`).join(''); ds.disabled=false; ds.value=F.district; }
       else { ds.innerHTML='<option value="">All districts</option>'; ds.disabled=true; }
-      $('f-state').value=F.state; renderM1(doc); renderNet(doc); renderSimple(doc); }
+      $('f-state').value=F.state; renderM1(doc); renderNet(doc); renderSimple(doc); mapDoc=doc; renderMap(doc); }
     function setState(v){ F.state=v; F.district=''; F.crop=0; save();
       if(!v&&net){ S.sel=new Set(DEFAULT_SIM.sel.filter(s=>O.some(o=>o.state===s))); ['kind','cut','start','dur'].forEach(k=>{ S[k]=DEFAULT_SIM[k]; }); syncCtrls(); runSim(); }
       apply(); }
     $('f-state').onchange=()=>setState($('f-state').value);
     $('f-district').onchange=()=>{ F.district=$('f-district').value; F.crop=0; save(); apply(); };
     $('f-clear').onclick=()=>setState('');
+    /* District map (Module 1): polygons coloured by the model's out-of-fold risk. District values come from the ML model;
+       the SHAP split and the supply-chain simulation below the card are per state and are labelled as such. */
+    const MP=await get('data/model/lookup/map.json');
+    const MF={crop:'',season:''}, BINS=[.10,.15,.20,.30], BL=['under 10%','10–15%','15–20%','20–30%','30% or more'];
+    let LMAP=null, DL=null, SL=null, PAL=null, mapDoc=null, fitFor=null; const CEN={}, LAY={};
+    const mkey=(s,d)=>s+'|'+d;
+    function riskOf(key){ const v=MP&&MP.d[key]; if(!v) return null; const ci=MF.crop?MP.crops.indexOf(MF.crop):-1, si=MF.season?MP.seasons.indexOf(MF.season):-1; let a=0,n=0;
+      v.forEach(r=>{ if((ci<0||r[0]===ci)&&(si<0||r[1]===si)){ a+=r[2]*r[3]; n+=r[3]; } }); return n?{p:a/n,n}:null; }
+    const binOf=p=>p==null?-1:BINS.filter(t=>p>=t).length;
+    function palette(){ const cs=getComputedStyle(document.documentElement), g=k=>cs.getPropertyValue(k).trim(), hx=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+      const mix=(a,b,t)=>'#'+a.map((x,i)=>Math.round(x+(b[i]-x)*t).toString(16).padStart(2,'0')).join(''), G=hx(g('--good')), W=hx(g('--warn')), C=hx(g('--crit'));
+      return {bins:[mix(G,G,0),mix(G,W,.5),mix(W,W,0),mix(W,C,.5),mix(C,C,0)],none:g('--surface-2'),line:g('--surface'),sel:g('--text'),st:g('--text-2')}; }
+    PAL=palette(); const inState=p=>!F.state||p.s===F.state;
+    const styleFor=f=>{ const p=f.properties, r=p.d?riskOf(mkey(p.s,p.d)):null, b=binOf(r&&r.p), sel=!!F.district&&p.d===F.district&&p.s===F.state;
+      return {fillColor:b<0?PAL.none:PAL.bins[b],fillOpacity:inState(p)?.88:.28,color:sel?PAL.sel:PAL.line,weight:sel?3:.5,opacity:1}; };
+    const tipFor=p=>{ if(!p.d) return `<b>${esc(p.n)}</b>, ${esc(p.s11)}<br>${S_('No UPAg district matches this 2011 outline')}`; const r=riskOf(mkey(p.s,p.d));
+      return `<b>${esc(p.d)}</b>, ${esc(p.s)}<br>`+(r?S_('Model risk')+`: <b>${pct(100*r.p)}</b> · ${r.n} ${S_('records')}`:S_('No records for this crop and season')); };
+    const loadLeaflet=()=>window.L?Promise.resolve(window.L):new Promise((ok,no)=>{ const c=document.createElement('link'); c.rel='stylesheet'; c.href='https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css'; document.head.appendChild(c);
+      const t=document.createElement('script'); t.src='https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js'; t.onload=()=>ok(window.L); t.onerror=no; document.head.appendChild(t); });
+    async function pickDistrict(s,d){ const e=LK.states.find(x=>x.state===s); if(!e) return; const doc=await loadDoc(e.doc), dd=doc&&doc.districts.find(x=>x.district===d); if(!dd) return;
+      const c=seriesFor(dd); F.state=s; F.district=d; F.crop=Math.max(0,dd.crops.indexOf(c)); save(); apply(); }
+    function seriesFor(d){ const m=d.crops.filter(c=>(!MF.crop||c.crop===MF.crop)&&(!MF.season||c.season===MF.season));
+      return m.find(c=>!MF.crop&&c.crop==='Rice')||m.slice().sort((a,b)=>b.n-a.n)[0]||null; }
+    async function initMap(){ if(LMAP) return; let L,geo,stg; try{ [L,geo,stg]=await Promise.all([loadLeaflet(),get('data/static/districts.geojson'),get('data/static/states.geojson')]); }catch(e){}
+      if(!L||!geo){ $('dmap-msg').textContent=S_('The map could not load (no connection to the map library).').replace(/<[^>]+>/g,''); return; }
+      $('dmap-msg').remove(); PAL=palette();
+      LMAP=L.map('dmap',{zoomSnap:.25,minZoom:3.5,maxZoom:10,scrollWheelZoom:false}).setView([22.8,82.5],4.4);
+      LMAP.attributionControl.setPrefix(false).addAttribution('Outlines: <a href="https://github.com/datameet/maps" target="_blank" rel="noopener">DataMeet India community</a>, Census 2011 districts (CC BY 2.5 IN), states (CC BY 4.0)');
+      DL=L.geoJSON(geo,{style:styleFor,onEachFeature:(f,l)=>{ const p=f.properties; if(p.d){ const k=mkey(p.s,p.d), c=l.getBounds().getCenter(); CEN[k]=[c.lat,c.lng]; LAY[k]=l; }
+        l.bindTooltip(()=>tipFor(p),{sticky:true}); l.on('click',()=>{ if(p.d) pickDistrict(p.s,p.d); }); }}).addTo(LMAP);
+      if(stg) SL=L.geoJSON(stg,{style:()=>({fill:false,color:PAL.st,weight:1.2,opacity:.9}),interactive:false}).addTo(LMAP);
+      const nm=geo.n_upag-geo.n_matched;
+      $('map-cover').innerHTML=`${geo.n_matched} / ${geo.n_upag} ${S_('UPAg districts have an outline.')} `+(nm?`${nm} ${S_('were created after 2011 and are not drawn; they are still in the lookup below.')} `:'')+S_('Grey: no records for this crop and season.');
+      const re=()=>{ PAL=palette(); DL.setStyle(styleFor); if(SL) SL.setStyle({color:PAL.st}); legend(); };
+      new MutationObserver(re).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']}); matchMedia('(prefers-color-scheme: dark)').addEventListener('change',re);
+      renderMap(mapDoc); }
+    function legend(){ if(!PAL) return; $('map-legend').innerHTML=BL.map((l,k)=>`<span class="sw"><i style="background:${PAL.bins[k]}"></i>${S_(l)}</span>`).join('')+`<span class="sw"><i style="background:${PAL.none};border:1px solid var(--border)"></i>${S_('No data')}</span>`; }
+    function spark(vals,col,fmt,lab){ const v=vals.map(x=>x==null||!isFinite(x[1])?null:x), ok=v.filter(Boolean); if(ok.length<2) return `<div class="muted" style="font-size:12px">${S_('Not enough years')}</div>`;
+      const W=240,Hh=64,P=6, ys=ok.map(x=>x[1]), lo=Math.min(...ys), hi=Math.max(...ys), sp=hi-lo||1, x0=ok[0][0], x1=ok[ok.length-1][0];
+      const X=y=>P+(W-2*P)*(y-x0)/((x1-x0)||1), Y=y=>Hh-14-(Hh-24)*(y-lo)/sp, pts=ok.map(x=>X(x[0]).toFixed(1)+','+Y(x[1]).toFixed(1)).join(' '), L=ok[ok.length-1];
+      return `<svg viewBox="0 0 ${W} ${Hh}" role="img" aria-label="${esc(lab)}"><polyline points="${pts}" style="fill:none;stroke:${col};stroke-width:2"/><circle cx="${X(L[0]).toFixed(1)}" cy="${Y(L[1]).toFixed(1)}" r="3.5" style="fill:${col}"/>`
+        +`<text x="${P}" y="${Hh-2}">${x0}</text><text x="${W-P}" y="${Hh-2}" text-anchor="end">${x1}: ${fmt(L[1])}</text><text x="${P}" y="9">${fmt(hi)}</text></svg>`; }
+    function nearby(s,d){ const c=CEN[mkey(s,d)]; if(!c) return null; const k0=Math.cos(c[0]*Math.PI/180);
+      return Object.keys(CEN).filter(k=>k!==mkey(s,d)).map(k=>({k,dist:Math.hypot(CEN[k][0]-c[0],(CEN[k][1]-c[1])*k0)})).sort((a,b)=>a.dist-b.dist).slice(0,5); }
+    const nearBtn=k=>{ const [s,d]=k.split('|'), r=riskOf(k); return `<button type="button" data-k="${esc(k)}"><b>${esc(d)}</b>${s!==F.state?' <span class="muted">'+esc(s)+'</span>':''} · <span style="color:${r?PAL.bins[binOf(r.p)]:'var(--text-mute)'};font-weight:600">${r?pct(100*r.p,0):'–'}</span></button>`; };
+    function stateBox(s){ const Sp=m&&m.shap, r=Sp&&Sp.by_state&&Sp.by_state.find(x=>x.state===s), i=O.findIndex(o=>o.state===s);
+      let h=`<div class="state-box"><span class="sl-tag">${S_('State-level')} · ${esc(s)}</span><div class="panel-sub" style="margin:4px 0 8px">${S_('These two results are for the whole state. The simulation does not model districts; district risk above comes from the ML model.')}</div>`;
+      if(r){ const sv=v=>`<td class="num" style="color:${v>0.05?'var(--crit)':v<-0.05?'var(--blue)':'var(--text-2)'}">${(v>0?'+':'')+v.toFixed(2)}</td>`;
+        h+=`<div style="font-weight:600;font-size:13px">${S_('Why the model rates this state as it does (SHAP, log-odds vs India)')}</div><div class="table-wrap"><table><tbody>`
+          +[['Overall',r.mean_logit-Sp.base_logit],['Place',r.place||0],['Crop and season',r.crop_season||0],["Last year's yield",r.last_year||0],['Rain',r.rain||0],['Year and area',(r.year||0)+(r.area||0)]].map(([l,v],k)=>`<tr${k?'':' style="font-weight:600"'}><td>${S_(l)}</td>${sv(v)}</tr>`).join('')+'</tbody></table></div>';
+      } else h+=`<div class="muted" style="font-size:12.5px">${S_('No SHAP split for this state (too few held-out records, or the pipeline has not produced it yet).')}</div>`;
+      if(i>=0&&net&&abs){ const sc=scenFor(i), lab=k=>{ const a=ARMS.find(x=>x[0]===k); return a?a[1]:k; };
+        h+=`<div style="font-weight:600;font-size:13px;margin-top:10px">${S_('Supply-chain simulation: best response to a shock in this state')}</div><div class="table-wrap"><table><tbody>`
+          +MSC.map(([q,l])=>{ const n=sc.res[q].none.unmet_t, b=sc.bestOf(q), v=sc.res[q][b].unmet_t;
+            return `<tr><td>${S_(l)}</td><td>${n<1?'<span class="muted">'+S_('no shortfall')+'</span>':S_(lab(b))}</td><td class="num">${n<1?'':(n/1e3).toFixed(1)+' → '+(v/1e3).toFixed(1)+' kt'}</td></tr>`; }).join('')
+          +`</tbody></table></div><div class="panel-sub" style="margin:6px 0 0">${S_('Unmet hub demand, no mitigation → best response. Full table in Module 2.')}</div>`;
+      } else h+=`<div class="muted" style="font-size:12.5px;margin-top:8px">${S_('Not one of the 15 paddy states in the supply-chain model, so there is no simulation result.')}</div>`;
+      return h+'</div>'; }
+    function renderCard(doc){ const el=$('dcard'); if(!MP){ el.innerHTML=''; return; } let h='';
+      if(!F.state){ const top=Object.keys(MP.d).map(k=>({k,r:riskOf(k)})).filter(x=>x.r&&x.r.n>=10).sort((a,b)=>b.r.p-a.r.p).slice(0,8);
+        h=`<h4>${S_('All India')}</h4><div class="panel-sub">${S_('Tap a district on the map, or pick a state above.')}</div><div style="font-weight:600;font-size:13px;margin-top:10px">${S_('Highest model risk')} (${S_('10 or more records')})</div><div class="near">${top.map(x=>nearBtn(x.k)).join('')}</div>`; }
+      else if(!F.district||!doc){ const top=Object.keys(MP.d).filter(k=>k.startsWith(F.state+'|')).map(k=>({k,r:riskOf(k)})).filter(x=>x.r).sort((a,b)=>b.r.p-a.r.p).slice(0,8);
+        h=`<h4>${esc(F.state)}</h4><div class="panel-sub">${S_('Tap a district on the map, or pick one above.')}</div><div style="font-weight:600;font-size:13px;margin-top:10px">${S_('Highest model risk in this state')}</div><div class="near">${top.map(x=>nearBtn(x.k)).join('')||'<span class="muted">'+S_('No records for this crop and season')+'</span>'}</div>`+stateBox(F.state); }
+      else { const d=doc.districts.find(x=>x.district===F.district), c=d&&(d.crops[F.crop]||seriesFor(d)); if(!d||!c){ el.innerHTML=''; return; }
+        const hh=c.hist, last=hh[hh.length-1], f1=v=>v==null?'–':v.toFixed(1), n5=nearby(F.state,F.district);
+        const prod=hh.filter(x=>x[5]!=null), trend=prod.length>=6?(()=>{ const a=prod.slice(0,3).reduce((s,x)=>s+x[5],0), b=prod.slice(-3).reduce((s,x)=>s+x[5],0); return a>0?100*(b-a)/a:null; })():null;
+        h=`<h4>${esc(d.district)}, ${esc(doc.state)}</h4><div class="panel-sub">${S_(c.crop)} · ${S_(c.season)} · ${hh[0][0]}–${last[0]} · ${S_('change the series in the lookup below')}</div>`
+          +`<div class="kpi-row tight">`+[kpi(S_('Model risk'),pct(100*c.mean_p),vsIndia(c.mean_p)+' · '+S_('this crop and season'),rc(c.mean_p)),
+            kpi(S_('Risk for')+' '+last[0],pct(100*last[3]),S_('scored without that year')),
+            kpi(S_('Previous-year yield'),last[4]==null?'–':last[4].toFixed(2)+' t/ha',last[1]==null?String(last[0]):last[0]+': '+(last[1]>=0?f1(last[1])+'% '+S_('below normal'):f1(-last[1])+'% '+S_('above normal')),last[2]?'var(--crit)':null),
+            kpi(S_('Season rain')+' '+last[0],last[6]==null?'–':(last[6]>0?'+':'')+Math.round(last[6])+'%',S_('vs the district average (IMD)'),last[6]!=null&&last[6]<=-20?'var(--warn)':null)].join('')+'</div>'
+          +`<div class="spark"><div><div class="t">${S_('Model risk by year')}</div>${spark(hh.map(x=>[x[0],100*x[3]]),'var(--accent-2)',v=>Math.round(v)+'%',S_('Model risk by year'))}</div>`
+          +`<div><div class="t">${S_('Production, tonnes')}${trend!=null?` · <span style="color:${trend<0?'var(--crit)':'var(--good)'}">${(trend>0?'+':'')+Math.round(trend)}%</span>`:''}</div>${spark(hh.map(x=>[x[0],x[5]]),'var(--blue)',v=>v>=1e5?(v/1e5).toFixed(1)+' L':Math.round(v).toLocaleString('en-IN'),S_('Production, tonnes'))}</div></div>`
+          +(trend!=null?`<div class="panel-sub" style="margin:-4px 0 8px">${S_('Production trend: last 3 recorded years vs the first 3.')} ${S_('A large drop can also mean the district was split.')}</div>`:'')
+          +`<div style="font-weight:600;font-size:13px">${S_('Nearby districts')}</div>`+(n5?`<div class="near">${n5.map(x=>nearBtn(x.k)).join('')}</div>`:`<div class="muted" style="font-size:12.5px">${S_('This district was created after 2011, so it has no outline and no neighbours on the map.')}</div>`)
+          +stateBox(F.state); }
+      el.innerHTML=h; }
+    $('dcard').onclick=e=>{ const b=e.target.closest('button[data-k]'); if(!b) return; const [s,d]=b.dataset.k.split('|'); pickDistrict(s,d); };
+    function renderMap(doc){ if(!MP) return; renderCard(doc); if(!LMAP) return; DL.setStyle(styleFor); legend();
+      const k=F.district?mkey(F.state,F.district):null; if(k&&LAY[k]) LAY[k].bringToFront();
+      const want=F.state||'';
+      if(fitFor!==want){ fitFor=want; if(!want) LMAP.setView([22.8,82.5],4.4); else { const b=[]; DL.eachLayer(l=>{ if(l.feature.properties.s===want) b.push(l.getBounds()); }); if(b.length) LMAP.fitBounds(b.reduce((a,x)=>a.extend(x),window.L.latLngBounds(b[0].getSouthWest(),b[0].getNorthEast())),{padding:[16,16],maxZoom:8}); } } }
+    if(!MP){ $('map-panel').querySelector('.map-grid').innerHTML=`<div class="callout">${S_('The district map appears after the next full pipeline run (it needs the per-district summary that run produces).')}</div>`; $('map-panel').querySelector('.map-ctrls').hidden=true; }
+    else { const cs=$('m-crop'), ss=$('m-season'); MF.crop=MP.crops.includes('Rice')?'Rice':'';
+      cs.innerHTML=`<option value="">${S_('All crops').replace(/<[^>]+>/g,'')}</option>`+MP.crops.map(c=>`<option value="${esc(c)}"${c===MF.crop?' selected':''}>${esc(c)}</option>`).join('');
+      ss.innerHTML=`<option value="">${S_('All seasons').replace(/<[^>]+>/g,'')}</option>`+MP.seasons.map(c=>`<option value="${esc(c)}">${esc(c)}</option>`).join('');
+      const refilter=()=>{ const d=F.district&&mapDoc&&mapDoc.districts.find(x=>x.district===F.district), c=d&&seriesFor(d); if(c){ F.crop=d.crops.indexOf(c); apply(); } else renderMap(mapDoc); };
+      cs.onchange=()=>{ MF.crop=cs.value; refilter(); }; ss.onchange=()=>{ MF.season=ss.value; refilter(); };
+      const io=new IntersectionObserver(es=>{ if(es.some(e=>e.isIntersecting)){ io.disconnect(); initMap(); } },{rootMargin:'300px'}); io.observe($('dmap')); }
     try{ const sv=JSON.parse(localStorage.getItem('hr-focus')||'null'); if(sv&&LK.states.some(x=>x.state===sv.state)){ F.state=sv.state; F.district=sv.district||''; } }catch(e){}
     await apply();
   }
@@ -1080,6 +1193,7 @@ if(md.length){ const comms=[...new Set(md.map(r=>r.commodity))]; let cur=comms.f
     `<b>Network</b>: illustrative. Hub demand, buffer cover and dispatch limits are assumptions, and there is no public state-to-hub flow data to validate it. Rank states and strategies; do not read the percentages literally.`,
     m.evaluation&&m.evaluation.severity_check?`<b>Severity</b>: a state's typical shortfall, measured out-of-time, is no better than one figure for all states (average error ${m.evaluation.severity_check.records.state_est.mae.toFixed(1)} vs ${m.evaluation.severity_check.records.fixed.mae.toFixed(1)} points for a fixed ${m.evaluation.severity_check.default}%). The risk ranking rests on the probability.`:'',
     abs&&abs.sensitivity?`<b>Assumptions matter</b>: hub stock target and dispatch capacity change how much every response helps; with 14 days of hub stock there is almost no shortfall left. Warehouse transfer and the flood result for alternative routes are not robust (see Module 2).`:'',
+    `<b>District map</b>: the colours are the ML model's district risk. The SHAP split and the supply-chain simulation beside it are for the whole state; the simulation has no districts. Outlines are 2011 census districts, so districts created since then are not drawn (they stay in the lookup).`,
     `<b>Costs</b>: no storage, spoilage or trucking costs, so the model cannot say whether a bigger buffer or extra trucks pay for themselves.`].filter(Boolean).join('<br><br>');
   $('limits-done').innerHTML=[bt.length?`<b>Testing</b>: one future-years split replaced by a year-by-year backtest (${bt.map(x=>x[0]+': '+x[1].toFixed(2)).join(', ')}).`:'',
     m.uses_rain?`<b>Weather in the ML</b>: IMD gridded rainfall per district and season (total, wettest 3 days, dry spell) for ${pct(100*(m.rain_coverage||0),1)} of records, measured with and without.`:'',
@@ -1088,7 +1202,7 @@ if(md.length){ const comms=[...new Set(md.map(r=>r.commodity))]; let cur=comms.f
     abs&&abs.mitigation_analysis?`<b>Mitigation</b>: five agent responses, each tested against no mitigation on the same ${abs.mitigation_analysis.seasons} seasons per scenario, with a paired test and a correction for ${abs.mitigation_analysis.n_tests} comparisons.`:'',
     abs&&abs.sensitivity?`<b>Sensitivity</b>: six assumptions changed one at a time (${abs.sensitivity.params.map(p=>esc(p.label.split(',')[0].toLowerCase())).join(', ')}), ${abs.sensitivity.seasons} seasons per value.`:'',
     m.evaluation&&m.evaluation.severity_check?'<b>Severity check</b>: typical shortfall and probability × severity tested out-of-time against the losses seen.':'',
-    m.oof_roc_auc?'<b>Place detail</b>: every record scored out-of-fold for the district and crop lookup.':''].filter(Boolean).join('<br>'); }
+    m.oof_roc_auc?'<b>Place detail</b>: every record scored out-of-fold for the district and crop lookup, and a district map with yield, rain, production and neighbouring districts.':''].filter(Boolean).join('<br>'); }
 /* Simple / full view */
 { const vb=$('view-btn'); const setView=v=>{ document.body.classList.toggle('simple',v==='simple'); vb.textContent=v==='simple'?'Full view':'Simple view'; try{ localStorage.setItem('hr-view',v); }catch(e){} };
   setView(document.body.classList.contains('simple')?'simple':'full');

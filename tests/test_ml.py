@@ -43,7 +43,9 @@ def test_lookup_is_out_of_fold_and_nested():
     d = docs[index["states"][0]["doc"]]
     assert sum(x["n"] for x in d["districts"]) == d["n"]
     c = d["districts"][0]["crops"][0]
-    assert len(c["hist"]) == c["n"] and all(len(h) == 4 for h in c["hist"]) and c["hist"] == sorted(c["hist"])
+    assert len(c["hist"]) == c["n"] and all(len(h) == 7 for h in c["hist"]) and c["hist"] == sorted(c["hist"])
+    mp = ml.map_table(oof)
+    assert sum(r[3] for v in mp["d"].values() for r in v) == len(df) and all(0 <= r[2] <= 1 for v in mp["d"].values() for r in v)
 
 def test_rain_features_join_and_help_when_rain_matters(tmp_path):
     g = np.random.default_rng(1); df = synth(seed=3, years=14); dep = g.normal(0, 30, len(df))
