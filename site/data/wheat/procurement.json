@@ -1,7 +1,7 @@
 {
  "source": "procurement",
  "url": "https://api.data.gov.in/resource/{235a38be-4e75-43f0-9b50-3f5cca09d2ad,4a42ba79-7de9-4a74-87c1-be3aec555019}",
- "fetched_at": "2026-12-04T03:53:01Z",
+ "fetched_at": "2026-12-04T07:57:26Z",
  "status": "stale",
  "error": "https://api.data.gov.in/resource/235a38be-4e75-43f0-9b50-3f5cca09d2ad: <urlopen error timed out>",
  "last_ok": "2026-12-04T03:47:48Z",
