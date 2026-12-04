@@ -4,3 +4,4 @@ scipy
 scikit-learn
 xgboost
 pytest
+shap>=0.46

@@ -288,7 +288,7 @@ tr[data-row]{cursor:pointer}tr.sel{background:var(--surface-2)}
 <!-- MODULE 1: RISK PREDICTION -->
 <section id="ml">
   <div class="section-head"><div><div class="stage-tag"><span class="dot" style="background:var(--accent)"></span>Module 1 · Risk prediction</div><h2>Where disruption is likely, and of what kind</h2></div>
-    <div class="desc">Probability: XGBoost on UPAg district data (a disruption = yield more than 15% below the same district/crop/season's median of <i>earlier</i> years), plus the season's IMD rainfall in each district, retrained weekly. Type: read from this week's live weather, river and IMD signals.</div></div>
+    <div class="desc">Probability: <span class="fm-name">Random Forest</span> (final model; <span class="bm-name">XGBoost</span> kept as the benchmark) on UPAg district data (a disruption = yield more than 15% below the same district/crop/season's median of <i>earlier</i> years), plus the season's IMD rainfall in each district, retrained weekly. Type: read from this week's live weather, river and IMD signals.</div></div>
   <div class="kpi-row mb" id="ml-kpis"></div>
   <div class="panel mb" id="map-panel"><h3>District risk map</h3><div class="panel-sub"><span>Colour: the model's out-of-fold disruption risk for each district. Pick a state and district above, or tap the map.</span></div>
     <div class="map-ctrls"><div class="ctrl"><label for="m-crop"><span>Crop</span></label><select id="m-crop"></select></div><div class="ctrl"><label for="m-season"><span>Season</span></label><select id="m-season"></select></div></div>
@@ -309,7 +309,7 @@ tr[data-row]{cursor:pointer}tr.sel{background:var(--surface-2)}
     <div class="panel"><h3>Highest-risk states</h3><div class="panel-sub">Mean predicted disruption probability, held-out records (states with ≥100 records)</div><div id="ml-states"></div></div>
   </div>
   <div class="grid-2b mb" id="mc" hidden>
-    <div class="panel"><h3>XGBoost or Random Forest?</h3><div class="panel-sub"><span>Same features, same out-of-time records, fixed settings (no tuning on test years)</span></div>
+    <div class="panel"><h3>Final model and benchmark</h3><div class="panel-sub"><span>Same features, same out-of-time records, fixed settings (no tuning on test years)</span></div>
       <div class="table-wrap"><table><thead><tr><th>Measure</th><th class="num">XGBoost</th><th class="num">Random Forest</th><th>Better</th></tr></thead><tbody id="mc-tab"></tbody></table></div>
       <div class="panel-sub" id="mc-read" style="margin:10px 0 0"></div></div>
     <div class="panel"><h3>What each model relies on</h3><div class="panel-sub"><span>ROC-AUC lost when one input is shuffled within a test year, mean over test years</span></div>
@@ -320,7 +320,7 @@ tr[data-row]{cursor:pointer}tr.sel{background:var(--surface-2)}
   <div class="grid-2b mb" id="shap" hidden>
     <div class="panel"><h3>Why the model gives a risk (SHAP)</h3><div class="panel-sub"><span>Share of the explanation, mean absolute SHAP value, held-out records</span></div>
       <div id="shap-bars"></div><div class="panel-sub" id="shap-note" style="margin:10px 0 0"></div></div>
-    <div class="panel"><h3>Paddy states: what raises or lowers the risk</h3><div class="panel-sub"><span>Mean SHAP value in log-odds; red raises the risk above the average record, blue lowers it</span></div>
+    <div class="panel"><h3>Paddy states: what raises or lowers the risk</h3><div class="panel-sub" id="shap-tab-sub"><span>Mean SHAP value in log-odds; red raises the risk above the average record, blue lowers it</span></div>
       <div class="table-wrap"><table><thead><tr><th>State</th><th class="num">Total</th><th class="num">Place</th><th class="num">Crop, season</th><th class="num">Last year</th><th class="num">Rain</th><th class="num">Other</th></tr></thead><tbody id="shap-tab"></tbody></table></div></div>
   </div>
   <details class="more"><summary>Validation details: simple rules, calibration, predicted vs observed</summary>
@@ -520,7 +520,7 @@ tr[data-row]{cursor:pointer}tr.sel{background:var(--surface-2)}
 </section>
 
 <footer>
-  <div>Two-stage framework: an XGBoost disruption-risk model on UPAg district crop data, feeding an illustrative pull-based rice network (15 states → 6 hubs) with live weather, river, road and price layers. Every number is read from <span class="mono">data/*.json</span>, written by scheduled jobs; nothing is typed in by hand.</div>
+  <div>Two-stage framework: a <span class="fm-name">Random Forest</span> disruption-risk model (<span class="bm-name">XGBoost</span> as the benchmark) on UPAg district crop data, feeding an illustrative pull-based rice network (15 states → 6 hubs) with live weather, river, road and price layers. Every number is read from <span class="mono">data/*.json</span>, written by scheduled jobs; nothing is typed in by hand.</div>
   <div>Data: UPAg, data.gov.in (Agmarknet), Open-Meteo (CC BY 4.0) and GloFAS, OSRM / © OpenStreetMap contributors, CFPP, CWWG, World Bank. <span id="foot-gen"></span></div>
 </footer>
 </main>
@@ -586,6 +586,11 @@ const ramp=(p,lo,hi)=>p>=hi?'var(--crit)':p>=lo?'var(--accent-2)':'var(--accent)
 
 /* hero + freshness */
 const m=(risk&&risk.metrics)||{};
+const MODEL_NAMES={xgboost:'XGBoost',random_forest:'Random Forest'}, FIN=m.final_model||'xgboost', FL=MODEL_NAMES[FIN]||FIN, BL=FIN==='xgboost'?'Random Forest':'XGBoost';
+document.querySelectorAll('.fm-name').forEach(e=>{ e.textContent=FL; }); document.querySelectorAll('.bm-name').forEach(e=>{ e.textContent=BL; });
+/* SHAP units: log-odds (XGBoost) or probability (Random Forest, shown in percentage points) */
+const SHU=m.shap&&m.shap.units==='probability', shF=v=>SHU?(v>0?'+':'')+(100*v).toFixed(1)+' pp':(v>0?'+':'')+v.toFixed(2), shT=SHU?0.005:0.05,
+  shBase=Sp=>Sp.base_value!=null?Sp.base_value:Sp.base_logit, shOut=r=>r.mean_output!=null?r.mean_output:r.mean_logit;
 $('hero-meta').innerHTML=[ m.n?`<div><b>${m.n.toLocaleString('en-IN')}</b> labelled district-crop-season records (UPAg)</div>`:'',
   net?`<div><b>${net.origins.length}</b> paddy states → <b>${net.hubs.length}</b> consumption hubs</div>`:'',
   abs?`<div>Monte Carlo: <b>${abs.montecarlo.n.toLocaleString('en-IN')}</b> seasons · simulation ${when(abs.generated_at)}</div>`:'',
@@ -767,7 +772,7 @@ if(risk&&risk.states){ const sts=risk.states.filter(r=>r.n>=100).sort((a,b)=>b.m
   { const E=m.evaluation;
     if(E){ $('ev').hidden=false; const yrs=Object.keys(E.per_year), y0=yrs[0], y1=yrs[yrs.length-1];
       $('ev-sub').innerHTML=`<span>Each year from ${y0} to ${y1} is scored by rules and a model built only from earlier years.</span> <span>Intervals resample whole state-years.</span>`;
-      const rows=[['model','XGBoost model']].concat(Object.entries(E.labels));
+      const rows=[['model',FL+' (final model)']].concat(Object.entries(E.labels));
       $('ev-tab').innerHTML=rows.map(([k,l])=>{ const isM=k==='model', g=E.gap_ci[k];
         return `<tr${isM?' style="font-weight:600"':''}><td>${esc(l)}</td><td class="num">${E.pooled[k].toFixed(3)}</td><td class="num">${E.ci[k][0].toFixed(3)}–${E.ci[k][1].toFixed(3)}</td><td class="num">${isM?'–':E.years_model_wins[k]+' / '+E.n_years}</td></tr>`; }).join('');
       const C=E.calibration, Rc=C.recalibrated, W=360,Hh=250,L=38,R=10,T=10,B=30, mx=Math.min(1,Math.ceil(10*Math.max(...C.reliability.map(r=>Math.max(r.pred,r.obs)),...Rc.reliability.map(r=>Math.max(r.pred,r.obs))))/10);
@@ -802,16 +807,17 @@ if(risk&&risk.states){ const sts=risk.states.filter(r=>r.n>=100).sort((a,b)=>b.m
         +S_('The network itself uses severities from all years.'); } }
   /* Module 1: XGBoost vs Random Forest (same out-of-time records), permutation importance, SHAP */
   { const M=m.evaluation&&m.evaluation.models, Sp=m.shap, S_=s=>`<span>${esc(s)}</span>`;
-    if(M){ $('mc').hidden=false; const X=M.metrics.model, R=M.metrics.random_forest, f3=v=>v.toFixed(3);
+    if(M){ $('mc').hidden=false; const X=M.metrics.xgboost||M.metrics.model, R=M.metrics.random_forest, f3=v=>v.toFixed(3);
       const row=(l,a,b,hi,fmt)=>{ const w=a===b?null:(hi?a>b:a<b)?'XGBoost':'Random Forest';
         return `<tr><td>${S_(l)}</td><td class="num"${w==='XGBoost'?' style="font-weight:700"':''}>${fmt(a)}</td><td class="num"${w==='Random Forest'?' style="font-weight:700"':''}>${fmt(b)}</td><td>${S_(hi?'higher':'lower')}</td></tr>`; };
       $('mc-tab').innerHTML=row('ROC-AUC',X.roc_auc,R.roc_auc,1,f3)+`<tr><td>${S_('95% CI')}</td><td class="num">${f3(X.roc_auc_ci[0])}–${f3(X.roc_auc_ci[1])}</td><td class="num">${f3(R.roc_auc_ci[0])}–${f3(R.roc_auc_ci[1])}</td><td></td></tr>`
         +row('PR-AUC',X.pr_auc,R.pr_auc,1,f3)+row('Brier score',X.brier,R.brier,0,v=>v.toFixed(4))+row('Brier skill',X.brier_skill,R.brier_skill,1,v=>(v>=0?'+':'')+pct(100*v,1))
         +row('Calibration error',X.ece,R.ece,0,f3)+row('Training time per year',X.fit_seconds,R.fit_seconds,0,v=>v.toFixed(1)+' s');
-      const g=M.gap_ci, same=g[0]<=0&&g[1]>=0;
-      $('mc-read').innerHTML=S_('ROC-AUC difference, XGBoost minus Random Forest')+`: <b>${(X.roc_auc-R.roc_auc>=0?'+':'')+f3(X.roc_auc-R.roc_auc)}</b> (95% CI ${f3(g[0])} ${S_('to')} ${f3(g[1])}); `
-        +S_('XGBoost wins')+` <b>${M.years_xgb_wins} / ${M.n_years}</b> `+S_('test years')+'. '
-        +S_(same?'The interval includes 0: neither model is clearly better.':g[0]>0?'XGBoost is better, and the interval excludes 0.':'Random Forest is better, and the interval excludes 0.')+' '
+      const fin=M.final||'xgboost', XF=fin==='xgboost'?X:R, XB=fin==='xgboost'?R:X, g=M.final?M.gap_ci:M.gap_ci, same=g[0]<=0&&g[1]>=0, wins=M.years_final_wins!=null?M.years_final_wins:M.years_xgb_wins;
+      $('mc-read').innerHTML='<b>'+S_('Final model')+`: ${FL}</b> · `+S_('Benchmark')+`: ${BL}. `
+        +S_('ROC-AUC difference, final model minus benchmark')+`: <b>${(XF.roc_auc-XB.roc_auc>=0?'+':'')+f3(XF.roc_auc-XB.roc_auc)}</b> (95% CI ${f3(g[0])} ${S_('to')} ${f3(g[1])}); `
+        +S_('the final model wins')+` <b>${wins} / ${M.n_years}</b> `+S_('test years')+'. '
+        +S_(same?'The interval includes 0: neither model is clearly better.':g[0]>0?'The final model is better, and the interval excludes 0.':'The benchmark is better, and the interval excludes 0.')+' '
         +(M.state_rank_spearman!=null?S_('The two models rank the states almost alike')+` (Spearman ρ = <b>${M.state_rank_spearman.toFixed(2)}</b>, ${M.n_states} `+S_('states')+'). '+S_('The network uses state averages, so its inputs do not hinge on the choice of model.'):'')+' '+S_('PR-AUC of a random ranking')+` = ${f3(M.pr_auc_base_rate)}.`;
       const gs=Object.keys(X.perm_importance).sort((a,b)=>X.perm_importance[b]-X.perm_importance[a]), mx=Math.max(...gs.map(k=>Math.max(X.perm_importance[k],R.perm_importance[k],0)),1e-6);
       const w=v=>Math.max(0,100*v/mx);
@@ -819,13 +825,15 @@ if(risk&&risk.states){ const sts=risk.states.filter(r=>r.n>=100).sort((a,b)=>b.m
     if(Sp){ $('shap').hidden=false; const gs=Object.keys(Sp.share).sort((a,b)=>Sp.share[b]-Sp.share[a]);
       $('shap-bars').innerHTML=bars(gs.map(k=>({l:Sp.groups[k],v:100*Sp.share[k],c:'var(--accent)'})),{fmt:v=>v.toFixed(1)+'%'});
       const top=gs[0]; $('shap-note').innerHTML=S_('Largest share')+`: <b>${S_(Sp.groups[top])}</b>, ${pct(100*Sp.share[top],0)}. `
-        +S_('SHAP splits each prediction into parts that add up exactly to the model output; one-hot columns of a variable are added together.')+' '+S_('Explained records')+`: ${Sp.n.toLocaleString('en-IN')}.`;
+        +S_('SHAP splits each prediction into parts that add up exactly to the model output; one-hot columns of a variable are added together.')+' '+S_('Explained records')+`: ${Sp.n.toLocaleString('en-IN')}`+(Sp.n_heldout&&Sp.n_heldout>Sp.n?` / ${Sp.n_heldout.toLocaleString('en-IN')} `+S_('held-out (sample stratified by state, weighted back)'):'')+'.'
+        +(SHU?' '+S_('Random Forest SHAP: shap TreeExplainer (interventional), in percentage points of risk.'):'');
+      $('shap-tab-sub').innerHTML=S_(SHU?'Mean SHAP value in percentage points of risk; red raises the risk above the average record, blue lowers it':'Mean SHAP value in log-odds; red raises the risk above the average record, blue lowers it');
       const ly=(Sp.dependence.last_year||[])[0], rn=Sp.dependence.rain||[];
-      if(ly) $('shap-note').innerHTML+='<br>'+S_("When last year's yield was")+` ${Math.round(100*ly.x)}% `+S_('of normal, the risk rises by')+` <b>+${ly.shap.toFixed(2)}</b> `+S_('log-odds: a poor year is often followed by another.');
-      if(rn.length>2) $('shap-note').innerHTML+=' '+S_('Rain works both ways: a deficit of')+` ${Math.round(-rn[0].x)}% `+S_('adds')+` ${(rn[0].shap>0?'+':'')+rn[0].shap.toFixed(2)}, `+S_('an excess of')+` ${Math.round(rn[rn.length-1].x)}% `+S_('adds')+` ${(rn[rn.length-1].shap>0?'+':'')+rn[rn.length-1].shap.toFixed(2)}.`;
-      if(m.backtest_mean_no_rain!=null) $('shap-note').innerHTML+=' '+S_('Yet rain improves out-of-time ROC-AUC by only')+` ${(m.backtest_mean-m.backtest_mean_no_rain>=0?'+':'')+(m.backtest_mean-m.backtest_mean_no_rain).toFixed(3)}: `+S_('SHAP shows what the model uses, not what makes its predictions better.');
-      const pad=new Set(net?net.origins.map(o=>o.state):[]), rs=Sp.by_state.filter(r=>pad.has(r.state)), sv=v=>`<td class="num" style="color:${v>0.05?'var(--crit)':v<-0.05?'var(--blue)':'var(--text-2)'}">${(v>0?'+':'')+v.toFixed(2)}</td>`;
-      $('shap-tab').innerHTML=rs.map(r=>`<tr><td>${esc(r.state)}</td>${sv(r.mean_logit-Sp.base_logit)}${sv(r.place||0)}${sv(r.crop_season||0)}${sv(r.last_year||0)}${sv(r.rain||0)}${sv((r.year||0)+(r.area||0))}</tr>`).join('')||'<tr><td colspan="7" class="empty">No paddy state has enough held-out records.</td></tr>'; } }
+      if(ly) $('shap-note').innerHTML+='<br>'+S_("When last year's yield was")+` ${Math.round(100*ly.x)}% `+S_('of normal, the risk rises by')+` <b>${shF(ly.shap)}</b>`+(SHU?'. '+S_('A poor year is often followed by another.'):' '+S_('log-odds: a poor year is often followed by another.'));
+      if(rn.length>2) $('shap-note').innerHTML+=' '+S_('Rain works both ways: a deficit of')+` ${Math.round(-rn[0].x)}% `+S_('adds')+` ${shF(rn[0].shap)}, `+S_('an excess of')+` ${Math.round(rn[rn.length-1].x)}% `+S_('adds')+` ${shF(rn[rn.length-1].shap)}.`;
+      if(m.backtest_mean_no_rain!=null){ const dr=m.backtest_mean-m.backtest_mean_no_rain; $('shap-note').innerHTML+=' '+S_(dr>0.0005?'Yet rain improves out-of-time ROC-AUC by only':'Yet rain does not improve out-of-time ROC-AUC')+` (${(dr>=0?'+':'')+dr.toFixed(3)}): `+S_('SHAP shows what the model uses, not what makes its predictions better.'); }
+      const pad=new Set(net?net.origins.map(o=>o.state):[]), rs=Sp.by_state.filter(r=>pad.has(r.state)), sv=v=>`<td class="num" style="color:${v>shT?'var(--crit)':v<-shT?'var(--blue)':'var(--text-2)'}">${shF(v)}</td>`;
+      $('shap-tab').innerHTML=rs.map(r=>`<tr><td>${esc(r.state)}</td>${sv(shOut(r)-shBase(Sp))}${sv(r.place||0)}${sv(r.crop_season||0)}${sv(r.last_year||0)}${sv(r.rain||0)}${sv((r.year||0)+(r.area||0))}</tr>`).join('')||'<tr><td colspan="7" class="empty">No paddy state has enough held-out records.</td></tr>'; } }
 } else { $('ml-kpis').innerHTML=''; $('ml-states').innerHTML='<div class="empty">The ML step has not run yet.</div>'; }
 /* Module 1: probability + likely type from live signals */
 { const imdBy={}; ((imd&&imd.states)||[]).forEach(r=>{ imdBy[r.state]=r; });
@@ -874,9 +882,10 @@ if(risk&&risk.states){ const sts=risk.states.filter(r=>r.n>=100).sort((a,b)=>b.m
     const fills=MA.scenarios.map(s=>K(A(s,'none'),'fill_rate').mean), worse=[], mix=[];
     MA.scenarios.forEach(s=>s.arms.forEach(a=>{ if(a.arm==='none') return; const v=verdict(K(a,'unmet_t'))[1]; if(v==='worse') worse.push([a,s]); else if(v==='heavy') mix.push([a,s]); }));
     const cnt={}; MA.best_single.forEach(b=>{ cnt[b.label]=(cnt[b.label]||0)+1; }); const top=Object.entries(cnt).sort((a,b)=>b[1]-a[1])[0];
+    const ROUTE_WHY='On its own, route diversification lets a flooded state ship through the closure and empty its stores early; hubs keep ordering a fixed share from it late in the season, and with no alternative sourcing that share goes unfilled. Transit time does not matter: with sourcing on, routes are about neutral in floods';
     $('mit-read').innerHTML='<b>'+S_('Reading.')+'</b> '+S_(top[0])+' '+S_('cuts unmet demand most in')+` <b>${top[1]} / ${MA.scenarios.length}</b> `+S_('scenarios')+'. '
-      +(worse.length?worse.map(([a,s])=>S_(a.label)+' '+S_('makes')+' '+S_(s.label)+' '+S_('worse')).join('; ')+(worse.some(([a])=>a.arm==='route')?': '+S_('a detour takes longer than waiting for a short road closure to end'):'')+'. ':'')
-      +(mix.length?mix.map(([a,s])=>S_(a.label)+' ('+S_(s.label)+')').join('; ')+': '+S_('more seasons change one way, but the average change is not clearly different from 0, so it is not a firm result')+'. ':'')
+      +(worse.length?worse.map(([a,s])=>S_(a.label)+' '+S_('makes')+' '+S_(s.label)+' '+S_('worse')).join('; ')+(worse.some(([a])=>a.arm==='route')?': '+S_(ROUTE_WHY):'')+'. ':'')
+      +(mix.length?mix.map(([a,s])=>{ const x=a.kpis.find(k=>k.kpi==='unmet_t'); return S_(a.label)+' ('+S_(s.label)+')'+(x?`: ${S_(x.effect_r<0?'worse in':'better in')} <b>${x.effect_r<0?x.seasons_worse:x.seasons_better}</b> ${S_('of')} ${x.seasons_better+x.seasons_worse} ${S_('seasons that change')}`:''); }).join('; ')+'. '+S_('The average change is not clearly different from 0, because a few seasons dominate it.')+(mix.some(([a])=>a.arm==='route')?' '+S_(ROUTE_WHY)+'.':'')+' ':'')
       +S_('Without any mitigation the network already meets')+` ${Math.min(...fills).toFixed(1)}–${Math.max(...fills).toFixed(1)}% `+S_('of hub demand, so the percentages are large changes to a small shortfall: read the ranking, not the size.');
     const As=MA.assumptions;
     $('mit-method').innerHTML=S_(MA.method)+' '+S_('Assumptions (not measured)')+`: ${S_('detour')} ×${As.detour_x}, ${S_('alternative route capacity')} ${pct(100*As.alt_route_capacity,0)}, ${S_('stock moved before a failure')} ${pct(100*As.transfer_share,0)} (${As.transfer_warning_days} ${S_('days warning')}), ${S_('share farmers can sell next door')} ${pct(100*As.farmer_share,0)}.`;
@@ -1144,9 +1153,9 @@ if(md.length){ const comms=[...new Set(md.map(r=>r.commodity))]; let cur=comms.f
     const nearBtn=k=>{ const [s,d]=k.split('|'), r=riskOf(k); return `<button type="button" data-k="${esc(k)}"><b>${esc(d)}</b>${s!==F.state?' <span class="muted">'+esc(s)+'</span>':''} · <span style="color:${r?PAL.bins[binOf(r.p)]:'var(--text-mute)'};font-weight:600">${r?pct(100*r.p,0):'–'}</span></button>`; };
     function stateBox(s,crop){ const Sp=m&&m.shap, r=Sp&&Sp.by_state&&Sp.by_state.find(x=>x.state===s), i=O.findIndex(o=>o.state===s);
       let h=`<div class="state-box"><span class="sl-tag">${S_('State-level')} · ${esc(s)}</span><div class="panel-sub" style="margin:4px 0 8px">${S_('These two results are for the whole state. The simulation does not model districts; district risk above comes from the ML model.')}</div>`;
-      if(r){ const sv=v=>`<td class="num" style="color:${v>0.05?'var(--crit)':v<-0.05?'var(--blue)':'var(--text-2)'}">${(v>0?'+':'')+v.toFixed(2)}</td>`;
-        h+=`<div style="font-weight:600;font-size:13px">${S_('Why the model rates this state as it does (SHAP, log-odds vs India)')} <span class="muted" style="font-weight:400">· ${S_('all crops')}</span></div><div class="table-wrap"><table><tbody>`
-          +[['Overall',r.mean_logit-Sp.base_logit],['Place',r.place||0],['Crop and season',r.crop_season||0],["Last year's yield",r.last_year||0],['Rain',r.rain||0],['Year and area',(r.year||0)+(r.area||0)]].map(([l,v],k)=>`<tr${k?'':' style="font-weight:600"'}><td>${S_(l)}</td>${sv(v)}</tr>`).join('')+'</tbody></table></div>';
+      if(r){ const sv=v=>`<td class="num" style="color:${v>shT?'var(--crit)':v<-shT?'var(--blue)':'var(--text-2)'}">${shF(v)}</td>`;
+        h+=`<div style="font-weight:600;font-size:13px">${S_(SHU?'Why the model rates this state as it does (SHAP, percentage points vs India)':'Why the model rates this state as it does (SHAP, log-odds vs India)')} <span class="muted" style="font-weight:400">· ${S_('all crops')}</span></div><div class="table-wrap"><table><tbody>`
+          +[['Overall',shOut(r)-shBase(Sp)],['Place',r.place||0],['Crop and season',r.crop_season||0],["Last year's yield",r.last_year||0],['Rain',r.rain||0],['Year and area',(r.year||0)+(r.area||0)]].map(([l,v],k)=>`<tr${k?'':' style="font-weight:600"'}><td>${S_(l)}</td>${sv(v)}</tr>`).join('')+'</tbody></table></div>';
       } else h+=`<div class="muted" style="font-size:12.5px">${S_('No SHAP split for this state (too few held-out records, or the pipeline has not produced it yet).')}</div>`;
       if(crop&&crop!=='Rice') h+=`<div class="muted" style="font-size:12.5px;margin-top:10px">${S_('No supply-chain simulation for')} ${S_(crop)} · ${S_('the simulation models paddy and rice only.')}</div>`;
       else if(i>=0&&net&&abs){ const sc=scenFor(i), lab=k=>{ const a=ARMS.find(x=>x[0]===k); return a?a[1]:k; };
@@ -1200,7 +1209,7 @@ if(md.length){ const comms=[...new Set(md.map(r=>r.commodity))]; let cur=comms.f
   }
 }
 { const d=m.backtest_mean&&m.backtest_mean_no_rain?m.backtest_mean-m.backtest_mean_no_rain:null, wfa=abs&&abs.assumptions.warehouse_failure;
-  $('limits-open').innerHTML=[`<b>ML signal</b>: mostly place and crop history. Seasonal rainfall ${m.uses_rain?`is an input but adds only ${d!=null?(d>=0?'+':'')+d.toFixed(3):'–'} ROC-AUC`:'is not an input yet'}, so a risk score says where shortfalls recur, not why. The current season's rain enters once IMD publishes its yearly archive.`,
+  $('limits-open').innerHTML=[`<b>ML signal</b>: mostly place and crop history. Seasonal rainfall ${m.uses_rain?(d!=null&&d<=0.0005?`is an input but does not improve the year-by-year ROC-AUC (${(d>=0?'+':'')+d.toFixed(3)})`:`is an input but adds only ${d!=null?(d>=0?'+':'')+d.toFixed(3):'–'} ROC-AUC`):'is not an input yet'}, so a risk score says where shortfalls recur, not why. The current season's rain enters once IMD publishes its yearly archive.`,
     `<b>Network</b>: illustrative. Hub demand, buffer cover and dispatch limits are assumptions, and there is no public state-to-hub flow data to validate it. Rank states and strategies; do not read the percentages literally.`,
     m.evaluation&&m.evaluation.severity_check?`<b>Severity</b>: a state's typical shortfall, measured out-of-time, is no better than one figure for all states (average error ${m.evaluation.severity_check.records.state_est.mae.toFixed(1)} vs ${m.evaluation.severity_check.records.fixed.mae.toFixed(1)} points for a fixed ${m.evaluation.severity_check.default}%). The risk ranking rests on the probability.`:'',
     abs&&abs.sensitivity?`<b>Assumptions matter</b>: hub stock target and dispatch capacity change how much every response helps; with 14 days of hub stock there is almost no shortfall left. Warehouse transfer and the flood result for alternative routes are not robust (see Module 2).`:'',

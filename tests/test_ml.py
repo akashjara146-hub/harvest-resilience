@@ -88,7 +88,7 @@ def test_evaluate_reports_baselines_cis_and_calibration():
     import json
     d = synth(4, n_series=80); d["yield"] = d["production"] / d["area"]
     ev = ml.evaluate(ml.add_labels(d), 2014, boot=60)
-    assert set(ev["pooled"]) == {"model", "random_forest", *ml.BASELINES} and ev["n_years"] == len(ev["per_year"]) >= 4
+    assert set(ev["pooled"]) == {"model", "xgboost", "random_forest", *ml.BASELINES} and ev["pooled"]["model"] == ev["pooled"][ml.FINAL] and ev["n_years"] == len(ev["per_year"]) >= 4
     for k, (lo, hi) in ev["ci"].items(): assert lo <= ev["pooled"][k] <= hi
     c = ev["calibration"]; assert sum(r["n"] for r in c["reliability"]) == ev["n"] and 0 <= c["ece"] < 1
     assert 0 <= c["brier_model"] < 1 and 0 <= c["brier_climatology"] < 1 and ev["pooled"]["history_rate"] > 0.6   # synthetic risk is history-driven
@@ -99,12 +99,13 @@ def test_random_forest_is_scored_on_the_same_records():
     import json
     d = synth(5, n_series=80); d["yield"] = d["production"] / d["area"]
     ev = ml.evaluate(ml.add_labels(d), 2014, boot=60); M = ev["models"]
-    for k in ("model", "random_forest"):
+    for k in ("xgboost", "random_forest"):
         x = M["metrics"][k]; assert 0.5 < x["roc_auc"] <= 1 and x["roc_auc_ci"][0] <= x["roc_auc"] <= x["roc_auc_ci"][1]
         assert x["pr_auc"] > M["pr_auc_base_rate"] and 0 <= x["ece"] < 1             # both beat a random ranking on this data
         assert x["perm_importance"]["year"] == 0                                    # constant within a test year
         assert x["perm_importance"]["place"] > x["perm_importance"]["area"]         # synthetic risk sits in the district
-    assert M["gap_ci"] == ev["gap_ci"]["random_forest"] and 0 <= M["years_xgb_wins"] <= M["n_years"] == ev["n_years"]
+    assert M["final"] == ml.FINAL and M["benchmark"] != M["final"] and M["gap_ci"] == ev["gap_ci"][M["benchmark"]]
+    assert 0 <= M["years_final_wins"] <= M["n_years"] == ev["n_years"]
     json.dumps(ev, allow_nan=False)
 
 def test_rf_design_imputes_rain_with_a_missing_flag():
@@ -119,7 +120,8 @@ def test_shap_groups_add_up_to_the_model_output():
     d = synth(7); d["yield"] = d["production"] / d["area"]; d = ml.add_labels(d); r = ml.train(d)
     S = r["metrics"]["shap"]; assert S["additivity_max_err"] < 1e-3 and abs(sum(S["share"].values()) - 1) < 1e-6
     assert S["share"]["place"] > 0.1 and S["share"]["area"] < 0.01                  # risk is set per district; area is constant in synth()
-    b = S["by_state"][0]; assert abs(S["base_logit"] + sum(b[g] for g in S["share"]) - b["mean_logit"]) < 1e-3   # state means add up too
+    b = S["by_state"][0]; assert abs(S["base_value"] + sum(b[g] for g in S["share"]) - b["mean_output"]) < 1e-3   # state means add up too
+    assert S["model"] == "xgboost" and S["units"] == "log-odds" and S["n"] == S["n_heldout"]
     assert {x["state"] for x in S["by_state"]} <= set(d["state"]) and S["dependence"]["last_year"]
 
 def test_severity_check_is_out_of_time():
@@ -135,3 +137,22 @@ def test_severity_check_is_out_of_time():
     sc2 = ml.evaluate(df2, 2012, boot=20, compare=False)["severity_check"]
     y0 = min(sc["expected_loss"]["by_year"]); assert sc["expected_loss"]["by_year"][y0] == sc2["expected_loss"]["by_year"][y0]
     import json; json.dumps(sc, allow_nan=False)
+
+def test_final_model_switch_drives_risk_scores_lookup_and_shap():
+    df = ml.add_labels(synth().assign(**{"yield": lambda d: d.production / d.area})); assert ml.FINAL == "xgboost"
+    try:
+        ml.set_final_model("random_forest")
+        r = ml.train(df, temporal_from=2015); M = r["metrics"]
+        assert M["final_model"] == "random_forest" and type(r["model"]).__name__ == "RandomForestClassifier" and M["roc_auc_random_split"] > 0.6
+        S = M["shap"]                                               # Random Forest SHAP via shap.TreeExplainer
+        assert S["model"] == "random_forest" and S["units"] == "probability" and S["additivity_max_err"] < 1e-6
+        assert abs(sum(S["share"].values()) - 1) < 1e-6 and S["share"]["place"] > 0.1 and S["share"]["area"] < 0.01
+        b = S["by_state"][0]; assert abs(S["base_value"] + sum(b[g] for g in S["share"]) - b["mean_output"]) < 1e-3
+        ev = M["evaluation"]; assert ev["final_model"] == "random_forest" and ev["models"]["benchmark"] == "xgboost"
+        assert ev["pooled"]["model"] == ev["pooled"]["random_forest"]          # calibration and baselines describe the final model
+        oof, auc = ml.oof_predict(df, k=3); assert oof["pred"].between(0, 1).all() and auc > 0.6
+        import pytest
+        with pytest.raises(ValueError): ml.set_final_model("lightgbm")
+    finally:
+        ml.set_final_model("xgboost")
+    r = ml.train(df); assert r["metrics"]["final_model"] == "xgboost" and r["metrics"]["shap"]["units"] == "log-odds"

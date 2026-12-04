@@ -48,7 +48,9 @@ def step_ml():
     df = ml.add_labels(ml.load_panel(files, cfg["columns"]))
     rain = os.path.join(ROOT, "data", "derived", "rain_district_season.csv")   # built on a PC by scripts/build_rain_features.py
     if os.path.exists(rain): df = ml.add_rain(df, rain); print("ml: IMD rain features joined for", round(100 * df["rain_dep_pct"].notna().mean(), 1), "% of records")
+    ml.set_final_model(cfg.get("final_model", "xgboost"))
     r = ml.train(df, temporal_from=cfg.get("temporal_from"))
+    r["metrics"]["final_model_reason"] = cfg.get("final_model_reason")
     tab = ml.risk_tables(r["preds"]); tab["metrics"] = r["metrics"]
     os.makedirs(J("model"), exist_ok=True); json.dump(tab, open(J("model", "risk_india.json"), "w"), indent=1)
     # risk lookup (state -> district -> crop -> year), every record scored out-of-fold

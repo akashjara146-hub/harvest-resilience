@@ -2,6 +2,8 @@
   "india": {
     "files": ["data/raw/cropwise-area-production-yield-upag.csv"],
     "columns": {"state": "state_name", "district": "district_name", "crop": "crop_name", "season": "season", "year": "year", "area": "area", "production": "production"},
-    "temporal_from": 2020
+    "temporal_from": 2020,
+    "final_model": "random_forest",
+    "final_model_reason": "Random Forest has the higher out-of-time ROC-AUC (0.715 vs 0.704 for XGBoost; the 95% interval of the difference excludes 0) and is better in 4 of 5 test years. XGBoost is kept as the benchmark model. Both rank states almost the same (Spearman 0.98), so the network inputs change little."
   }
 }

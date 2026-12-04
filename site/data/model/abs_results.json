@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-04T08:09:46Z",
+ "generated_at": "2026-12-04T07:00:51Z",
  "routes": "live road routes",
  "assumptions": {
   "hub_cover_days": 7,
@@ -66,116 +66,116 @@
   }
  ],
  "montecarlo": {
-  "n": 500,
-  "mean_unmet_pct": 0.01784387788907448,
+  "n": 4000,
+  "mean_unmet_pct": 0.05936629131236413,
   "p90_unmet_pct": 0.0,
-  "p_over_1pct": 0.006,
-  "mean_states_disrupted": 1.716
+  "p_over_1pct": 0.0205,
+  "mean_states_disrupted": 2.01825
  },
  "criticality": [
   {
    "state": "Punjab",
    "est_lmt": 180.0,
    "unmet_pct_harvest_minus50": 3.2793,
-   "p_disrupt": 0.0711999983,
-   "expected_loss_index": 0.23349
+   "p_disrupt": 0.0909,
+   "expected_loss_index": 0.29809
   },
   {
    "state": "Chhattisgarh",
    "est_lmt": 109.0,
    "unmet_pct_harvest_minus50": 0.1337,
-   "p_disrupt": 0.0960000008,
-   "expected_loss_index": 0.01284
+   "p_disrupt": 0.1199,
+   "expected_loss_index": 0.01603
   },
   {
    "state": "Andhra Pradesh",
    "est_lmt": 25.0,
    "unmet_pct_harvest_minus50": 0.0,
-   "p_disrupt": 0.1110000014,
+   "p_disrupt": 0.1625,
    "expected_loss_index": 0.0
   },
   {
    "state": "Assam",
    "est_lmt": 8.49,
    "unmet_pct_harvest_minus50": 0.0,
-   "p_disrupt": 0.1093000025,
+   "p_disrupt": 0.1277,
    "expected_loss_index": 0.0
   },
   {
    "state": "Bihar",
    "est_lmt": 35.0,
    "unmet_pct_harvest_minus50": 0.0,
-   "p_disrupt": 0.1544000059,
+   "p_disrupt": 0.1481,
    "expected_loss_index": 0.0
   },
   {
    "state": "Haryana",
    "est_lmt": 58.0,
    "unmet_pct_harvest_minus50": 0.0,
-   "p_disrupt": 0.0803000033,
+   "p_disrupt": 0.1044,
    "expected_loss_index": 0.0
   },
   {
    "state": "Jharkhand",
    "est_lmt": 1.96,
    "unmet_pct_harvest_minus50": 0.0,
-   "p_disrupt": 0.1290999949,
+   "p_disrupt": 0.1538,
    "expected_loss_index": 0.0
   },
   {
    "state": "Kerala",
    "est_lmt": 2.34,
    "unmet_pct_harvest_minus50": 0.0,
-   "p_disrupt": 0.1524000019,
+   "p_disrupt": 0.1467,
    "expected_loss_index": 0.0
   },
   {
    "state": "Madhya Pradesh",
    "est_lmt": 46.0,
    "unmet_pct_harvest_minus50": 0.0,
-   "p_disrupt": 0.1657000035,
+   "p_disrupt": 0.1719,
    "expected_loss_index": 0.0
   },
   {
    "state": "Maharashtra",
    "est_lmt": 10.0,
    "unmet_pct_harvest_minus50": 0.0,
-   "p_disrupt": 0.135800004,
+   "p_disrupt": 0.1431,
    "expected_loss_index": 0.0
   },
   {
    "state": "Odisha",
    "est_lmt": 64.0,
    "unmet_pct_harvest_minus50": 0.0,
-   "p_disrupt": 0.1077999994,
+   "p_disrupt": 0.1295,
    "expected_loss_index": 0.0
   },
   {
    "state": "Tamil Nadu",
    "est_lmt": 28.29,
    "unmet_pct_harvest_minus50": 0.0,
-   "p_disrupt": 0.2314999998,
+   "p_disrupt": 0.2338,
    "expected_loss_index": 0.0
   },
   {
    "state": "Telangana",
    "est_lmt": 57.0,
    "unmet_pct_harvest_minus50": 0.0,
-   "p_disrupt": 0.1013000011,
+   "p_disrupt": 0.1117,
    "expected_loss_index": 0.0
   },
   {
    "state": "Uttarakhand",
    "est_lmt": 7.0,
    "unmet_pct_harvest_minus50": 0.0,
-   "p_disrupt": 0.0734999999,
+   "p_disrupt": 0.0791,
    "expected_loss_index": 0.0
   },
   {
    "state": "West Bengal",
    "est_lmt": 24.0,
    "unmet_pct_harvest_minus50": 0.0,
-   "p_disrupt": 0.0838999972,
+   "p_disrupt": 0.0957,
    "expected_loss_index": 0.0
   }
  ],
@@ -412,196 +412,186 @@
  "ml_to_farmer": [
   {
    "state": "Punjab",
-   "p_disrupt": 0.0711999983,
+   "p_disrupt": 0.0909,
    "sev": 0.25,
    "volume_t": 12060000,
-   "expected_farm_loss_t": 214668,
+   "expected_farm_loss_t": 274064,
    "hub_unmet_now_pct": 0.0,
    "hub_unmet_buffer_surge_pct": 0.0
   },
   {
    "state": "Chhattisgarh",
-   "p_disrupt": 0.0960000008,
+   "p_disrupt": 0.1199,
    "sev": 0.2458,
    "volume_t": 7303000,
-   "expected_farm_loss_t": 172327,
-   "hub_unmet_now_pct": 0.0,
-   "hub_unmet_buffer_surge_pct": 0.0
-  },
-  {
-   "state": "Madhya Pradesh",
-   "p_disrupt": 0.1657000035,
-   "sev": 0.2925,
-   "volume_t": 3082000,
-   "expected_farm_loss_t": 149376,
+   "expected_farm_loss_t": 215230,
    "hub_unmet_now_pct": 0.0,
    "hub_unmet_buffer_surge_pct": 0.0
   },
   {
    "state": "Odisha",
-   "p_disrupt": 0.1077999994,
+   "p_disrupt": 0.1295,
    "sev": 0.292,
    "volume_t": 4288000,
-   "expected_farm_loss_t": 134976,
+   "expected_farm_loss_t": 162146,
+   "hub_unmet_now_pct": 0.0,
+   "hub_unmet_buffer_surge_pct": 0.0
+  },
+  {
+   "state": "Madhya Pradesh",
+   "p_disrupt": 0.1719,
+   "sev": 0.2925,
+   "volume_t": 3082000,
+   "expected_farm_loss_t": 154965,
    "hub_unmet_now_pct": 0.0,
    "hub_unmet_buffer_surge_pct": 0.0
   },
   {
    "state": "Tamil Nadu",
-   "p_disrupt": 0.2314999998,
+   "p_disrupt": 0.2338,
    "sev": 0.2115,
    "volume_t": 1895430,
-   "expected_farm_loss_t": 92805,
+   "expected_farm_loss_t": 93727,
    "hub_unmet_now_pct": 0.0,
    "hub_unmet_buffer_surge_pct": 0.0
   },
   {
    "state": "Bihar",
-   "p_disrupt": 0.1544000059,
+   "p_disrupt": 0.1481,
    "sev": 0.253,
    "volume_t": 2345000,
-   "expected_farm_loss_t": 91603,
+   "expected_farm_loss_t": 87866,
    "hub_unmet_now_pct": 0.0,
    "hub_unmet_buffer_surge_pct": 0.0
   },
   {
    "state": "Telangana",
-   "p_disrupt": 0.1013000011,
+   "p_disrupt": 0.1117,
    "sev": 0.1799,
    "volume_t": 3819000,
-   "expected_farm_loss_t": 69597,
-   "hub_unmet_now_pct": 0.0,
-   "hub_unmet_buffer_surge_pct": 0.0
-  },
-  {
-   "state": "Haryana",
-   "p_disrupt": 0.0803000033,
-   "sev": 0.1826,
-   "volume_t": 3886000,
-   "expected_farm_loss_t": 56980,
+   "expected_farm_loss_t": 76742,
    "hub_unmet_now_pct": 0.0,
    "hub_unmet_buffer_surge_pct": 0.0
   },
   {
    "state": "Andhra Pradesh",
-   "p_disrupt": 0.1110000014,
+   "p_disrupt": 0.1625,
    "sev": 0.2742,
    "volume_t": 1675000,
-   "expected_farm_loss_t": 50981,
+   "expected_farm_loss_t": 74634,
+   "hub_unmet_now_pct": 0.0,
+   "hub_unmet_buffer_surge_pct": 0.0
+  },
+  {
+   "state": "Haryana",
+   "p_disrupt": 0.1044,
+   "sev": 0.1826,
+   "volume_t": 3886000,
+   "expected_farm_loss_t": 74081,
    "hub_unmet_now_pct": 0.0,
    "hub_unmet_buffer_surge_pct": 0.0
   },
   {
    "state": "West Bengal",
-   "p_disrupt": 0.0838999972,
+   "p_disrupt": 0.0957,
    "sev": 0.2618,
    "volume_t": 1608000,
-   "expected_farm_loss_t": 35320,
+   "expected_farm_loss_t": 40287,
    "hub_unmet_now_pct": 0.0,
    "hub_unmet_buffer_surge_pct": 0.0
   },
   {
    "state": "Maharashtra",
-   "p_disrupt": 0.135800004,
+   "p_disrupt": 0.1431,
    "sev": 0.2594,
    "volume_t": 670000,
-   "expected_farm_loss_t": 23602,
+   "expected_farm_loss_t": 24870,
    "hub_unmet_now_pct": 0.0,
    "hub_unmet_buffer_surge_pct": 0.0
   },
   {
    "state": "Assam",
-   "p_disrupt": 0.1093000025,
+   "p_disrupt": 0.1277,
    "sev": 0.234,
    "volume_t": 568830,
-   "expected_farm_loss_t": 14549,
+   "expected_farm_loss_t": 16998,
    "hub_unmet_now_pct": 0.0,
    "hub_unmet_buffer_surge_pct": 0.0
   },
   {
    "state": "Uttarakhand",
-   "p_disrupt": 0.0734999999,
+   "p_disrupt": 0.0791,
    "sev": 0.25,
    "volume_t": 469000,
-   "expected_farm_loss_t": 8618,
+   "expected_farm_loss_t": 9274,
    "hub_unmet_now_pct": 0.0,
    "hub_unmet_buffer_surge_pct": 0.0
   },
   {
    "state": "Kerala",
-   "p_disrupt": 0.1524000019,
+   "p_disrupt": 0.1467,
    "sev": 0.2971,
    "volume_t": 156780,
-   "expected_farm_loss_t": 7099,
+   "expected_farm_loss_t": 6833,
    "hub_unmet_now_pct": 0.0,
    "hub_unmet_buffer_surge_pct": 0.0
   },
   {
    "state": "Jharkhand",
-   "p_disrupt": 0.1290999949,
+   "p_disrupt": 0.1538,
    "sev": 0.2893,
    "volume_t": 131320,
-   "expected_farm_loss_t": 4905,
+   "expected_farm_loss_t": 5843,
    "hub_unmet_now_pct": 0.0,
    "hub_unmet_buffer_surge_pct": 0.0
   }
  ],
  "risk_vs_uniform": {
   "seasons": 4000,
-  "uniform_p": 0.1202,
-  "uniform_sev": 0.2134,
+  "uniform_p": 0.1346,
+  "uniform_sev": 0.2227,
   "note": "Same random numbers and the same expected tonnage lost in both arms; only where the losses fall differs.",
-  "spearman_expected_loss": 0.929,
+  "spearman_expected_loss": 0.921,
   "loss_share": [
    {
     "state": "Punjab",
-    "risk_pct": 19.0,
+    "risk_pct": 20.8,
     "uniform_pct": 27.4
    },
    {
     "state": "Madhya Pradesh",
-    "risk_pct": 13.2,
+    "risk_pct": 11.8,
     "uniform_pct": 7.0
    },
    {
-    "state": "Tamil Nadu",
-    "risk_pct": 8.2,
-    "uniform_pct": 4.3
-   },
-   {
     "state": "Haryana",
-    "risk_pct": 5.1,
+    "risk_pct": 5.6,
     "uniform_pct": 8.8
    },
    {
-    "state": "Bihar",
-    "risk_pct": 8.1,
-    "uniform_pct": 5.3
-   },
-   {
     "state": "Telangana",
-    "risk_pct": 6.2,
+    "risk_pct": 5.8,
     "uniform_pct": 8.7
    },
    {
+    "state": "Tamil Nadu",
+    "risk_pct": 7.1,
+    "uniform_pct": 4.3
+   },
+   {
     "state": "Odisha",
-    "risk_pct": 12.0,
+    "risk_pct": 12.3,
     "uniform_pct": 9.8
    },
    {
-    "state": "Chhattisgarh",
-    "risk_pct": 15.3,
-    "uniform_pct": 16.6
-   },
-   {
     "state": "Andhra Pradesh",
-    "risk_pct": 4.5,
+    "risk_pct": 5.7,
     "uniform_pct": 3.8
    },
    {
-    "state": "Maharashtra",
-    "risk_pct": 2.1,
-    "uniform_pct": 1.5
+    "state": "Bihar",
+    "risk_pct": 6.7,
+    "uniform_pct": 5.3
    },
    {
     "state": "West Bengal",
@@ -610,18 +600,28 @@
    },
    {
     "state": "Uttarakhand",
-    "risk_pct": 0.8,
+    "risk_pct": 0.7,
     "uniform_pct": 1.1
    },
    {
-    "state": "Kerala",
-    "risk_pct": 0.6,
-    "uniform_pct": 0.4
+    "state": "Maharashtra",
+    "risk_pct": 1.9,
+    "uniform_pct": 1.5
+   },
+   {
+    "state": "Chhattisgarh",
+    "risk_pct": 16.3,
+    "uniform_pct": 16.6
    },
    {
     "state": "Jharkhand",
     "risk_pct": 0.4,
     "uniform_pct": 0.3
+   },
+   {
+    "state": "Kerala",
+    "risk_pct": 0.5,
+    "uniform_pct": 0.4
    },
    {
     "state": "Assam",
@@ -630,55 +630,55 @@
    }
   ],
   "risk": {
-   "mean_unmet_pct": 0.03703,
-   "mean_stockout_hub_days": 0.4482,
-   "seasons_with_stockout": 0.0467
+   "mean_unmet_pct": 0.05937,
+   "mean_stockout_hub_days": 0.7117,
+   "seasons_with_stockout": 0.0703
   },
   "uniform": {
-   "mean_unmet_pct": 0.02167,
-   "mean_stockout_hub_days": 0.2755,
-   "seasons_with_stockout": 0.034
+   "mean_unmet_pct": 0.04153,
+   "mean_stockout_hub_days": 0.4855,
+   "seasons_with_stockout": 0.0512
   },
   "diff_unmet_ci": [
-   0.01536,
-   0.00752,
-   0.02304
+   0.01784,
+   0.00926,
+   0.02569
   ],
   "diff_stockout_ci": [
-   0.17275,
-   0.10148,
-   0.24451
+   0.22625,
+   0.15424,
+   0.2955
   ],
   "hub_unmet": [
    {
     "hub": "Delhi NCR",
-    "risk_pct": 0.026,
-    "uniform_pct": 0.0137
+    "risk_pct": 0.0416,
+    "uniform_pct": 0.029
    },
    {
     "hub": "Mumbai",
-    "risk_pct": 0.0247,
-    "uniform_pct": 0.0148
+    "risk_pct": 0.0395,
+    "uniform_pct": 0.0297
    },
    {
     "hub": "Kolkata",
-    "risk_pct": 0.0153,
-    "uniform_pct": 0.0082
+    "risk_pct": 0.0254,
+    "uniform_pct": 0.0187
    },
    {
     "hub": "Chennai",
-    "risk_pct": 0.0495,
-    "uniform_pct": 0.0292
+    "risk_pct": 0.0789,
+    "uniform_pct": 0.0541
    },
    {
     "hub": "Bengaluru",
-    "risk_pct": 0.0372,
-    "uniform_pct": 0.022
+    "risk_pct": 0.0604,
+    "uniform_pct": 0.043
    },
    {
     "hub": "Hyderabad",
-    "risk_pct": 0.0695,
-    "uniform_pct": 0.0422
+    "risk_pct": 0.1103,
+    "uniform_pct": 0.0747
    }
   ],
   "top_hubs_risk": [
@@ -692,35 +692,35 @@
   "levers": [
    {
     "lever": "+2 days of cover at every hub",
-    "mean_unmet_pct": 0.00792,
-    "mean_stockout_hub_days": 0.0938,
-    "unmet_cut_pct": 78.6,
+    "mean_unmet_pct": 0.01497,
+    "mean_stockout_hub_days": 0.1698,
+    "unmet_cut_pct": 74.8,
     "diff_unmet_ci": [
-     -0.02911,
-     -0.03514,
-     -0.02352
+     -0.0444,
+     -0.05165,
+     -0.0376
     ]
    },
    {
     "lever": "+6 days of cover at the 2 most exposed hubs (Hyderabad and Chennai)",
-    "mean_unmet_pct": 0.01737,
-    "mean_stockout_hub_days": 0.196,
-    "unmet_cut_pct": 53.1,
+    "mean_unmet_pct": 0.02825,
+    "mean_stockout_hub_days": 0.319,
+    "unmet_cut_pct": 52.4,
     "diff_unmet_ci": [
-     -0.01966,
-     -0.02364,
-     -0.01589
+     -0.03112,
+     -0.03621,
+     -0.02641
     ]
    },
    {
-    "lever": "2x dispatch in the 3 highest-risk states (Punjab, Chhattisgarh, Madhya Pradesh)",
-    "mean_unmet_pct": 0.04464,
-    "mean_stockout_hub_days": 0.478,
-    "unmet_cut_pct": -20.6,
+    "lever": "2x dispatch in the 3 highest-risk states (Punjab, Chhattisgarh, Odisha)",
+    "mean_unmet_pct": 0.06918,
+    "mean_stockout_hub_days": 0.7295,
+    "unmet_cut_pct": -16.5,
     "diff_unmet_ci": [
-     0.00761,
-     0.00294,
-     0.01198
+     0.00981,
+     0.00397,
+     0.01583
     ]
    }
   ]
@@ -729,52 +729,52 @@
   "seasons": 4000,
   "extra_hub_days": 12.0,
   "top_risk_states": [
-   "Tamil Nadu",
    "Madhya Pradesh",
-   "Kerala"
+   "Tamil Nadu",
+   "Andhra Pradesh"
   ],
   "note": "Shocks drawn from the ML probabilities and severities; the same random draws for every arm.",
   "hubs": [
    {
     "hub": "Delhi NCR",
-    "exposure": 0.0203,
-    "ml_cover_days": 8.57
+    "exposure": 0.0247,
+    "ml_cover_days": 8.65
    },
    {
     "hub": "Mumbai",
-    "exposure": 0.0263,
-    "ml_cover_days": 9.04
+    "exposure": 0.0305,
+    "ml_cover_days": 9.05
    },
    {
     "hub": "Kolkata",
-    "exposure": 0.0266,
-    "ml_cover_days": 9.07
+    "exposure": 0.0307,
+    "ml_cover_days": 9.06
    },
    {
     "hub": "Chennai",
-    "exposure": 0.0293,
-    "ml_cover_days": 9.27
+    "exposure": 0.0336,
+    "ml_cover_days": 9.25
    },
    {
     "hub": "Bengaluru",
-    "exposure": 0.0295,
-    "ml_cover_days": 9.29
+    "exposure": 0.0334,
+    "ml_cover_days": 9.24
    },
    {
     "hub": "Hyderabad",
-    "exposure": 0.0226,
-    "ml_cover_days": 8.76
+    "exposure": 0.0261,
+    "ml_cover_days": 8.75
    }
   ],
   "arms": [
    {
     "key": "fixed",
     "label": "Fixed rules (today)",
-    "mean_unmet_pct": 0.03703,
-    "mean_stockout_hub_days": 0.4482,
-    "seasons_with_stockout": 0.0467,
-    "haul_km": 1079.5,
-    "farmer_offtake": 0.9536,
+    "mean_unmet_pct": 0.05937,
+    "mean_stockout_hub_days": 0.7117,
+    "seasons_with_stockout": 0.0703,
+    "haul_km": 1080.9,
+    "farmer_offtake": 0.9564,
     "offtake_top_risk_states": 1.0,
     "normal_season_unmet_pct": 0.0,
     "vs_fixed_unmet_ci": null,
@@ -783,135 +783,135 @@
    {
     "key": "even",
     "label": "+2 days of cover at every hub",
-    "mean_unmet_pct": 0.00792,
-    "mean_stockout_hub_days": 0.0938,
-    "seasons_with_stockout": 0.014,
-    "haul_km": 1079.5,
-    "farmer_offtake": 0.9536,
+    "mean_unmet_pct": 0.01497,
+    "mean_stockout_hub_days": 0.1698,
+    "seasons_with_stockout": 0.021,
+    "haul_km": 1080.9,
+    "farmer_offtake": 0.9564,
     "offtake_top_risk_states": 1.0,
     "normal_season_unmet_pct": 0.0,
     "vs_fixed_unmet_ci": [
-     -0.02911,
-     -0.03514,
-     -0.02352
+     -0.0444,
+     -0.05165,
+     -0.0376
     ],
     "vs_even_unmet_ci": null
    },
    {
     "key": "ml_hubs",
     "label": "ML-aware hubs: the same extra stock, shared by exposure",
-    "mean_unmet_pct": 0.00827,
-    "mean_stockout_hub_days": 0.0955,
-    "seasons_with_stockout": 0.0165,
-    "haul_km": 1079.5,
-    "farmer_offtake": 0.9536,
+    "mean_unmet_pct": 0.01541,
+    "mean_stockout_hub_days": 0.17,
+    "seasons_with_stockout": 0.0257,
+    "haul_km": 1080.9,
+    "farmer_offtake": 0.9564,
     "offtake_top_risk_states": 1.0,
     "normal_season_unmet_pct": 0.0,
     "vs_fixed_unmet_ci": [
-     -0.02876,
-     -0.03467,
-     -0.02323
+     -0.04396,
+     -0.05114,
+     -0.0372
     ],
     "vs_even_unmet_ci": [
-     0.00035,
-     0.00022,
-     0.0005
+     0.00044,
+     0.00029,
+     0.00059
     ]
    },
    {
     "key": "ml_buyers_0.5",
     "label": "ML-aware buyers (risk aversion 0.5)",
-    "mean_unmet_pct": 0.05215,
-    "mean_stockout_hub_days": 0.642,
-    "seasons_with_stockout": 0.0648,
-    "haul_km": 1086.3,
-    "farmer_offtake": 0.9586,
-    "offtake_top_risk_states": 0.9365,
+    "mean_unmet_pct": 0.06773,
+    "mean_stockout_hub_days": 0.832,
+    "seasons_with_stockout": 0.0772,
+    "haul_km": 1085.7,
+    "farmer_offtake": 0.962,
+    "offtake_top_risk_states": 0.9652,
     "normal_season_unmet_pct": 0.0,
     "vs_fixed_unmet_ci": [
-     0.01513,
-     0.01083,
-     0.01948
+     0.00836,
+     0.00459,
+     0.01203
     ],
     "vs_even_unmet_ci": [
-     0.04424,
-     0.03598,
-     0.0524
+     0.05276,
+     0.04409,
+     0.06134
     ]
    },
    {
     "key": "ml_buyers_1",
     "label": "ML-aware buyers (risk aversion 1)",
-    "mean_unmet_pct": 0.09492,
-    "mean_stockout_hub_days": 1.2015,
-    "seasons_with_stockout": 0.0755,
-    "haul_km": 1094.6,
-    "farmer_offtake": 0.9588,
-    "offtake_top_risk_states": 0.8777,
+    "mean_unmet_pct": 0.1045,
+    "mean_stockout_hub_days": 1.2752,
+    "seasons_with_stockout": 0.107,
+    "haul_km": 1092.2,
+    "farmer_offtake": 0.9619,
+    "offtake_top_risk_states": 0.9259,
     "normal_season_unmet_pct": 0.0,
     "vs_fixed_unmet_ci": [
-     0.05789,
-     0.04872,
-     0.06708
+     0.04513,
+     0.03677,
+     0.05338
     ],
     "vs_even_unmet_ci": [
-     0.087,
-     0.07442,
-     0.09938
+     0.08953,
+     0.07695,
+     0.10171
     ]
    },
    {
     "key": "ml_buyers_2",
     "label": "ML-aware buyers (risk aversion 2)",
-    "mean_unmet_pct": 0.13452,
-    "mean_stockout_hub_days": 1.7523,
-    "seasons_with_stockout": 0.0835,
-    "haul_km": 1105.6,
-    "farmer_offtake": 0.944,
-    "offtake_top_risk_states": 0.8074,
+    "mean_unmet_pct": 0.15756,
+    "mean_stockout_hub_days": 1.8913,
+    "seasons_with_stockout": 0.1067,
+    "haul_km": 1103.1,
+    "farmer_offtake": 0.9546,
+    "offtake_top_risk_states": 0.8808,
     "normal_season_unmet_pct": 0.0,
     "vs_fixed_unmet_ci": [
-     0.09749,
-     0.0844,
-     0.1105
+     0.09819,
+     0.08533,
+     0.11138
     ],
     "vs_even_unmet_ci": [
-     0.1266,
-     0.11035,
-     0.14296
+     0.14259,
+     0.12553,
+     0.15963
     ]
    },
    {
     "key": "ml_both",
     "label": "ML-aware hubs and buyers (aversion 1)",
-    "mean_unmet_pct": 0.02991,
-    "mean_stockout_hub_days": 0.3483,
-    "seasons_with_stockout": 0.0435,
-    "haul_km": 1094.6,
-    "farmer_offtake": 0.9588,
-    "offtake_top_risk_states": 0.8777,
+    "mean_unmet_pct": 0.03336,
+    "mean_stockout_hub_days": 0.3785,
+    "seasons_with_stockout": 0.0447,
+    "haul_km": 1092.2,
+    "farmer_offtake": 0.9619,
+    "offtake_top_risk_states": 0.9259,
     "normal_season_unmet_pct": 0.0,
     "vs_fixed_unmet_ci": [
-     -0.00712,
-     -0.01115,
-     -0.0031
+     -0.02601,
+     -0.03134,
+     -0.02059
     ],
     "vs_even_unmet_ci": [
-     0.02199,
-     0.01684,
-     0.02709
+     0.01839,
+     0.01396,
+     0.02294
     ]
    }
   ],
   "mechanism": {
    "seasons": 1000,
    "dispatch_limit_x_peak": 10.0,
-   "fixed_unmet_pct": 0.00583,
-   "ml_buyers_unmet_pct": 0.00582,
+   "fixed_unmet_pct": 0.01082,
+   "ml_buyers_unmet_pct": 0.01082,
    "diff_unmet_ci": [
-    -1e-05,
-    -2e-05,
-    0.0
+    0.0,
+    -0.0,
+    1e-05
    ]
   }
  },
@@ -985,97 +985,97 @@
   ],
   "risk_levels": {
    "thresholds": [
-    0.0995,
-    0.1313
+    0.1172,
+    0.1472
    ],
    "states": [
     {
      "state": "Andhra Pradesh",
-     "p_disrupt": 0.1110000014,
+     "p_disrupt": 0.1625,
      "sev": 0.2742,
-     "level": "Medium"
+     "level": "High"
     },
     {
      "state": "Assam",
-     "p_disrupt": 0.1093000025,
+     "p_disrupt": 0.1277,
      "sev": 0.234,
      "level": "Medium"
     },
     {
      "state": "Bihar",
-     "p_disrupt": 0.1544000059,
+     "p_disrupt": 0.1481,
      "sev": 0.253,
      "level": "High"
     },
     {
      "state": "Chhattisgarh",
-     "p_disrupt": 0.0960000008,
+     "p_disrupt": 0.1199,
      "sev": 0.2458,
-     "level": "Low"
+     "level": "Medium"
     },
     {
      "state": "Haryana",
-     "p_disrupt": 0.0803000033,
+     "p_disrupt": 0.1044,
      "sev": 0.1826,
      "level": "Low"
     },
     {
      "state": "Jharkhand",
-     "p_disrupt": 0.1290999949,
+     "p_disrupt": 0.1538,
      "sev": 0.2893,
-     "level": "Medium"
-    },
-    {
-     "state": "Kerala",
-     "p_disrupt": 0.1524000019,
-     "sev": 0.2971,
      "level": "High"
     },
     {
+     "state": "Kerala",
+     "p_disrupt": 0.1467,
+     "sev": 0.2971,
+     "level": "Medium"
+    },
+    {
      "state": "Madhya Pradesh",
-     "p_disrupt": 0.1657000035,
+     "p_disrupt": 0.1719,
      "sev": 0.2925,
      "level": "High"
     },
     {
      "state": "Maharashtra",
-     "p_disrupt": 0.135800004,
+     "p_disrupt": 0.1431,
      "sev": 0.2594,
-     "level": "High"
+     "level": "Medium"
     },
     {
      "state": "Odisha",
-     "p_disrupt": 0.1077999994,
+     "p_disrupt": 0.1295,
      "sev": 0.292,
      "level": "Medium"
     },
     {
      "state": "Punjab",
-     "p_disrupt": 0.0711999983,
+     "p_disrupt": 0.0909,
      "sev": 0.25,
      "level": "Low"
     },
     {
      "state": "Tamil Nadu",
-     "p_disrupt": 0.2314999998,
+     "p_disrupt": 0.2338,
      "sev": 0.2115,
      "level": "High"
     },
     {
      "state": "Telangana",
-     "p_disrupt": 0.1013000011,
+     "p_disrupt": 0.1117,
      "sev": 0.1799,
-     "level": "Medium"
+     "level": "Low"
     },
     {
      "state": "Uttarakhand",
-     "p_disrupt": 0.0734999999,
+     "p_disrupt": 0.0791,
      "sev": 0.25,
      "level": "Low"
     },
     {
      "state": "West Bengal",
-     "p_disrupt": 0.0838999972,
+     "p_disrupt": 0.0957,
      "sev": 0.2618,
      "level": "Low"
     }
@@ -1086,7 +1086,7 @@
     "scenario": "drought",
     "label": "Drought",
     "description": "Harvest falls by the state's typical shortfall (ML severity) for the whole season",
-    "seasons_with_shortfall": 426,
+    "seasons_with_shortfall": 451,
     "arms": [
      {
       "arm": "none",
@@ -1095,7 +1095,7 @@
       "kpis": [
        {
         "kpi": "fill_rate",
-        "mean": 99.7403,
+        "mean": 99.6831,
         "improvement_pct": 0.0,
         "diff_ci": [
          0.0,
@@ -1109,7 +1109,7 @@
        },
        {
         "kpi": "unmet_t",
-        "mean": 108464.9321,
+        "mean": 132336.996,
         "improvement_pct": -0.0,
         "diff_ci": [
          0.0,
@@ -1123,7 +1123,7 @@
        },
        {
         "kpi": "stockout_hub_days",
-        "mean": 5.3217,
+        "mean": 6.4667,
         "improvement_pct": -0.0,
         "diff_ci": [
          0.0,
@@ -1137,7 +1137,7 @@
        },
        {
         "kpi": "recovery_days",
-        "mean": 2.6667,
+        "mean": 3.2233,
         "improvement_pct": -0.0,
         "diff_ci": [
          0.0,
@@ -1172,63 +1172,63 @@
       "kpis": [
        {
         "kpi": "fill_rate",
-        "mean": 99.9581,
-        "improvement_pct": 0.22,
+        "mean": 99.95,
+        "improvement_pct": 0.27,
         "diff_ci": [
-         0.21781,
-         0.19077,
-         0.24489
+         0.2669,
+         0.23642,
+         0.29658
         ],
-        "p": 1.51e-71,
+        "p": 1.25e-75,
         "effect_r": 1.0,
-        "seasons_better": 426,
+        "seasons_better": 451,
         "seasons_worse": 0,
-        "p_holm": 2.04e-69
+        "p_holm": 1.69e-73
        },
        {
         "kpi": "unmet_t",
-        "mean": 17507.8576,
-        "improvement_pct": 83.86,
+        "mean": 20882.9965,
+        "improvement_pct": 84.22,
         "diff_ci": [
-         -90957.07449,
-         -102265.97069,
-         -79664.51656
+         -111453.99949,
+         -123849.06,
+         -98726.96153
         ],
-        "p": 1.51e-71,
+        "p": 1.25e-75,
         "effect_r": 1.0,
-        "seasons_better": 426,
+        "seasons_better": 451,
         "seasons_worse": 0,
-        "p_holm": 2.04e-69
+        "p_holm": 1.69e-73
        },
        {
         "kpi": "stockout_hub_days",
-        "mean": 0.5433,
-        "improvement_pct": 89.79,
+        "mean": 0.6717,
+        "improvement_pct": 89.61,
         "diff_ci": [
-         -4.77833,
-         -5.36692,
-         -4.19667
+         -5.795,
+         -6.46337,
+         -5.12667
         ],
-        "p": 4.21e-72,
+        "p": 4.72e-76,
         "effect_r": 1.0,
-        "seasons_better": 426,
+        "seasons_better": 451,
         "seasons_worse": 0,
-        "p_holm": 5.76e-70
+        "p_holm": 6.46e-74
        },
        {
         "kpi": "recovery_days",
-        "mean": 0.1417,
-        "improvement_pct": 94.69,
+        "mean": 0.18,
+        "improvement_pct": 94.42,
         "diff_ci": [
-         -2.525,
-         -2.84504,
-         -2.20325
+         -3.04333,
+         -3.39,
+         -2.68996
         ],
-        "p": 2.2e-48,
+        "p": 6.21e-54,
         "effect_r": 1.0,
-        "seasons_better": 283,
+        "seasons_better": 317,
         "seasons_worse": 0,
-        "p_holm": 2.73e-46
+        "p_holm": 7.59e-52
        },
        {
         "kpi": "stock_lost_t",
@@ -1254,7 +1254,7 @@
       "kpis": [
        {
         "kpi": "fill_rate",
-        "mean": 99.7403,
+        "mean": 99.6831,
         "improvement_pct": 0.0,
         "diff_ci": [
          0.0,
@@ -1269,7 +1269,7 @@
        },
        {
         "kpi": "unmet_t",
-        "mean": 108464.9321,
+        "mean": 132336.996,
         "improvement_pct": -0.0,
         "diff_ci": [
          0.0,
@@ -1284,7 +1284,7 @@
        },
        {
         "kpi": "stockout_hub_days",
-        "mean": 5.3217,
+        "mean": 6.4667,
         "improvement_pct": -0.0,
         "diff_ci": [
          0.0,
@@ -1299,7 +1299,7 @@
        },
        {
         "kpi": "recovery_days",
-        "mean": 2.6667,
+        "mean": 3.2233,
         "improvement_pct": -0.0,
         "diff_ci": [
          0.0,
@@ -1336,7 +1336,7 @@
       "kpis": [
        {
         "kpi": "fill_rate",
-        "mean": 99.7403,
+        "mean": 99.6831,
         "improvement_pct": 0.0,
         "diff_ci": [
          0.0,
@@ -1351,7 +1351,7 @@
        },
        {
         "kpi": "unmet_t",
-        "mean": 108464.9321,
+        "mean": 132336.996,
         "improvement_pct": -0.0,
         "diff_ci": [
          0.0,
@@ -1366,7 +1366,7 @@
        },
        {
         "kpi": "stockout_hub_days",
-        "mean": 5.3217,
+        "mean": 6.4667,
         "improvement_pct": -0.0,
         "diff_ci": [
          0.0,
@@ -1381,7 +1381,7 @@
        },
        {
         "kpi": "recovery_days",
-        "mean": 2.6667,
+        "mean": 3.2233,
         "improvement_pct": -0.0,
         "diff_ci": [
          0.0,
@@ -1414,67 +1414,67 @@
      {
       "arm": "rebalance",
       "label": "Hub inventory rebalancing",
-      "moved_t": 218184,
+      "moved_t": 237019,
       "kpis": [
        {
         "kpi": "fill_rate",
-        "mean": 99.8442,
-        "improvement_pct": 0.1,
+        "mean": 99.8064,
+        "improvement_pct": 0.12,
         "diff_ci": [
-         0.10398,
-         0.09152,
-         0.11635
+         0.12328,
+         0.10987,
+         0.1367
         ],
-        "p": 1.66e-46,
-        "effect_r": 0.797,
-        "seasons_better": 296,
-        "seasons_worse": 134,
-        "p_holm": 1.98e-44
+        "p": 6.12e-54,
+        "effect_r": 0.837,
+        "seasons_better": 328,
+        "seasons_worse": 127,
+        "p_holm": 7.59e-52
        },
        {
         "kpi": "unmet_t",
-        "mean": 65042.6366,
-        "improvement_pct": 40.03,
+        "mean": 80856.2103,
+        "improvement_pct": 38.9,
         "diff_ci": [
-         -43422.29549,
-         -48586.54448,
-         -38219.95791
+         -51480.78573,
+         -57085.92303,
+         -45881.61753
         ],
-        "p": 1.66e-46,
-        "effect_r": 0.797,
-        "seasons_better": 296,
-        "seasons_worse": 134,
-        "p_holm": 1.98e-44
+        "p": 6.12e-54,
+        "effect_r": 0.837,
+        "seasons_better": 328,
+        "seasons_worse": 127,
+        "p_holm": 7.59e-52
        },
        {
         "kpi": "stockout_hub_days",
-        "mean": 3.3133,
-        "improvement_pct": 37.74,
+        "mean": 4.14,
+        "improvement_pct": 35.98,
         "diff_ci": [
-         -2.00833,
-         -2.3,
-         -1.73996
+         -2.32667,
+         -2.63342,
+         -2.045
         ],
-        "p": 1.07e-49,
-        "effect_r": 0.99,
-        "seasons_better": 290,
+        "p": 9.01e-55,
+        "effect_r": 0.992,
+        "seasons_better": 321,
         "seasons_worse": 4,
-        "p_holm": 1.34e-47
+        "p_holm": 1.13e-52
        },
        {
         "kpi": "recovery_days",
-        "mean": 1.1983,
-        "improvement_pct": 55.06,
+        "mean": 1.5383,
+        "improvement_pct": 52.28,
         "diff_ci": [
-         -1.46833,
-         -1.70342,
-         -1.25
+         -1.685,
+         -1.94,
+         -1.45667
         ],
-        "p": 5.66e-42,
+        "p": 6.26e-47,
         "effect_r": 0.994,
-        "seasons_better": 242,
+        "seasons_better": 272,
         "seasons_worse": 2,
-        "p_holm": 6.45e-40
+        "p_holm": 7.14e-45
        },
        {
         "kpi": "stock_lost_t",
@@ -1500,7 +1500,7 @@
       "kpis": [
        {
         "kpi": "fill_rate",
-        "mean": 99.7403,
+        "mean": 99.6831,
         "improvement_pct": 0.0,
         "diff_ci": [
          0.0,
@@ -1515,7 +1515,7 @@
        },
        {
         "kpi": "unmet_t",
-        "mean": 108464.9321,
+        "mean": 132336.996,
         "improvement_pct": -0.0,
         "diff_ci": [
          0.0,
@@ -1530,7 +1530,7 @@
        },
        {
         "kpi": "stockout_hub_days",
-        "mean": 5.3217,
+        "mean": 6.4667,
         "improvement_pct": -0.0,
         "diff_ci": [
          0.0,
@@ -1545,7 +1545,7 @@
        },
        {
         "kpi": "recovery_days",
-        "mean": 2.6667,
+        "mean": 3.2233,
         "improvement_pct": -0.0,
         "diff_ci": [
          0.0,
@@ -1578,67 +1578,67 @@
      {
       "arm": "all",
       "label": "All five together",
-      "moved_t": 14834,
+      "moved_t": 19179,
       "kpis": [
        {
         "kpi": "fill_rate",
-        "mean": 99.961,
-        "improvement_pct": 0.22,
+        "mean": 99.9544,
+        "improvement_pct": 0.27,
         "diff_ci": [
-         0.22075,
-         0.19294,
-         0.24888
+         0.27132,
+         0.23979,
+         0.30227
         ],
-        "p": 1.51e-71,
+        "p": 1.25e-75,
         "effect_r": 1.0,
-        "seasons_better": 426,
+        "seasons_better": 451,
         "seasons_worse": 0,
-        "p_holm": 2.04e-69
+        "p_holm": 1.69e-73
        },
        {
         "kpi": "unmet_t",
-        "mean": 16280.9602,
-        "improvement_pct": 84.99,
+        "mean": 19036.6187,
+        "improvement_pct": 85.62,
         "diff_ci": [
-         -92183.97193,
-         -103929.42424,
-         -80571.80441
+         -113300.37732,
+         -126227.48301,
+         -100136.32269
         ],
-        "p": 1.51e-71,
+        "p": 1.25e-75,
         "effect_r": 1.0,
-        "seasons_better": 426,
+        "seasons_better": 451,
         "seasons_worse": 0,
-        "p_holm": 2.04e-69
+        "p_holm": 1.69e-73
        },
        {
         "kpi": "stockout_hub_days",
-        "mean": 0.4983,
-        "improvement_pct": 90.64,
+        "mean": 0.6083,
+        "improvement_pct": 90.59,
         "diff_ci": [
-         -4.82333,
-         -5.42529,
-         -4.22829
+         -5.85833,
+         -6.54183,
+         -5.17663
         ],
-        "p": 4.21e-72,
+        "p": 4.72e-76,
         "effect_r": 1.0,
-        "seasons_better": 426,
+        "seasons_better": 451,
         "seasons_worse": 0,
-        "p_holm": 5.76e-70
+        "p_holm": 6.46e-74
        },
        {
         "kpi": "recovery_days",
-        "mean": 0.1283,
-        "improvement_pct": 95.19,
+        "mean": 0.1533,
+        "improvement_pct": 95.24,
         "diff_ci": [
-         -2.53833,
-         -2.86342,
-         -2.21167
+         -3.07,
+         -3.41833,
+         -2.70996
         ],
-        "p": 2.2e-48,
+        "p": 6.21e-54,
         "effect_r": 1.0,
-        "seasons_better": 283,
+        "seasons_better": 317,
         "seasons_worse": 0,
-        "p_holm": 2.73e-46
+        "p_holm": 7.59e-52
        },
        {
         "kpi": "stock_lost_t",
@@ -1663,7 +1663,7 @@
     "scenario": "flood",
     "label": "Flood",
     "description": "Half the typical shortfall, plus the state's roads shut for 10-30 days mid-season",
-    "seasons_with_shortfall": 312,
+    "seasons_with_shortfall": 347,
     "arms": [
      {
       "arm": "none",
@@ -1672,7 +1672,7 @@
       "kpis": [
        {
         "kpi": "fill_rate",
-        "mean": 99.9323,
+        "mean": 99.9187,
         "improvement_pct": 0.0,
         "diff_ci": [
          0.0,
@@ -1686,7 +1686,7 @@
        },
        {
         "kpi": "unmet_t",
-        "mean": 28259.6582,
+        "mean": 33958.4459,
         "improvement_pct": -0.0,
         "diff_ci": [
          0.0,
@@ -1700,7 +1700,7 @@
        },
        {
         "kpi": "stockout_hub_days",
-        "mean": 1.46,
+        "mean": 1.725,
         "improvement_pct": -0.0,
         "diff_ci": [
          0.0,
@@ -1714,7 +1714,7 @@
        },
        {
         "kpi": "recovery_days",
-        "mean": 0.5717,
+        "mean": 0.6967,
         "improvement_pct": -0.0,
         "diff_ci": [
          0.0,
@@ -1749,63 +1749,63 @@
       "kpis": [
        {
         "kpi": "fill_rate",
-        "mean": 99.9977,
-        "improvement_pct": 0.07,
+        "mean": 99.9966,
+        "improvement_pct": 0.08,
         "diff_ci": [
-         0.06535,
-         0.05339,
-         0.07942
+         0.07796,
+         0.06497,
+         0.09273
         ],
-        "p": 6.63e-53,
+        "p": 1.25e-58,
         "effect_r": 1.0,
-        "seasons_better": 312,
+        "seasons_better": 347,
         "seasons_worse": 0,
-        "p_holm": 8.55e-51
+        "p_holm": 1.62e-56
        },
        {
         "kpi": "unmet_t",
-        "mean": 971.3649,
-        "improvement_pct": 96.56,
+        "mean": 1404.1829,
+        "improvement_pct": 95.86,
         "diff_ci": [
-         -27288.2933,
-         -33165.74068,
-         -22295.23773
+         -32554.26296,
+         -38722.95123,
+         -27129.83037
         ],
-        "p": 6.63e-53,
+        "p": 1.25e-58,
         "effect_r": 1.0,
-        "seasons_better": 312,
+        "seasons_better": 347,
         "seasons_worse": 0,
-        "p_holm": 8.55e-51
+        "p_holm": 1.62e-56
        },
        {
         "kpi": "stockout_hub_days",
-        "mean": 0.05,
-        "improvement_pct": 96.58,
+        "mean": 0.0683,
+        "improvement_pct": 96.04,
         "diff_ci": [
-         -1.41,
-         -1.64504,
-         -1.2
+         -1.65667,
+         -1.91167,
+         -1.43833
         ],
-        "p": 1.82e-54,
+        "p": 4.54e-60,
         "effect_r": 1.0,
-        "seasons_better": 312,
+        "seasons_better": 347,
         "seasons_worse": 0,
-        "p_holm": 2.38e-52
+        "p_holm": 5.95e-58
        },
        {
         "kpi": "recovery_days",
-        "mean": 0.0117,
-        "improvement_pct": 97.96,
+        "mean": 0.0167,
+        "improvement_pct": 97.61,
         "diff_ci": [
-         -0.56,
-         -0.67508,
-         -0.45833
+         -0.68,
+         -0.80333,
+         -0.57163
         ],
-        "p": 1.15e-28,
+        "p": 1.48e-32,
         "effect_r": 1.0,
-        "seasons_better": 156,
+        "seasons_better": 181,
         "seasons_worse": 0,
-        "p_holm": 1.07e-26
+        "p_holm": 1.43e-30
        },
        {
         "kpi": "stock_lost_t",
@@ -1827,67 +1827,67 @@
      {
       "arm": "route",
       "label": "Route diversification",
-      "moved_t": 672719,
+      "moved_t": 782007,
       "kpis": [
        {
         "kpi": "fill_rate",
-        "mean": 99.9224,
+        "mean": 99.9071,
         "improvement_pct": -0.01,
         "diff_ci": [
-         -0.00996,
-         -0.025,
-         0.00697
+         -0.0116,
+         -0.02876,
+         0.00695
         ],
-        "p": 2.31e-11,
-        "effect_r": -0.416,
-        "seasons_better": 106,
-        "seasons_worse": 238,
-        "p_holm": 1.78e-09
+        "p": 1.81e-11,
+        "effect_r": -0.396,
+        "seasons_better": 118,
+        "seasons_worse": 265,
+        "p_holm": 1.39e-09
        },
        {
         "kpi": "unmet_t",
-        "mean": 32420.6166,
-        "improvement_pct": -14.72,
+        "mean": 38803.8614,
+        "improvement_pct": -14.27,
         "diff_ci": [
-         4160.95841,
-         -2910.7749,
-         10439.22725
+         4845.4155,
+         -2903.12592,
+         12011.66562
         ],
-        "p": 2.31e-11,
-        "effect_r": -0.416,
-        "seasons_better": 106,
-        "seasons_worse": 238,
-        "p_holm": 1.78e-09
+        "p": 1.81e-11,
+        "effect_r": -0.396,
+        "seasons_better": 118,
+        "seasons_worse": 265,
+        "p_holm": 1.39e-09
        },
        {
         "kpi": "stockout_hub_days",
-        "mean": 1.96,
-        "improvement_pct": -34.25,
+        "mean": 2.3333,
+        "improvement_pct": -35.27,
         "diff_ci": [
-         0.5,
-         0.16496,
-         0.80842
+         0.60833,
+         0.24333,
+         0.96667
         ],
-        "p": 1.2e-06,
-        "effect_r": -0.354,
-        "seasons_better": 74,
-        "seasons_worse": 167,
-        "p_holm": 8.88e-05
+        "p": 2e-07,
+        "effect_r": -0.361,
+        "seasons_better": 83,
+        "seasons_worse": 185,
+        "p_holm": 1.5e-05
        },
        {
         "kpi": "recovery_days",
-        "mean": 1.1,
-        "improvement_pct": -92.42,
+        "mean": 1.305,
+        "improvement_pct": -87.32,
         "diff_ci": [
-         0.52833,
-         0.35,
-         0.69667
+         0.60833,
+         0.41496,
+         0.79671
         ],
-        "p": 8.08e-12,
-        "effect_r": -0.528,
-        "seasons_better": 45,
-        "seasons_worse": 169,
-        "p_holm": 6.3e-10
+        "p": 1.75e-12,
+        "effect_r": -0.514,
+        "seasons_better": 54,
+        "seasons_worse": 188,
+        "p_holm": 1.37e-10
        },
        {
         "kpi": "stock_lost_t",
@@ -1913,7 +1913,7 @@
       "kpis": [
        {
         "kpi": "fill_rate",
-        "mean": 99.9323,
+        "mean": 99.9187,
         "improvement_pct": 0.0,
         "diff_ci": [
          0.0,
@@ -1928,7 +1928,7 @@
        },
        {
         "kpi": "unmet_t",
-        "mean": 28259.6582,
+        "mean": 33958.4459,
         "improvement_pct": -0.0,
         "diff_ci": [
          0.0,
@@ -1943,7 +1943,7 @@
        },
        {
         "kpi": "stockout_hub_days",
-        "mean": 1.46,
+        "mean": 1.725,
         "improvement_pct": -0.0,
         "diff_ci": [
          0.0,
@@ -1958,7 +1958,7 @@
        },
        {
         "kpi": "recovery_days",
-        "mean": 0.5717,
+        "mean": 0.6967,
         "improvement_pct": -0.0,
         "diff_ci": [
          0.0,
@@ -1991,67 +1991,67 @@
      {
       "arm": "rebalance",
       "label": "Hub inventory rebalancing",
-      "moved_t": 149228,
+      "moved_t": 158168,
       "kpis": [
        {
         "kpi": "fill_rate",
-        "mean": 99.9588,
+        "mean": 99.9511,
         "improvement_pct": 0.03,
         "diff_ci": [
-         0.02647,
-         0.02171,
-         0.03179
+         0.03243,
+         0.02745,
+         0.03797
         ],
-        "p": 1.53e-22,
-        "effect_r": 0.626,
-        "seasons_better": 198,
-        "seasons_worse": 126,
-        "p_holm": 1.28e-20
+        "p": 3.79e-28,
+        "effect_r": 0.667,
+        "seasons_better": 230,
+        "seasons_worse": 132,
+        "p_holm": 3.34e-26
        },
        {
         "kpi": "unmet_t",
-        "mean": 17205.5209,
-        "improvement_pct": 39.12,
+        "mean": 20413.7727,
+        "improvement_pct": 39.89,
         "diff_ci": [
-         -11054.13728,
-         -13273.93099,
-         -9067.86824
+         -13544.67325,
+         -15855.5719,
+         -11463.35974
         ],
-        "p": 1.53e-22,
-        "effect_r": 0.626,
-        "seasons_better": 198,
-        "seasons_worse": 126,
-        "p_holm": 1.28e-20
+        "p": 3.79e-28,
+        "effect_r": 0.667,
+        "seasons_better": 230,
+        "seasons_worse": 132,
+        "p_holm": 3.34e-26
        },
        {
         "kpi": "stockout_hub_days",
-        "mean": 1.0483,
-        "improvement_pct": 28.2,
+        "mean": 1.235,
+        "improvement_pct": 28.41,
         "diff_ci": [
-         -0.41167,
-         -0.48671,
-         -0.34167
+         -0.49,
+         -0.57167,
+         -0.41829
         ],
-        "p": 1.07e-27,
-        "effect_r": 0.896,
-        "seasons_better": 166,
-        "seasons_worse": 13,
-        "p_holm": 9.55e-26
+        "p": 1.51e-32,
+        "effect_r": 0.895,
+        "seasons_better": 198,
+        "seasons_worse": 16,
+        "p_holm": 1.43e-30
        },
        {
         "kpi": "recovery_days",
-        "mean": 0.325,
-        "improvement_pct": 43.15,
+        "mean": 0.385,
+        "improvement_pct": 44.74,
         "diff_ci": [
-         -0.24667,
-         -0.29667,
-         -0.19833
+         -0.31167,
+         -0.36838,
+         -0.25833
         ],
-        "p": 1.14e-21,
-        "effect_r": 0.895,
-        "seasons_better": 121,
-        "seasons_worse": 8,
-        "p_holm": 9.37e-20
+        "p": 4.35e-27,
+        "effect_r": 0.946,
+        "seasons_better": 145,
+        "seasons_worse": 5,
+        "p_holm": 3.74e-25
        },
        {
         "kpi": "stock_lost_t",
@@ -2073,67 +2073,67 @@
      {
       "arm": "farmer",
       "label": "Farmers use other collection centres",
-      "moved_t": 310471,
+      "moved_t": 361196,
       "kpis": [
        {
         "kpi": "fill_rate",
-        "mean": 99.9526,
+        "mean": 99.9427,
         "improvement_pct": 0.02,
         "diff_ci": [
-         0.02023,
-         0.01293,
-         0.029
+         0.02403,
+         0.01576,
+         0.03372
         ],
-        "p": 1.7e-06,
-        "effect_r": 0.296,
-        "seasons_better": 207,
-        "seasons_worse": 142,
-        "p_holm": 0.000124
+        "p": 7.7e-07,
+        "effect_r": 0.288,
+        "seasons_better": 231,
+        "seasons_worse": 160,
+        "p_holm": 5.7e-05
        },
        {
         "kpi": "unmet_t",
-        "mean": 19813.7288,
-        "improvement_pct": 29.89,
+        "mean": 23924.1388,
+        "improvement_pct": 29.55,
         "diff_ci": [
-         -8445.9294,
-         -12112.01037,
-         -5401.42965
+         -10034.30707,
+         -14080.11984,
+         -6580.64418
         ],
-        "p": 1.7e-06,
-        "effect_r": 0.296,
-        "seasons_better": 207,
-        "seasons_worse": 142,
-        "p_holm": 0.000124
+        "p": 7.7e-07,
+        "effect_r": 0.288,
+        "seasons_better": 231,
+        "seasons_worse": 160,
+        "p_holm": 5.7e-05
        },
        {
         "kpi": "stockout_hub_days",
-        "mean": 1.1917,
-        "improvement_pct": 18.38,
+        "mean": 1.4217,
+        "improvement_pct": 17.58,
         "diff_ci": [
-         -0.26833,
-         -0.40171,
-         -0.14833
+         -0.30333,
+         -0.44833,
+         -0.16996
         ],
-        "p": 0.000745,
-        "effect_r": 0.256,
-        "seasons_better": 138,
-        "seasons_worse": 82,
-        "p_holm": 0.0522
+        "p": 0.000202,
+        "effect_r": 0.264,
+        "seasons_better": 156,
+        "seasons_worse": 96,
+        "p_holm": 0.0142
        },
        {
         "kpi": "recovery_days",
-        "mean": 0.4817,
-        "improvement_pct": 15.74,
+        "mean": 0.5967,
+        "improvement_pct": 14.35,
         "diff_ci": [
-         -0.09,
-         -0.145,
-         -0.03833
+         -0.1,
+         -0.16,
+         -0.04329
         ],
-        "p": 0.00283,
-        "effect_r": 0.309,
-        "seasons_better": 76,
-        "seasons_worse": 37,
-        "p_holm": 0.196
+        "p": 0.00178,
+        "effect_r": 0.284,
+        "seasons_better": 95,
+        "seasons_worse": 49,
+        "p_holm": 0.123
        },
        {
         "kpi": "stock_lost_t",
@@ -2155,67 +2155,67 @@
      {
       "arm": "all",
       "label": "All five together",
-      "moved_t": 955451,
+      "moved_t": 1111600,
       "kpis": [
        {
         "kpi": "fill_rate",
         "mean": 100.0,
-        "improvement_pct": 0.07,
+        "improvement_pct": 0.08,
         "diff_ci": [
-         0.06767,
-         0.0547,
-         0.08332
+         0.08132,
+         0.06724,
+         0.09884
         ],
-        "p": 6.63e-53,
+        "p": 1.25e-58,
         "effect_r": 1.0,
-        "seasons_better": 312,
+        "seasons_better": 347,
         "seasons_worse": 0,
-        "p_holm": 8.55e-51
+        "p_holm": 1.62e-56
        },
        {
         "kpi": "unmet_t",
         "mean": 0.0,
         "improvement_pct": 100.0,
         "diff_ci": [
-         -28259.65821,
-         -34795.82043,
-         -22842.98655
+         -33958.4459,
+         -41274.76348,
+         -28079.5749
         ],
-        "p": 6.63e-53,
+        "p": 1.25e-58,
         "effect_r": 1.0,
-        "seasons_better": 312,
+        "seasons_better": 347,
         "seasons_worse": 0,
-        "p_holm": 8.55e-51
+        "p_holm": 1.62e-56
        },
        {
         "kpi": "stockout_hub_days",
         "mean": 0.0,
         "improvement_pct": 100.0,
         "diff_ci": [
-         -1.46,
-         -1.73171,
-         -1.23
+         -1.725,
+         -2.01671,
+         -1.47829
         ],
-        "p": 1.82e-54,
+        "p": 4.54e-60,
         "effect_r": 1.0,
-        "seasons_better": 312,
+        "seasons_better": 347,
         "seasons_worse": 0,
-        "p_holm": 2.38e-52
+        "p_holm": 5.95e-58
        },
        {
         "kpi": "recovery_days",
         "mean": 0.0,
         "improvement_pct": 100.0,
         "diff_ci": [
-         -0.57167,
-         -0.69504,
-         -0.465
+         -0.69667,
+         -0.82833,
+         -0.58167
         ],
-        "p": 1.15e-28,
+        "p": 1.48e-32,
         "effect_r": 1.0,
-        "seasons_better": 156,
+        "seasons_better": 181,
         "seasons_worse": 0,
-        "p_holm": 1.07e-26
+        "p_holm": 1.43e-30
        },
        {
         "kpi": "stock_lost_t",
@@ -2240,7 +2240,7 @@
     "scenario": "transport",
     "label": "Transport disruption",
     "description": "The state's roads shut for 15-40 days",
-    "seasons_with_shortfall": 218,
+    "seasons_with_shortfall": 230,
     "arms": [
      {
       "arm": "none",
@@ -2249,7 +2249,7 @@
       "kpis": [
        {
         "kpi": "fill_rate",
-        "mean": 99.9029,
+        "mean": 99.873,
         "improvement_pct": 0.0,
         "diff_ci": [
          0.0,
@@ -2263,7 +2263,7 @@
        },
        {
         "kpi": "unmet_t",
-        "mean": 40546.3075,
+        "mean": 53041.9914,
         "improvement_pct": -0.0,
         "diff_ci": [
          0.0,
@@ -2277,7 +2277,7 @@
        },
        {
         "kpi": "stockout_hub_days",
-        "mean": 2.1,
+        "mean": 2.7617,
         "improvement_pct": -0.0,
         "diff_ci": [
          0.0,
@@ -2291,7 +2291,7 @@
        },
        {
         "kpi": "recovery_days",
-        "mean": 0.9483,
+        "mean": 1.3517,
         "improvement_pct": -0.0,
         "diff_ci": [
          0.0,
@@ -2326,63 +2326,63 @@
       "kpis": [
        {
         "kpi": "fill_rate",
-        "mean": 99.9762,
-        "improvement_pct": 0.07,
+        "mean": 99.9639,
+        "improvement_pct": 0.09,
         "diff_ci": [
-         0.07329,
-         0.05792,
-         0.08889
+         0.09092,
+         0.07368,
+         0.1086
         ],
-        "p": 1.61e-37,
+        "p": 1.74e-39,
         "effect_r": 1.0,
-        "seasons_better": 218,
+        "seasons_better": 230,
         "seasons_worse": 0,
-        "p_holm": 1.79e-35
+        "p_holm": 1.9e-37
        },
        {
         "kpi": "unmet_t",
-        "mean": 9939.8557,
-        "improvement_pct": 75.49,
+        "mean": 15075.0896,
+        "improvement_pct": 71.58,
         "diff_ci": [
-         -30606.45177,
-         -37118.23151,
-         -24187.98207
+         -37966.90181,
+         -45351.15479,
+         -30769.94484
         ],
-        "p": 1.61e-37,
+        "p": 1.74e-39,
         "effect_r": 1.0,
-        "seasons_better": 218,
+        "seasons_better": 230,
         "seasons_worse": 0,
-        "p_holm": 1.79e-35
+        "p_holm": 1.9e-37
        },
        {
         "kpi": "stockout_hub_days",
-        "mean": 0.3367,
-        "improvement_pct": 83.97,
+        "mean": 0.585,
+        "improvement_pct": 78.82,
         "diff_ci": [
-         -1.76333,
-         -2.09667,
-         -1.425
+         -2.17667,
+         -2.57833,
+         -1.79329
         ],
-        "p": 6.85e-38,
+        "p": 8.58e-40,
         "effect_r": 1.0,
-        "seasons_better": 218,
+        "seasons_better": 230,
         "seasons_worse": 0,
-        "p_holm": 7.74e-36
+        "p_holm": 9.52e-38
        },
        {
         "kpi": "recovery_days",
-        "mean": 0.0917,
-        "improvement_pct": 90.33,
+        "mean": 0.1833,
+        "improvement_pct": 86.44,
         "diff_ci": [
-         -0.85667,
-         -1.07671,
-         -0.66833
+         -1.16833,
+         -1.46833,
+         -0.90163
         ],
-        "p": 2.58e-23,
+        "p": 9.82e-26,
         "effect_r": 1.0,
-        "seasons_better": 130,
+        "seasons_better": 145,
         "seasons_worse": 0,
-        "p_holm": 2.27e-21
+        "p_holm": 8.34e-24
        },
        {
         "kpi": "stock_lost_t",
@@ -2404,67 +2404,67 @@
      {
       "arm": "route",
       "label": "Route diversification",
-      "moved_t": 974448,
+      "moved_t": 1154533,
       "kpis": [
        {
         "kpi": "fill_rate",
-        "mean": 99.9995,
-        "improvement_pct": 0.1,
+        "mean": 99.9994,
+        "improvement_pct": 0.13,
         "diff_ci": [
-         0.09656,
-         0.07041,
-         0.12846
+         0.12642,
+         0.09532,
+         0.16271
         ],
-        "p": 2.97e-37,
-        "effect_r": 0.994,
-        "seasons_better": 218,
+        "p": 2.97e-39,
+        "effect_r": 0.995,
+        "seasons_better": 230,
         "seasons_worse": 1,
-        "p_holm": 3.14e-35
+        "p_holm": 3.12e-37
        },
        {
         "kpi": "unmet_t",
-        "mean": 223.6793,
-        "improvement_pct": 99.45,
+        "mean": 248.1462,
+        "improvement_pct": 99.53,
         "diff_ci": [
-         -40322.62819,
-         -53646.09889,
-         -29402.35707
+         -52793.84518,
+         -67946.75158,
+         -39805.08165
         ],
-        "p": 2.97e-37,
-        "effect_r": 0.994,
-        "seasons_better": 218,
+        "p": 2.97e-39,
+        "effect_r": 0.995,
+        "seasons_better": 230,
         "seasons_worse": 1,
-        "p_holm": 3.14e-35
+        "p_holm": 3.12e-37
        },
        {
         "kpi": "stockout_hub_days",
-        "mean": 0.035,
-        "improvement_pct": 98.33,
+        "mean": 0.0367,
+        "improvement_pct": 98.67,
         "diff_ci": [
-         -2.065,
-         -2.58504,
-         -1.61833
+         -2.725,
+         -3.38837,
+         -2.13496
         ],
-        "p": 2.85e-37,
-        "effect_r": 0.989,
-        "seasons_better": 218,
+        "p": 3.13e-39,
+        "effect_r": 0.99,
+        "seasons_better": 230,
         "seasons_worse": 1,
-        "p_holm": 3.05e-35
+        "p_holm": 3.22e-37
        },
        {
         "kpi": "recovery_days",
         "mean": 0.0,
         "improvement_pct": 100.0,
         "diff_ci": [
-         -0.94833,
-         -1.18512,
-         -0.735
+         -1.35167,
+         -1.69333,
+         -1.04329
         ],
-        "p": 2.61e-23,
+        "p": 9.99e-26,
         "effect_r": 1.0,
-        "seasons_better": 130,
+        "seasons_better": 145,
         "seasons_worse": 0,
-        "p_holm": 2.27e-21
+        "p_holm": 8.39e-24
        },
        {
         "kpi": "stock_lost_t",
@@ -2490,7 +2490,7 @@
       "kpis": [
        {
         "kpi": "fill_rate",
-        "mean": 99.9029,
+        "mean": 99.873,
         "improvement_pct": 0.0,
         "diff_ci": [
          0.0,
@@ -2505,7 +2505,7 @@
        },
        {
         "kpi": "unmet_t",
-        "mean": 40546.3075,
+        "mean": 53041.9914,
         "improvement_pct": -0.0,
         "diff_ci": [
          0.0,
@@ -2520,7 +2520,7 @@
        },
        {
         "kpi": "stockout_hub_days",
-        "mean": 2.1,
+        "mean": 2.7617,
         "improvement_pct": -0.0,
         "diff_ci": [
          0.0,
@@ -2535,7 +2535,7 @@
        },
        {
         "kpi": "recovery_days",
-        "mean": 0.9483,
+        "mean": 1.3517,
         "improvement_pct": -0.0,
         "diff_ci": [
          0.0,
@@ -2568,67 +2568,67 @@
      {
       "arm": "rebalance",
       "label": "Hub inventory rebalancing",
-      "moved_t": 175925,
+      "moved_t": 193915,
       "kpis": [
        {
         "kpi": "fill_rate",
-        "mean": 99.9369,
-        "improvement_pct": 0.03,
+        "mean": 99.9143,
+        "improvement_pct": 0.04,
         "diff_ci": [
-         0.03395,
-         0.02759,
-         0.04039
+         0.04131,
+         0.03408,
+         0.04874
         ],
-        "p": 2.96e-28,
-        "effect_r": 0.859,
-        "seasons_better": 166,
-        "seasons_worse": 53,
-        "p_holm": 2.7e-26
+        "p": 1.99e-31,
+        "effect_r": 0.885,
+        "seasons_better": 180,
+        "seasons_worse": 51,
+        "p_holm": 1.83e-29
        },
        {
         "kpi": "unmet_t",
-        "mean": 26368.682,
-        "improvement_pct": 34.97,
+        "mean": 35789.6374,
+        "improvement_pct": 32.53,
         "diff_ci": [
-         -14177.62544,
-         -16868.58495,
-         -11523.1545
+         -17252.35398,
+         -20353.07372,
+         -14232.87653
         ],
-        "p": 2.96e-28,
-        "effect_r": 0.859,
-        "seasons_better": 166,
-        "seasons_worse": 53,
-        "p_holm": 2.7e-26
+        "p": 1.99e-31,
+        "effect_r": 0.885,
+        "seasons_better": 180,
+        "seasons_worse": 51,
+        "p_holm": 1.83e-29
        },
        {
         "kpi": "stockout_hub_days",
-        "mean": 1.3983,
-        "improvement_pct": 33.41,
+        "mean": 1.8733,
+        "improvement_pct": 32.17,
         "diff_ci": [
-         -0.70167,
-         -0.85167,
-         -0.56167
+         -0.88833,
+         -1.06,
+         -0.72163
         ],
-        "p": 1.14e-28,
-        "effect_r": 0.995,
-        "seasons_better": 161,
+        "p": 7.47e-31,
+        "effect_r": 0.996,
+        "seasons_better": 175,
         "seasons_worse": 1,
-        "p_holm": 1.07e-26
+        "p_holm": 6.72e-29
        },
        {
         "kpi": "recovery_days",
-        "mean": 0.4583,
-        "improvement_pct": 51.67,
+        "mean": 0.6667,
+        "improvement_pct": 50.68,
         "diff_ci": [
-         -0.49,
-         -0.63167,
-         -0.36829
+         -0.685,
+         -0.89504,
+         -0.50329
         ],
-        "p": 1.02e-22,
-        "effect_r": 1.0,
-        "seasons_better": 123,
-        "seasons_worse": 0,
-        "p_holm": 8.65e-21
+        "p": 1.36e-24,
+        "effect_r": 0.993,
+        "seasons_better": 136,
+        "seasons_worse": 1,
+        "p_holm": 1.11e-22
        },
        {
         "kpi": "stock_lost_t",
@@ -2650,67 +2650,67 @@
      {
       "arm": "farmer",
       "label": "Farmers use other collection centres",
-      "moved_t": 407065,
+      "moved_t": 478075,
       "kpis": [
        {
         "kpi": "fill_rate",
-        "mean": 99.9497,
-        "improvement_pct": 0.05,
+        "mean": 99.9326,
+        "improvement_pct": 0.06,
         "diff_ci": [
-         0.04684,
-         0.0367,
-         0.05847
+         0.05966,
+         0.04775,
+         0.07273
         ],
-        "p": 5e-36,
-        "effect_r": 0.97,
-        "seasons_better": 214,
-        "seasons_worse": 8,
-        "p_holm": 5.1e-34
+        "p": 2.02e-38,
+        "effect_r": 0.979,
+        "seasons_better": 227,
+        "seasons_worse": 6,
+        "p_holm": 2e-36
        },
        {
         "kpi": "unmet_t",
-        "mean": 20986.0605,
-        "improvement_pct": 48.24,
+        "mean": 28127.1472,
+        "improvement_pct": 46.97,
         "diff_ci": [
-         -19560.24697,
-         -24418.64724,
-         -15324.24693
+         -24914.84423,
+         -30372.36878,
+         -19939.07685
         ],
-        "p": 5e-36,
-        "effect_r": 0.97,
-        "seasons_better": 214,
-        "seasons_worse": 8,
-        "p_holm": 5.1e-34
+        "p": 2.02e-38,
+        "effect_r": 0.979,
+        "seasons_better": 227,
+        "seasons_worse": 6,
+        "p_holm": 2e-36
        },
        {
         "kpi": "stockout_hub_days",
-        "mean": 1.15,
-        "improvement_pct": 45.24,
+        "mean": 1.575,
+        "improvement_pct": 42.97,
         "diff_ci": [
-         -0.95,
-         -1.15167,
-         -0.77167
+         -1.18667,
+         -1.41333,
+         -0.98496
         ],
-        "p": 1.67e-29,
-        "effect_r": 0.973,
-        "seasons_better": 172,
-        "seasons_worse": 4,
-        "p_holm": 1.6e-27
+        "p": 2.02e-32,
+        "effect_r": 0.98,
+        "seasons_better": 189,
+        "seasons_worse": 3,
+        "p_holm": 1.9e-30
        },
        {
         "kpi": "recovery_days",
-        "mean": 0.5567,
-        "improvement_pct": 41.3,
+        "mean": 0.8,
+        "improvement_pct": 40.81,
         "diff_ci": [
-         -0.39167,
-         -0.51333,
-         -0.295
+         -0.55167,
+         -0.74004,
+         -0.4
         ],
-        "p": 1.99e-18,
-        "effect_r": 0.931,
-        "seasons_better": 111,
+        "p": 6.67e-22,
+        "effect_r": 0.961,
+        "seasons_better": 126,
         "seasons_worse": 3,
-        "p_holm": 1.61e-16
+        "p_holm": 5.4e-20
        },
        {
         "kpi": "stock_lost_t",
@@ -2732,67 +2732,67 @@
      {
       "arm": "all",
       "label": "All five together",
-      "moved_t": 1317081,
+      "moved_t": 1558008,
       "kpis": [
        {
         "kpi": "fill_rate",
         "mean": 100.0,
-        "improvement_pct": 0.1,
+        "improvement_pct": 0.13,
         "diff_ci": [
-         0.09709,
-         0.07085,
-         0.12921
+         0.12702,
+         0.09597,
+         0.16344
         ],
-        "p": 1.61e-37,
+        "p": 1.74e-39,
         "effect_r": 1.0,
-        "seasons_better": 218,
+        "seasons_better": 230,
         "seasons_worse": 0,
-        "p_holm": 1.79e-35
+        "p_holm": 1.9e-37
        },
        {
         "kpi": "unmet_t",
         "mean": 0.0,
         "improvement_pct": 100.0,
         "diff_ci": [
-         -40546.30746,
-         -53957.7292,
-         -29585.60341
+         -53041.99142,
+         -68250.41082,
+         -40077.97661
         ],
-        "p": 1.61e-37,
+        "p": 1.74e-39,
         "effect_r": 1.0,
-        "seasons_better": 218,
+        "seasons_better": 230,
         "seasons_worse": 0,
-        "p_holm": 1.79e-35
+        "p_holm": 1.9e-37
        },
        {
         "kpi": "stockout_hub_days",
         "mean": 0.0,
         "improvement_pct": 100.0,
         "diff_ci": [
-         -2.1,
-         -2.61833,
-         -1.64663
+         -2.76167,
+         -3.42342,
+         -2.17325
         ],
-        "p": 6.85e-38,
+        "p": 8.59e-40,
         "effect_r": 1.0,
-        "seasons_better": 218,
+        "seasons_better": 230,
         "seasons_worse": 0,
-        "p_holm": 7.74e-36
+        "p_holm": 9.52e-38
        },
        {
         "kpi": "recovery_days",
         "mean": 0.0,
         "improvement_pct": 100.0,
         "diff_ci": [
-         -0.94833,
-         -1.18512,
-         -0.735
+         -1.35167,
+         -1.69333,
+         -1.04329
         ],
-        "p": 2.61e-23,
+        "p": 9.99e-26,
         "effect_r": 1.0,
-        "seasons_better": 130,
+        "seasons_better": 145,
         "seasons_worse": 0,
-        "p_holm": 2.27e-21
+        "p_holm": 8.39e-24
        },
        {
         "kpi": "stock_lost_t",
@@ -2817,7 +2817,7 @@
     "scenario": "warehouse",
     "label": "Warehouse failure",
     "description": "40-80% of the state's stored paddy is lost and dispatch drops to the same share for 30 days",
-    "seasons_with_shortfall": 274,
+    "seasons_with_shortfall": 303,
     "arms": [
      {
       "arm": "none",
@@ -2826,7 +2826,7 @@
       "kpis": [
        {
         "kpi": "fill_rate",
-        "mean": 99.8546,
+        "mean": 99.8218,
         "improvement_pct": 0.0,
         "diff_ci": [
          0.0,
@@ -2840,7 +2840,7 @@
        },
        {
         "kpi": "unmet_t",
-        "mean": 60725.4544,
+        "mean": 74406.4546,
         "improvement_pct": -0.0,
         "diff_ci": [
          0.0,
@@ -2854,7 +2854,7 @@
        },
        {
         "kpi": "stockout_hub_days",
-        "mean": 2.6817,
+        "mean": 3.2417,
         "improvement_pct": -0.0,
         "diff_ci": [
          0.0,
@@ -2868,7 +2868,7 @@
        },
        {
         "kpi": "recovery_days",
-        "mean": 1.3383,
+        "mean": 1.6033,
         "improvement_pct": -0.0,
         "diff_ci": [
          0.0,
@@ -2882,7 +2882,7 @@
        },
        {
         "kpi": "stock_lost_t",
-        "mean": 756003.7459,
+        "mean": 872086.9554,
         "improvement_pct": -0.0,
         "diff_ci": [
          0.0,
@@ -2903,78 +2903,78 @@
       "kpis": [
        {
         "kpi": "fill_rate",
-        "mean": 99.9699,
-        "improvement_pct": 0.12,
+        "mean": 99.9575,
+        "improvement_pct": 0.14,
         "diff_ci": [
-         0.11528,
-         0.09744,
-         0.134
+         0.13564,
+         0.11667,
+         0.15545
         ],
-        "p": 1.09e-46,
+        "p": 1.97e-51,
         "effect_r": 1.0,
-        "seasons_better": 274,
+        "seasons_better": 303,
         "seasons_worse": 0,
-        "p_holm": 1.32e-44
+        "p_holm": 2.34e-49
        },
        {
         "kpi": "unmet_t",
-        "mean": 12585.12,
-        "improvement_pct": 79.28,
+        "mean": 17765.8106,
+        "improvement_pct": 76.12,
         "diff_ci": [
-         -48140.33434,
-         -55959.05201,
-         -40688.54385
+         -56640.64399,
+         -64916.33037,
+         -48720.82013
         ],
-        "p": 1.09e-46,
+        "p": 1.97e-51,
         "effect_r": 1.0,
-        "seasons_better": 274,
+        "seasons_better": 303,
         "seasons_worse": 0,
-        "p_holm": 1.32e-44
+        "p_holm": 2.34e-49
        },
        {
         "kpi": "stockout_hub_days",
-        "mean": 0.3083,
-        "improvement_pct": 88.5,
+        "mean": 0.425,
+        "improvement_pct": 86.89,
         "diff_ci": [
-         -2.37333,
-         -2.73338,
-         -2.03829
+         -2.81667,
+         -3.20333,
+         -2.44829
         ],
-        "p": 5.73e-47,
+        "p": 1.03e-51,
         "effect_r": 1.0,
-        "seasons_better": 274,
+        "seasons_better": 303,
         "seasons_worse": 0,
-        "p_holm": 6.99e-45
+        "p_holm": 1.24e-49
        },
        {
         "kpi": "recovery_days",
-        "mean": 0.065,
-        "improvement_pct": 95.14,
+        "mean": 0.0917,
+        "improvement_pct": 94.28,
         "diff_ci": [
-         -1.27333,
-         -1.46671,
-         -1.09329
+         -1.51167,
+         -1.72,
+         -1.31829
         ],
-        "p": 7.47e-35,
+        "p": 8.72e-39,
         "effect_r": 1.0,
-        "seasons_better": 200,
+        "seasons_better": 224,
         "seasons_worse": 0,
-        "p_holm": 7.39e-33
+        "p_holm": 8.81e-37
        },
        {
         "kpi": "stock_lost_t",
-        "mean": 751895.05,
-        "improvement_pct": 0.54,
+        "mean": 867867.0094,
+        "improvement_pct": 0.48,
         "diff_ci": [
-         -4108.69588,
-         -5486.48027,
-         -2771.79274
+         -4219.94608,
+         -5808.91704,
+         -2666.90499
         ],
-        "p": 2.46e-08,
-        "effect_r": 0.301,
-        "seasons_better": 292,
-        "seasons_worse": 165,
-        "p_holm": 1.85e-06
+        "p": 1.9e-06,
+        "effect_r": 0.251,
+        "seasons_better": 302,
+        "seasons_worse": 178,
+        "p_holm": 0.000137
        }
       ]
      },
@@ -2985,7 +2985,7 @@
       "kpis": [
        {
         "kpi": "fill_rate",
-        "mean": 99.8546,
+        "mean": 99.8218,
         "improvement_pct": 0.0,
         "diff_ci": [
          0.0,
@@ -3000,7 +3000,7 @@
        },
        {
         "kpi": "unmet_t",
-        "mean": 60725.4544,
+        "mean": 74406.4546,
         "improvement_pct": -0.0,
         "diff_ci": [
          0.0,
@@ -3015,7 +3015,7 @@
        },
        {
         "kpi": "stockout_hub_days",
-        "mean": 2.6817,
+        "mean": 3.2417,
         "improvement_pct": -0.0,
         "diff_ci": [
          0.0,
@@ -3030,7 +3030,7 @@
        },
        {
         "kpi": "recovery_days",
-        "mean": 1.3383,
+        "mean": 1.6033,
         "improvement_pct": -0.0,
         "diff_ci": [
          0.0,
@@ -3045,7 +3045,7 @@
        },
        {
         "kpi": "stock_lost_t",
-        "mean": 756003.7459,
+        "mean": 872086.9554,
         "improvement_pct": -0.0,
         "diff_ci": [
          0.0,
@@ -3063,153 +3063,153 @@
      {
       "arm": "transfer",
       "label": "Warehouse stock transfer",
-      "moved_t": 620932,
+      "moved_t": 718343,
       "kpis": [
        {
         "kpi": "fill_rate",
-        "mean": 99.908,
-        "improvement_pct": 0.05,
+        "mean": 99.8797,
+        "improvement_pct": 0.06,
         "diff_ci": [
-         0.05346,
-         0.03656,
-         0.07178
+         0.05792,
+         0.04127,
+         0.07504
         ],
-        "p": 4.3e-17,
-        "effect_r": 0.558,
-        "seasons_better": 180,
-        "seasons_worse": 122,
-        "p_holm": 3.44e-15
+        "p": 1.74e-19,
+        "effect_r": 0.571,
+        "seasons_better": 207,
+        "seasons_worse": 126,
+        "p_holm": 1.39e-17
        },
        {
         "kpi": "unmet_t",
-        "mean": 38401.1013,
-        "improvement_pct": 36.76,
+        "mean": 50218.0597,
+        "improvement_pct": 32.51,
         "diff_ci": [
-         -22324.3531,
-         -29975.58367,
-         -15268.39865
+         -24188.39494,
+         -31334.83041,
+         -17234.31735
         ],
-        "p": 4.3e-17,
-        "effect_r": 0.558,
-        "seasons_better": 180,
-        "seasons_worse": 122,
-        "p_holm": 3.44e-15
+        "p": 1.74e-19,
+        "effect_r": 0.571,
+        "seasons_better": 207,
+        "seasons_worse": 126,
+        "p_holm": 1.39e-17
        },
        {
         "kpi": "stockout_hub_days",
-        "mean": 2.3233,
-        "improvement_pct": 13.36,
+        "mean": 2.955,
+        "improvement_pct": 8.84,
         "diff_ci": [
-         -0.35833,
-         -0.58004,
-         -0.12996
+         -0.28667,
+         -0.51,
+         -0.04829
         ],
-        "p": 5.4e-06,
-        "effect_r": 0.339,
-        "seasons_better": 146,
-        "seasons_worse": 92,
-        "p_holm": 0.000383
+        "p": 0.000127,
+        "effect_r": 0.271,
+        "seasons_better": 155,
+        "seasons_worse": 109,
+        "p_holm": 0.00899
        },
        {
         "kpi": "recovery_days",
-        "mean": 1.2267,
-        "improvement_pct": 8.34,
+        "mean": 1.5967,
+        "improvement_pct": 0.42,
         "diff_ci": [
-         -0.11167,
-         -0.24504,
-         0.025
+         -0.00667,
+         -0.15667,
+         0.13671
         ],
-        "p": 0.116,
-        "effect_r": 0.125,
-        "seasons_better": 132,
-        "seasons_worse": 73,
+        "p": 0.889,
+        "effect_r": 0.01,
+        "seasons_better": 136,
+        "seasons_worse": 95,
         "p_holm": 1.0
        },
        {
         "kpi": "stock_lost_t",
-        "mean": 388368.791,
-        "improvement_pct": 48.63,
+        "mean": 447603.8542,
+        "improvement_pct": 48.67,
         "diff_ci": [
-         -367634.95484,
-         -410427.53831,
-         -325075.71377
+         -424483.10126,
+         -469207.75505,
+         -380726.35839
         ],
-        "p": 1.94e-76,
+        "p": 3.4e-80,
         "effect_r": 1.0,
-        "seasons_better": 456,
+        "seasons_better": 479,
         "seasons_worse": 0,
-        "p_holm": 2.7e-74
+        "p_holm": 4.72e-78
        }
       ]
      },
      {
       "arm": "rebalance",
       "label": "Hub inventory rebalancing",
-      "moved_t": 164502,
+      "moved_t": 175857,
       "kpis": [
        {
         "kpi": "fill_rate",
-        "mean": 99.9107,
-        "improvement_pct": 0.06,
+        "mean": 99.887,
+        "improvement_pct": 0.07,
         "diff_ci": [
-         0.05615,
-         0.04818,
-         0.06413
+         0.06521,
+         0.05693,
+         0.07396
         ],
-        "p": 1.79e-36,
-        "effect_r": 0.879,
-        "seasons_better": 207,
-        "seasons_worse": 67,
-        "p_holm": 1.86e-34
+        "p": 1.08e-40,
+        "effect_r": 0.884,
+        "seasons_better": 233,
+        "seasons_worse": 71,
+        "p_holm": 1.22e-38
        },
        {
         "kpi": "unmet_t",
-        "mean": 37277.9348,
-        "improvement_pct": 38.61,
+        "mean": 47176.1393,
+        "improvement_pct": 36.6,
         "diff_ci": [
-         -23447.51956,
-         -26781.53338,
-         -20121.2538
+         -27230.31527,
+         -30887.12292,
+         -23775.22577
         ],
-        "p": 1.79e-36,
-        "effect_r": 0.879,
-        "seasons_better": 207,
-        "seasons_worse": 67,
-        "p_holm": 1.86e-34
+        "p": 1.08e-40,
+        "effect_r": 0.884,
+        "seasons_better": 233,
+        "seasons_worse": 71,
+        "p_holm": 1.22e-38
        },
        {
         "kpi": "stockout_hub_days",
-        "mean": 1.6733,
-        "improvement_pct": 37.6,
+        "mean": 2.0467,
+        "improvement_pct": 36.86,
         "diff_ci": [
-         -1.00833,
-         -1.16167,
-         -0.86163
+         -1.195,
+         -1.36667,
+         -1.02996
         ],
-        "p": 6.14e-35,
-        "effect_r": 0.994,
-        "seasons_better": 199,
-        "seasons_worse": 2,
-        "p_holm": 6.14e-33
+        "p": 4.52e-39,
+        "effect_r": 0.993,
+        "seasons_better": 224,
+        "seasons_worse": 3,
+        "p_holm": 4.61e-37
        },
        {
         "kpi": "recovery_days",
-        "mean": 0.6083,
-        "improvement_pct": 54.55,
+        "mean": 0.765,
+        "improvement_pct": 52.29,
         "diff_ci": [
-         -0.73,
-         -0.855,
-         -0.61333
+         -0.83833,
+         -0.97667,
+         -0.71333
         ],
-        "p": 3.45e-29,
-        "effect_r": 0.989,
-        "seasons_better": 165,
-        "seasons_worse": 3,
-        "p_holm": 3.28e-27
+        "p": 2.33e-32,
+        "effect_r": 0.982,
+        "seasons_better": 185,
+        "seasons_worse": 5,
+        "p_holm": 2.17e-30
        },
        {
         "kpi": "stock_lost_t",
-        "mean": 756003.7459,
+        "mean": 872086.9554,
         "improvement_pct": -0.0,
         "diff_ci": [
          0.0,
@@ -3231,7 +3231,7 @@
       "kpis": [
        {
         "kpi": "fill_rate",
-        "mean": 99.8546,
+        "mean": 99.8218,
         "improvement_pct": 0.0,
         "diff_ci": [
          0.0,
@@ -3246,7 +3246,7 @@
        },
        {
         "kpi": "unmet_t",
-        "mean": 60725.4544,
+        "mean": 74406.4546,
         "improvement_pct": -0.0,
         "diff_ci": [
          0.0,
@@ -3261,7 +3261,7 @@
        },
        {
         "kpi": "stockout_hub_days",
-        "mean": 2.6817,
+        "mean": 3.2417,
         "improvement_pct": -0.0,
         "diff_ci": [
          0.0,
@@ -3276,7 +3276,7 @@
        },
        {
         "kpi": "recovery_days",
-        "mean": 1.3383,
+        "mean": 1.6033,
         "improvement_pct": -0.0,
         "diff_ci": [
          0.0,
@@ -3291,7 +3291,7 @@
        },
        {
         "kpi": "stock_lost_t",
-        "mean": 756003.7459,
+        "mean": 872086.9554,
         "improvement_pct": -0.0,
         "diff_ci": [
          0.0,
@@ -3309,82 +3309,82 @@
      {
       "arm": "all",
       "label": "All five together",
-      "moved_t": 623373,
+      "moved_t": 722054,
       "kpis": [
        {
         "kpi": "fill_rate",
-        "mean": 99.9828,
-        "improvement_pct": 0.13,
+        "mean": 99.9727,
+        "improvement_pct": 0.15,
         "diff_ci": [
-         0.1282,
-         0.10468,
-         0.15401
+         0.15086,
+         0.12682,
+         0.17764
         ],
-        "p": 7.31e-44,
-        "effect_r": 0.968,
-        "seasons_better": 271,
+        "p": 1.05e-48,
+        "effect_r": 0.972,
+        "seasons_better": 300,
         "seasons_worse": 3,
-        "p_holm": 8.55e-42
+        "p_holm": 1.23e-46
        },
        {
         "kpi": "unmet_t",
-        "mean": 7188.6408,
-        "improvement_pct": 88.16,
+        "mean": 11410.109,
+        "improvement_pct": 84.67,
         "diff_ci": [
-         -53536.8136,
-         -64312.49586,
-         -43715.62872
+         -62996.34564,
+         -74183.01877,
+         -52958.82373
         ],
-        "p": 7.31e-44,
-        "effect_r": 0.968,
-        "seasons_better": 271,
+        "p": 1.05e-48,
+        "effect_r": 0.972,
+        "seasons_better": 300,
         "seasons_worse": 3,
-        "p_holm": 8.55e-42
+        "p_holm": 1.23e-46
        },
        {
         "kpi": "stockout_hub_days",
-        "mean": 0.2233,
-        "improvement_pct": 91.67,
+        "mean": 0.3417,
+        "improvement_pct": 89.46,
         "diff_ci": [
-         -2.45833,
-         -2.86508,
-         -2.07833
+         -2.9,
+         -3.32671,
+         -2.50829
         ],
-        "p": 1.77e-43,
-        "effect_r": 0.961,
-        "seasons_better": 270,
+        "p": 2.19e-48,
+        "effect_r": 0.966,
+        "seasons_better": 299,
         "seasons_worse": 4,
-        "p_holm": 2.04e-41
+        "p_holm": 2.52e-46
        },
        {
         "kpi": "recovery_days",
-        "mean": 0.0483,
-        "improvement_pct": 96.39,
+        "mean": 0.0733,
+        "improvement_pct": 95.43,
         "diff_ci": [
-         -1.29,
-         -1.49004,
-         -1.105
+         -1.53,
+         -1.74333,
+         -1.33167
         ],
-        "p": 9.59e-35,
-        "effect_r": 0.993,
-        "seasons_better": 200,
+        "p": 1e-38,
+        "effect_r": 0.995,
+        "seasons_better": 224,
         "seasons_worse": 2,
-        "p_holm": 9.4e-33
+        "p_holm": 1e-36
        },
        {
         "kpi": "stock_lost_t",
-        "mean": 386539.0329,
+        "mean": 445888.6066,
         "improvement_pct": 48.87,
         "diff_ci": [
-         -369464.71293,
-         -412914.4241,
-         -326128.55055
+         -426198.34883,
+         -471470.05886,
+         -381743.43118
         ],
-        "p": 1.94e-76,
+        "p": 3.4e-80,
         "effect_r": 1.0,
-        "seasons_better": 456,
+        "seasons_better": 479,
         "seasons_worse": 0,
-        "p_holm": 2.7e-74
+        "p_holm": 4.72e-78
        }
       ]
      }
@@ -3782,7 +3782,7 @@
         "effect_r": 0.59,
         "seasons_better": 388,
         "seasons_worse": 67,
-        "p_holm": 1.07e-27
+        "p_holm": 9.81e-28
        },
        {
         "kpi": "stock_lost_t",
@@ -4016,12 +4016,12 @@
     "default": false,
     "scenario": "drought",
     "arm": "sourcing",
-    "base_unmet_t": 135308,
-    "improvement_pct": 72.39,
+    "base_unmet_t": 168930,
+    "improvement_pct": 68.35,
     "diff_ci_t": [
-     97954.11023,
-     78470.05921,
-     118534.29238
+     115454.8845,
+     95595.90307,
+     135897.68654
     ],
     "significant": true
    },
@@ -4031,12 +4031,12 @@
     "default": false,
     "scenario": "drought",
     "arm": "rebalance",
-    "base_unmet_t": 135308,
-    "improvement_pct": 26.12,
+    "base_unmet_t": 168930,
+    "improvement_pct": 24.75,
     "diff_ci_t": [
-     35341.20702,
-     28815.3271,
-     42216.96697
+     41818.15897,
+     35341.3387,
+     48647.72188
     ],
     "significant": true
    },
@@ -4046,12 +4046,12 @@
     "default": false,
     "scenario": "flood",
     "arm": "sourcing",
-    "base_unmet_t": 41982,
-    "improvement_pct": 78.68,
+    "base_unmet_t": 47440,
+    "improvement_pct": 79.26,
     "diff_ci_t": [
-     33029.92332,
-     23577.79452,
-     42911.45795
+     37598.85202,
+     27867.37866,
+     47688.09355
     ],
     "significant": true
    },
@@ -4061,12 +4061,12 @@
     "default": false,
     "scenario": "flood",
     "arm": "route",
-    "base_unmet_t": 41982,
-    "improvement_pct": 6.31,
+    "base_unmet_t": 47440,
+    "improvement_pct": 3.36,
     "diff_ci_t": [
-     2648.28953,
-     -15056.34712,
-     20167.07619
+     1592.84565,
+     -16748.128,
+     20099.13909
     ],
     "significant": false
    },
@@ -4076,12 +4076,12 @@
     "default": false,
     "scenario": "flood",
     "arm": "rebalance",
-    "base_unmet_t": 41982,
-    "improvement_pct": 24.38,
+    "base_unmet_t": 47440,
+    "improvement_pct": 25.84,
     "diff_ci_t": [
-     10234.01138,
-     7151.78746,
-     13500.00136
+     12258.41063,
+     8984.85598,
+     15658.43132
     ],
     "significant": true
    },
@@ -4091,12 +4091,12 @@
     "default": false,
     "scenario": "flood",
     "arm": "farmer",
-    "base_unmet_t": 41982,
-    "improvement_pct": 37.32,
+    "base_unmet_t": 47440,
+    "improvement_pct": 35.43,
     "diff_ci_t": [
-     15669.02702,
-     7645.40624,
-     24091.19722
+     16806.79207,
+     8634.97581,
+     25607.21693
     ],
     "significant": true
    },
@@ -4106,12 +4106,12 @@
     "default": false,
     "scenario": "transport",
     "arm": "sourcing",
-    "base_unmet_t": 81745,
-    "improvement_pct": 46.3,
+    "base_unmet_t": 92394,
+    "improvement_pct": 45.01,
     "diff_ci_t": [
-     37848.53602,
-     26201.3094,
-     50628.05736
+     41585.01095,
+     29330.91343,
+     55572.28449
     ],
     "significant": true
    },
@@ -4121,12 +4121,12 @@
     "default": false,
     "scenario": "transport",
     "arm": "route",
-    "base_unmet_t": 81745,
-    "improvement_pct": 98.04,
+    "base_unmet_t": 92394,
+    "improvement_pct": 98.19,
     "diff_ci_t": [
-     80139.40833,
-     45194.77836,
-     120585.86415
+     90718.9045,
+     53694.61556,
+     133817.34469
     ],
     "significant": true
    },
@@ -4136,12 +4136,12 @@
     "default": false,
     "scenario": "transport",
     "arm": "rebalance",
-    "base_unmet_t": 81745,
-    "improvement_pct": 15.05,
+    "base_unmet_t": 92394,
+    "improvement_pct": 15.62,
     "diff_ci_t": [
-     12306.27162,
-     8736.46433,
-     16244.6502
+     14429.1627,
+     10140.34898,
+     19456.53622
     ],
     "significant": true
    },
@@ -4151,12 +4151,12 @@
     "default": false,
     "scenario": "transport",
     "arm": "farmer",
-    "base_unmet_t": 81745,
-    "improvement_pct": 40.59,
+    "base_unmet_t": 92394,
+    "improvement_pct": 41.71,
     "diff_ci_t": [
-     33178.25195,
-     21490.69272,
-     45903.40647
+     38534.4485,
+     25509.18489,
+     52756.86128
     ],
     "significant": true
    },
@@ -4166,12 +4166,12 @@
     "default": false,
     "scenario": "warehouse",
     "arm": "sourcing",
-    "base_unmet_t": 56773,
-    "improvement_pct": 84.15,
+    "base_unmet_t": 65441,
+    "improvement_pct": 81.56,
     "diff_ci_t": [
-     47773.06099,
-     36913.5134,
-     59044.56175
+     53374.80022,
+     41701.86474,
+     64954.17771
     ],
     "significant": true
    },
@@ -4181,12 +4181,12 @@
     "default": false,
     "scenario": "warehouse",
     "arm": "transfer",
-    "base_unmet_t": 56773,
-    "improvement_pct": -9.82,
+    "base_unmet_t": 65441,
+    "improvement_pct": -11.64,
     "diff_ci_t": [
-     -5576.5089,
-     -18916.93833,
-     5943.64522
+     -7617.08128,
+     -21808.57113,
+     4896.7577
     ],
     "significant": false
    },
@@ -4196,12 +4196,12 @@
     "default": false,
     "scenario": "warehouse",
     "arm": "rebalance",
-    "base_unmet_t": 56773,
-    "improvement_pct": 34.03,
+    "base_unmet_t": 65441,
+    "improvement_pct": 32.25,
     "diff_ci_t": [
-     19316.88697,
-     15090.53941,
-     23637.16907
+     21102.35795,
+     16571.99432,
+     25738.40639
     ],
     "significant": true
    },
@@ -4241,12 +4241,12 @@
     "default": true,
     "scenario": "drought",
     "arm": "sourcing",
-    "base_unmet_t": 102995,
-    "improvement_pct": 89.87,
+    "base_unmet_t": 126553,
+    "improvement_pct": 90.14,
     "diff_ci_t": [
-     92561.88009,
-     73313.87907,
-     113030.01783
+     114074.21893,
+     93580.38993,
+     135606.76631
     ],
     "significant": true
    },
@@ -4256,12 +4256,12 @@
     "default": true,
     "scenario": "drought",
     "arm": "rebalance",
-    "base_unmet_t": 102995,
-    "improvement_pct": 43.06,
+    "base_unmet_t": 126553,
+    "improvement_pct": 42.01,
     "diff_ci_t": [
-     44352.6951,
-     35171.36187,
-     53904.29286
+     53168.21576,
+     43714.54971,
+     62891.60533
     ],
     "significant": true
    },
@@ -4271,12 +4271,12 @@
     "default": true,
     "scenario": "flood",
     "arm": "sourcing",
-    "base_unmet_t": 33132,
-    "improvement_pct": 98.05,
+    "base_unmet_t": 37768,
+    "improvement_pct": 98.02,
     "diff_ci_t": [
-     32486.11521,
-     22141.05049,
-     43889.73979
+     37018.30981,
+     26091.10913,
+     48695.10914
     ],
     "significant": true
    },
@@ -4286,12 +4286,12 @@
     "default": true,
     "scenario": "flood",
     "arm": "route",
-    "base_unmet_t": 33132,
-    "improvement_pct": 0.6,
+    "base_unmet_t": 37768,
+    "improvement_pct": -1.36,
     "diff_ci_t": [
-     200.05322,
-     -12987.84618,
-     13024.53328
+     -513.07333,
+     -14616.51692,
+     13098.0048
     ],
     "significant": false
    },
@@ -4301,12 +4301,12 @@
     "default": true,
     "scenario": "flood",
     "arm": "rebalance",
-    "base_unmet_t": 33132,
-    "improvement_pct": 38.83,
+    "base_unmet_t": 37768,
+    "improvement_pct": 40.33,
     "diff_ci_t": [
-     12863.83232,
-     8757.58296,
-     17262.77966
+     15229.82053,
+     10827.64931,
+     19707.14051
     ],
     "significant": true
    },
@@ -4316,12 +4316,12 @@
     "default": true,
     "scenario": "flood",
     "arm": "farmer",
-    "base_unmet_t": 33132,
-    "improvement_pct": 34.14,
+    "base_unmet_t": 37768,
+    "improvement_pct": 33.62,
     "diff_ci_t": [
-     11310.71927,
-     4897.15778,
-     18000.58449
+     12698.57493,
+     5935.41718,
+     19683.35562
     ],
     "significant": true
    },
@@ -4331,12 +4331,12 @@
     "default": true,
     "scenario": "transport",
     "arm": "sourcing",
-    "base_unmet_t": 58882,
-    "improvement_pct": 55.06,
+    "base_unmet_t": 67195,
+    "improvement_pct": 55.38,
     "diff_ci_t": [
-     32418.05908,
-     21560.198,
-     44214.97024
+     37210.30965,
+     25486.93711,
+     50577.5201
     ],
     "significant": true
    },
@@ -4346,12 +4346,12 @@
     "default": true,
     "scenario": "transport",
     "arm": "route",
-    "base_unmet_t": 58882,
-    "improvement_pct": 99.5,
+    "base_unmet_t": 67195,
+    "improvement_pct": 99.56,
     "diff_ci_t": [
-     58585.48435,
-     31928.07843,
-     90994.42162
+     66899.24022,
+     37833.79355,
+     102633.88274
     ],
     "significant": true
    },
@@ -4361,12 +4361,12 @@
     "default": true,
     "scenario": "transport",
     "arm": "rebalance",
-    "base_unmet_t": 58882,
-    "improvement_pct": 22.39,
+    "base_unmet_t": 67195,
+    "improvement_pct": 22.64,
     "diff_ci_t": [
-     13184.32073,
-     8967.32981,
-     17848.88645
+     15209.54515,
+     10392.30987,
+     20745.73583
     ],
     "significant": true
    },
@@ -4376,12 +4376,12 @@
     "default": true,
     "scenario": "transport",
     "arm": "farmer",
-    "base_unmet_t": 58882,
-    "improvement_pct": 42.33,
+    "base_unmet_t": 67195,
+    "improvement_pct": 43.7,
     "diff_ci_t": [
-     24924.44125,
-     15678.90798,
-     35321.81404
+     29361.49399,
+     18878.65999,
+     40725.24196
     ],
     "significant": true
    },
@@ -4391,12 +4391,12 @@
     "default": true,
     "scenario": "warehouse",
     "arm": "sourcing",
-    "base_unmet_t": 57702,
-    "improvement_pct": 87.6,
+    "base_unmet_t": 67226,
+    "improvement_pct": 85.0,
     "diff_ci_t": [
-     50543.79855,
-     38470.31286,
-     62861.99878
+     57142.90408,
+     43952.46156,
+     70949.72041
     ],
     "significant": true
    },
@@ -4406,12 +4406,12 @@
     "default": true,
     "scenario": "warehouse",
     "arm": "transfer",
-    "base_unmet_t": 57702,
-    "improvement_pct": 37.13,
+    "base_unmet_t": 67226,
+    "improvement_pct": 36.05,
     "diff_ci_t": [
-     21425.47748,
-     9318.73581,
-     34675.27735
+     24232.99765,
+     12171.21965,
+     37879.82785
     ],
     "significant": true
    },
@@ -4421,12 +4421,12 @@
     "default": true,
     "scenario": "warehouse",
     "arm": "rebalance",
-    "base_unmet_t": 57702,
-    "improvement_pct": 45.37,
+    "base_unmet_t": 67226,
+    "improvement_pct": 42.49,
     "diff_ci_t": [
-     26179.23913,
-     20365.70259,
-     32199.73373
+     28563.67408,
+     22423.9447,
+     34728.39206
     ],
     "significant": true
    },
@@ -4466,12 +4466,12 @@
     "default": false,
     "scenario": "drought",
     "arm": "sourcing",
-    "base_unmet_t": 99516,
-    "improvement_pct": 97.2,
+    "base_unmet_t": 121889,
+    "improvement_pct": 97.48,
     "diff_ci_t": [
-     96730.39212,
-     75715.17784,
-     119562.06035
+     118812.67528,
+     95964.63903,
+     143619.15305
     ],
     "significant": true
    },
@@ -4481,12 +4481,12 @@
     "default": false,
     "scenario": "drought",
     "arm": "rebalance",
-    "base_unmet_t": 99516,
-    "improvement_pct": 47.72,
+    "base_unmet_t": 121889,
+    "improvement_pct": 47.42,
     "diff_ci_t": [
-     47486.75269,
-     37520.29976,
-     58181.29133
+     57800.00508,
+     47006.59127,
+     68609.85206
     ],
     "significant": true
    },
@@ -4496,12 +4496,12 @@
     "default": false,
     "scenario": "flood",
     "arm": "sourcing",
-    "base_unmet_t": 31473,
+    "base_unmet_t": 35822,
     "improvement_pct": 100.0,
     "diff_ci_t": [
-     31472.86169,
-     21390.54972,
-     42638.34608
+     35822.31282,
+     25104.59092,
+     47208.62882
     ],
     "significant": true
    },
@@ -4511,12 +4511,12 @@
     "default": false,
     "scenario": "flood",
     "arm": "route",
-    "base_unmet_t": 31473,
-    "improvement_pct": -0.38,
+    "base_unmet_t": 35822,
+    "improvement_pct": -3.13,
     "diff_ci_t": [
-     -119.98475,
-     -12668.35592,
-     12019.68125
+     -1122.89741,
+     -14275.97836,
+     11636.55187
     ],
     "significant": false
    },
@@ -4526,12 +4526,12 @@
     "default": false,
     "scenario": "flood",
     "arm": "rebalance",
-    "base_unmet_t": 31473,
-    "improvement_pct": 43.11,
+    "base_unmet_t": 35822,
+    "improvement_pct": 44.81,
     "diff_ci_t": [
-     13567.00417,
-     9180.22548,
-     18234.04714
+     16050.99002,
+     11462.75629,
+     20755.82025
     ],
     "significant": true
    },
@@ -4541,12 +4541,12 @@
     "default": false,
     "scenario": "flood",
     "arm": "farmer",
-    "base_unmet_t": 31473,
-    "improvement_pct": 34.88,
+    "base_unmet_t": 35822,
+    "improvement_pct": 34.32,
     "diff_ci_t": [
-     10976.71777,
-     4699.38846,
-     17522.06089
+     12295.63972,
+     5823.37697,
+     19042.35162
     ],
     "significant": true
    },
@@ -4556,12 +4556,12 @@
     "default": false,
     "scenario": "transport",
     "arm": "sourcing",
-    "base_unmet_t": 50471,
-    "improvement_pct": 63.51,
+    "base_unmet_t": 57437,
+    "improvement_pct": 65.55,
     "diff_ci_t": [
-     32052.16974,
-     21201.7548,
-     43684.13547
+     37651.10776,
+     25443.36896,
+     51467.88761
     ],
     "significant": true
    },
@@ -4571,12 +4571,12 @@
     "default": false,
     "scenario": "transport",
     "arm": "route",
-    "base_unmet_t": 50471,
-    "improvement_pct": 99.9,
+    "base_unmet_t": 57437,
+    "improvement_pct": 99.91,
     "diff_ci_t": [
-     50418.45105,
-     27801.31447,
-     79086.28024
+     57384.84547,
+     32718.91951,
+     87952.03735
     ],
     "significant": true
    },
@@ -4586,12 +4586,12 @@
     "default": false,
     "scenario": "transport",
     "arm": "rebalance",
-    "base_unmet_t": 50471,
-    "improvement_pct": 30.37,
+    "base_unmet_t": 57437,
+    "improvement_pct": 30.56,
     "diff_ci_t": [
-     15328.65777,
-     10307.87153,
-     20890.5552
+     17552.45197,
+     11790.86105,
+     24004.34477
     ],
     "significant": true
    },
@@ -4601,12 +4601,12 @@
     "default": false,
     "scenario": "transport",
     "arm": "farmer",
-    "base_unmet_t": 50471,
-    "improvement_pct": 42.11,
+    "base_unmet_t": 57437,
+    "improvement_pct": 43.16,
     "diff_ci_t": [
-     21254.82194,
-     13729.78406,
-     29628.65391
+     24789.19089,
+     16448.02019,
+     34051.37258
     ],
     "significant": true
    },
@@ -4616,12 +4616,12 @@
     "default": false,
     "scenario": "warehouse",
     "arm": "sourcing",
-    "base_unmet_t": 59254,
-    "improvement_pct": 88.68,
+    "base_unmet_t": 69041,
+    "improvement_pct": 86.81,
     "diff_ci_t": [
-     52543.60518,
-     40037.70242,
-     65720.63894
+     59937.02696,
+     46056.69813,
+     74692.86865
     ],
     "significant": true
    },
@@ -4631,12 +4631,12 @@
     "default": false,
     "scenario": "warehouse",
     "arm": "transfer",
-    "base_unmet_t": 59254,
-    "improvement_pct": 48.78,
+    "base_unmet_t": 69041,
+    "improvement_pct": 48.08,
     "diff_ci_t": [
-     28903.0206,
-     16647.73196,
-     43548.64888
+     33196.81789,
+     20382.19355,
+     48479.35322
     ],
     "significant": true
    },
@@ -4646,12 +4646,12 @@
     "default": false,
     "scenario": "warehouse",
     "arm": "rebalance",
-    "base_unmet_t": 59254,
-    "improvement_pct": 45.45,
+    "base_unmet_t": 69041,
+    "improvement_pct": 44.04,
     "diff_ci_t": [
-     26929.82676,
-     20624.2826,
-     33471.84004
+     30405.3295,
+     23563.21704,
+     37376.85784
     ],
     "significant": true
    },
@@ -4691,12 +4691,12 @@
     "default": false,
     "scenario": "drought",
     "arm": "sourcing",
-    "base_unmet_t": 1268799,
-    "improvement_pct": 86.25,
+    "base_unmet_t": 1333286,
+    "improvement_pct": 84.02,
     "diff_ci_t": [
-     1094377.95998,
-     1062841.28307,
-     1127071.48972
+     1120161.82287,
+     1084683.5779,
+     1156682.41965
     ],
     "significant": true
    },
@@ -4706,12 +4706,12 @@
     "default": false,
     "scenario": "drought",
     "arm": "rebalance",
-    "base_unmet_t": 1268799,
-    "improvement_pct": 4.93,
+    "base_unmet_t": 1333286,
+    "improvement_pct": 4.66,
     "diff_ci_t": [
-     62506.16212,
-     59979.7937,
-     65040.20546
+     62111.96874,
+     59480.48036,
+     64952.09361
     ],
     "significant": true
    },
@@ -4721,12 +4721,12 @@
     "default": false,
     "scenario": "flood",
     "arm": "sourcing",
-    "base_unmet_t": 1050851,
-    "improvement_pct": 93.63,
+    "base_unmet_t": 1063488,
+    "improvement_pct": 92.98,
     "diff_ci_t": [
-     983901.96155,
-     970425.21597,
-     997333.4909
+     988871.62581,
+     974353.39437,
+     1003549.05407
     ],
     "significant": true
    },
@@ -4736,14 +4736,14 @@
     "default": false,
     "scenario": "flood",
     "arm": "route",
-    "base_unmet_t": 1050851,
-    "improvement_pct": -2.59,
+    "base_unmet_t": 1063488,
+    "improvement_pct": -3.42,
     "diff_ci_t": [
-     -27203.40713,
-     -59077.90944,
-     4457.89189
+     -36340.17807,
+     -69587.82335,
+     -3479.83327
     ],
-    "significant": false
+    "significant": true
    },
    {
     "param": "COVER",
@@ -4751,12 +4751,12 @@
     "default": false,
     "scenario": "flood",
     "arm": "rebalance",
-    "base_unmet_t": 1050851,
-    "improvement_pct": 4.8,
+    "base_unmet_t": 1063488,
+    "improvement_pct": 4.88,
     "diff_ci_t": [
-     50490.46552,
-     47702.3546,
-     53528.06766
+     51857.87356,
+     48587.26399,
+     55446.45824
     ],
     "significant": true
    },
@@ -4766,12 +4766,12 @@
     "default": false,
     "scenario": "flood",
     "arm": "farmer",
-    "base_unmet_t": 1050851,
-    "improvement_pct": 1.21,
+    "base_unmet_t": 1063488,
+    "improvement_pct": 1.12,
     "diff_ci_t": [
-     12722.90851,
-     -706.02094,
-     26382.66526
+     11911.83138,
+     -2673.13787,
+     26116.67435
     ],
     "significant": false
    },
@@ -4781,12 +4781,12 @@
     "default": false,
     "scenario": "transport",
     "arm": "sourcing",
-    "base_unmet_t": 1065365,
-    "improvement_pct": 90.51,
+    "base_unmet_t": 1088868,
+    "improvement_pct": 89.66,
     "diff_ci_t": [
-     964273.06993,
-     935283.67341,
-     995627.06681
+     976317.6115,
+     943703.63943,
+     1011943.6409
     ],
     "significant": true
    },
@@ -4796,12 +4796,12 @@
     "default": false,
     "scenario": "transport",
     "arm": "route",
-    "base_unmet_t": 1065365,
-    "improvement_pct": 10.58,
+    "base_unmet_t": 1088868,
+    "improvement_pct": 12.52,
     "diff_ci_t": [
-     112729.25127,
-     67094.34735,
-     159961.4897
+     136373.74008,
+     84621.36168,
+     193351.29419
     ],
     "significant": true
    },
@@ -4811,12 +4811,12 @@
     "default": false,
     "scenario": "transport",
     "arm": "rebalance",
-    "base_unmet_t": 1065365,
-    "improvement_pct": 5.45,
+    "base_unmet_t": 1088868,
+    "improvement_pct": 5.3,
     "diff_ci_t": [
-     58018.77655,
-     52667.32921,
-     63205.93093
+     57712.01405,
+     52162.7866,
+     63096.54781
     ],
     "significant": true
    },
@@ -4826,12 +4826,12 @@
     "default": false,
     "scenario": "transport",
     "arm": "farmer",
-    "base_unmet_t": 1065365,
-    "improvement_pct": 5.11,
+    "base_unmet_t": 1088868,
+    "improvement_pct": 5.77,
     "diff_ci_t": [
-     54424.50303,
-     37888.24954,
-     71796.05479
+     62788.67674,
+     44719.66526,
+     81227.15215
     ],
     "significant": true
    },
@@ -4841,12 +4841,12 @@
     "default": false,
     "scenario": "warehouse",
     "arm": "sourcing",
-    "base_unmet_t": 1120555,
-    "improvement_pct": 90.07,
+    "base_unmet_t": 1143205,
+    "improvement_pct": 88.48,
     "diff_ci_t": [
-     1009332.42763,
-     986683.25949,
-     1032475.00693
+     1011563.93675,
+     984042.38766,
+     1037945.51097
     ],
     "significant": true
    },
@@ -4856,12 +4856,12 @@
     "default": false,
     "scenario": "warehouse",
     "arm": "transfer",
-    "base_unmet_t": 1120555,
-    "improvement_pct": 1.25,
+    "base_unmet_t": 1143205,
+    "improvement_pct": 1.35,
     "diff_ci_t": [
-     13984.49915,
-     -2540.40989,
-     29024.01551
+     15437.99746,
+     -1722.99532,
+     31670.34143
     ],
     "significant": false
    },
@@ -4871,12 +4871,12 @@
     "default": false,
     "scenario": "warehouse",
     "arm": "rebalance",
-    "base_unmet_t": 1120555,
-    "improvement_pct": 5.26,
+    "base_unmet_t": 1143205,
+    "improvement_pct": 5.1,
     "diff_ci_t": [
-     58928.48924,
-     56498.33311,
-     61459.06894
+     58265.41759,
+     55850.1087,
+     60731.59146
     ],
     "significant": true
    },
@@ -4916,12 +4916,12 @@
     "default": true,
     "scenario": "drought",
     "arm": "sourcing",
-    "base_unmet_t": 102995,
-    "improvement_pct": 89.87,
+    "base_unmet_t": 126553,
+    "improvement_pct": 90.14,
     "diff_ci_t": [
-     92561.88009,
-     73313.87907,
-     113030.01783
+     114074.21893,
+     93580.38993,
+     135606.76631
     ],
     "significant": true
    },
@@ -4931,12 +4931,12 @@
     "default": true,
     "scenario": "drought",
     "arm": "rebalance",
-    "base_unmet_t": 102995,
-    "improvement_pct": 43.06,
+    "base_unmet_t": 126553,
+    "improvement_pct": 42.01,
     "diff_ci_t": [
-     44352.6951,
-     35171.36187,
-     53904.29286
+     53168.21576,
+     43714.54971,
+     62891.60533
     ],
     "significant": true
    },
@@ -4946,12 +4946,12 @@
     "default": true,
     "scenario": "flood",
     "arm": "sourcing",
-    "base_unmet_t": 33132,
-    "improvement_pct": 98.05,
+    "base_unmet_t": 37768,
+    "improvement_pct": 98.02,
     "diff_ci_t": [
-     32486.11521,
-     22141.05049,
-     43889.73979
+     37018.30981,
+     26091.10913,
+     48695.10914
     ],
     "significant": true
    },
@@ -4961,12 +4961,12 @@
     "default": true,
     "scenario": "flood",
     "arm": "route",
-    "base_unmet_t": 33132,
-    "improvement_pct": 0.6,
+    "base_unmet_t": 37768,
+    "improvement_pct": -1.36,
     "diff_ci_t": [
-     200.05322,
-     -12987.84618,
-     13024.53328
+     -513.07333,
+     -14616.51692,
+     13098.0048
     ],
     "significant": false
    },
@@ -4976,12 +4976,12 @@
     "default": true,
     "scenario": "flood",
     "arm": "rebalance",
-    "base_unmet_t": 33132,
-    "improvement_pct": 38.83,
+    "base_unmet_t": 37768,
+    "improvement_pct": 40.33,
     "diff_ci_t": [
-     12863.83232,
-     8757.58296,
-     17262.77966
+     15229.82053,
+     10827.64931,
+     19707.14051
     ],
     "significant": true
    },
@@ -4991,12 +4991,12 @@
     "default": true,
     "scenario": "flood",
     "arm": "farmer",
-    "base_unmet_t": 33132,
-    "improvement_pct": 34.14,
+    "base_unmet_t": 37768,
+    "improvement_pct": 33.62,
     "diff_ci_t": [
-     11310.71927,
-     4897.15778,
-     18000.58449
+     12698.57493,
+     5935.41718,
+     19683.35562
     ],
     "significant": true
    },
@@ -5006,12 +5006,12 @@
     "default": true,
     "scenario": "transport",
     "arm": "sourcing",
-    "base_unmet_t": 58882,
-    "improvement_pct": 55.06,
+    "base_unmet_t": 67195,
+    "improvement_pct": 55.38,
     "diff_ci_t": [
-     32418.05908,
-     21560.198,
-     44214.97024
+     37210.30965,
+     25486.93711,
+     50577.5201
     ],
     "significant": true
    },
@@ -5021,12 +5021,12 @@
     "default": true,
     "scenario": "transport",
     "arm": "route",
-    "base_unmet_t": 58882,
-    "improvement_pct": 99.5,
+    "base_unmet_t": 67195,
+    "improvement_pct": 99.56,
     "diff_ci_t": [
-     58585.48435,
-     31928.07843,
-     90994.42162
+     66899.24022,
+     37833.79355,
+     102633.88274
     ],
     "significant": true
    },
@@ -5036,12 +5036,12 @@
     "default": true,
     "scenario": "transport",
     "arm": "rebalance",
-    "base_unmet_t": 58882,
-    "improvement_pct": 22.39,
+    "base_unmet_t": 67195,
+    "improvement_pct": 22.64,
     "diff_ci_t": [
-     13184.32073,
-     8967.32981,
-     17848.88645
+     15209.54515,
+     10392.30987,
+     20745.73583
     ],
     "significant": true
    },
@@ -5051,12 +5051,12 @@
     "default": true,
     "scenario": "transport",
     "arm": "farmer",
-    "base_unmet_t": 58882,
-    "improvement_pct": 42.33,
+    "base_unmet_t": 67195,
+    "improvement_pct": 43.7,
     "diff_ci_t": [
-     24924.44125,
-     15678.90798,
-     35321.81404
+     29361.49399,
+     18878.65999,
+     40725.24196
     ],
     "significant": true
    },
@@ -5066,12 +5066,12 @@
     "default": true,
     "scenario": "warehouse",
     "arm": "sourcing",
-    "base_unmet_t": 57702,
-    "improvement_pct": 87.6,
+    "base_unmet_t": 67226,
+    "improvement_pct": 85.0,
     "diff_ci_t": [
-     50543.79855,
-     38470.31286,
-     62861.99878
+     57142.90408,
+     43952.46156,
+     70949.72041
     ],
     "significant": true
    },
@@ -5081,12 +5081,12 @@
     "default": true,
     "scenario": "warehouse",
     "arm": "transfer",
-    "base_unmet_t": 57702,
-    "improvement_pct": 37.13,
+    "base_unmet_t": 67226,
+    "improvement_pct": 36.05,
     "diff_ci_t": [
-     21425.47748,
-     9318.73581,
-     34675.27735
+     24232.99765,
+     12171.21965,
+     37879.82785
     ],
     "significant": true
    },
@@ -5096,12 +5096,12 @@
     "default": true,
     "scenario": "warehouse",
     "arm": "rebalance",
-    "base_unmet_t": 57702,
-    "improvement_pct": 45.37,
+    "base_unmet_t": 67226,
+    "improvement_pct": 42.49,
     "diff_ci_t": [
-     26179.23913,
-     20365.70259,
-     32199.73373
+     28563.67408,
+     22423.9447,
+     34728.39206
     ],
     "significant": true
    },
@@ -5141,12 +5141,12 @@
     "default": false,
     "scenario": "drought",
     "arm": "sourcing",
-    "base_unmet_t": 627,
+    "base_unmet_t": 670,
     "improvement_pct": 100.0,
     "diff_ci_t": [
-     626.70212,
+     669.60381,
      0.0,
-     1880.10636
+     2008.81143
     ],
     "significant": false
    },
@@ -5156,12 +5156,12 @@
     "default": false,
     "scenario": "drought",
     "arm": "rebalance",
-    "base_unmet_t": 627,
+    "base_unmet_t": 670,
     "improvement_pct": 100.0,
     "diff_ci_t": [
-     626.70212,
+     669.60381,
      0.0,
-     1880.10636
+     2008.81143
     ],
     "significant": false
    },
@@ -5366,12 +5366,12 @@
     "default": false,
     "scenario": "flood",
     "arm": "route",
-    "base_unmet_t": 33132,
-    "improvement_pct": 16.81,
+    "base_unmet_t": 37768,
+    "improvement_pct": 14.88,
     "diff_ci_t": [
-     5570.22309,
-     -5450.622,
-     16484.7712
+     5619.14847,
+     -6107.45955,
+     17310.119
     ],
     "significant": false
    },
@@ -5381,12 +5381,12 @@
     "default": false,
     "scenario": "transport",
     "arm": "route",
-    "base_unmet_t": 58882,
-    "improvement_pct": 91.24,
+    "base_unmet_t": 67195,
+    "improvement_pct": 91.08,
     "diff_ci_t": [
-     53721.68863,
-     29666.27443,
-     82388.11859
+     61200.50948,
+     35055.58825,
+     93086.36051
     ],
     "significant": true
    },
@@ -5396,12 +5396,12 @@
     "default": true,
     "scenario": "flood",
     "arm": "route",
-    "base_unmet_t": 33132,
-    "improvement_pct": 0.6,
+    "base_unmet_t": 37768,
+    "improvement_pct": -1.36,
     "diff_ci_t": [
-     200.05322,
-     -12987.84618,
-     13024.53328
+     -513.07333,
+     -14616.51692,
+     13098.0048
     ],
     "significant": false
    },
@@ -5411,12 +5411,12 @@
     "default": true,
     "scenario": "transport",
     "arm": "route",
-    "base_unmet_t": 58882,
-    "improvement_pct": 99.5,
+    "base_unmet_t": 67195,
+    "improvement_pct": 99.56,
     "diff_ci_t": [
-     58585.48435,
-     31928.07843,
-     90994.42162
+     66899.24022,
+     37833.79355,
+     102633.88274
     ],
     "significant": true
    },
@@ -5426,12 +5426,12 @@
     "default": false,
     "scenario": "flood",
     "arm": "route",
-    "base_unmet_t": 33132,
-    "improvement_pct": 0.56,
+    "base_unmet_t": 37768,
+    "improvement_pct": -1.44,
     "diff_ci_t": [
-     184.83141,
-     -13003.64605,
-     13012.31001
+     -543.37487,
+     -14655.76914,
+     13062.78525
     ],
     "significant": false
    },
@@ -5441,12 +5441,12 @@
     "default": false,
     "scenario": "transport",
     "arm": "route",
-    "base_unmet_t": 58882,
+    "base_unmet_t": 67195,
     "improvement_pct": 99.96,
     "diff_ci_t": [
-     58857.84097,
-     32042.17048,
-     91635.88882
+     67170.48248,
+     37954.74644,
+     103015.70962
     ],
     "significant": true
    },
@@ -5456,12 +5456,12 @@
     "default": false,
     "scenario": "flood",
     "arm": "route",
-    "base_unmet_t": 33132,
-    "improvement_pct": 0.6,
+    "base_unmet_t": 37768,
+    "improvement_pct": -1.36,
     "diff_ci_t": [
-     200.05322,
-     -12987.84618,
-     13024.53328
+     -513.07333,
+     -14616.51692,
+     13098.0048
     ],
     "significant": false
    },
@@ -5471,12 +5471,12 @@
     "default": false,
     "scenario": "transport",
     "arm": "route",
-    "base_unmet_t": 58882,
-    "improvement_pct": 99.6,
+    "base_unmet_t": 67195,
+    "improvement_pct": 99.65,
     "diff_ci_t": [
-     58646.60058,
-     31928.07843,
-     91177.7703
+     66960.35645,
+     37833.79355,
+     102756.23772
     ],
     "significant": true
    },
@@ -5486,12 +5486,12 @@
     "default": true,
     "scenario": "flood",
     "arm": "route",
-    "base_unmet_t": 33132,
-    "improvement_pct": 0.6,
+    "base_unmet_t": 37768,
+    "improvement_pct": -1.36,
     "diff_ci_t": [
-     200.05322,
-     -12987.84618,
-     13024.53328
+     -513.07333,
+     -14616.51692,
+     13098.0048
     ],
     "significant": false
    },
@@ -5501,12 +5501,12 @@
     "default": true,
     "scenario": "transport",
     "arm": "route",
-    "base_unmet_t": 58882,
-    "improvement_pct": 99.5,
+    "base_unmet_t": 67195,
+    "improvement_pct": 99.56,
     "diff_ci_t": [
-     58585.48435,
-     31928.07843,
-     90994.42162
+     66899.24022,
+     37833.79355,
+     102633.88274
     ],
     "significant": true
    },
@@ -5516,12 +5516,12 @@
     "default": false,
     "scenario": "flood",
     "arm": "route",
-    "base_unmet_t": 33132,
-    "improvement_pct": 0.6,
+    "base_unmet_t": 37768,
+    "improvement_pct": -1.36,
     "diff_ci_t": [
-     200.05322,
-     -12987.84618,
-     13024.53328
+     -513.07333,
+     -14616.51692,
+     13098.0048
     ],
     "significant": false
    },
@@ -5531,12 +5531,12 @@
     "default": false,
     "scenario": "transport",
     "arm": "route",
-    "base_unmet_t": 58882,
-    "improvement_pct": 99.31,
+    "base_unmet_t": 67195,
+    "improvement_pct": 99.4,
     "diff_ci_t": [
-     58478.10971,
-     31927.7494,
-     90730.46145
+     66791.86453,
+     37767.57297,
+     102292.31202
     ],
     "significant": true
    },
@@ -5546,12 +5546,12 @@
     "default": false,
     "scenario": "warehouse",
     "arm": "transfer",
-    "base_unmet_t": 57702,
-    "improvement_pct": 37.51,
+    "base_unmet_t": 67226,
+    "improvement_pct": 36.12,
     "diff_ci_t": [
-     21643.9392,
-     13589.76944,
-     31909.88508
+     24283.32466,
+     15660.72754,
+     34997.58125
     ],
     "significant": true
    },
@@ -5561,12 +5561,12 @@
     "default": true,
     "scenario": "warehouse",
     "arm": "transfer",
-    "base_unmet_t": 57702,
-    "improvement_pct": 37.13,
+    "base_unmet_t": 67226,
+    "improvement_pct": 36.05,
     "diff_ci_t": [
-     21425.47748,
-     9318.73581,
-     34675.27735
+     24232.99765,
+     12171.21965,
+     37879.82785
     ],
     "significant": true
    },
@@ -5576,12 +5576,12 @@
     "default": false,
     "scenario": "warehouse",
     "arm": "transfer",
-    "base_unmet_t": 57702,
-    "improvement_pct": 18.93,
+    "base_unmet_t": 67226,
+    "improvement_pct": 18.74,
     "diff_ci_t": [
-     10920.64553,
-     -6533.51654,
-     26120.86105
+     12600.1036,
+     -4299.59867,
+     27624.1816
     ],
     "significant": false
    },
@@ -5591,12 +5591,12 @@
     "default": false,
     "scenario": "flood",
     "arm": "farmer",
-    "base_unmet_t": 33132,
-    "improvement_pct": 31.71,
+    "base_unmet_t": 37768,
+    "improvement_pct": 31.45,
     "diff_ci_t": [
-     10507.56526,
-     5407.7669,
-     16146.51099
+     11876.37655,
+     6450.44239,
+     17744.07572
     ],
     "significant": true
    },
@@ -5606,12 +5606,12 @@
     "default": false,
     "scenario": "transport",
     "arm": "farmer",
-    "base_unmet_t": 58882,
-    "improvement_pct": 34.94,
+    "base_unmet_t": 67195,
+    "improvement_pct": 35.61,
     "diff_ci_t": [
-     20571.93517,
-     13242.43549,
-     28700.48723
+     23929.71704,
+     15661.87555,
+     32765.82011
     ],
     "significant": true
    },
@@ -5621,12 +5621,12 @@
     "default": true,
     "scenario": "flood",
     "arm": "farmer",
-    "base_unmet_t": 33132,
-    "improvement_pct": 34.14,
+    "base_unmet_t": 37768,
+    "improvement_pct": 33.62,
     "diff_ci_t": [
-     11310.71927,
-     4897.15778,
-     18000.58449
+     12698.57493,
+     5935.41718,
+     19683.35562
     ],
     "significant": true
    },
@@ -5636,12 +5636,12 @@
     "default": true,
     "scenario": "transport",
     "arm": "farmer",
-    "base_unmet_t": 58882,
-    "improvement_pct": 42.33,
+    "base_unmet_t": 67195,
+    "improvement_pct": 43.7,
     "diff_ci_t": [
-     24924.44125,
-     15678.90798,
-     35321.81404
+     29361.49399,
+     18878.65999,
+     40725.24196
     ],
     "significant": true
    },
@@ -5651,12 +5651,12 @@
     "default": false,
     "scenario": "flood",
     "arm": "farmer",
-    "base_unmet_t": 33132,
-    "improvement_pct": 31.21,
+    "base_unmet_t": 37768,
+    "improvement_pct": 30.51,
     "diff_ci_t": [
-     10340.7502,
-     1377.60652,
-     18994.98604
+     11524.53312,
+     2555.7383,
+     20271.78995
     ],
     "significant": true
    },
@@ -5666,12 +5666,12 @@
     "default": false,
     "scenario": "transport",
     "arm": "farmer",
-    "base_unmet_t": 58882,
-    "improvement_pct": 53.18,
+    "base_unmet_t": 67195,
+    "improvement_pct": 54.44,
     "diff_ci_t": [
-     31312.86666,
-     18749.87027,
-     44932.96548
+     36582.06333,
+     22644.94886,
+     51929.02168
     ],
     "significant": true
    }
@@ -5905,7 +5905,7 @@
     "verdict_changes": [
      {
       "scenario": "demand",
-      "arm": "rebalance",
+      "arm": "sourcing",
       "verdicts": {
        "4": "better",
        "7": "better",
@@ -5915,26 +5915,6 @@
      },
      {
       "scenario": "demand",
-      "arm": "sourcing",
-      "verdicts": {
-       "4": "better",
-       "7": "better",
-       "14": "no shortfall"
-      },
-      "real": false
-     },
-     {
-      "scenario": "flood",
-      "arm": "route",
-      "verdicts": {
-       "4": "unclear",
-       "7": "unclear",
-       "14": "no shortfall"
-      },
-      "real": false
-     },
-     {
-      "scenario": "flood",
       "arm": "rebalance",
       "verdicts": {
        "4": "better",
@@ -5944,17 +5924,7 @@
       "real": false
      },
      {
-      "scenario": "flood",
-      "arm": "farmer",
-      "verdicts": {
-       "4": "unclear",
-       "7": "better",
-       "14": "no shortfall"
-      },
-      "real": true
-     },
-     {
-      "scenario": "flood",
+      "scenario": "drought",
       "arm": "sourcing",
       "verdicts": {
        "4": "better",
@@ -5964,7 +5934,7 @@
       "real": false
      },
      {
-      "scenario": "warehouse",
+      "scenario": "drought",
       "arm": "rebalance",
       "verdicts": {
        "4": "better",
@@ -5994,17 +5964,7 @@
       "real": false
      },
      {
-      "scenario": "transport",
-      "arm": "route",
-      "verdicts": {
-       "4": "better",
-       "7": "better",
-       "14": "no shortfall"
-      },
-      "real": false
-     },
-     {
-      "scenario": "transport",
+      "scenario": "warehouse",
       "arm": "rebalance",
       "verdicts": {
        "4": "better",
@@ -6034,7 +5994,17 @@
       "real": false
      },
      {
-      "scenario": "drought",
+      "scenario": "transport",
+      "arm": "route",
+      "verdicts": {
+       "4": "better",
+       "7": "better",
+       "14": "no shortfall"
+      },
+      "real": false
+     },
+     {
+      "scenario": "transport",
       "arm": "rebalance",
       "verdicts": {
        "4": "better",
@@ -6044,8 +6014,38 @@
       "real": false
      },
      {
-      "scenario": "drought",
+      "scenario": "flood",
+      "arm": "farmer",
+      "verdicts": {
+       "4": "unclear",
+       "7": "better",
+       "14": "no shortfall"
+      },
+      "real": true
+     },
+     {
+      "scenario": "flood",
       "arm": "sourcing",
+      "verdicts": {
+       "4": "better",
+       "7": "better",
+       "14": "no shortfall"
+      },
+      "real": false
+     },
+     {
+      "scenario": "flood",
+      "arm": "route",
+      "verdicts": {
+       "4": "worse",
+       "7": "unclear",
+       "14": "no shortfall"
+      },
+      "real": true
+     },
+     {
+      "scenario": "flood",
+      "arm": "rebalance",
       "verdicts": {
        "4": "better",
        "7": "better",
@@ -6154,10 +6154,10 @@
   "method": "One parameter at a time, others at defaults; same simulated seasons for every value and arm (common random numbers); improvement = (unmet without - unmet with) / unmet without; 95% bootstrap interval of the paired difference in tonnes. A verdict is better or worse when the interval excludes 0, else unclear; 'no shortfall' when mean unmet demand without mitigation is under 1,000 t. verdict_changes lists every arm whose verdict differs across the values; real = it changes between better, worse and unclear, not only to 'no shortfall'."
  },
  "provenance": {
-  "generated_at": "2026-12-04T08:09:54Z",
-  "code_commit": "14f03292bd12024c938d511d4dd8a0c507e174a9",
-  "run": "https://github.com/akashjara146-hub/harvest-resilience/actions/runs/47294209388",
-  "machine": "Linux x86_64, Python 3.12.16",
+  "generated_at": "2026-12-04T08:15:51Z",
+  "code_commit": "02dd01e231bc2c9561d13a32a1076902853160ac",
+  "run": null,
+  "machine": "Windows AMD64, Python 3.13.14",
   "libraries": {
    "numpy": "2.5.5",
    "pandas": "3.1.2",
@@ -6168,14 +6168,14 @@
   "inputs": [
    {
     "file": "site/data/static/network_inputs.json",
-    "sha256_lf": "fc6488ee2f55fb852d6e2f3ccef268c1ab20b77968b6d934d550d3f99b803543",
-    "bytes": 2790,
+    "sha256_lf": "68a87bbabcad219459219b1c814a2a2a56b639de8c506ba96e21213f1e9b53f7",
+    "bytes": 2857,
     "rows": 156
    },
    {
     "file": "site/data/derived/network_live.json",
-    "sha256_lf": "f5280fc2b95e948b31082dbe3952005823e3f83ba95f7559aae991ebd48a1ca7",
-    "bytes": 2259,
+    "sha256_lf": "e99b9a9fa46d252d64b2612bbedda5b586e73155f5b8e244d151b25902afab70",
+    "bytes": 2532,
     "rows": 273
    }
   ],
@@ -6183,8 +6183,8 @@
    "montecarlo": 2026,
    "experiments": 2026,
    "bootstrap": 1,
-   "mc_seasons": 500,
-   "experiments_from": "previous file"
+   "mc_seasons": 4000,
+   "experiments_from": "this run"
   }
  }
 }
