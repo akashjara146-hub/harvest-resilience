@@ -230,6 +230,7 @@ footer a{color:var(--accent)}
 .near{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 0}
 .near button{font:inherit;font-size:12.5px;border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:999px;padding:3px 10px;cursor:pointer}
 .near button:hover{border-color:var(--accent)}.near button b{font-weight:600}
+.map-status{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 12px}.ms{display:inline-flex;align-items:center;gap:6px;font-size:12px;padding:3px 10px;border-radius:999px;border:1px solid var(--border);background:var(--surface);color:var(--text-2)}.ms i{width:8px;height:8px;border-radius:50%;flex:none}
 .state-box{border:1px dashed var(--warn);border-radius:10px;padding:12px 14px;margin-top:14px}
 .sl-tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--warn)}
 .state-box table td{padding:4px 8px}
@@ -291,6 +292,7 @@ tr[data-row]{cursor:pointer}tr.sel{background:var(--surface-2)}
   <div class="kpi-row mb" id="ml-kpis"></div>
   <div class="panel mb" id="map-panel"><h3>District risk map</h3><div class="panel-sub"><span>Colour: the model's out-of-fold disruption risk for each district. Pick a state and district above, or tap the map.</span></div>
     <div class="map-ctrls"><div class="ctrl"><label for="m-crop"><span>Crop</span></label><select id="m-crop"></select></div><div class="ctrl"><label for="m-season"><span>Season</span></label><select id="m-season"></select></div></div>
+    <div class="map-status" id="map-status" aria-live="polite"></div>
     <div class="map-grid"><div><div class="dmap" id="dmap"><div class="dmap-msg" id="dmap-msg">Loading the map…</div></div><div class="legend" id="map-legend"></div><div class="panel-sub" id="map-cover" style="margin:6px 0 0"></div></div>
       <div class="dc" id="dcard"></div></div></div>
   <div class="panel mb" id="lk-panel"><h3 id="lk-title">Risk lookup</h3><div class="panel-sub" id="lk-sub">Pick a state above, or a row below</div>
@@ -1136,7 +1138,7 @@ if(md.length){ const comms=[...new Set(md.map(r=>r.commodity))]; let cur=comms.f
       $('lk-kpis').innerHTML=kp.join(''); body.innerHTML=rowsH; $('lk-chart-title').textContent=ct; $('lk-chart').innerHTML=chart; $('lk-chart-note').textContent=cn;
       $('lk-note').innerHTML=`<b>Reading this.</b> Every probability here is <i>out-of-fold</i>: the ${LK.n.toLocaleString('en-IN')} records (${LK.year_min}–${LK.year_max}) were split into 5 parts and each part was scored by a model trained on the other 4 (ROC-AUC ${LK.oof_roc_auc.toFixed(3)}). They rank how shortfall-prone a place and crop has been, not a forecast for this season.`; }
     $('lk-body').onclick=e=>{ const tr=e.target.closest('tr[data-row]'); if(!tr) return; const v=tr.dataset.row, k=tr.dataset.k;
-      if(k==='s'){ $('f-state').value=v; setState(v); } else if(k==='d'){ $('f-district').value=v; F.district=v; F.crop=0; save(); apply(); } else { F.crop=+v; renderM1(DOCS[LK.states.find(s=>s.state===F.state).doc]); } };
+      if(k==='s'){ $('f-state').value=v; setState(v); } else if(k==='d'){ if(MP){ pickDistrict(F.state,v); return; } $('f-district').value=v; F.district=v; F.crop=0; save(); apply(); } else { F.crop=+v; renderM1(DOCS[LK.states.find(s=>s.state===F.state).doc]); } };
 
     /* Module 2 for one state: one shock of each kind, every response, run in the browser (shared with the Simple view) */
     const SCN={}, MSC=[['drought','Drought'],['flood','Flood'],['transport','Transport disruption'],['warehouse','Warehouse failure']];
@@ -1216,7 +1218,7 @@ if(md.length){ const comms=[...new Set(md.map(r=>r.commodity))]; let cur=comms.f
       if(!v&&net){ S.sel=new Set(DEFAULT_SIM.sel.filter(s=>O.some(o=>o.state===s))); ['kind','cut','start','dur'].forEach(k=>{ S[k]=DEFAULT_SIM[k]; }); syncCtrls(); runSim(); }
       apply(); }
     $('f-state').onchange=()=>setState($('f-state').value);
-    $('f-district').onchange=()=>{ F.district=$('f-district').value; F.crop=0; save(); apply(); };
+    $('f-district').onchange=()=>{ const v=$('f-district').value; if(v&&MP){ pickDistrict(F.state,v); return; } F.district=v; F.crop=0; save(); apply(); };
     $('f-clear').onclick=()=>setState('');
     /* District map (Module 1): polygons coloured by the model's out-of-fold risk. District values come from the ML model;
        the SHAP split and the supply-chain simulation below the card are per state and are labelled as such. */
@@ -1263,14 +1265,15 @@ if(md.length){ const comms=[...new Set(md.map(r=>r.commodity))]; let cur=comms.f
     function nearby(s,d){ const c=CEN[mkey(s,d)]; if(!c) return null; const k0=Math.cos(c[0]*Math.PI/180);
       return Object.keys(CEN).filter(k=>k!==mkey(s,d)).map(k=>({k,dist:Math.hypot(CEN[k][0]-c[0],(CEN[k][1]-c[1])*k0)})).sort((a,b)=>a.dist-b.dist).slice(0,5); }
     const nearBtn=k=>{ const [s,d]=k.split('|'), r=riskOf(k); return `<button type="button" data-k="${esc(k)}"><b>${esc(d)}</b>${s!==F.state?' <span class="muted">'+esc(s)+'</span>':''} · <span style="color:${r?PAL.bins[binOf(r.p)]:'var(--text-mute)'};font-weight:600">${r?pct(100*r.p,0):'–'}</span></button>`; };
-    function stateBox(s){ const Sp=m&&m.shap, r=Sp&&Sp.by_state&&Sp.by_state.find(x=>x.state===s), i=O.findIndex(o=>o.state===s);
+    function stateBox(s,crop){ const Sp=m&&m.shap, r=Sp&&Sp.by_state&&Sp.by_state.find(x=>x.state===s), i=O.findIndex(o=>o.state===s);
       let h=`<div class="state-box"><span class="sl-tag">${S_('State-level')} · ${esc(s)}</span><div class="panel-sub" style="margin:4px 0 8px">${S_('These two results are for the whole state. The simulation does not model districts; district risk above comes from the ML model.')}</div>`;
       if(r){ const sv=v=>`<td class="num" style="color:${v>0.05?'var(--crit)':v<-0.05?'var(--blue)':'var(--text-2)'}">${(v>0?'+':'')+v.toFixed(2)}</td>`;
-        h+=`<div style="font-weight:600;font-size:13px">${S_('Why the model rates this state as it does (SHAP, log-odds vs India)')}</div><div class="table-wrap"><table><tbody>`
+        h+=`<div style="font-weight:600;font-size:13px">${S_('Why the model rates this state as it does (SHAP, log-odds vs India)')} <span class="muted" style="font-weight:400">· ${S_('all crops')}</span></div><div class="table-wrap"><table><tbody>`
           +[['Overall',r.mean_logit-Sp.base_logit],['Place',r.place||0],['Crop and season',r.crop_season||0],["Last year's yield",r.last_year||0],['Rain',r.rain||0],['Year and area',(r.year||0)+(r.area||0)]].map(([l,v],k)=>`<tr${k?'':' style="font-weight:600"'}><td>${S_(l)}</td>${sv(v)}</tr>`).join('')+'</tbody></table></div>';
       } else h+=`<div class="muted" style="font-size:12.5px">${S_('No SHAP split for this state (too few held-out records, or the pipeline has not produced it yet).')}</div>`;
-      if(i>=0&&net&&abs){ const sc=scenFor(i), lab=k=>{ const a=ARMS.find(x=>x[0]===k); return a?a[1]:k; };
-        h+=`<div style="font-weight:600;font-size:13px;margin-top:10px">${S_('Supply-chain simulation: best response to a shock in this state')}</div><div class="table-wrap"><table><tbody>`
+      if(crop&&crop!=='Rice') h+=`<div class="muted" style="font-size:12.5px;margin-top:10px">${S_('No supply-chain simulation for')} ${S_(crop)} · ${S_('the simulation models paddy and rice only.')}</div>`;
+      else if(i>=0&&net&&abs){ const sc=scenFor(i), lab=k=>{ const a=ARMS.find(x=>x[0]===k); return a?a[1]:k; };
+        h+=`<div style="font-weight:600;font-size:13px;margin-top:10px">${S_('Supply-chain simulation: best response to a shock in this state')} <span class="muted" style="font-weight:400">· ${S_('paddy and rice')}</span></div><div class="table-wrap"><table><tbody>`
           +MSC.map(([q,l])=>{ const n=sc.res[q].none.unmet_t, b=sc.bestOf(q), v=sc.res[q][b].unmet_t;
             return `<tr><td>${S_(l)}</td><td>${n<1?'<span class="muted">'+S_('no shortfall')+'</span>':S_(lab(b))}</td><td class="num">${n<1?'':(n/1e3).toFixed(1)+' → '+(v/1e3).toFixed(1)+' kt'}</td></tr>`; }).join('')
           +`</tbody></table></div><div class="panel-sub" style="margin:6px 0 0">${S_('Unmet hub demand, no mitigation → best response. Full table in Module 2.')}</div>`;
@@ -1280,7 +1283,7 @@ if(md.length){ const comms=[...new Set(md.map(r=>r.commodity))]; let cur=comms.f
       if(!F.state){ const top=Object.keys(MP.d).map(k=>({k,r:riskOf(k)})).filter(x=>x.r&&x.r.n>=10).sort((a,b)=>b.r.p-a.r.p).slice(0,8);
         h=`<h4>${S_('All India')}</h4><div class="panel-sub">${S_('Tap a district on the map, or pick a state above.')}</div><div style="font-weight:600;font-size:13px;margin-top:10px">${S_('Highest model risk')} (${S_('10 or more records')})</div><div class="near">${top.map(x=>nearBtn(x.k)).join('')}</div>`; }
       else if(!F.district||!doc){ const top=Object.keys(MP.d).filter(k=>k.startsWith(F.state+'|')).map(k=>({k,r:riskOf(k)})).filter(x=>x.r).sort((a,b)=>b.r.p-a.r.p).slice(0,8);
-        h=`<h4>${esc(F.state)}</h4><div class="panel-sub">${S_('Tap a district on the map, or pick one above.')}</div><div style="font-weight:600;font-size:13px;margin-top:10px">${S_('Highest model risk in this state')}</div><div class="near">${top.map(x=>nearBtn(x.k)).join('')||'<span class="muted">'+S_('No records for this crop and season')+'</span>'}</div>`+stateBox(F.state); }
+        h=`<h4>${esc(F.state)}</h4><div class="panel-sub">${S_('Tap a district on the map, or pick one above.')}</div><div style="font-weight:600;font-size:13px;margin-top:10px">${S_('Highest model risk in this state')}</div><div class="near">${top.map(x=>nearBtn(x.k)).join('')||'<span class="muted">'+S_('No records for this crop and season')+'</span>'}</div>`+stateBox(F.state,MF.crop); }
       else { const d=doc.districts.find(x=>x.district===F.district), c=d&&(d.crops[F.crop]||seriesFor(d)); if(!d||!c){ el.innerHTML=''; return; }
         const hh=c.hist, last=hh[hh.length-1], f1=v=>v==null?'–':v.toFixed(1), n5=nearby(F.state,F.district);
         const prod=hh.filter(x=>x[5]!=null), trend=prod.length>=6?(()=>{ const a=prod.slice(0,3).reduce((s,x)=>s+x[5],0), b=prod.slice(-3).reduce((s,x)=>s+x[5],0); return a>0?100*(b-a)/a:null; })():null;
@@ -1293,10 +1296,18 @@ if(md.length){ const comms=[...new Set(md.map(r=>r.commodity))]; let cur=comms.f
           +`<div><div class="t">${S_('Production, tonnes')}${trend!=null?` · <span style="color:${trend<0?'var(--crit)':'var(--good)'}">${(trend>0?'+':'')+Math.round(trend)}%</span>`:''}</div>${spark(hh.map(x=>[x[0],x[5]]),'var(--blue)',v=>v>=1e5?(v/1e5).toFixed(1)+' L':Math.round(v).toLocaleString('en-IN'),S_('Production, tonnes'))}</div></div>`
           +(trend!=null?`<div class="panel-sub" style="margin:-4px 0 8px">${S_('Production trend: last 3 recorded years vs the first 3.')} ${S_('A large drop can also mean the district was split.')}</div>`:'')
           +`<div style="font-weight:600;font-size:13px">${S_('Nearby districts')}</div>`+(n5?`<div class="near">${n5.map(x=>nearBtn(x.k)).join('')}</div>`:`<div class="muted" style="font-size:12.5px">${S_('This district was created after 2011, so it has no outline and no neighbours on the map.')}</div>`)
-          +stateBox(F.state); }
+          +stateBox(F.state,c.crop); }
       el.innerHTML=h; }
     $('dcard').onclick=e=>{ const b=e.target.closest('button[data-k]'); if(!b) return; const [s,d]=b.dataset.k.split('|'); pickDistrict(s,d); };
-    function renderMap(doc){ if(!MP) return; renderCard(doc); if(!LMAP) return; DL.setStyle(styleFor); legend();
+    function renderStatus(){ const d=F.district&&mapDoc&&mapDoc.districts.find(x=>x.district===F.district), c=d&&(d.crops[F.crop]||seriesFor(d)), crop=c?c.crop:MF.crop, inNetS=!F.state||O.some(o=>o.state===F.state);
+      const pill=(col,t)=>`<span class="ms"><i style="background:${col}"></i><span>${t}</span></span>`, G='var(--good)', A='var(--warn)', N='var(--text-mute)';
+      let sim;
+      if(crop&&crop!=='Rice') sim=pill(N,S_('Risk prediction only: no supply-chain simulation for')+' '+S_(crop));
+      else if(!inNetS) sim=pill(A,S_('Simulation: rice, but not in this state (not one of the 15 paddy states)'));
+      else if(!crop) sim=pill(A,S_('Simulation: rice only, 15 paddy states'));
+      else sim=pill(G,S_('Simulation available: rice, 15 paddy states'));
+      $('map-status').innerHTML=pill(G,S_('ML risk: all crops'))+pill(G,S_('SHAP: all crops, by state'))+pill(G,S_('District map'))+sim; }
+    function renderMap(doc){ if(!MP) return; renderStatus(); renderCard(doc); if(!LMAP) return; DL.setStyle(styleFor); legend();
       const k=F.district?mkey(F.state,F.district):null; if(k&&LAY[k]) LAY[k].bringToFront();
       const want=F.state||'';
       if(fitFor!==want){ fitFor=want; if(!want) LMAP.setView([22.8,82.5],4.4); else { const b=[]; DL.eachLayer(l=>{ if(l.feature.properties.s===want) b.push(l.getBounds()); }); if(b.length) LMAP.fitBounds(b.reduce((a,x)=>a.extend(x),window.L.latLngBounds(b[0].getSouthWest(),b[0].getNorthEast())),{padding:[16,16],maxZoom:8}); } } }

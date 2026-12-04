@@ -497,5 +497,16 @@
 "The district map appears after the next full pipeline run (it needs the per-district summary that run produces).": "அடுத்த முழு பைப்லைன் ஓட்டத்துக்குப் பின் மாவட்ட வரைபடம் தோன்றும் (அதற்கு அந்த ஓட்டத்தின் மாவட்டவாரிச் சுருக்கம் தேவை).",
 "All crops": "அனைத்து பயிர்கள்",
 "All seasons": "அனைத்து பருவங்கள்",
-"The map could not load (no connection to the map library).": "வரைபடத்தை ஏற்ற முடியவில்லை (வரைபட நூலகத்துடன் இணைப்பு இல்லை)."
+"The map could not load (no connection to the map library).": "வரைபடத்தை ஏற்ற முடியவில்லை (வரைபட நூலகத்துடன் இணைப்பு இல்லை).",
+"all crops": "அனைத்து பயிர்கள்",
+"No supply-chain simulation for": "இதற்கு விநியோகச் சங்கிலி உருவகப்படுத்தல் இல்லை:",
+"the simulation models paddy and rice only.": "உருவகப்படுத்தல் நெல், அரிசியை மட்டுமே மாதிரியாக்குகிறது.",
+"paddy and rice": "நெல் மற்றும் அரிசி",
+"Simulation: rice only, 15 paddy states": "உருவகப்படுத்தல்: அரிசி மட்டும், 15 நெல் மாநிலங்கள்",
+"Risk prediction only: no supply-chain simulation for": "அபாய மதிப்பீடு மட்டும்: இதற்கு விநியோகச் சங்கிலி உருவகப்படுத்தல் இல்லை:",
+"Simulation: rice, but not in this state (not one of the 15 paddy states)": "உருவகப்படுத்தல்: அரிசி, ஆனால் இந்த மாநிலத்தில் இல்லை (15 நெல் மாநிலங்களில் இல்லை)",
+"Simulation available: rice, 15 paddy states": "உருவகப்படுத்தல் உள்ளது: அரிசி, 15 நெல் மாநிலங்கள்",
+"ML risk: all crops": "ML அபாயம்: அனைத்து பயிர்கள்",
+"SHAP: all crops, by state": "SHAP: அனைத்து பயிர்கள், மாநிலவாரி",
+"District map": "மாவட்ட வரைபடம்"
 }

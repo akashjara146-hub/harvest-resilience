@@ -497,5 +497,16 @@
 "The district map appears after the next full pipeline run (it needs the per-district summary that run produces).": "ਜ਼ਿਲ੍ਹਾ ਨਕਸ਼ਾ ਅਗਲੀ ਪੂਰੀ ਪਾਈਪਲਾਈਨ ਰਨ ਤੋਂ ਬਾਅਦ ਦਿਖੇਗਾ (ਇਸਨੂੰ ਉਸ ਰਨ ਦਾ ਜ਼ਿਲ੍ਹਾਵਾਰ ਸਾਰ ਚਾਹੀਦਾ ਹੈ)।",
 "All crops": "ਸਾਰੀਆਂ ਫ਼ਸਲਾਂ",
 "All seasons": "ਸਾਰੇ ਮੌਸਮ",
-"The map could not load (no connection to the map library).": "ਨਕਸ਼ਾ ਲੋਡ ਨਹੀਂ ਹੋ ਸਕਿਆ (ਨਕਸ਼ਾ ਲਾਇਬ੍ਰੇਰੀ ਨਾਲ ਕਨੈਕਸ਼ਨ ਨਹੀਂ)।"
+"The map could not load (no connection to the map library).": "ਨਕਸ਼ਾ ਲੋਡ ਨਹੀਂ ਹੋ ਸਕਿਆ (ਨਕਸ਼ਾ ਲਾਇਬ੍ਰੇਰੀ ਨਾਲ ਕਨੈਕਸ਼ਨ ਨਹੀਂ)।",
+"all crops": "ਸਾਰੀਆਂ ਫ਼ਸਲਾਂ",
+"No supply-chain simulation for": "ਇਸ ਲਈ ਕੋਈ ਸਪਲਾਈ-ਚੇਨ ਸਿਮੂਲੇਸ਼ਨ ਨਹੀਂ:",
+"the simulation models paddy and rice only.": "ਸਿਮੂਲੇਸ਼ਨ ਸਿਰਫ਼ ਝੋਨੇ ਅਤੇ ਚੌਲਾਂ ਨੂੰ ਮਾਡਲ ਕਰਦਾ ਹੈ।",
+"paddy and rice": "ਝੋਨਾ ਅਤੇ ਚੌਲ",
+"Simulation: rice only, 15 paddy states": "ਸਿਮੂਲੇਸ਼ਨ: ਸਿਰਫ਼ ਚੌਲ, 15 ਝੋਨਾ ਰਾਜ",
+"Risk prediction only: no supply-chain simulation for": "ਸਿਰਫ਼ ਜੋਖਮ ਅੰਦਾਜ਼ਾ: ਇਸ ਲਈ ਕੋਈ ਸਪਲਾਈ-ਚੇਨ ਸਿਮੂਲੇਸ਼ਨ ਨਹੀਂ:",
+"Simulation: rice, but not in this state (not one of the 15 paddy states)": "ਸਿਮੂਲੇਸ਼ਨ: ਚੌਲ, ਪਰ ਇਸ ਰਾਜ ਵਿੱਚ ਨਹੀਂ (15 ਝੋਨਾ ਰਾਜਾਂ ਵਿੱਚ ਨਹੀਂ)",
+"Simulation available: rice, 15 paddy states": "ਸਿਮੂਲੇਸ਼ਨ ਉਪਲਬਧ: ਚੌਲ, 15 ਝੋਨਾ ਰਾਜ",
+"ML risk: all crops": "ML ਜੋਖਮ: ਸਾਰੀਆਂ ਫ਼ਸਲਾਂ",
+"SHAP: all crops, by state": "SHAP: ਸਾਰੀਆਂ ਫ਼ਸਲਾਂ, ਰਾਜ ਅਨੁਸਾਰ",
+"District map": "ਜ਼ਿਲ੍ਹਾ ਨਕਸ਼ਾ"
 }

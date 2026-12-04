@@ -497,5 +497,16 @@
 "The district map appears after the next full pipeline run (it needs the per-district summary that run produces).": "পরের পূর্ণ পাইপলাইন রানের পরে জেলা মানচিত্র দেখা যাবে (এর জন্য সেই রানের জেলাভিত্তিক সারাংশ লাগে)।",
 "All crops": "সব ফসল",
 "All seasons": "সব মৌসুম",
-"The map could not load (no connection to the map library).": "মানচিত্র লোড করা গেল না (মানচিত্র লাইব্রেরির সঙ্গে সংযোগ নেই)।"
+"The map could not load (no connection to the map library).": "মানচিত্র লোড করা গেল না (মানচিত্র লাইব্রেরির সঙ্গে সংযোগ নেই)।",
+"all crops": "সব ফসল",
+"No supply-chain simulation for": "এর জন্য কোনো সরবরাহ-শৃঙ্খল সিমুলেশন নেই:",
+"the simulation models paddy and rice only.": "সিমুলেশন শুধু ধান ও চাল মডেল করে।",
+"paddy and rice": "ধান ও চাল",
+"Simulation: rice only, 15 paddy states": "সিমুলেশন: শুধু চাল, 15টি ধান রাজ্য",
+"Risk prediction only: no supply-chain simulation for": "শুধু ঝুঁকি অনুমান: এর জন্য কোনো সরবরাহ-শৃঙ্খল সিমুলেশন নেই:",
+"Simulation: rice, but not in this state (not one of the 15 paddy states)": "সিমুলেশন: চাল, কিন্তু এই রাজ্যে নয় (15টি ধান রাজ্যের মধ্যে নয়)",
+"Simulation available: rice, 15 paddy states": "সিমুলেশন আছে: চাল, 15টি ধান রাজ্য",
+"ML risk: all crops": "ML ঝুঁকি: সব ফসল",
+"SHAP: all crops, by state": "SHAP: সব ফসল, রাজ্যভিত্তিক",
+"District map": "জেলা মানচিত্র"
 }

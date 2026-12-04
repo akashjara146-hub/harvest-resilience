@@ -497,5 +497,16 @@
 "The district map appears after the next full pipeline run (it needs the per-district summary that run produces).": "తదుపరి పూర్తి పైప్‌లైన్ రన్ తర్వాత జిల్లా పటం కనిపిస్తుంది (దానికి ఆ రన్ ఇచ్చే జిల్లా వారీ సారాంశం కావాలి).",
 "All crops": "అన్ని పంటలు",
 "All seasons": "అన్ని సీజన్లు",
-"The map could not load (no connection to the map library).": "పటం లోడ్ కాలేదు (పటం లైబ్రరీకి కనెక్షన్ లేదు)."
+"The map could not load (no connection to the map library).": "పటం లోడ్ కాలేదు (పటం లైబ్రరీకి కనెక్షన్ లేదు).",
+"all crops": "అన్ని పంటలు",
+"No supply-chain simulation for": "దీనికి సరఫరా-గొలుసు సిమ్యులేషన్ లేదు:",
+"the simulation models paddy and rice only.": "సిమ్యులేషన్ వరి, బియ్యాన్ని మాత్రమే మోడల్ చేస్తుంది.",
+"paddy and rice": "వరి మరియు బియ్యం",
+"Simulation: rice only, 15 paddy states": "సిమ్యులేషన్: బియ్యం మాత్రమే, 15 వరి రాష్ట్రాలు",
+"Risk prediction only: no supply-chain simulation for": "ప్రమాద అంచనా మాత్రమే: దీనికి సరఫరా-గొలుసు సిమ్యులేషన్ లేదు:",
+"Simulation: rice, but not in this state (not one of the 15 paddy states)": "సిమ్యులేషన్: బియ్యం, కానీ ఈ రాష్ట్రంలో కాదు (15 వరి రాష్ట్రాలలో లేదు)",
+"Simulation available: rice, 15 paddy states": "సిమ్యులేషన్ అందుబాటులో ఉంది: బియ్యం, 15 వరి రాష్ట్రాలు",
+"ML risk: all crops": "ML ప్రమాదం: అన్ని పంటలు",
+"SHAP: all crops, by state": "SHAP: అన్ని పంటలు, రాష్ట్రాల వారీగా",
+"District map": "జిల్లా పటం"
 }
