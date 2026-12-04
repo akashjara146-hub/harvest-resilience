@@ -199,6 +199,19 @@ footer a{color:var(--accent)}
 .s-card .d{font-size:13.5px;line-height:1.5;color:var(--text-2)}
 .s-card .d b{color:var(--text)}
 .s-card a{margin-top:auto;padding-top:6px;font-size:13px;font-weight:600;color:var(--accent);text-decoration:none}
+.s-flow{margin:4px 0 16px}
+.s-flow h3{font-size:15px;margin:0 0 4px}
+.s-flow .sub{font-size:13px;color:var(--text-mute);margin:0 0 10px}
+.flow{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px;counter-reset:fs}
+.flow a{position:relative;display:flex;flex-direction:column;gap:4px;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:12px 12px 10px;text-decoration:none;color:inherit;box-shadow:var(--shadow);min-width:0}
+.flow a:hover{border-color:var(--accent)}
+.flow a:not(:last-child)::after{content:"›";position:absolute;right:-12px;top:50%;transform:translateY(-50%);font-size:20px;font-weight:700;color:var(--accent-2)}
+.flow .n{counter-increment:fs;display:flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:var(--accent);letter-spacing:.02em}
+.flow .n::before{content:counter(fs);display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--accent);color:var(--accent-ink);font-size:11px}
+.flow .v{font-size:17px;font-weight:700;line-height:1.25;overflow-wrap:anywhere}
+.flow .d{font-size:12.5px;line-height:1.45;color:var(--text-2)}
+@media (max-width:1100px){.flow{grid-template-columns:repeat(3,minmax(0,1fr))}.flow a:nth-child(3n)::after{display:none}}
+@media (max-width:560px){.flow{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.flow a::after{display:none}.flow .v{font-size:15px}}
 .s-foot{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;font-size:13px;color:var(--text-mute);margin-bottom:28px}
 body.simple main>section:not(#focus):not(#simple),body.simple .divider,body.simple #src-strip,body.simple #src-note,body.simple #hero-meta,body.simple footer,body.simple .topnav .in>a{display:none!important}
 body:not(.simple) #simple{display:none}
@@ -247,6 +260,7 @@ tr[data-row]{cursor:pointer}tr.sel{background:var(--surface-2)}
 
 <section id="simple" aria-label="Summary">
   <div class="s-grid" id="s-cards"></div>
+  <div class="s-flow" id="s-flow" hidden><h3>How the answer is made</h3><p class="sub">Six linked steps, from the risk model to this page · tap a step for the details</p><div class="flow" id="flow"></div></div>
   <div class="s-foot"><span id="s-upd"></span><button type="button" class="btn sm" id="s-full">See the full dashboard</button></div>
 </section>
 
@@ -1203,7 +1217,19 @@ if(md.length){ const comms=[...new Set(md.map(r=>r.commodity))]; let cur=comms.f
   setView(document.body.classList.contains('simple')?'simple':'full');
   vb.onclick=()=>{ setView(document.body.classList.contains('simple')?'full':'simple'); scrollTo(0,0); };
   $('s-full').onclick=()=>{ setView('full'); $('ml').scrollIntoView(); };
+  $('flow').addEventListener('click',e=>{ const a=e.target.closest('a[href^="#"]'); if(!a) return; e.preventDefault(); setView('full'); const el=document.querySelector(a.getAttribute('href')); if(el){ if(el.closest('details')) el.closest('details').open=true; el.scrollIntoView(); } });
   $('s-cards').addEventListener('click',e=>{ const a=e.target.closest('a[href^="#"]'); if(!a) return; e.preventDefault(); setView('full'); const el=document.querySelector(a.getAttribute('href')); if(el) el.scrollIntoView(); }); }
+/* Simple view: the framework, step by step, with one number per step */
+{ const MA=abs&&abs.mitigation_analysis, Sp=m.shap, MC=abs&&abs.montecarlo, st=[];
+  const step=(t,v,d,h)=>`<a href="${h}"><span class="n">${S_(t)}</span><span class="v">${v}</span><span class="d">${d}</span></a>`;
+  if(m.backtest_mean) st.push(step('ML risk estimation','ROC-AUC '+m.backtest_mean.toFixed(2),S_('year by year, trained on earlier years only')+(m.evaluation?' · '+S_('simple rules')+' '+Math.min(...Object.keys(m.evaluation.labels).map(k=>m.evaluation.pooled[k])).toFixed(2)+'–'+Math.max(...Object.keys(m.evaluation.labels).map(k=>m.evaluation.pooled[k])).toFixed(2):''),'#ml'));
+  if(Sp){ const k=Object.keys(Sp.share).sort((a,b)=>Sp.share[b]-Sp.share[a]), k2=k[1]; st.push(step('SHAP explainability',S_(Sp.groups[k[0]])+' '+pct(100*Sp.share[k[0]],0),S_('biggest driver of the risk')+' · '+S_('next')+': '+S_(Sp.groups[k2])+' '+pct(100*Sp.share[k2],0),'#shap')); }
+  if(net&&MC) st.push(step('Agent-based simulation',`${net.origins.length} → ${net.hubs.length}`,S_('paddy states supply rice hubs day by day')+` · ${MC.n.toLocaleString('en-IN')} `+S_('simulated seasons'),'#explore'));
+  if(MA){ const cnt={}; MA.best_single.forEach(b=>{ cnt[b.arm]=(cnt[b.arm]||0)+1; }); const [ba,bn]=Object.entries(cnt).sort((a,b)=>b[1]-a[1])[0];
+    st.push(step('Mitigation experiments',S_(SHORTM[ba]||ba),S_('best response in')+` ${bn} / ${MA.scenarios.length} `+S_('disruptions')+` · ${MA.seasons} `+S_('seasons each, tested')+(abs.sensitivity?' · '+S_('checked under other assumptions'):''),'#mitigation')); }
+  if(MC) st.push(step('Resilience measurement',pct(100-MC.mean_unmet_pct,2),S_('of rice demand met in an average season')+' · '+S_('also stockout days, recovery time, paddy lost'),'#mitigation'));
+  st.push(step('Dashboard',S_('This page'),S_('live rain, rivers and prices')+(newest?' · '+S_('updated')+' '+S_(ago(newest)):''),'#now'));
+  if(st.length>1){ $('s-flow').hidden=false; $('flow').innerHTML=st.join(''); } }
 $('static-note').innerHTML=`<b>Live</b>: rain, river, road routes (every 6 h / weekly in the cloud), mandi prices, IMD observed rainfall and CWC reservoirs (daily from a PC in India). <b>Weekly</b>: ML retrain, 4,000-season Monte Carlo and the mitigation experiment. <b>Static</b>: procurement volumes, ${net?esc(net.note):''}`;
 })();
 </script></body></html>
