@@ -2,9 +2,9 @@
 
 **Project:** Integrated ML–ABS Framework for Agricultural Supply-Chain Resilience
 **Crop:** Wheat
-**Status:** deferred until after thesis submission. Nothing in this document is implemented.
+**Status:** deferred until after thesis submission. Only the data collection in sections 2.1 and 2.3 is implemented (`fetch/wheat.py`); no model or simulation code uses it.
 **Current simulation coverage:** paddy/rice, 15 states, 6 hubs
-**Written:** 4 Dec 2026, against commit 0218d7a
+**Written:** 4 Dec 2026, against commit 0218d7a; procurement section updated 4 Dec 2026 (data commit f90f6be)
 
 ## 1. Objective
 
@@ -18,16 +18,22 @@ The paddy/rice simulation is itself illustrative: it is not validated against re
 
 ### 2.1 State-wise wheat procurement
 
-**Source:** Central Food Grains Procurement Portal (CFPP)
-- Portal: https://cfpp.nic.in/
-- WPMS day-wise reports: https://cfpp.nic.in/cfppui/reports/wpms_days_reports.html
-- API documentation: https://cfpp.nic.in/cfpp/swagger-ui/index.html
+**Acquired (season totals by state).** `fetch/wheat.py` reads two data.gov.in tables through the data.gov.in API. Both tables were published from Rajya Sabha answers, under the Government Open Data License – India:
 
-**Variables:** state (and district where reported), Rabi Marketing Season (RMS), date, wheat procured, cumulative procurement, reporting period.
+| data.gov.in resource | Content | Published on data.gov.in |
+|---|---|---|
+| `235a38be-4e75-43f0-9b50-3f5cca09d2ad` | State/UT-wise procurement of wheat, RMS 2020-21 to 2023-24 (14 rows) | 27 Mar 2025 |
+| `4a42ba79-7de9-4a74-87c1-be3aec555019` | State/UT-wise wheat procured by State agencies and FCI for the central pool, with MSP value, RMS 2022-23 to 2024-25 (10 rows) | 10 Aug 2025 |
 
-**Reference figure:** national wheat procurement of about 266.05 LMT is reported for RMS 2024-25. *The DFPD or parliamentary reply and its date must be cited before this figure is used anywhere.* It is a check total, not a substitute for state-wise data.
+The fetcher keeps the procurement columns in LMT and drops the MSP-value columns and total rows. Where the two tables overlap (RMS 2022-23 and 2023-24), their values are checked against each other: they agree to 0.01 LMT. First fetch: 4 Dec 2026, 61 state-season values for 13 states. Output: `site/data/wheat/procurement.json`.
 
-**Acquisition:** the portal's own report export, or the API where access is granted. Access controls on the portal are not to be bypassed.
+data.gov.in refuses GitHub's cloud runners, so this fetch runs from the PC refresh (`scripts/refresh_local.ps1`), like the mandi prices. The cloud runs keep the last good copy.
+
+**Check totals.** The sums of the state values are 389.92, 433.44, 187.92, 262.03 and 266.05 LMT for RMS 2020-21 to 2024-25. **266.05 LMT for RMS 2024-25** is now cited to data.gov.in resource `4a42ba79-7de9-4a74-87c1-be3aec555019` (Rajya Sabha answer, published on data.gov.in 10 Aug 2025). The same state-wise table appears in the Rajya Sabha answer of 4 Feb 2025 (reference 8).
+
+**Cross-check source:** the DFPD monthly Foodgrains Bulletin (reference 9), which gives state-wise procurement for the last four seasons as a PDF table. It has no API, so it is used by hand to check the fetched values.
+
+**Still missing:** RMS 2025-26 and later season totals by state. The CFPP D1 table (section 2.3) covers the current season only.
 
 ### 2.2 Wheat area, production and yield
 
@@ -40,7 +46,9 @@ The paddy/rice simulation is itself illustrative: it is not validated against re
 
 ### 2.3 Seasonal arrival profile
 
-**Source:** CFPP WPMS day-wise procurement reports.
+**Source:** CFPP "Procurement of Rabi Cereals – D1 (Wheat)" table, https://cfpp.nic.in/cfppui/reports/reportsdata.html (public, no login). It shows only the current season's position per state (estimate in LMT, the day's and the cumulative procurement in tonnes, and the date of the figure).
+
+**Collection started.** `fetch/wheat.py` reads the table on every 6-hourly cloud run and adds each state's dated figure to a kept history in `site/data/wheat/cfpp_d1.json`. As of 4 Dec 2026 it holds the end of RMS 2025-26 only (page last updated 28 May 2025). A usable curve needs the runs through one full season, April to June 2027 (RMS 2027-28). The table has no licence statement, so it is cited as "CFPP, accessed <date>".
 
 **Variables:** state, date, daily and cumulative procurement, RMS period.
 
@@ -66,21 +74,21 @@ Rice severity and rice probabilities must not be reused for wheat.
 
 | Dataset | Path | Format | Unit | Method |
 |---|---|---|---|---|
-| Wheat procurement | `data/raw/wheat/procurement/` | CSV or JSON | t or LMT | CFPP export or API |
+| Wheat procurement | `site/data/wheat/procurement.json` (present) | JSON | LMT | data.gov.in API, PC refresh |
 | Wheat area, production, yield | `data/raw/cropwise-area-production-yield-upag.csv` (already present) | CSV | ha, t, t/ha | UPAg |
-| Seasonal arrivals | `data/raw/wheat/arrivals/` | CSV | t per day | CFPP day-wise reports |
+| Seasonal arrivals | `site/data/wheat/cfpp_d1.json` (collecting) | JSON | t, cumulative by date | CFPP D1 table, cloud runs |
 | Wheat severity | `data/derived/wheat/` | CSV | % shortfall | derived by the ML step |
 | Hub demand | `data/raw/wheat/demand/` | CSV or JSON | t per period | DFPD and official statistics |
 
-The `wheat/` paths are proposals; none of these files exist yet.
+The fetched files sit in `site/data/wheat/` because the workflows commit only `site/data`; the other `wheat/` paths are proposals and do not exist yet.
 
 ## 4. Readiness gate
 
 | No. | Dataset | Status |
 |---|---|---|
-| 1 | State-wise wheat procurement | Not acquired |
+| 1 | State-wise wheat procurement | Acquired for RMS 2020-21 to 2024-25 (season totals, 13 states); later seasons not yet published |
 | 2 | Wheat area, production and yield | Acquired (district level, in the repository) |
-| 3 | Seasonal arrival profile | Not acquired |
+| 3 | Seasonal arrival profile | Collecting from CFPP; needs one full season (April–June 2027) |
 | 4 | Wheat risk and severity | Partly available: risk yes, severity no |
 | 5 | Hub demand | Not acquired |
 
@@ -139,5 +147,9 @@ The thesis presents multi-crop risk prediction and explanation, with simulation 
 5. Unified Portal for Agricultural Statistics (UPAg). https://upag.gov.in/
 6. UPAg five-year area, production and yield reports. https://upag.gov.in/dash-reports/fiveyearapy
 7. UPAg API documentation. https://data.upag.gov.in/docs
+8. Rajya Sabha, answer of 4 Feb 2025 (state-wise wheat estimates and procurement, RMS 2022-23 to 2024-25). https://rsdebate.nic.in/bitstream/123456789/757651/1/PQ_267_04022025_S17_p12_p30.pdf
+9. DFPD Foodgrains Bulletin, May 2026. https://dfpd.gov.in/WriteReadData/FoodBulletinUploadDocuments/8e362a0a-a5b9-45e1-9956-131f4a9c8755_Foodgrains%20Bulletin%20For%20May,%202026.pdf
+10. data.gov.in, State/UT-wise Details of Procurement of Wheat RMS 2020-21 to 2023-24, resource 235a38be-4e75-43f0-9b50-3f5cca09d2ad. https://data.gov.in/resource/stateut-wise-details-procurement-wheat-rms-2020-21-2023-24
+11. data.gov.in, State/UT-wise Details of Wheat Procured by State Government Agencies and FCI for Central Pool and MSP value paid to Farmers from RMS 2022-23 to 2024-25, resource 4a42ba79-7de9-4a74-87c1-be3aec555019. https://www.data.gov.in/resource/stateut-wise-details-wheat-procured-state-government-agencies-and-food-corporation-india
 
-All seven links answered on 4 Dec 2026. Whether each holds the variables listed, at state level and for the seasons needed, has not been checked; that is step 1 of the gate.
+All links answered on 4 Dec 2026. References 10 and 11 were fetched and checked (section 2.1); for the others, whether each holds the variables listed, at state level and for the seasons needed, is still step 1 of the gate.
