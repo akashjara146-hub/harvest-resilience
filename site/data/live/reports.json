@@ -1,7 +1,7 @@
 {
  "source": "reports",
  "url": "https://agriwelfare.gov.in/api/cwwg/crop-situation",
- "fetched_at": "2026-12-05T01:29:50Z",
+ "fetched_at": "2026-12-05T02:04:54Z",
  "status": "stale",
  "error": "https://agriwelfare.gov.in/api/cwwg/crop-situation: HTTP Error 403: Forbidden",
  "last_ok": "2026-12-04T08:37:41Z",
