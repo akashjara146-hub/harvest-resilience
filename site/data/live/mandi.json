@@ -1,192 +1,94 @@
 {
  "source": "mandi",
  "url": "https://api.data.gov.in/resource/9ef84268-d588-465a-a308-a864a43d0070",
- "fetched_at": "2026-12-05T02:30:50Z",
- "status": "stale",
- "error": "https://api.data.gov.in/resource/9ef84268-d588-465a-a308-a864a43d0070: <urlopen error timed out>",
- "last_ok": "2026-12-04T08:37:36Z",
+ "fetched_at": "2026-12-05T05:43:40Z",
+ "status": "ok",
+ "error": null,
+ "last_ok": "2026-12-05T05:43:40Z",
  "data": [
   {
    "state": "Andhra Pradesh",
    "commodity": "Paddy(Dhan)(Common)",
-   "n_markets": 101,
-   "median_modal_rs_per_quintal": 2445.0,
-   "latest_date": "04/12/2026"
+   "n_markets": 52,
+   "median_modal_rs_per_quintal": 2441.0,
+   "latest_date": "05/12/2026"
   },
   {
    "state": "Andhra Pradesh",
    "commodity": "Rice",
-   "n_markets": 3,
+   "n_markets": 1,
    "median_modal_rs_per_quintal": 7000.0,
-   "latest_date": "04/12/2026"
+   "latest_date": "05/12/2026"
   },
   {
    "state": "Chattisgarh",
    "commodity": "Paddy(Dhan)(Common)",
-   "n_markets": 3,
-   "median_modal_rs_per_quintal": 2441.0,
-   "latest_date": "04/12/2026"
+   "n_markets": 1,
+   "median_modal_rs_per_quintal": 2475.0,
+   "latest_date": "05/12/2026"
   },
   {
    "state": "Gujarat",
    "commodity": "Paddy(Dhan)(Common)",
-   "n_markets": 6,
-   "median_modal_rs_per_quintal": 2412.5,
-   "latest_date": "04/12/2026"
-  },
-  {
-   "state": "Haryana",
-   "commodity": "Paddy(Dhan)(Common)",
-   "n_markets": 3,
-   "median_modal_rs_per_quintal": 5400.0,
-   "latest_date": "04/12/2026"
-  },
-  {
-   "state": "Karnataka",
-   "commodity": "Paddy(Dhan)(Common)",
-   "n_markets": 9,
-   "median_modal_rs_per_quintal": 3510.0,
-   "latest_date": "04/12/2026"
-  },
-  {
-   "state": "Karnataka",
-   "commodity": "Rice",
-   "n_markets": 3,
-   "median_modal_rs_per_quintal": 3050.0,
-   "latest_date": "04/12/2026"
-  },
-  {
-   "state": "Keralam",
-   "commodity": "Paddy(Dhan)(Common)",
-   "n_markets": 1,
-   "median_modal_rs_per_quintal": 2860.0,
-   "latest_date": "04/12/2026"
+   "n_markets": 2,
+   "median_modal_rs_per_quintal": 1640.0,
+   "latest_date": "05/12/2026"
   },
   {
    "state": "Madhya Pradesh",
    "commodity": "Paddy(Dhan)(Common)",
-   "n_markets": 34,
-   "median_modal_rs_per_quintal": 3055.0,
-   "latest_date": "04/12/2026"
+   "n_markets": 6,
+   "median_modal_rs_per_quintal": 2005.5,
+   "latest_date": "05/12/2026"
   },
   {
    "state": "Maharashtra",
    "commodity": "Paddy(Dhan)(Common)",
-   "n_markets": 3,
-   "median_modal_rs_per_quintal": 3400.0,
-   "latest_date": "04/12/2026"
+   "n_markets": 1,
+   "median_modal_rs_per_quintal": 2600.0,
+   "latest_date": "05/12/2026"
   },
   {
    "state": "Maharashtra",
    "commodity": "Rice",
-   "n_markets": 8,
+   "n_markets": 2,
    "median_modal_rs_per_quintal": 4250.0,
-   "latest_date": "04/12/2026"
-  },
-  {
-   "state": "Manipur",
-   "commodity": "Paddy(Dhan)(Common)",
-   "n_markets": 1,
-   "median_modal_rs_per_quintal": 2750.0,
-   "latest_date": "04/12/2026"
-  },
-  {
-   "state": "Manipur",
-   "commodity": "Rice",
-   "n_markets": 1,
-   "median_modal_rs_per_quintal": 4900.0,
-   "latest_date": "04/12/2026"
-  },
-  {
-   "state": "Meghalaya",
-   "commodity": "Rice",
-   "n_markets": 1,
-   "median_modal_rs_per_quintal": 5700.0,
-   "latest_date": "04/12/2026"
-  },
-  {
-   "state": "Odisha",
-   "commodity": "Rice",
-   "n_markets": 2,
-   "median_modal_rs_per_quintal": 3800.0,
-   "latest_date": "04/12/2026"
-  },
-  {
-   "state": "Punjab",
-   "commodity": "Paddy(Dhan)(Common)",
-   "n_markets": 1,
-   "median_modal_rs_per_quintal": 4850.0,
-   "latest_date": "04/12/2026"
-  },
-  {
-   "state": "Rajasthan",
-   "commodity": "Paddy(Dhan)(Common)",
-   "n_markets": 2,
-   "median_modal_rs_per_quintal": 3252.5,
-   "latest_date": "04/12/2026"
-  },
-  {
-   "state": "Tamil Nadu",
-   "commodity": "Paddy(Dhan)(Common)",
-   "n_markets": 3,
-   "median_modal_rs_per_quintal": 2250.0,
-   "latest_date": "04/12/2026"
+   "latest_date": "05/12/2026"
   },
   {
    "state": "Telangana",
    "commodity": "Paddy(Dhan)(Common)",
-   "n_markets": 34,
-   "median_modal_rs_per_quintal": 2500.0,
-   "latest_date": "04/12/2026"
+   "n_markets": 11,
+   "median_modal_rs_per_quintal": 2625.0,
+   "latest_date": "05/12/2026"
   },
   {
    "state": "Tripura",
    "commodity": "Rice",
-   "n_markets": 3,
-   "median_modal_rs_per_quintal": 4450.0,
-   "latest_date": "04/12/2026"
-  },
-  {
-   "state": "Uttar Pradesh",
-   "commodity": "Paddy(Dhan)(Common)",
-   "n_markets": 61,
-   "median_modal_rs_per_quintal": 2575.0,
-   "latest_date": "04/12/2026"
-  },
-  {
-   "state": "Uttar Pradesh",
-   "commodity": "Rice",
-   "n_markets": 5,
-   "median_modal_rs_per_quintal": 2550.0,
-   "latest_date": "04/12/2026"
-  },
-  {
-   "state": "Uttarakhand",
-   "commodity": "Paddy(Dhan)(Common)",
-   "n_markets": 3,
-   "median_modal_rs_per_quintal": 2441.0,
-   "latest_date": "04/12/2026"
-  },
-  {
-   "state": "Uttarakhand",
-   "commodity": "Rice",
    "n_markets": 1,
-   "median_modal_rs_per_quintal": 3661.0,
-   "latest_date": "04/12/2026"
+   "median_modal_rs_per_quintal": 3300.0,
+   "latest_date": "05/12/2026"
   },
   {
-   "state": "West Bengal",
+   "state": "Uttar Pradesh",
    "commodity": "Paddy(Dhan)(Common)",
-   "n_markets": 5,
-   "median_modal_rs_per_quintal": 2490.0,
-   "latest_date": "04/12/2026"
+   "n_markets": 59,
+   "median_modal_rs_per_quintal": 2441.0,
+   "latest_date": "05/12/2026"
   },
   {
-   "state": "West Bengal",
+   "state": "Uttar Pradesh",
    "commodity": "Rice",
    "n_markets": 10,
-   "median_modal_rs_per_quintal": 3885.0,
-   "latest_date": "04/12/2026"
+   "median_modal_rs_per_quintal": 2550.0,
+   "latest_date": "05/12/2026"
+  },
+  {
+   "state": "West Bengal",
+   "commodity": "Rice",
+   "n_markets": 2,
+   "median_modal_rs_per_quintal": 4800.0,
+   "latest_date": "05/12/2026"
   }
  ]
 }
