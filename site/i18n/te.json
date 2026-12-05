@@ -529,5 +529,22 @@
 "of": "లో",
 "seasons that change": "మారిన సీజన్లు",
 "The average change is not clearly different from 0, because a few seasons dominate it.": "సగటు మార్పు 0 నుంచి స్పష్టంగా భిన్నం కాదు, ఎందుకంటే కొన్ని సీజన్లు దాన్ని ప్రభావితం చేస్తాయి.",
-"Yet rain does not improve out-of-time ROC-AUC": "అయినా వర్షం సమయం-బయటి ROC-AUCని మెరుగుపరచదు"
+"Yet rain does not improve out-of-time ROC-AUC": "అయినా వర్షం సమయం-బయటి ROC-AUCని మెరుగుపరచదు",
+"? = the 95% interval of the average change includes 0.": "? = సగటు మార్పు యొక్క 95% అంతరం 0 ని కలిగి ఉంది.",
+"Against no mitigation, same seasons for every response · – = not triggered": "ఉపశమనం లేని దానితో పోలిస్తే, ప్రతి చర్యకు అవే సీజన్లు · – = ప్రారంభం కాలేదు",
+"Change in unmet wheat demand, by response": "గోధుమ తీరని డిమాండ్‌లో మార్పు, చర్య వారీగా",
+"Expected farm loss, kt": "అంచనా వ్యవసాయ నష్టం, kt",
+"ML-risk shocks / uniform shocks": "ML-రిస్క్ షాక్‌లు / సమాన షాక్‌లు",
+"Procured, LMT": "సేకరణ, LMT",
+"Procurement in the latest RMS year; ML wheat risk from held-out records": "తాజా RMS సంవత్సర సేకరణ; హోల్డ్-అవుట్ రికార్డుల నుండి ML గోధుమ రిస్క్",
+"Routes are great-circle distances; the 90-day arrival curve is read as the rabi season; hub demand is equal across hubs.": "మార్గాలు సరళ (గ్రేట్-సర్కిల్) దూరాలు; 90-రోజుల రాక వక్రాన్ని రబీ సీజన్‌గా తీసుకున్నాం; అన్ని హబ్‌ల డిమాండ్ సమానం.",
+"Wheat network: the same agents, a second crop": "గోధుమ నెట్‌వర్క్: అవే ఏజెంట్లు, రెండో పంట",
+"Wheat results are illustrative: the arrival curve, equal hub demand and great-circle routes are assumptions, and no real wheat flow data exist to validate them.": "గోధుమ ఫలితాలు ఉదాహరణాత్మకం: రాక వక్రం, సమాన హబ్ డిమాండ్, గ్రేట్-సర్కిల్ మార్గాలు అంచనాలు; వీటిని ధృవీకరించడానికి నిజమైన గోధుమ ప్రవాహ డేటా లేదు.",
+"Wheat states": "గోధుమ రాష్ట్రాలు",
+"Wheat uses the same network engine, agents and mitigation responses as rice, with the states that procure wheat, their procurement volumes and the ML wheat probability and severity.": "గోధుమ బియ్యం లాగే అదే నెట్‌వర్క్ ఇంజిన్, ఏజెంట్లు, ఉపశమన చర్యలను వాడుతుంది; గోధుమ సేకరించే రాష్ట్రాలు, వాటి సేకరణ పరిమాణం, ML గోధుమ సంభావ్యత మరియు తీవ్రతతో.",
+"mean unmet hub demand": "సగటు తీరని హబ్ డిమాండ్",
+"no single response helps": "ఏ ఒక్క చర్యా సహాయపడదు",
+"seasons": "సీజన్లు",
+"seasons with a shortfall": "కొరత ఉన్న సీజన్లు",
+"wheat procured,": "సేకరించిన గోధుమ,"
 }

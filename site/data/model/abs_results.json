@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-05T02:07:09Z",
+ "generated_at": "2026-12-05T01:12:06Z",
  "routes": "live road routes",
  "assumptions": {
   "hub_cover_days": 7,
@@ -66,11 +66,11 @@
   }
  ],
  "montecarlo": {
-  "n": 500,
-  "mean_unmet_pct": 0.032185434358637535,
+  "n": 4000,
+  "mean_unmet_pct": 0.05936629131236413,
   "p90_unmet_pct": 0.0,
-  "p_over_1pct": 0.012,
-  "mean_states_disrupted": 1.916
+  "p_over_1pct": 0.0205,
+  "mean_states_disrupted": 2.01825
  },
  "criticality": [
   {
@@ -5904,76 +5904,6 @@
     ],
     "verdict_changes": [
      {
-      "scenario": "demand",
-      "arm": "sourcing",
-      "verdicts": {
-       "4": "better",
-       "7": "better",
-       "14": "no shortfall"
-      },
-      "real": false
-     },
-     {
-      "scenario": "demand",
-      "arm": "rebalance",
-      "verdicts": {
-       "4": "better",
-       "7": "better",
-       "14": "no shortfall"
-      },
-      "real": false
-     },
-     {
-      "scenario": "transport",
-      "arm": "sourcing",
-      "verdicts": {
-       "4": "better",
-       "7": "better",
-       "14": "no shortfall"
-      },
-      "real": false
-     },
-     {
-      "scenario": "transport",
-      "arm": "rebalance",
-      "verdicts": {
-       "4": "better",
-       "7": "better",
-       "14": "no shortfall"
-      },
-      "real": false
-     },
-     {
-      "scenario": "transport",
-      "arm": "route",
-      "verdicts": {
-       "4": "better",
-       "7": "better",
-       "14": "no shortfall"
-      },
-      "real": false
-     },
-     {
-      "scenario": "transport",
-      "arm": "farmer",
-      "verdicts": {
-       "4": "better",
-       "7": "better",
-       "14": "no shortfall"
-      },
-      "real": false
-     },
-     {
-      "scenario": "flood",
-      "arm": "sourcing",
-      "verdicts": {
-       "4": "better",
-       "7": "better",
-       "14": "no shortfall"
-      },
-      "real": false
-     },
-     {
       "scenario": "flood",
       "arm": "rebalance",
       "verdicts": {
@@ -5995,16 +5925,6 @@
      },
      {
       "scenario": "flood",
-      "arm": "farmer",
-      "verdicts": {
-       "4": "unclear",
-       "7": "better",
-       "14": "no shortfall"
-      },
-      "real": true
-     },
-     {
-      "scenario": "drought",
       "arm": "sourcing",
       "verdicts": {
        "4": "better",
@@ -6014,7 +5934,77 @@
       "real": false
      },
      {
-      "scenario": "drought",
+      "scenario": "flood",
+      "arm": "farmer",
+      "verdicts": {
+       "4": "unclear",
+       "7": "better",
+       "14": "no shortfall"
+      },
+      "real": true
+     },
+     {
+      "scenario": "demand",
+      "arm": "rebalance",
+      "verdicts": {
+       "4": "better",
+       "7": "better",
+       "14": "no shortfall"
+      },
+      "real": false
+     },
+     {
+      "scenario": "demand",
+      "arm": "sourcing",
+      "verdicts": {
+       "4": "better",
+       "7": "better",
+       "14": "no shortfall"
+      },
+      "real": false
+     },
+     {
+      "scenario": "transport",
+      "arm": "rebalance",
+      "verdicts": {
+       "4": "better",
+       "7": "better",
+       "14": "no shortfall"
+      },
+      "real": false
+     },
+     {
+      "scenario": "transport",
+      "arm": "route",
+      "verdicts": {
+       "4": "better",
+       "7": "better",
+       "14": "no shortfall"
+      },
+      "real": false
+     },
+     {
+      "scenario": "transport",
+      "arm": "sourcing",
+      "verdicts": {
+       "4": "better",
+       "7": "better",
+       "14": "no shortfall"
+      },
+      "real": false
+     },
+     {
+      "scenario": "transport",
+      "arm": "farmer",
+      "verdicts": {
+       "4": "better",
+       "7": "better",
+       "14": "no shortfall"
+      },
+      "real": false
+     },
+     {
+      "scenario": "warehouse",
       "arm": "rebalance",
       "verdicts": {
        "4": "better",
@@ -6044,8 +6034,18 @@
       "real": true
      },
      {
-      "scenario": "warehouse",
+      "scenario": "drought",
       "arm": "rebalance",
+      "verdicts": {
+       "4": "better",
+       "7": "better",
+       "14": "no shortfall"
+      },
+      "real": false
+     },
+     {
+      "scenario": "drought",
+      "arm": "sourcing",
       "verdicts": {
        "4": "better",
        "7": "better",
@@ -6154,10 +6154,10 @@
   "method": "One parameter at a time, others at defaults; same simulated seasons for every value and arm (common random numbers); improvement = (unmet without - unmet with) / unmet without; 95% bootstrap interval of the paired difference in tonnes. A verdict is better or worse when the interval excludes 0, else unclear; 'no shortfall' when mean unmet demand without mitigation is under 1,000 t. verdict_changes lists every arm whose verdict differs across the values; real = it changes between better, worse and unclear, not only to 'no shortfall'."
  },
  "provenance": {
-  "generated_at": "2026-12-05T02:07:15Z",
-  "code_commit": "76228293b45c72599f964654ab53f74ac24aed75",
-  "run": "https://github.com/akashjara146-hub/harvest-resilience/actions/runs/47463241444",
-  "machine": "Linux x86_64, Python 3.12.16",
+  "generated_at": "2026-12-05T01:40:26Z",
+  "code_commit": "0938c80c72e0d1ac58af818e0e8c6fab387abc2e",
+  "run": null,
+  "machine": "Windows AMD64, Python 3.13.14",
   "libraries": {
    "numpy": "2.5.5",
    "pandas": "3.1.2",
@@ -6169,22 +6169,3312 @@
    {
     "file": "site/data/static/network_inputs.json",
     "sha256_lf": "2440470f150fde73e6258145f7fd33ecb5d5214c468a6e69f44caf3381d6212d",
-    "bytes": 2701,
+    "bytes": 2857,
     "rows": 156
    },
    {
     "file": "site/data/derived/network_live.json",
-    "sha256_lf": "f460948c32b857efcc8194b1301c4052b53e41e3e8d8ec519df4decb0d31e839",
-    "bytes": 2259,
+    "sha256_lf": "df1a55f3a5803bf573612a041eded2ee452b89e2f7296305cafabc34f48a596e",
+    "bytes": 2532,
     "rows": 273
+   },
+   {
+    "file": "site/data/static/network_inputs_wheat.json",
+    "sha256_lf": "9a0cf12d1367862d579d9413dea6b6df4a60911159284bf6067124658c9a3bdc",
+    "bytes": 1420,
+    "rows": 77
    }
   ],
   "seeds": {
    "montecarlo": 2026,
    "experiments": 2026,
    "bootstrap": 1,
-   "mc_seasons": 500,
-   "experiments_from": "previous file"
+   "mc_seasons": 4000,
+   "experiments_from": "this run"
+  }
+ },
+ "wheat": {
+  "generated_at": "2026-12-05T01:57:38Z",
+  "crop": "Wheat",
+  "routes": "great-circle x 1.3 (assumption)",
+  "note": "Wheat: est_lmt is central-pool wheat procurement in RMS 2024-25 (Rajya Sabha, data.gov.in); p_disrupt and sev are the mean held-out wheat probability and median wheat shortfall in disruption years from the ML step; same hubs as rice.",
+  "origins": [
+   {
+    "state": "Punjab",
+    "est_lmt": 124.56,
+    "p_disrupt": 0.0707,
+    "sev": 0.2186
+   },
+   {
+    "state": "Haryana",
+    "est_lmt": 71.5,
+    "p_disrupt": 0.0484,
+    "sev": 0.199
+   },
+   {
+    "state": "Madhya Pradesh",
+    "est_lmt": 48.39,
+    "p_disrupt": 0.0804,
+    "sev": 0.2251
+   },
+   {
+    "state": "Rajasthan",
+    "est_lmt": 12.06,
+    "p_disrupt": 0.0597,
+    "sev": 0.2233
+   },
+   {
+    "state": "Uttar Pradesh",
+    "est_lmt": 9.31,
+    "p_disrupt": 0.0338,
+    "sev": 0.25
+   }
+  ],
+  "assumptions": {
+   "hub_cover_days": 10,
+   "longest_haul_days": 7,
+   "demand_share_of_supply": 0.95,
+   "dispatch_limit_x_peak": 1.25,
+   "equal_hub_demand": true,
+   "K": 1.0,
+   "arrival": "90-day curve of the rice engine, read as the rabi season (April-June)",
+   "note": "Illustrative and not validated: no real node-to-node flow data."
+  },
+  "montecarlo": {
+   "n": 4000,
+   "mean_unmet_pct": 0.014098098868213015,
+   "p90_unmet_pct": 0.0,
+   "p_over_1pct": 0.004,
+   "mean_states_disrupted": 0.274
+  },
+  "criticality": [
+   {
+    "state": "Punjab",
+    "est_lmt": 124.56,
+    "unmet_pct_harvest_minus50": 10.3084,
+    "p_disrupt": 0.0707
+   },
+   {
+    "state": "Haryana",
+    "est_lmt": 71.5,
+    "unmet_pct_harvest_minus50": 0.0,
+    "p_disrupt": 0.0484
+   },
+   {
+    "state": "Madhya Pradesh",
+    "est_lmt": 48.39,
+    "unmet_pct_harvest_minus50": 0.0,
+    "p_disrupt": 0.0804
+   },
+   {
+    "state": "Rajasthan",
+    "est_lmt": 12.06,
+    "unmet_pct_harvest_minus50": 0.0,
+    "p_disrupt": 0.0597
+   },
+   {
+    "state": "Uttar Pradesh",
+    "est_lmt": 9.31,
+    "unmet_pct_harvest_minus50": 0.0,
+    "p_disrupt": 0.0338
+   }
+  ],
+  "ml_to_farmer": [
+   {
+    "state": "Punjab",
+    "p_disrupt": 0.0707,
+    "sev": 0.2186,
+    "volume_t": 12456000,
+    "expected_farm_loss_t": 192508
+   },
+   {
+    "state": "Madhya Pradesh",
+    "p_disrupt": 0.0804,
+    "sev": 0.2251,
+    "volume_t": 4839000,
+    "expected_farm_loss_t": 87576
+   },
+   {
+    "state": "Haryana",
+    "p_disrupt": 0.0484,
+    "sev": 0.199,
+    "volume_t": 7150000,
+    "expected_farm_loss_t": 68866
+   },
+   {
+    "state": "Rajasthan",
+    "p_disrupt": 0.0597,
+    "sev": 0.2233,
+    "volume_t": 1206000,
+    "expected_farm_loss_t": 16077
+   },
+   {
+    "state": "Uttar Pradesh",
+    "p_disrupt": 0.0338,
+    "sev": 0.25,
+    "volume_t": 931000,
+    "expected_farm_loss_t": 7867
+   }
+  ],
+  "risk_vs_uniform": {
+   "seasons": 4000,
+   "uniform_p": 0.0586,
+   "uniform_sev": 0.2394,
+   "note": "Same random numbers and the same expected tonnage lost in both arms; only where the losses fall differs.",
+   "spearman_expected_loss": 0.9,
+   "loss_share": [
+    {
+     "state": "Haryana",
+     "risk_pct": 18.5,
+     "uniform_pct": 26.9
+    },
+    {
+     "state": "Madhya Pradesh",
+     "risk_pct": 23.5,
+     "uniform_pct": 18.2
+    },
+    {
+     "state": "Punjab",
+     "risk_pct": 51.6,
+     "uniform_pct": 46.9
+    },
+    {
+     "state": "Uttar Pradesh",
+     "risk_pct": 2.1,
+     "uniform_pct": 3.5
+    },
+    {
+     "state": "Rajasthan",
+     "risk_pct": 4.3,
+     "uniform_pct": 4.5
+    }
+   ],
+   "risk": {
+    "mean_unmet_pct": 0.0141,
+    "mean_stockout_hub_days": 0.1158,
+    "seasons_with_stockout": 0.0088
+   },
+   "uniform": {
+    "mean_unmet_pct": 0.02365,
+    "mean_stockout_hub_days": 0.1785,
+    "seasons_with_stockout": 0.007
+   },
+   "diff_unmet_ci": [
+    -0.00955,
+    -0.01634,
+    -0.00271
+   ],
+   "diff_stockout_ci": [
+    -0.06275,
+    -0.11201,
+    -0.01275
+   ],
+   "hub_unmet": [
+    {
+     "hub": "Delhi NCR",
+     "risk_pct": 0.0144,
+     "uniform_pct": 0.0242
+    },
+    {
+     "hub": "Mumbai",
+     "risk_pct": 0.014,
+     "uniform_pct": 0.0235
+    },
+    {
+     "hub": "Kolkata",
+     "risk_pct": 0.014,
+     "uniform_pct": 0.0235
+    },
+    {
+     "hub": "Chennai",
+     "risk_pct": 0.014,
+     "uniform_pct": 0.0235
+    },
+    {
+     "hub": "Bengaluru",
+     "risk_pct": 0.014,
+     "uniform_pct": 0.0235
+    },
+    {
+     "hub": "Hyderabad",
+     "risk_pct": 0.0141,
+     "uniform_pct": 0.0236
+    }
+   ],
+   "top_hubs_risk": [
+    "Delhi NCR",
+    "Hyderabad"
+   ],
+   "top_hubs_uniform": [
+    "Delhi NCR",
+    "Hyderabad"
+   ],
+   "levers": [
+    {
+     "lever": "+2 days of cover at every hub",
+     "mean_unmet_pct": 0.0033,
+     "mean_stockout_hub_days": 0.0393,
+     "unmet_cut_pct": 76.6,
+     "diff_unmet_ci": [
+      -0.01079,
+      -0.01515,
+      -0.00718
+     ]
+    },
+    {
+     "lever": "+6 days of cover at the 2 most exposed hubs (Delhi NCR and Hyderabad)",
+     "mean_unmet_pct": 0.00949,
+     "mean_stockout_hub_days": 0.079,
+     "unmet_cut_pct": 32.7,
+     "diff_unmet_ci": [
+      -0.00461,
+      -0.00677,
+      -0.00288
+     ]
+    },
+    {
+     "lever": "2x dispatch in the 3 highest-risk states (Punjab, Madhya Pradesh, Haryana)",
+     "mean_unmet_pct": 0.0141,
+     "mean_stockout_hub_days": 0.118,
+     "unmet_cut_pct": 0.0,
+     "diff_unmet_ci": [
+      -0.0,
+      -0.0,
+      -0.0
+     ]
+    }
+   ]
+  },
+  "mitigation_analysis": {
+   "seasons": 600,
+   "seed": 2026,
+   "arms": [
+    {
+     "arm": "none",
+     "label": "No mitigation"
+    },
+    {
+     "arm": "sourcing",
+     "label": "Alternative regional sourcing"
+    },
+    {
+     "arm": "route",
+     "label": "Route diversification"
+    },
+    {
+     "arm": "transfer",
+     "label": "Warehouse stock transfer"
+    },
+    {
+     "arm": "rebalance",
+     "label": "Hub inventory rebalancing"
+    },
+    {
+     "arm": "farmer",
+     "label": "Farmers use other collection centres"
+    },
+    {
+     "arm": "all",
+     "label": "All five together"
+    }
+   ],
+   "agents": {
+    "sourcing": "Hubs (distributors) fill unmet orders from any state with spare stock",
+    "route": "Distributors ship over a longer route when a state's roads or a corridor are cut",
+    "transfer": "Warned warehouses move half their stock to nearby working warehouses before failing",
+    "rebalance": "Hubs with more cover than average send stock to hubs below average",
+    "farmer": "Farmers sell part of their harvest to working collection centres next door while their roads are cut",
+    "all": "Every response above at once"
+   },
+   "kpis": [
+    {
+     "kpi": "fill_rate",
+     "label": "Fill rate, %",
+     "higher_is_better": true
+    },
+    {
+     "kpi": "unmet_t",
+     "label": "Unmet demand, t",
+     "higher_is_better": false
+    },
+    {
+     "kpi": "stockout_hub_days",
+     "label": "Stockout hub-days",
+     "higher_is_better": false
+    },
+    {
+     "kpi": "recovery_days",
+     "label": "Recovery time, days",
+     "higher_is_better": false
+    },
+    {
+     "kpi": "stock_lost_t",
+     "label": "Stock lost, t",
+     "higher_is_better": false
+    }
+   ],
+   "risk_levels": {
+    "thresholds": [
+     0.0522,
+     0.067
+    ],
+    "states": [
+     {
+      "state": "Punjab",
+      "p_disrupt": 0.0707,
+      "sev": 0.2186,
+      "level": "High"
+     },
+     {
+      "state": "Haryana",
+      "p_disrupt": 0.0484,
+      "sev": 0.199,
+      "level": "Low"
+     },
+     {
+      "state": "Madhya Pradesh",
+      "p_disrupt": 0.0804,
+      "sev": 0.2251,
+      "level": "High"
+     },
+     {
+      "state": "Rajasthan",
+      "p_disrupt": 0.0597,
+      "sev": 0.2233,
+      "level": "Medium"
+     },
+     {
+      "state": "Uttar Pradesh",
+      "p_disrupt": 0.0338,
+      "sev": 0.25,
+      "level": "Low"
+     }
+    ]
+   },
+   "scenarios": [
+    {
+     "scenario": "drought",
+     "label": "Drought",
+     "description": "Harvest falls by the state's typical shortfall (ML severity) for the whole season",
+     "seasons_with_shortfall": 5,
+     "arms": [
+      {
+       "arm": "none",
+       "label": "No mitigation",
+       "moved_t": 0,
+       "kpis": [
+        {
+         "kpi": "fill_rate",
+         "mean": 99.9822,
+         "improvement_pct": 0.0,
+         "diff_ci": [
+          0.0,
+          0.0,
+          0.0
+         ],
+         "p": 1.0,
+         "effect_r": 0.0,
+         "seasons_better": 0,
+         "seasons_worse": 0
+        },
+        {
+         "kpi": "unmet_t",
+         "mean": 4488.4212,
+         "improvement_pct": -0.0,
+         "diff_ci": [
+          0.0,
+          0.0,
+          0.0
+         ],
+         "p": 1.0,
+         "effect_r": 0.0,
+         "seasons_better": 0,
+         "seasons_worse": 0
+        },
+        {
+         "kpi": "stockout_hub_days",
+         "mean": 0.1383,
+         "improvement_pct": -0.0,
+         "diff_ci": [
+          0.0,
+          0.0,
+          0.0
+         ],
+         "p": 1.0,
+         "effect_r": 0.0,
+         "seasons_better": 0,
+         "seasons_worse": 0
+        },
+        {
+         "kpi": "recovery_days",
+         "mean": 0.0233,
+         "improvement_pct": -0.0,
+         "diff_ci": [
+          0.0,
+          0.0,
+          0.0
+         ],
+         "p": 1.0,
+         "effect_r": 0.0,
+         "seasons_better": 0,
+         "seasons_worse": 0
+        },
+        {
+         "kpi": "stock_lost_t",
+         "mean": 0.0,
+         "improvement_pct": null,
+         "diff_ci": [
+          0.0,
+          0.0,
+          0.0
+         ],
+         "p": 1.0,
+         "effect_r": 0.0,
+         "seasons_better": 0,
+         "seasons_worse": 0
+        }
+       ]
+      },
+      {
+       "arm": "sourcing",
+       "label": "Alternative regional sourcing",
+       "moved_t": 0,
+       "kpis": [
+        {
+         "kpi": "fill_rate",
+         "mean": 99.9822,
+         "improvement_pct": -0.0,
+         "diff_ci": [
+          -0.0,
+          -0.0,
+          -0.0
+         ],
+         "p": 1.0,
+         "effect_r": 0.0,
+         "seasons_better": 0,
+         "seasons_worse": 0,
+         "p_holm": 1.0
+        },
+        {
+         "kpi": "unmet_t",
+         "mean": 4488.4212,
+         "improvement_pct": -0.0,
+         "diff_ci": [
+          0.0,
+          0.0,
+          0.0
+         ],
+         "p": 0.125,
+         "effect_r": -1.0,
+         "seasons_better": 0,
+         "seasons_worse": 4,
+         "p_holm": 1.0
+        },
+        {
+         "kpi": "stockout_hub_days",
+         "mean": 0.14,
+         "improvement_pct": -1.2,
+         "diff_ci": [
+          0.00167,
+          -0.01,
+          0.01833
+         ],
+         "p": 1.0,
+         "effect_r": 0.2,
+         "seasons_better": 3,
+         "seasons_worse": 1,
+         "p_holm": 1.0
+        },
+        {
+         "kpi": "recovery_days",
+         "mean": 0.0217,
+         "improvement_pct": 7.14,
+         "diff_ci": [
+          -0.00167,
+          -0.005,
+          0.0
+         ],
+         "p": 1.0,
+         "effect_r": 1.0,
+         "seasons_better": 1,
+         "seasons_worse": 0,
+         "p_holm": 1.0
+        },
+        {
+         "kpi": "stock_lost_t",
+         "mean": 0.0,
+         "improvement_pct": null,
+         "diff_ci": [
+          0.0,
+          0.0,
+          0.0
+         ],
+         "p": 1.0,
+         "effect_r": 0.0,
+         "seasons_better": 0,
+         "seasons_worse": 0,
+         "p_holm": 1.0
+        }
+       ]
+      },
+      {
+       "arm": "route",
+       "label": "Route diversification",
+       "moved_t": 0,
+       "kpis": [
+        {
+         "kpi": "fill_rate",
+         "mean": 99.9822,
+         "improvement_pct": 0.0,
+         "diff_ci": [
+          0.0,
+          0.0,
+          0.0
+         ],
+         "p": 1.0,
+         "effect_r": 0.0,
+         "seasons_better": 0,
+         "seasons_worse": 0,
+         "p_holm": 1.0
+        },
+        {
+         "kpi": "unmet_t",
+         "mean": 4488.4212,
+         "improvement_pct": -0.0,
+         "diff_ci": [
+          0.0,
+          0.0,
+          0.0
+         ],
+         "p": 1.0,
+         "effect_r": 0.0,
+         "seasons_better": 0,
+         "seasons_worse": 0,
+         "p_holm": 1.0
+        },
+        {
+         "kpi": "stockout_hub_days",
+         "mean": 0.1383,
+         "improvement_pct": -0.0,
+         "diff_ci": [
+          0.0,
+          0.0,
+          0.0
+         ],
+         "p": 1.0,
+         "effect_r": 0.0,
+         "seasons_better": 0,
+         "seasons_worse": 0,
+         "p_holm": 1.0
+        },
+        {
+         "kpi": "recovery_days",
+         "mean": 0.0233,
+         "improvement_pct": -0.0,
+         "diff_ci": [
+          0.0,
+          0.0,
+          0.0
+         ],
+         "p": 1.0,
+         "effect_r": 0.0,
+         "seasons_better": 0,
+         "seasons_worse": 0,
+         "p_holm": 1.0
+        },
+        {
+         "kpi": "stock_lost_t",
+         "mean": 0.0,
+         "improvement_pct": null,
+         "diff_ci": [
+          0.0,
+          0.0,
+          0.0
+         ],
+         "p": 1.0,
+         "effect_r": 0.0,
+         "seasons_better": 0,
+         "seasons_worse": 0,
+         "p_holm": 1.0
+        }
+       ]
+      },
+      {
+       "arm": "transfer",
+       "label": "Warehouse stock transfer",
+       "moved_t": 0,
+       "kpis": [
+        {
+         "kpi": "fill_rate",
+         "mean": 99.9822,
+         "improvement_pct": 0.0,
+         "diff_ci": [
+          0.0,
+          0.0,
+          0.0
+         ],
+         "p": 1.0,
+         "effect_r": 0.0,
+         "seasons_better": 0,
+         "seasons_worse": 0,
+         "p_holm": 1.0
+        },
+        {
+         "kpi": "unmet_t",
+         "mean": 4488.4212,
+         "improvement_pct": -0.0,
+         "diff_ci": [
+          0.0,
+          0.0,
+          0.0
+         ],
+         "p": 1.0,
+         "effect_r": 0.0,
+         "seasons_better": 0,
+         "seasons_worse": 0,
+         "p_holm": 1.0
+        },
+        {
+         "kpi": "stockout_hub_days",
+         "mean": 0.1383,
+         "improvement_pct": -0.0,
+         "diff_ci": [
+          0.0,
+          0.0,
+          0.0
+         ],
+         "p": 1.0,
+         "effect_r": 0.0,
+         "seasons_better": 0,
+         "seasons_worse": 0,
+         "p_holm": 1.0
+        },
+        {
+         "kpi": "recovery_days",
+         "mean": 0.0233,
+         "improvement_pct": -0.0,
+         "diff_ci": [
+          0.0,
+          0.0,
+          0.0
+         ],
+         "p": 1.0,
+         "effect_r": 0.0,
+         "seasons_better": 0,
+         "seasons_worse": 0,
+         "p_holm": 1.0
+        },
+        {
+         "kpi": "stock_lost_t",
+         "mean": 0.0,
+         "improvement_pct": null,
+         "diff_ci": [
+          0.0,
+          0.0,
+          0.0
+         ],
+         "p": 1.0,
+         "effect_r": 0.0,
+         "seasons_better": 0,
+         "seasons_worse": 0,
+         "p_holm": 1.0
+        }
+       ]
+      },
+      {
+       "arm": "rebalance",
+       "label": "Hub inventory rebalancing",
+       "moved_t": 0,
+       "kpis": [
+        {
+         "kpi": "fill_rate",
+         "mean": 99.9822,
+         "improvement_pct": 0.0,
+         "diff_ci": [
+          0.0,
+          0.0,
+          0.0
+         ],
+         "p": 1.0,
+         "effect_r": 0.0,
+         "seasons_better": 0,
+         "seasons_worse": 0,
+         "p_holm": 1.0
+        },
+        {
+         "kpi": "unmet_t",
+         "mean": 4488.4212,
+         "improvement_pct": -0.0,
+         "diff_ci": [
+          0.0,
+          0.0,
+          0.0
+         ],
+         "p": 1.0,
+         "effect_r": 0.0,
+         "seasons_better": 0,
+         "seasons_worse": 0,
+         "p_holm": 1.0
+        },
+        {
+         "kpi": "stockout_hub_days",
+         "mean": 0.1383,
+         "improvement_pct": -0.0,
+         "diff_ci": [
+          0.0,
+          0.0,
+          0.0
+         ],
+         "p": 1.0,
+         "effect_r": 0.0,
+         "seasons_better": 0,
+         "seasons_worse": 0,
+         "p_holm": 1.0
+        },
+        {
+         "kpi": "recovery_days",
+         "mean": 0.0233,
+         "improvement_pct": -0.0,
+         "diff_ci": [
+          0.0,
+          0.0,
+          0.0
+         ],
+         "p": 1.0,
+         "effect_r": 0.0,
+         "seasons_better": 0,
+         "seasons_worse": 0,
+         "p_holm": 1.0
+        },
+        {
+         "kpi": "stock_lost_t",
+         "mean": 0.0,
+         "improvement_pct": null,
+         "diff_ci": [
+          0.0,
+          0.0,
+          0.0
+         ],
+         "p": 1.0,
+         "effect_r": 0.0,
+         "seasons_better": 0,
+         "seasons_worse": 0,
+         "p_holm": 1.0
+        }
+       ]
+      },
+      {
+       "arm": "farmer",
+       "label": "Farmers use other collection centres",
+       "moved_t": 0,
+       "kpis": [
+        {
+         "kpi": "fill_rate",
+         "mean": 99.9822,
+         "improvement_pct": 0.0,
+         "diff_ci": [
+          0.0,
+          0.0,
+          0.0
+         ],
+         "p": 1.0,
+         "effect_r": 0.0,
+         "seasons_better": 0,
+         "seasons_worse": 0,
+         "p_holm": 1.0
+        },
+        {
+         "kpi": "unmet_t",
+         "mean": 4488.4212,
+         "improvement_pct": -0.0,
+         "diff_ci": [
+          0.0,
+          0.0,
+          0.0
+         ],
+         "p": 1.0,
+         "effect_r": 0.0,
+         "seasons_better": 0,
+         "seasons_worse": 0,
+         "p_holm": 1.0
+        },
+        {
+         "kpi": "stockout_hub_days",
+         "mean": 0.1383,
+         "improvement_pct": -0.0,
+         "diff_ci": [
+          0.0,
+          0.0,
+          0.0
+         ],
+         "p": 1.0,
+         "effect_r": 0.0,
+         "seasons_better": 0,
+         "seasons_worse": 0,
+         "p_holm": 1.0
+        },
+        {
+         "kpi": "recovery_days",
+         "mean": 0.0233,
+         "improvement_pct": -0.0,
+         "diff_ci": [
+          0.0,
+          0.0,
+          0.0
+         ],
+         "p": 1.0,
+         "effect_r": 0.0,
+         "seasons_better": 0,
+         "seasons_worse": 0,
+         "p_holm": 1.0
+        },
+        {
+         "kpi": "stock_lost_t",
+         "mean": 0.0,
+         "improvement_pct": null,
+         "diff_ci": [
+          0.0,
+          0.0,
+          0.0
+         ],
+         "p": 1.0,
+         "effect_r": 0.0,
+         "seasons_better": 0,
+         "seasons_worse": 0,
+         "p_holm": 1.0
+        }
+       ]
+      },
+      {
+       "arm": "all",
+       "label": "All five together",
+       "moved_t": 0,
+       "kpis": [
+        {
+         "kpi": "fill_rate",
+         "mean": 99.9822,
+         "improvement_pct": -0.0,
+         "diff_ci": [
+          -0.0,
+          -0.0,
+          -0.0
+         ],
+         "p": 1.0,
+         "effect_r": 0.0,
+         "seasons_better": 0,
+         "seasons_worse": 0,
+         "p_holm": 1.0
+        },
+        {
+         "kpi": "unmet_t",
+         "mean": 4488.4212,
+         "improvement_pct": -0.0,
+         "diff_ci": [
+          0.0,
+          0.0,
+          0.0
+         ],
+         "p": 0.125,
+         "effect_r": -1.0,
+         "seasons_better": 0,
+         "seasons_worse": 4,
+         "p_holm": 1.0
+        },
+        {
+         "kpi": "stockout_hub_days",
+         "mean": 0.14,
+         "improvement_pct": -1.2,
+         "diff_ci": [
+          0.00167,
+          -0.01,
+          0.01833
+         ],
+         "p": 1.0,
+         "effect_r": 0.2,
+         "seasons_better": 3,
+         "seasons_worse": 1,
+         "p_holm": 1.0
+        },
+        {
+         "kpi": "recovery_days",
+         "mean": 0.0217,
+         "improvement_pct": 7.14,
+         "diff_ci": [
+          -0.00167,
+          -0.005,
+          0.0
+         ],
+         "p": 1.0,
+         "effect_r": 1.0,
+         "seasons_better": 1,
+         "seasons_worse": 0,
+         "p_holm": 1.0
+        },
+        {
+         "kpi": "stock_lost_t",
+         "mean": 0.0,
+         "improvement_pct": null,
+         "diff_ci": [
+          0.0,
+          0.0,
+          0.0
+         ],
+         "p": 1.0,
+         "effect_r": 0.0,
+         "seasons_better": 0,
+         "seasons_worse": 0,
+         "p_holm": 1.0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "scenario": "flood",
+     "label": "Flood",
+     "description": "Half the typical shortfall, plus the state's roads shut for 10-30 days mid-season",
+     "seasons_with_shortfall": 4,
+     "arms": [
+      {
+       "arm": "none",
+       "label": "No mitigation",
+       "moved_t": 0,
+       "kpis": [
+        {
+         "kpi": "fill_rate",
+         "mean": 99.9984,
+         "improvement_pct": 0.0,
+         "diff_ci": [
+          0.0,
+          0.0,
+          0.0
+         ],
+         "p": 1.0,
+         "effect_r": 0.0,
+         "seasons_better": 0,
+         "seasons_worse": 0
+        },
+        {
+         "kpi": "unmet_t",
+         "mean": 408.9489,
+         "improvement_pct": -0.0,
+         "diff_ci": [
+          0.0,
+          0.0,
+          0.0
+         ],
+         "p": 1.0,
+         "effect_r": 0.0,
+         "seasons_better": 0,
+         "seasons_worse": 0
+        },
+        {
+         "kpi": "stockout_hub_days",
+         "mean": 0.0367,
+         "improvement_pct": -0.0,
+         "diff_ci": [
+          0.0,
+          0.0,
+          0.0
+         ],
+         "p": 1.0,
+         "effect_r": 0.0,
+         "seasons_better": 0,
+         "seasons_worse": 0
+        },
+        {
+         "kpi": "recovery_days",
+         "mean": 0.0567,
+         "improvement_pct": -0.0,
+         "diff_ci": [
+          0.0,
+          0.0,
+          0.0
+         ],
+         "p": 1.0,
+         "effect_r": 0.0,
+         "seasons_better": 0,
+         "seasons_worse": 0
+        },
+        {
+         "kpi": "stock_lost_t",
+         "mean": 0.0,
+         "improvement_pct": null,
+         "diff_ci": [
+          0.0,
+          0.0,
+          0.0
+         ],
+         "p": 1.0,
+         "effect_r": 0.0,
+         "seasons_better": 0,
+         "seasons_worse": 0
+        }
+       ]
+      },
+      {
+       "arm": "sourcing",
+       "label": "Alternative regional sourcing",
+       "moved_t": 0,
+       "kpis": [
+        {
+         "kpi": "fill_rate",
+         "mean": 99.9995,
+         "improvement_pct": 0.0,
+         "diff_ci": [
+          0.00112,
+          0.00017,
+          0.00242
+         ],
+         "p": 0.125,
+         "effect_r": 1.0,
+         "seasons_better": 4,
+         "seasons_worse": 0,
+         "p_holm": 1.0
+        },
+        {
+         "kpi": "unmet_t",
+         "mean": 124.9325,
+         "improvement_pct": 69.45,
+         "diff_ci": [
+          -284.01635,
+          -610.91258,
+          -43.48119
+         ],
+         "p": 0.125,
+         "effect_r": 1.0,
+         "seasons_better": 4,
+         "seasons_worse": 0,
+         "p_holm": 1.0
+        },
+        {
+         "kpi": "stockout_hub_days",
+         "mean": 0.0133,
+         "improvement_pct": 63.64,
+         "diff_ci": [
+          -0.02333,
+          -0.05,
+          -0.00333
+         ],
+         "p": 0.125,
+         "effect_r": 1.0,
+         "seasons_better": 4,
+         "seasons_worse": 0,
+         "p_holm": 1.0
+        },
+        {
+         "kpi": "recovery_days",
+         "mean": 0.025,
+         "improvement_pct": 55.88,
+         "diff_ci": [
+          -0.03167,
+          -0.07,
+          -0.00333
+         ],
+         "p": 0.125,
+         "effect_r": 1.0,
+         "seasons_better": 4,
+         "seasons_worse": 0,
+         "p_holm": 1.0
+        },
+        {
+         "kpi": "stock_lost_t",
+         "mean": 0.0,
+         "improvement_pct": null,
+         "diff_ci": [
+          0.0,
+          0.0,
+          0.0
+         ],
+         "p": 1.0,
+         "effect_r": 0.0,
+         "seasons_better": 0,
+         "seasons_worse": 0,
+         "p_holm": 1.0
+        }
+       ]
+      },
+      {
+       "arm": "route",
+       "label": "Route diversification",
+       "moved_t": 258390,
+       "kpis": [
+        {
+         "kpi": "fill_rate",
+         "mean": 100.0,
+         "improvement_pct": 0.0,
+         "diff_ci": [
+          0.00162,
+          0.00017,
+          0.00361
+         ],
+         "p": 0.125,
+         "effect_r": 1.0,
+         "seasons_better": 4,
+         "seasons_worse": 0,
+         "p_holm": 1.0
+        },
+        {
+         "kpi": "unmet_t",
+         "mean": 0.0,
+         "improvement_pct": 100.0,
+         "diff_ci": [
+          -408.94889,
+          -911.87287,
+          -43.48119
+         ],
+         "p": 0.125,
+         "effect_r": 1.0,
+         "seasons_better": 4,
+         "seasons_worse": 0,
+         "p_holm": 1.0
+        },
+        {
+         "kpi": "stockout_hub_days",
+         "mean": 0.0,
+         "improvement_pct": 100.0,
+         "diff_ci": [
+          -0.03667,
+          -0.08008,
+          -0.00333
+         ],
+         "p": 0.125,
+         "effect_r": 1.0,
+         "seasons_better": 4,
+         "seasons_worse": 0,
+         "p_holm": 1.0
+        },
+        {
+         "kpi": "recovery_days",
+         "mean": 0.0,
+         "improvement_pct": 100.0,
+         "diff_ci": [
+          -0.05667,
+          -0.11833,
+          -0.01167
+         ],
+         "p": 0.125,
+         "effect_r": 1.0,
+         "seasons_better": 4,
+         "seasons_worse": 0,
+         "p_holm": 1.0
+        },
+        {
+         "kpi": "stock_lost_t",
+         "mean": 0.0,
+         "improvement_pct": null,
+         "diff_ci": [
+          0.0,
+          0.0,
+          0.0
+         ],
+         "p": 1.0,
+         "effect_r": 0.0,
+         "seasons_better": 0,
+         "seasons_worse": 0,
+         "p_holm": 1.0
+        }
+       ]
+      },
+      {
+       "arm": "transfer",
+       "label": "Warehouse stock transfer",
+       "moved_t": 0,
+       "kpis": [
+        {
+         "kpi": "fill_rate",
+         "mean": 99.9984,
+         "improvement_pct": 0.0,
+         "diff_ci": [
+          0.0,
+          0.0,
+          0.0
+         ],
+         "p": 1.0,
+         "effect_r": 0.0,
+         "seasons_better": 0,
+         "seasons_worse": 0,
+         "p_holm": 1.0
+        },
+        {
+         "kpi": "unmet_t",
+         "mean": 408.9489,
+         "improvement_pct": -0.0,
+         "diff_ci": [
+          0.0,
+          0.0,
+          0.0
+         ],
+         "p": 1.0,
+         "effect_r": 0.0,
+         "seasons_better": 0,
+         "seasons_worse": 0,
+         "p_holm": 1.0
+        },
+        {
+         "kpi": "stockout_hub_days",
+         "mean": 0.0367,
+         "improvement_pct": -0.0,
+         "diff_ci": [
+          0.0,
+          0.0,
+          0.0
+         ],
+         "p": 1.0,
+         "effect_r": 0.0,
+         "seasons_better": 0,
+         "seasons_worse": 0,
+         "p_holm": 1.0
+        },
+        {
+         "kpi": "recovery_days",
+         "mean": 0.0567,
+         "improvement_pct": -0.0,
+         "diff_ci": [
+          0.0,
+          0.0,
+          0.0
+         ],
+         "p": 1.0,
+         "effect_r": 0.0,
+         "seasons_better": 0,
+         "seasons_worse": 0,
+         "p_holm": 1.0
+        },
+        {
+         "kpi": "stock_lost_t",
+         "mean": 0.0,
+         "improvement_pct": null,
+         "diff_ci": [
+          0.0,
+          0.0,
+          0.0
+         ],
+         "p": 1.0,
+         "effect_r": 0.0,
+         "seasons_better": 0,
+         "seasons_worse": 0,
+         "p_holm": 1.0
+        }
+       ]
+      },
+      {
+       "arm": "rebalance",
+       "label": "Hub inventory rebalancing",
+       "moved_t": 0,
+       "kpis": [
+        {
+         "kpi": "fill_rate",
+         "mean": 99.9984,
+         "improvement_pct": 0.0,
+         "diff_ci": [
+          0.0,
+          0.0,
+          0.0
+         ],
+         "p": 1.0,
+         "effect_r": 0.0,
+         "seasons_better": 0,
+         "seasons_worse": 0,
+         "p_holm": 1.0
+        },
+        {
+         "kpi": "unmet_t",
+         "mean": 408.9489,
+         "improvement_pct": -0.0,
+         "diff_ci": [
+          0.0,
+          0.0,
+          0.0
+         ],
+         "p": 1.0,
+         "effect_r": 0.0,
+         "seasons_better": 0,
+         "seasons_worse": 0,
+         "p_holm": 1.0
+        },
+        {
+         "kpi": "stockout_hub_days",
+         "mean": 0.0367,
+         "improvement_pct": -0.0,
+         "diff_ci": [
+          0.0,
+          0.0,
+          0.0
+         ],
+         "p": 1.0,
+         "effect_r": 0.0,
+         "seasons_better": 0,
+         "seasons_worse": 0,
+         "p_holm": 1.0
+        },
+        {
+         "kpi": "recovery_days",
+         "mean": 0.0567,
+         "improvement_pct": -0.0,
+         "diff_ci": [
+          0.0,
+          0.0,
+          0.0
+         ],
+         "p": 1.0,
+         "effect_r": 0.0,
+         "seasons_better": 0,
+         "seasons_worse": 0,
+         "p_holm": 1.0
+        },
+        {
+         "kpi": "stock_lost_t",
+         "mean": 0.0,
+         "improvement_pct": null,
+         "diff_ci": [
+          0.0,
+          0.0,
+          0.0
+         ],
+         "p": 1.0,
+         "effect_r": 0.0,
+         "seasons_better": 0,
+         "seasons_worse": 0,
+         "p_holm": 1.0
+        }
+       ]
+      },
+      {
+       "arm": "farmer",
+       "label": "Farmers use other collection centres",
+       "moved_t": 121862,
+       "kpis": [
+        {
+         "kpi": "fill_rate",
+         "mean": 99.9984,
+         "improvement_pct": 0.0,
+         "diff_ci": [
+          0.0,
+          0.0,
+          0.0
+         ],
+         "p": 1.0,
+         "effect_r": 0.0,
+         "seasons_better": 0,
+         "seasons_worse": 0,
+         "p_holm": 1.0
+        },
+        {
+         "kpi": "unmet_t",
+         "mean": 408.9489,
+         "improvement_pct": -0.0,
+         "diff_ci": [
+          0.0,
+          0.0,
+          0.0
+         ],
+         "p": 1.0,
+         "effect_r": 0.0,
+         "seasons_better": 0,
+         "seasons_worse": 0,
+         "p_holm": 1.0
+        },
+        {
+         "kpi": "stockout_hub_days",
+         "mean": 0.0367,
+         "improvement_pct": -0.0,
+         "diff_ci": [
+          0.0,
+          0.0,
+          0.0
+         ],
+         "p": 1.0,
+         "effect_r": 0.0,
+         "seasons_better": 0,
+         "seasons_worse": 0,
+         "p_holm": 1.0
+        },
+        {
+         "kpi": "recovery_days",
+         "mean": 0.0567,
+         "improvement_pct": -0.0,
+         "diff_ci": [
+          0.0,
+          0.0,
+          0.0
+         ],
+         "p": 1.0,
+         "effect_r": 0.0,
+         "seasons_better": 0,
+         "seasons_worse": 0,
+         "p_holm": 1.0
+        },
+        {
+         "kpi": "stock_lost_t",
+         "mean": 0.0,
+         "improvement_pct": null,
+         "diff_ci": [
+          0.0,
+          0.0,
+          0.0
+         ],
+         "p": 1.0,
+         "effect_r": 0.0,
+         "seasons_better": 0,
+         "seasons_worse": 0,
+         "p_holm": 1.0
+        }
+       ]
+      },
+      {
+       "arm": "all",
+       "label": "All five together",
+       "moved_t": 380072,
+       "kpis": [
+        {
+         "kpi": "fill_rate",
+         "mean": 100.0,
+         "improvement_pct": 0.0,
+         "diff_ci": [
+          0.00162,
+          0.00017,
+          0.00361
+         ],
+         "p": 0.125,
+         "effect_r": 1.0,
+         "seasons_better": 4,
+         "seasons_worse": 0,
+         "p_holm": 1.0
+        },
+        {
+         "kpi": "unmet_t",
+         "mean": 0.0,
+         "improvement_pct": 100.0,
+         "diff_ci": [
+          -408.94889,
+          -911.87287,
+          -43.48119
+         ],
+         "p": 0.125,
+         "effect_r": 1.0,
+         "seasons_better": 4,
+         "seasons_worse": 0,
+         "p_holm": 1.0
+        },
+        {
+         "kpi": "stockout_hub_days",
+         "mean": 0.0,
+         "improvement_pct": 100.0,
+         "diff_ci": [
+          -0.03667,
+          -0.08008,
+          -0.00333
+         ],
+         "p": 0.125,
+         "effect_r": 1.0,
+         "seasons_better": 4,
+         "seasons_worse": 0,
+         "p_holm": 1.0
+        },
+        {
+         "kpi": "recovery_days",
+         "mean": 0.0,
+         "improvement_pct": 100.0,
+         "diff_ci": [
+          -0.05667,
+          -0.11833,
+          -0.01167
+         ],
+         "p": 0.125,
+         "effect_r": 1.0,
+         "seasons_better": 4,
+         "seasons_worse": 0,
+         "p_holm": 1.0
+        },
+        {
+         "kpi": "stock_lost_t",
+         "mean": 0.0,
+         "improvement_pct": null,
+         "diff_ci": [
+          0.0,
+          0.0,
+          0.0
+         ],
+         "p": 1.0,
+         "effect_r": 0.0,
+         "seasons_better": 0,
+         "seasons_worse": 0,
+         "p_holm": 1.0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "scenario": "transport",
+     "label": "Transport disruption",
+     "description": "The state's roads shut for 15-40 days",
+     "seasons_with_shortfall": 16,
+     "arms": [
+      {
+       "arm": "none",
+       "label": "No mitigation",
+       "moved_t": 0,
+       "kpis": [
+        {
+         "kpi": "fill_rate",
+         "mean": 99.9239,
+         "improvement_pct": 0.0,
+         "diff_ci": [
+          0.0,
+          0.0,
+          0.0
+         ],
+         "p": 1.0,
+         "effect_r": 0.0,
+         "seasons_better": 0,
+         "seasons_worse": 0
+        },
+        {
+         "kpi": "unmet_t",
+         "mean": 19215.5333,
+         "improvement_pct": -0.0,
+         "diff_ci": [
+          0.0,
+          0.0,
+          0.0
+         ],
+         "p": 1.0,
+         "effect_r": 0.0,
+         "seasons_better": 0,
+         "seasons_worse": 0
+        },
+        {
+         "kpi": "stockout_hub_days",
+         "mean": 1.0133,
+         "improvement_pct": -0.0,
+         "diff_ci": [
+          0.0,
+          0.0,
+          0.0
+         ],
+         "p": 1.0,
+         "effect_r": 0.0,
+         "seasons_better": 0,
+         "seasons_worse": 0
+        },
+        {
+         "kpi": "recovery_days",
+         "mean": 0.2817,
+         "improvement_pct": -0.0,
+         "diff_ci": [
+          0.0,
+          0.0,
+          0.0
+         ],
+         "p": 1.0,
+         "effect_r": 0.0,
+         "seasons_better": 0,
+         "seasons_worse": 0
+        },
+        {
+         "kpi": "stock_lost_t",
+         "mean": 0.0,
+         "improvement_pct": null,
+         "diff_ci": [
+          0.0,
+          0.0,
+          0.0
+         ],
+         "p": 1.0,
+         "effect_r": 0.0,
+         "seasons_better": 0,
+         "seasons_worse": 0
+        }
+       ]
+      },
+      {
+       "arm": "sourcing",
+       "label": "Alternative regional sourcing",
+       "moved_t": 0,
+       "kpis": [
+        {
+         "kpi": "fill_rate",
+         "mean": 99.925,
+         "improvement_pct": 0.0,
+         "diff_ci": [
+          0.00112,
+          0.00031,
+          0.00233
+         ],
+         "p": 0.000732,
+         "effect_r": 0.956,
+         "seasons_better": 12,
+         "seasons_worse": 1,
+         "p_holm": 0.0959
+        },
+        {
+         "kpi": "unmet_t",
+         "mean": 18933.777,
+         "improvement_pct": 1.47,
+         "diff_ci": [
+          -281.75631,
+          -588.52706,
+          -77.18722
+         ],
+         "p": 0.00261,
+         "effect_r": 0.883,
+         "seasons_better": 12,
+         "seasons_worse": 3,
+         "p_holm": 0.326
+        },
+        {
+         "kpi": "stockout_hub_days",
+         "mean": 0.905,
+         "improvement_pct": 10.69,
+         "diff_ci": [
+          -0.10833,
+          -0.19667,
+          -0.03329
+         ],
+         "p": 0.0102,
+         "effect_r": 0.728,
+         "seasons_better": 12,
+         "seasons_worse": 4,
+         "p_holm": 1.0
+        },
+        {
+         "kpi": "recovery_days",
+         "mean": 0.2683,
+         "improvement_pct": 4.73,
+         "diff_ci": [
+          -0.01333,
+          -0.025,
+          -0.005
+         ],
+         "p": 0.0156,
+         "effect_r": 1.0,
+         "seasons_better": 7,
+         "seasons_worse": 0,
+         "p_holm": 1.0
+        },
+        {
+         "kpi": "stock_lost_t",
+         "mean": 0.0,
+         "improvement_pct": null,
+         "diff_ci": [
+          0.0,
+          0.0,
+          0.0
+         ],
+         "p": 1.0,
+         "effect_r": 0.0,
+         "seasons_better": 0,
+         "seasons_worse": 0,
+         "p_holm": 1.0
+        }
+       ]
+      },
+      {
+       "arm": "route",
+       "label": "Route diversification",
+       "moved_t": 360301,
+       "kpis": [
+        {
+         "kpi": "fill_rate",
+         "mean": 99.9991,
+         "improvement_pct": 0.08,
+         "diff_ci": [
+          0.07524,
+          0.02438,
+          0.1395
+         ],
+         "p": 3.05e-05,
+         "effect_r": 1.0,
+         "seasons_better": 16,
+         "seasons_worse": 0,
+         "p_holm": 0.00427
+        },
+        {
+         "kpi": "unmet_t",
+         "mean": 214.9349,
+         "improvement_pct": 98.88,
+         "diff_ci": [
+          -19000.59834,
+          -35226.74698,
+          -6156.35578
+         ],
+         "p": 3.05e-05,
+         "effect_r": 1.0,
+         "seasons_better": 16,
+         "seasons_worse": 0,
+         "p_holm": 0.00427
+        },
+        {
+         "kpi": "stockout_hub_days",
+         "mean": 0.0167,
+         "improvement_pct": 98.36,
+         "diff_ci": [
+          -0.99667,
+          -1.63867,
+          -0.435
+         ],
+         "p": 0.000436,
+         "effect_r": 1.0,
+         "seasons_better": 16,
+         "seasons_worse": 0,
+         "p_holm": 0.058
+        },
+        {
+         "kpi": "recovery_days",
+         "mean": 0.0133,
+         "improvement_pct": 95.27,
+         "diff_ci": [
+          -0.26833,
+          -0.44833,
+          -0.105
+         ],
+         "p": 0.000977,
+         "effect_r": 1.0,
+         "seasons_better": 11,
+         "seasons_worse": 0,
+         "p_holm": 0.127
+        },
+        {
+         "kpi": "stock_lost_t",
+         "mean": 0.0,
+         "improvement_pct": null,
+         "diff_ci": [
+          0.0,
+          0.0,
+          0.0
+         ],
+         "p": 1.0,
+         "effect_r": 0.0,
+         "seasons_better": 0,
+         "seasons_worse": 0,
+         "p_holm": 1.0
+        }
+       ]
+      },
+      {
+       "arm": "transfer",
+       "label": "Warehouse stock transfer",
+       "moved_t": 0,
+       "kpis": [
+        {
+         "kpi": "fill_rate",
+         "mean": 99.9239,
+         "improvement_pct": 0.0,
+         "diff_ci": [
+          0.0,
+          0.0,
+          0.0
+         ],
+         "p": 1.0,
+         "effect_r": 0.0,
+         "seasons_better": 0,
+         "seasons_worse": 0,
+         "p_holm": 1.0
+        },
+        {
+         "kpi": "unmet_t",
+         "mean": 19215.5333,
+         "improvement_pct": -0.0,
+         "diff_ci": [
+          0.0,
+          0.0,
+          0.0
+         ],
+         "p": 1.0,
+         "effect_r": 0.0,
+         "seasons_better": 0,
+         "seasons_worse": 0,
+         "p_holm": 1.0
+        },
+        {
+         "kpi": "stockout_hub_days",
+         "mean": 1.0133,
+         "improvement_pct": -0.0,
+         "diff_ci": [
+          0.0,
+          0.0,
+          0.0
+         ],
+         "p": 1.0,
+         "effect_r": 0.0,
+         "seasons_better": 0,
+         "seasons_worse": 0,
+         "p_holm": 1.0
+        },
+        {
+         "kpi": "recovery_days",
+         "mean": 0.2817,
+         "improvement_pct": -0.0,
+         "diff_ci": [
+          0.0,
+          0.0,
+          0.0
+         ],
+         "p": 1.0,
+         "effect_r": 0.0,
+         "seasons_better": 0,
+         "seasons_worse": 0,
+         "p_holm": 1.0
+        },
+        {
+         "kpi": "stock_lost_t",
+         "mean": 0.0,
+         "improvement_pct": null,
+         "diff_ci": [
+          0.0,
+          0.0,
+          0.0
+         ],
+         "p": 1.0,
+         "effect_r": 0.0,
+         "seasons_better": 0,
+         "seasons_worse": 0,
+         "p_holm": 1.0
+        }
+       ]
+      },
+      {
+       "arm": "rebalance",
+       "label": "Hub inventory rebalancing",
+       "moved_t": 25,
+       "kpis": [
+        {
+         "kpi": "fill_rate",
+         "mean": 99.9238,
+         "improvement_pct": -0.0,
+         "diff_ci": [
+          -6e-05,
+          -0.00012,
+          -2e-05
+         ],
+         "p": 0.0312,
+         "effect_r": -1.0,
+         "seasons_better": 0,
+         "seasons_worse": 6,
+         "p_holm": 1.0
+        },
+        {
+         "kpi": "unmet_t",
+         "mean": 19231.476,
+         "improvement_pct": -0.08,
+         "diff_ci": [
+          15.94271,
+          4.50893,
+          30.22421
+         ],
+         "p": 0.0312,
+         "effect_r": -1.0,
+         "seasons_better": 0,
+         "seasons_worse": 6,
+         "p_holm": 1.0
+        },
+        {
+         "kpi": "stockout_hub_days",
+         "mean": 1.035,
+         "improvement_pct": -2.14,
+         "diff_ci": [
+          0.02167,
+          0.00333,
+          0.045
+         ],
+         "p": 0.0625,
+         "effect_r": -1.0,
+         "seasons_better": 0,
+         "seasons_worse": 5,
+         "p_holm": 1.0
+        },
+        {
+         "kpi": "recovery_days",
+         "mean": 0.2817,
+         "improvement_pct": -0.0,
+         "diff_ci": [
+          0.0,
+          0.0,
+          0.0
+         ],
+         "p": 1.0,
+         "effect_r": 0.0,
+         "seasons_better": 0,
+         "seasons_worse": 0,
+         "p_holm": 1.0
+        },
+        {
+         "kpi": "stock_lost_t",
+         "mean": 0.0,
+         "improvement_pct": null,
+         "diff_ci": [
+          0.0,
+          0.0,
+          0.0
+         ],
+         "p": 1.0,
+         "effect_r": 0.0,
+         "seasons_better": 0,
+         "seasons_worse": 0,
+         "p_holm": 1.0
+        }
+       ]
+      },
+      {
+       "arm": "farmer",
+       "label": "Farmers use other collection centres",
+       "moved_t": 146145,
+       "kpis": [
+        {
+         "kpi": "fill_rate",
+         "mean": 99.9451,
+         "improvement_pct": 0.02,
+         "diff_ci": [
+          0.02118,
+          0.00801,
+          0.0372
+         ],
+         "p": 3.05e-05,
+         "effect_r": 1.0,
+         "seasons_better": 16,
+         "seasons_worse": 0,
+         "p_holm": 0.00427
+        },
+        {
+         "kpi": "unmet_t",
+         "mean": 13866.9681,
+         "improvement_pct": 27.83,
+         "diff_ci": [
+          -5348.5652,
+          -9395.1347,
+          -2023.90358
+         ],
+         "p": 3.05e-05,
+         "effect_r": 1.0,
+         "seasons_better": 16,
+         "seasons_worse": 0,
+         "p_holm": 0.00427
+        },
+        {
+         "kpi": "stockout_hub_days",
+         "mean": 0.6,
+         "improvement_pct": 40.79,
+         "diff_ci": [
+          -0.41333,
+          -0.70179,
+          -0.18329
+         ],
+         "p": 0.000425,
+         "effect_r": 1.0,
+         "seasons_better": 16,
+         "seasons_worse": 0,
+         "p_holm": 0.057
+        },
+        {
+         "kpi": "recovery_days",
+         "mean": 0.1733,
+         "improvement_pct": 38.46,
+         "diff_ci": [
+          -0.10833,
+          -0.22167,
+          -0.02333
+         ],
+         "p": 0.000977,
+         "effect_r": 1.0,
+         "seasons_better": 11,
+         "seasons_worse": 0,
+         "p_holm": 0.127
+        },
+        {
+         "kpi": "stock_lost_t",
+         "mean": 0.0,
+         "improvement_pct": null,
+         "diff_ci": [
+          0.0,
+          0.0,
+          0.0
+         ],
+         "p": 1.0,
+         "effect_r": 0.0,
+         "seasons_better": 0,
+         "seasons_worse": 0,
+         "p_holm": 1.0
+        }
+       ]
+      },
+      {
+       "arm": "all",
+       "label": "All five together",
+       "moved_t": 504911,
+       "kpis": [
+        {
+         "kpi": "fill_rate",
+         "mean": 99.9995,
+         "improvement_pct": 0.08,
+         "diff_ci": [
+          0.07558,
+          0.02451,
+          0.14071
+         ],
+         "p": 3.05e-05,
+         "effect_r": 1.0,
+         "seasons_better": 16,
+         "seasons_worse": 0,
+         "p_holm": 0.00427
+        },
+        {
+         "kpi": "unmet_t",
+         "mean": 128.5707,
+         "improvement_pct": 99.33,
+         "diff_ci": [
+          -19086.96261,
+          -35534.10575,
+          -6188.63447
+         ],
+         "p": 3.05e-05,
+         "effect_r": 1.0,
+         "seasons_better": 16,
+         "seasons_worse": 0,
+         "p_holm": 0.00427
+        },
+        {
+         "kpi": "stockout_hub_days",
+         "mean": 0.0067,
+         "improvement_pct": 99.34,
+         "diff_ci": [
+          -1.00667,
+          -1.66508,
+          -0.44329
+         ],
+         "p": 0.000436,
+         "effect_r": 1.0,
+         "seasons_better": 16,
+         "seasons_worse": 0,
+         "p_holm": 0.058
+        },
+        {
+         "kpi": "recovery_days",
+         "mean": 0.0033,
+         "improvement_pct": 98.82,
+         "diff_ci": [
+          -0.27833,
+          -0.46337,
+          -0.11167
+         ],
+         "p": 0.000977,
+         "effect_r": 1.0,
+         "seasons_better": 11,
+         "seasons_worse": 0,
+         "p_holm": 0.127
+        },
+        {
+         "kpi": "stock_lost_t",
+         "mean": 0.0,
+         "improvement_pct": null,
+         "diff_ci": [
+          0.0,
+          0.0,
+          0.0
+         ],
+         "p": 1.0,
+         "effect_r": 0.0,
+         "seasons_better": 0,
+         "seasons_worse": 0,
+         "p_holm": 1.0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "scenario": "warehouse",
+     "label": "Warehouse failure",
+     "description": "40-80% of the state's stored paddy is lost and dispatch drops to the same share for 30 days",
+     "seasons_with_shortfall": 13,
+     "arms": [
+      {
+       "arm": "none",
+       "label": "No mitigation",
+       "moved_t": 0,
+       "kpis": [
+        {
+         "kpi": "fill_rate",
+         "mean": 99.9535,
+         "improvement_pct": 0.0,
+         "diff_ci": [
+          0.0,
+          0.0,
+          0.0
+         ],
+         "p": 1.0,
+         "effect_r": 0.0,
+         "seasons_better": 0,
+         "seasons_worse": 0
+        },
+        {
+         "kpi": "unmet_t",
+         "mean": 11744.7188,
+         "improvement_pct": -0.0,
+         "diff_ci": [
+          0.0,
+          0.0,
+          0.0
+         ],
+         "p": 1.0,
+         "effect_r": 0.0,
+         "seasons_better": 0,
+         "seasons_worse": 0
+        },
+        {
+         "kpi": "stockout_hub_days",
+         "mean": 0.405,
+         "improvement_pct": -0.0,
+         "diff_ci": [
+          0.0,
+          0.0,
+          0.0
+         ],
+         "p": 1.0,
+         "effect_r": 0.0,
+         "seasons_better": 0,
+         "seasons_worse": 0
+        },
+        {
+         "kpi": "recovery_days",
+         "mean": 0.0717,
+         "improvement_pct": -0.0,
+         "diff_ci": [
+          0.0,
+          0.0,
+          0.0
+         ],
+         "p": 1.0,
+         "effect_r": 0.0,
+         "seasons_better": 0,
+         "seasons_worse": 0
+        },
+        {
+         "kpi": "stock_lost_t",
+         "mean": 311474.1167,
+         "improvement_pct": -0.0,
+         "diff_ci": [
+          0.0,
+          0.0,
+          0.0
+         ],
+         "p": 1.0,
+         "effect_r": 0.0,
+         "seasons_better": 0,
+         "seasons_worse": 0
+        }
+       ]
+      },
+      {
+       "arm": "sourcing",
+       "label": "Alternative regional sourcing",
+       "moved_t": 0,
+       "kpis": [
+        {
+         "kpi": "fill_rate",
+         "mean": 99.9545,
+         "improvement_pct": 0.0,
+         "diff_ci": [
+          0.001,
+          0.00021,
+          0.00207
+         ],
+         "p": 0.00195,
+         "effect_r": 1.0,
+         "seasons_better": 10,
+         "seasons_worse": 0,
+         "p_holm": 0.248
+        },
+        {
+         "kpi": "unmet_t",
+         "mean": 11492.9574,
+         "improvement_pct": 2.14,
+         "diff_ci": [
+          -251.76138,
+          -521.85361,
+          -52.62408
+         ],
+         "p": 0.00195,
+         "effect_r": 1.0,
+         "seasons_better": 10,
+         "seasons_worse": 0,
+         "p_holm": 0.248
+        },
+        {
+         "kpi": "stockout_hub_days",
+         "mean": 0.38,
+         "improvement_pct": 6.17,
+         "diff_ci": [
+          -0.025,
+          -0.04833,
+          -0.00833
+         ],
+         "p": 0.00391,
+         "effect_r": 1.0,
+         "seasons_better": 9,
+         "seasons_worse": 0,
+         "p_holm": 0.484
+        },
+        {
+         "kpi": "recovery_days",
+         "mean": 0.065,
+         "improvement_pct": 9.3,
+         "diff_ci": [
+          -0.00667,
+          -0.01333,
+          -0.00167
+         ],
+         "p": 0.125,
+         "effect_r": 1.0,
+         "seasons_better": 4,
+         "seasons_worse": 0,
+         "p_holm": 1.0
+        },
+        {
+         "kpi": "stock_lost_t",
+         "mean": 311327.516,
+         "improvement_pct": 0.05,
+         "diff_ci": [
+          -146.60067,
+          -411.38213,
+          85.79921
+         ],
+         "p": 0.13,
+         "effect_r": 0.415,
+         "seasons_better": 13,
+         "seasons_worse": 5,
+         "p_holm": 1.0
+        }
+       ]
+      },
+      {
+       "arm": "route",
+       "label": "Route diversification",
+       "moved_t": 0,
+       "kpis": [
+        {
+         "kpi": "fill_rate",
+         "mean": 99.9535,
+         "improvement_pct": 0.0,
+         "diff_ci": [
+          0.0,
+          0.0,
+          0.0
+         ],
+         "p": 1.0,
+         "effect_r": 0.0,
+         "seasons_better": 0,
+         "seasons_worse": 0,
+         "p_holm": 1.0
+        },
+        {
+         "kpi": "unmet_t",
+         "mean": 11744.7188,
+         "improvement_pct": -0.0,
+         "diff_ci": [
+          0.0,
+          0.0,
+          0.0
+         ],
+         "p": 1.0,
+         "effect_r": 0.0,
+         "seasons_better": 0,
+         "seasons_worse": 0,
+         "p_holm": 1.0
+        },
+        {
+         "kpi": "stockout_hub_days",
+         "mean": 0.405,
+         "improvement_pct": -0.0,
+         "diff_ci": [
+          0.0,
+          0.0,
+          0.0
+         ],
+         "p": 1.0,
+         "effect_r": 0.0,
+         "seasons_better": 0,
+         "seasons_worse": 0,
+         "p_holm": 1.0
+        },
+        {
+         "kpi": "recovery_days",
+         "mean": 0.0717,
+         "improvement_pct": -0.0,
+         "diff_ci": [
+          0.0,
+          0.0,
+          0.0
+         ],
+         "p": 1.0,
+         "effect_r": 0.0,
+         "seasons_better": 0,
+         "seasons_worse": 0,
+         "p_holm": 1.0
+        },
+        {
+         "kpi": "stock_lost_t",
+         "mean": 311474.1167,
+         "improvement_pct": -0.0,
+         "diff_ci": [
+          0.0,
+          0.0,
+          0.0
+         ],
+         "p": 1.0,
+         "effect_r": 0.0,
+         "seasons_better": 0,
+         "seasons_worse": 0,
+         "p_holm": 1.0
+        }
+       ]
+      },
+      {
+       "arm": "transfer",
+       "label": "Warehouse stock transfer",
+       "moved_t": 256851,
+       "kpis": [
+        {
+         "kpi": "fill_rate",
+         "mean": 99.9781,
+         "improvement_pct": 0.02,
+         "diff_ci": [
+          0.02461,
+          -0.0057,
+          0.05641
+         ],
+         "p": 0.566,
+         "effect_r": 0.146,
+         "seasons_better": 10,
+         "seasons_worse": 12,
+         "p_holm": 1.0
+        },
+        {
+         "kpi": "unmet_t",
+         "mean": 5528.8601,
+         "improvement_pct": 52.92,
+         "diff_ci": [
+          -6215.8587,
+          -14245.81147,
+          1440.39382
+         ],
+         "p": 0.566,
+         "effect_r": 0.146,
+         "seasons_better": 10,
+         "seasons_worse": 12,
+         "p_holm": 1.0
+        },
+        {
+         "kpi": "stockout_hub_days",
+         "mean": 0.2883,
+         "improvement_pct": 28.81,
+         "diff_ci": [
+          -0.11667,
+          -0.34837,
+          0.095
+         ],
+         "p": 0.935,
+         "effect_r": 0.02,
+         "seasons_better": 9,
+         "seasons_worse": 13,
+         "p_holm": 1.0
+        },
+        {
+         "kpi": "recovery_days",
+         "mean": 0.0683,
+         "improvement_pct": 4.65,
+         "diff_ci": [
+          -0.00333,
+          -0.04667,
+          0.03671
+         ],
+         "p": 0.895,
+         "effect_r": -0.035,
+         "seasons_better": 7,
+         "seasons_worse": 11,
+         "p_holm": 1.0
+        },
+        {
+         "kpi": "stock_lost_t",
+         "mean": 160308.0622,
+         "improvement_pct": 48.53,
+         "diff_ci": [
+          -151166.05448,
+          -185016.2001,
+          -119048.02124
+         ],
+         "p": 1.04e-25,
+         "effect_r": 1.0,
+         "seasons_better": 146,
+         "seasons_worse": 0,
+         "p_holm": 1.57e-23
+        }
+       ]
+      },
+      {
+       "arm": "rebalance",
+       "label": "Hub inventory rebalancing",
+       "moved_t": 0,
+       "kpis": [
+        {
+         "kpi": "fill_rate",
+         "mean": 99.9535,
+         "improvement_pct": 0.0,
+         "diff_ci": [
+          0.0,
+          0.0,
+          0.0
+         ],
+         "p": 1.0,
+         "effect_r": 0.0,
+         "seasons_better": 0,
+         "seasons_worse": 0,
+         "p_holm": 1.0
+        },
+        {
+         "kpi": "unmet_t",
+         "mean": 11744.7188,
+         "improvement_pct": -0.0,
+         "diff_ci": [
+          0.0,
+          0.0,
+          0.0
+         ],
+         "p": 1.0,
+         "effect_r": 0.0,
+         "seasons_better": 0,
+         "seasons_worse": 0,
+         "p_holm": 1.0
+        },
+        {
+         "kpi": "stockout_hub_days",
+         "mean": 0.405,
+         "improvement_pct": -0.0,
+         "diff_ci": [
+          0.0,
+          0.0,
+          0.0
+         ],
+         "p": 1.0,
+         "effect_r": 0.0,
+         "seasons_better": 0,
+         "seasons_worse": 0,
+         "p_holm": 1.0
+        },
+        {
+         "kpi": "recovery_days",
+         "mean": 0.0717,
+         "improvement_pct": -0.0,
+         "diff_ci": [
+          0.0,
+          0.0,
+          0.0
+         ],
+         "p": 1.0,
+         "effect_r": 0.0,
+         "seasons_better": 0,
+         "seasons_worse": 0,
+         "p_holm": 1.0
+        },
+        {
+         "kpi": "stock_lost_t",
+         "mean": 311474.1167,
+         "improvement_pct": -0.0,
+         "diff_ci": [
+          0.0,
+          0.0,
+          0.0
+         ],
+         "p": 1.0,
+         "effect_r": 0.0,
+         "seasons_better": 0,
+         "seasons_worse": 0,
+         "p_holm": 1.0
+        }
+       ]
+      },
+      {
+       "arm": "farmer",
+       "label": "Farmers use other collection centres",
+       "moved_t": 0,
+       "kpis": [
+        {
+         "kpi": "fill_rate",
+         "mean": 99.9535,
+         "improvement_pct": 0.0,
+         "diff_ci": [
+          0.0,
+          0.0,
+          0.0
+         ],
+         "p": 1.0,
+         "effect_r": 0.0,
+         "seasons_better": 0,
+         "seasons_worse": 0,
+         "p_holm": 1.0
+        },
+        {
+         "kpi": "unmet_t",
+         "mean": 11744.7188,
+         "improvement_pct": -0.0,
+         "diff_ci": [
+          0.0,
+          0.0,
+          0.0
+         ],
+         "p": 1.0,
+         "effect_r": 0.0,
+         "seasons_better": 0,
+         "seasons_worse": 0,
+         "p_holm": 1.0
+        },
+        {
+         "kpi": "stockout_hub_days",
+         "mean": 0.405,
+         "improvement_pct": -0.0,
+         "diff_ci": [
+          0.0,
+          0.0,
+          0.0
+         ],
+         "p": 1.0,
+         "effect_r": 0.0,
+         "seasons_better": 0,
+         "seasons_worse": 0,
+         "p_holm": 1.0
+        },
+        {
+         "kpi": "recovery_days",
+         "mean": 0.0717,
+         "improvement_pct": -0.0,
+         "diff_ci": [
+          0.0,
+          0.0,
+          0.0
+         ],
+         "p": 1.0,
+         "effect_r": 0.0,
+         "seasons_better": 0,
+         "seasons_worse": 0,
+         "p_holm": 1.0
+        },
+        {
+         "kpi": "stock_lost_t",
+         "mean": 311474.1167,
+         "improvement_pct": -0.0,
+         "diff_ci": [
+          0.0,
+          0.0,
+          0.0
+         ],
+         "p": 1.0,
+         "effect_r": 0.0,
+         "seasons_better": 0,
+         "seasons_worse": 0,
+         "p_holm": 1.0
+        }
+       ]
+      },
+      {
+       "arm": "all",
+       "label": "All five together",
+       "moved_t": 256800,
+       "kpis": [
+        {
+         "kpi": "fill_rate",
+         "mean": 99.9822,
+         "improvement_pct": 0.03,
+         "diff_ci": [
+          0.02867,
+          -0.00136,
+          0.06115
+         ],
+         "p": 0.073,
+         "effect_r": 0.533,
+         "seasons_better": 11,
+         "seasons_worse": 4,
+         "p_holm": 1.0
+        },
+        {
+         "kpi": "unmet_t",
+         "mean": 4505.8794,
+         "improvement_pct": 61.63,
+         "diff_ci": [
+          -7238.8394,
+          -15443.02213,
+          344.2295
+         ],
+         "p": 0.073,
+         "effect_r": 0.533,
+         "seasons_better": 11,
+         "seasons_worse": 4,
+         "p_holm": 1.0
+        },
+        {
+         "kpi": "stockout_hub_days",
+         "mean": 0.185,
+         "improvement_pct": 54.32,
+         "diff_ci": [
+          -0.22,
+          -0.45337,
+          -0.01163
+         ],
+         "p": 0.0781,
+         "effect_r": 0.517,
+         "seasons_better": 10,
+         "seasons_worse": 5,
+         "p_holm": 1.0
+        },
+        {
+         "kpi": "recovery_days",
+         "mean": 0.0433,
+         "improvement_pct": 39.53,
+         "diff_ci": [
+          -0.02833,
+          -0.06833,
+          0.00667
+         ],
+         "p": 0.185,
+         "effect_r": 0.449,
+         "seasons_better": 7,
+         "seasons_worse": 5,
+         "p_holm": 1.0
+        },
+        {
+         "kpi": "stock_lost_t",
+         "mean": 160239.0922,
+         "improvement_pct": 48.55,
+         "diff_ci": [
+          -151235.02446,
+          -185154.6889,
+          -119064.3563
+         ],
+         "p": 1.04e-25,
+         "effect_r": 1.0,
+         "seasons_better": 146,
+         "seasons_worse": 0,
+         "p_holm": 1.57e-23
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "scenario": "demand",
+     "label": "Demand surge",
+     "description": "Each hub has a 30% chance of 30-80% more demand for 30 days (not from the ML model)",
+     "seasons_with_shortfall": 234,
+     "arms": [
+      {
+       "arm": "none",
+       "label": "No mitigation",
+       "moved_t": 0,
+       "kpis": [
+        {
+         "kpi": "fill_rate",
+         "mean": 99.7241,
+         "improvement_pct": 0.0,
+         "diff_ci": [
+          0.0,
+          0.0,
+          0.0
+         ],
+         "p": 1.0,
+         "effect_r": 0.0,
+         "seasons_better": 0,
+         "seasons_worse": 0
+        },
+        {
+         "kpi": "unmet_t",
+         "mean": 74441.1902,
+         "improvement_pct": -0.0,
+         "diff_ci": [
+          0.0,
+          0.0,
+          0.0
+         ],
+         "p": 1.0,
+         "effect_r": 0.0,
+         "seasons_better": 0,
+         "seasons_worse": 0
+        },
+        {
+         "kpi": "stockout_hub_days",
+         "mean": 9.6783,
+         "improvement_pct": -0.0,
+         "diff_ci": [
+          0.0,
+          0.0,
+          0.0
+         ],
+         "p": 1.0,
+         "effect_r": 0.0,
+         "seasons_better": 0,
+         "seasons_worse": 0
+        },
+        {
+         "kpi": "recovery_days",
+         "mean": 9.5933,
+         "improvement_pct": -0.0,
+         "diff_ci": [
+          0.0,
+          0.0,
+          0.0
+         ],
+         "p": 1.0,
+         "effect_r": 0.0,
+         "seasons_better": 0,
+         "seasons_worse": 0
+        },
+        {
+         "kpi": "stock_lost_t",
+         "mean": 0.0,
+         "improvement_pct": null,
+         "diff_ci": [
+          0.0,
+          0.0,
+          0.0
+         ],
+         "p": 1.0,
+         "effect_r": 0.0,
+         "seasons_better": 0,
+         "seasons_worse": 0
+        }
+       ]
+      },
+      {
+       "arm": "sourcing",
+       "label": "Alternative regional sourcing",
+       "moved_t": 0,
+       "kpis": [
+        {
+         "kpi": "fill_rate",
+         "mean": 99.7306,
+         "improvement_pct": 0.01,
+         "diff_ci": [
+          0.0065,
+          0.00447,
+          0.00888
+         ],
+         "p": 1.63e-10,
+         "effect_r": 1.0,
+         "seasons_better": 54,
+         "seasons_worse": 0,
+         "p_holm": 2.37e-08
+        },
+        {
+         "kpi": "unmet_t",
+         "mean": 72656.0892,
+         "improvement_pct": 2.4,
+         "diff_ci": [
+          -1785.10108,
+          -2450.02448,
+          -1222.48627
+         ],
+         "p": 2e-11,
+         "effect_r": 0.987,
+         "seasons_better": 58,
+         "seasons_worse": 3,
+         "p_holm": 2.95e-09
+        },
+        {
+         "kpi": "stockout_hub_days",
+         "mean": 9.485,
+         "improvement_pct": 2.0,
+         "diff_ci": [
+          -0.19333,
+          -0.29,
+          -0.11167
+         ],
+         "p": 3.44e-06,
+         "effect_r": 0.984,
+         "seasons_better": 28,
+         "seasons_worse": 1,
+         "p_holm": 0.000489
+        },
+        {
+         "kpi": "recovery_days",
+         "mean": 9.265,
+         "improvement_pct": 3.42,
+         "diff_ci": [
+          -0.32833,
+          -0.58671,
+          -0.13329
+         ],
+         "p": 2.67e-06,
+         "effect_r": 1.0,
+         "seasons_better": 28,
+         "seasons_worse": 0,
+         "p_holm": 0.000385
+        },
+        {
+         "kpi": "stock_lost_t",
+         "mean": 0.0,
+         "improvement_pct": null,
+         "diff_ci": [
+          0.0,
+          0.0,
+          0.0
+         ],
+         "p": 1.0,
+         "effect_r": 0.0,
+         "seasons_better": 0,
+         "seasons_worse": 0,
+         "p_holm": 1.0
+        }
+       ]
+      },
+      {
+       "arm": "route",
+       "label": "Route diversification",
+       "moved_t": 0,
+       "kpis": [
+        {
+         "kpi": "fill_rate",
+         "mean": 99.7241,
+         "improvement_pct": 0.0,
+         "diff_ci": [
+          0.0,
+          0.0,
+          0.0
+         ],
+         "p": 1.0,
+         "effect_r": 0.0,
+         "seasons_better": 0,
+         "seasons_worse": 0,
+         "p_holm": 1.0
+        },
+        {
+         "kpi": "unmet_t",
+         "mean": 74441.1902,
+         "improvement_pct": -0.0,
+         "diff_ci": [
+          0.0,
+          0.0,
+          0.0
+         ],
+         "p": 1.0,
+         "effect_r": 0.0,
+         "seasons_better": 0,
+         "seasons_worse": 0,
+         "p_holm": 1.0
+        },
+        {
+         "kpi": "stockout_hub_days",
+         "mean": 9.6783,
+         "improvement_pct": -0.0,
+         "diff_ci": [
+          0.0,
+          0.0,
+          0.0
+         ],
+         "p": 1.0,
+         "effect_r": 0.0,
+         "seasons_better": 0,
+         "seasons_worse": 0,
+         "p_holm": 1.0
+        },
+        {
+         "kpi": "recovery_days",
+         "mean": 9.5933,
+         "improvement_pct": -0.0,
+         "diff_ci": [
+          0.0,
+          0.0,
+          0.0
+         ],
+         "p": 1.0,
+         "effect_r": 0.0,
+         "seasons_better": 0,
+         "seasons_worse": 0,
+         "p_holm": 1.0
+        },
+        {
+         "kpi": "stock_lost_t",
+         "mean": 0.0,
+         "improvement_pct": null,
+         "diff_ci": [
+          0.0,
+          0.0,
+          0.0
+         ],
+         "p": 1.0,
+         "effect_r": 0.0,
+         "seasons_better": 0,
+         "seasons_worse": 0,
+         "p_holm": 1.0
+        }
+       ]
+      },
+      {
+       "arm": "transfer",
+       "label": "Warehouse stock transfer",
+       "moved_t": 0,
+       "kpis": [
+        {
+         "kpi": "fill_rate",
+         "mean": 99.7241,
+         "improvement_pct": 0.0,
+         "diff_ci": [
+          0.0,
+          0.0,
+          0.0
+         ],
+         "p": 1.0,
+         "effect_r": 0.0,
+         "seasons_better": 0,
+         "seasons_worse": 0,
+         "p_holm": 1.0
+        },
+        {
+         "kpi": "unmet_t",
+         "mean": 74441.1902,
+         "improvement_pct": -0.0,
+         "diff_ci": [
+          0.0,
+          0.0,
+          0.0
+         ],
+         "p": 1.0,
+         "effect_r": 0.0,
+         "seasons_better": 0,
+         "seasons_worse": 0,
+         "p_holm": 1.0
+        },
+        {
+         "kpi": "stockout_hub_days",
+         "mean": 9.6783,
+         "improvement_pct": -0.0,
+         "diff_ci": [
+          0.0,
+          0.0,
+          0.0
+         ],
+         "p": 1.0,
+         "effect_r": 0.0,
+         "seasons_better": 0,
+         "seasons_worse": 0,
+         "p_holm": 1.0
+        },
+        {
+         "kpi": "recovery_days",
+         "mean": 9.5933,
+         "improvement_pct": -0.0,
+         "diff_ci": [
+          0.0,
+          0.0,
+          0.0
+         ],
+         "p": 1.0,
+         "effect_r": 0.0,
+         "seasons_better": 0,
+         "seasons_worse": 0,
+         "p_holm": 1.0
+        },
+        {
+         "kpi": "stock_lost_t",
+         "mean": 0.0,
+         "improvement_pct": null,
+         "diff_ci": [
+          0.0,
+          0.0,
+          0.0
+         ],
+         "p": 1.0,
+         "effect_r": 0.0,
+         "seasons_better": 0,
+         "seasons_worse": 0,
+         "p_holm": 1.0
+        }
+       ]
+      },
+      {
+       "arm": "rebalance",
+       "label": "Hub inventory rebalancing",
+       "moved_t": 0,
+       "kpis": [
+        {
+         "kpi": "fill_rate",
+         "mean": 99.7241,
+         "improvement_pct": 0.0,
+         "diff_ci": [
+          0.0,
+          0.0,
+          0.0
+         ],
+         "p": 1.0,
+         "effect_r": 0.0,
+         "seasons_better": 0,
+         "seasons_worse": 0,
+         "p_holm": 1.0
+        },
+        {
+         "kpi": "unmet_t",
+         "mean": 74441.1902,
+         "improvement_pct": -0.0,
+         "diff_ci": [
+          0.0,
+          0.0,
+          0.0
+         ],
+         "p": 1.0,
+         "effect_r": 0.0,
+         "seasons_better": 0,
+         "seasons_worse": 0,
+         "p_holm": 1.0
+        },
+        {
+         "kpi": "stockout_hub_days",
+         "mean": 9.6783,
+         "improvement_pct": -0.0,
+         "diff_ci": [
+          0.0,
+          0.0,
+          0.0
+         ],
+         "p": 1.0,
+         "effect_r": 0.0,
+         "seasons_better": 0,
+         "seasons_worse": 0,
+         "p_holm": 1.0
+        },
+        {
+         "kpi": "recovery_days",
+         "mean": 9.5933,
+         "improvement_pct": -0.0,
+         "diff_ci": [
+          0.0,
+          0.0,
+          0.0
+         ],
+         "p": 1.0,
+         "effect_r": 0.0,
+         "seasons_better": 0,
+         "seasons_worse": 0,
+         "p_holm": 1.0
+        },
+        {
+         "kpi": "stock_lost_t",
+         "mean": 0.0,
+         "improvement_pct": null,
+         "diff_ci": [
+          0.0,
+          0.0,
+          0.0
+         ],
+         "p": 1.0,
+         "effect_r": 0.0,
+         "seasons_better": 0,
+         "seasons_worse": 0,
+         "p_holm": 1.0
+        }
+       ]
+      },
+      {
+       "arm": "farmer",
+       "label": "Farmers use other collection centres",
+       "moved_t": 0,
+       "kpis": [
+        {
+         "kpi": "fill_rate",
+         "mean": 99.7241,
+         "improvement_pct": 0.0,
+         "diff_ci": [
+          0.0,
+          0.0,
+          0.0
+         ],
+         "p": 1.0,
+         "effect_r": 0.0,
+         "seasons_better": 0,
+         "seasons_worse": 0,
+         "p_holm": 1.0
+        },
+        {
+         "kpi": "unmet_t",
+         "mean": 74441.1902,
+         "improvement_pct": -0.0,
+         "diff_ci": [
+          0.0,
+          0.0,
+          0.0
+         ],
+         "p": 1.0,
+         "effect_r": 0.0,
+         "seasons_better": 0,
+         "seasons_worse": 0,
+         "p_holm": 1.0
+        },
+        {
+         "kpi": "stockout_hub_days",
+         "mean": 9.6783,
+         "improvement_pct": -0.0,
+         "diff_ci": [
+          0.0,
+          0.0,
+          0.0
+         ],
+         "p": 1.0,
+         "effect_r": 0.0,
+         "seasons_better": 0,
+         "seasons_worse": 0,
+         "p_holm": 1.0
+        },
+        {
+         "kpi": "recovery_days",
+         "mean": 9.5933,
+         "improvement_pct": -0.0,
+         "diff_ci": [
+          0.0,
+          0.0,
+          0.0
+         ],
+         "p": 1.0,
+         "effect_r": 0.0,
+         "seasons_better": 0,
+         "seasons_worse": 0,
+         "p_holm": 1.0
+        },
+        {
+         "kpi": "stock_lost_t",
+         "mean": 0.0,
+         "improvement_pct": null,
+         "diff_ci": [
+          0.0,
+          0.0,
+          0.0
+         ],
+         "p": 1.0,
+         "effect_r": 0.0,
+         "seasons_better": 0,
+         "seasons_worse": 0,
+         "p_holm": 1.0
+        }
+       ]
+      },
+      {
+       "arm": "all",
+       "label": "All five together",
+       "moved_t": 0,
+       "kpis": [
+        {
+         "kpi": "fill_rate",
+         "mean": 99.7306,
+         "improvement_pct": 0.01,
+         "diff_ci": [
+          0.0065,
+          0.00447,
+          0.00888
+         ],
+         "p": 1.63e-10,
+         "effect_r": 1.0,
+         "seasons_better": 54,
+         "seasons_worse": 0,
+         "p_holm": 2.37e-08
+        },
+        {
+         "kpi": "unmet_t",
+         "mean": 72656.0892,
+         "improvement_pct": 2.4,
+         "diff_ci": [
+          -1785.10108,
+          -2450.02448,
+          -1222.48627
+         ],
+         "p": 2e-11,
+         "effect_r": 0.987,
+         "seasons_better": 58,
+         "seasons_worse": 3,
+         "p_holm": 2.95e-09
+        },
+        {
+         "kpi": "stockout_hub_days",
+         "mean": 9.485,
+         "improvement_pct": 2.0,
+         "diff_ci": [
+          -0.19333,
+          -0.29,
+          -0.11167
+         ],
+         "p": 3.44e-06,
+         "effect_r": 0.984,
+         "seasons_better": 28,
+         "seasons_worse": 1,
+         "p_holm": 0.000489
+        },
+        {
+         "kpi": "recovery_days",
+         "mean": 9.265,
+         "improvement_pct": 3.42,
+         "diff_ci": [
+          -0.32833,
+          -0.58671,
+          -0.13329
+         ],
+         "p": 2.67e-06,
+         "effect_r": 1.0,
+         "seasons_better": 28,
+         "seasons_worse": 0,
+         "p_holm": 0.000385
+        },
+        {
+         "kpi": "stock_lost_t",
+         "mean": 0.0,
+         "improvement_pct": null,
+         "diff_ci": [
+          0.0,
+          0.0,
+          0.0
+         ],
+         "p": 1.0,
+         "effect_r": 0.0,
+         "seasons_better": 0,
+         "seasons_worse": 0,
+         "p_holm": 1.0
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "best_single": [
+    {
+     "scenario": "drought",
+     "arm": "sourcing",
+     "label": "Alternative regional sourcing"
+    },
+    {
+     "scenario": "flood",
+     "arm": "route",
+     "label": "Route diversification"
+    },
+    {
+     "scenario": "transport",
+     "arm": "route",
+     "label": "Route diversification"
+    },
+    {
+     "scenario": "warehouse",
+     "arm": "transfer",
+     "label": "Warehouse stock transfer"
+    },
+    {
+     "scenario": "demand",
+     "arm": "sourcing",
+     "label": "Alternative regional sourcing"
+    }
+   ],
+   "n_tests": 150,
+   "method": "Common random numbers; Wilcoxon signed-rank on paired season differences (seasons with no difference left out); Holm adjustment over all arm x scenario x KPI tests; rank-biserial effect size (+ = mitigation better).",
+   "assumptions": {
+    "detour_x": 1.5,
+    "alt_route_capacity": 0.5,
+    "transfer_share": 0.5,
+    "transfer_warning_days": 3,
+    "rebalance_gap": 0.1,
+    "farmer_share": 0.3
+   }
   }
  }
 }

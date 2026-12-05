@@ -2,7 +2,7 @@
 
 **Project:** Integrated ML–ABS Framework for Agricultural Supply-Chain Resilience
 **Crop:** Wheat
-**Status:** deferred until after thesis submission. Only the data collection in sections 2.1 and 2.3 is implemented (`fetch/wheat.py`); no model or simulation code uses it.
+**Status:** implemented on 5 Dec 2026 as a first version (`abs_export.build_wheat`, inputs `site/data/static/network_inputs_wheat.json`, results in `abs_results.json` → `wheat`). It uses the procurement data (2.1) and the ML wheat probability and severity. Still assumed, not acquired: the rabi arrival curve (the rice 90-day curve is reused), hub demand (equal across hubs) and road routes (great-circle). The sections below remain the plan for replacing those assumptions.
 **Current simulation coverage:** paddy/rice, 15 states, 6 hubs
 **Written:** 4 Dec 2026, against commit 0218d7a; procurement section updated 4 Dec 2026 (data commit f90f6be)
 
@@ -10,7 +10,7 @@
 
 This document lists the official sources, variables, acquisition methods and checks needed before wheat can be added to the existing agent-based simulation (ABS). Wheat would be a second crop configuration of the same engine (`src/agri_scm/network.py` and its browser twin `sim_live.js`), not a separate engine, and the paddy/rice configuration and results would stay as they are.
 
-No wheat simulation result will be produced until the inputs below have been acquired, checked and documented.
+The first wheat results rest on the assumptions named in the status line; they should be read as illustrative until the inputs below are acquired.
 
 The paddy/rice simulation is itself illustrative: it is not validated against real node-to-node flows (see the README, "Limits that stay"). A wheat version would carry the same limit.
 

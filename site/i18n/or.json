@@ -529,5 +529,22 @@
 "of": "ମଧ୍ୟରୁ",
 "seasons that change": "ବଦଳୁଥିବା ଋତୁ",
 "The average change is not clearly different from 0, because a few seasons dominate it.": "ହାରାହାରି ପରିବର୍ତ୍ତନ 0 ଠାରୁ ସ୍ପଷ୍ଟ ଭିନ୍ନ ନୁହେଁ, କାରଣ କିଛି ଋତୁ ଏହାକୁ ପ୍ରଭାବିତ କରେ।",
-"Yet rain does not improve out-of-time ROC-AUC": "ତଥାପି ବର୍ଷା ସମୟ-ବାହାର ROC-AUC ବଢ଼ାଏ ନାହିଁ"
+"Yet rain does not improve out-of-time ROC-AUC": "ତଥାପି ବର୍ଷା ସମୟ-ବାହାର ROC-AUC ବଢ଼ାଏ ନାହିଁ",
+"? = the 95% interval of the average change includes 0.": "? = ହାରାହାରି ପରିବର୍ତ୍ତନର 95% ବ୍ୟବଧାନ 0 କୁ ଅନ୍ତର୍ଭୁକ୍ତ କରେ।",
+"Against no mitigation, same seasons for every response · – = not triggered": "ପ୍ରଶମନ ବିନା ତୁଳନାରେ, ପ୍ରତ୍ୟେକ ପଦକ୍ଷେପ ପାଇଁ ସେହି ଋତୁ · – = ଆରମ୍ଭ ହୋଇନାହିଁ",
+"Change in unmet wheat demand, by response": "ଗହମର ଅପୂର୍ଣ୍ଣ ଚାହିଦାରେ ପରିବର୍ତ୍ତନ, ପଦକ୍ଷେପ ଅନୁଯାୟୀ",
+"Expected farm loss, kt": "ଆଶା କରାଯାଉଥିବା ଚାଷ କ୍ଷତି, kt",
+"ML-risk shocks / uniform shocks": "ML-ବିପଦ ଝଟକା / ସମାନ ଝଟକା",
+"Procured, LMT": "କ୍ରୟ, LMT",
+"Procurement in the latest RMS year; ML wheat risk from held-out records": "ସର୍ବଶେଷ RMS ବର୍ଷର କ୍ରୟ; ହୋଲ୍ଡ-ଆଉଟ୍ ରେକର୍ଡରୁ ML ଗହମ ବିପଦ",
+"Routes are great-circle distances; the 90-day arrival curve is read as the rabi season; hub demand is equal across hubs.": "ପଥଗୁଡ଼ିକ ସିଧା (ଗ୍ରେଟ୍-ସର୍କଲ୍) ଦୂରତା; 90-ଦିନର ଆଗମନ ବକ୍ରକୁ ରବି ଋତୁ ଭାବେ ନିଆଯାଇଛି; ସବୁ ହବର ଚାହିଦା ସମାନ।",
+"Wheat network: the same agents, a second crop": "ଗହମ ନେଟୱର୍କ: ସେହି ଏଜେଣ୍ଟ, ଦ୍ୱିତୀୟ ଫସଲ",
+"Wheat results are illustrative: the arrival curve, equal hub demand and great-circle routes are assumptions, and no real wheat flow data exist to validate them.": "ଗହମ ଫଳାଫଳ ଦୃଷ୍ଟାନ୍ତମୂଳକ: ଆଗମନ ବକ୍ର, ସମାନ ହବ ଚାହିଦା ଓ ଗ୍ରେଟ୍-ସର୍କଲ୍ ପଥ ଅନୁମାନ, ଏବଂ ଏଗୁଡ଼ିକ ଯାଞ୍ଚ ପାଇଁ ଗହମ ପ୍ରବାହର କୌଣସି ପ୍ରକୃତ ତଥ୍ୟ ନାହିଁ।",
+"Wheat states": "ଗହମ ରାଜ୍ୟ",
+"Wheat uses the same network engine, agents and mitigation responses as rice, with the states that procure wheat, their procurement volumes and the ML wheat probability and severity.": "ଗହମ ଚାଉଳ ପରି ସେହି ନେଟୱର୍କ ଇଞ୍ଜିନ, ଏଜେଣ୍ଟ ଓ ପ୍ରଶମନ ପଦକ୍ଷେପ ବ୍ୟବହାର କରେ, ଗହମ କ୍ରୟ କରୁଥିବା ରାଜ୍ୟ, ସେମାନଙ୍କ କ୍ରୟ ପରିମାଣ ଏବଂ ML ଗହମ ସମ୍ଭାବନା ଓ ଗମ୍ଭୀରତା ସହିତ।",
+"mean unmet hub demand": "ହାରାହାରି ଅପୂର୍ଣ୍ଣ ହବ ଚାହିଦା",
+"no single response helps": "କୌଣସି ଏକକ ପଦକ୍ଷେପ ସାହାଯ୍ୟ କରେ ନାହିଁ",
+"seasons": "ଋତୁ",
+"seasons with a shortfall": "ଅଭାବ ଥିବା ଋତୁ",
+"wheat procured,": "ଗହମ କ୍ରୟ ହୋଇଛି,"
 }

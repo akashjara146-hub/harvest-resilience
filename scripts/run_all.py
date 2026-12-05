@@ -3,6 +3,7 @@
 fetch : live APIs -> site/data/live, site/data/derived
 ml    : retrain from data/raw (needs config.json) -> site/data/model/risk_india.json, and refresh p_disrupt / sev in the network inputs
 abs   : network scenarios, mitigation, Monte Carlo, risk-vs-uniform and risk-aware agents -> site/data/model/abs_results.json
+        (rice; and wheat, block "wheat", when site/data/static/network_inputs_wheat.json exists)
         (--keep-experiments reuses the last two from the previous file; the 6-hourly refresh uses it)
 A step that cannot run says why and leaves the previous outputs untouched."""
 import argparse, json, os, sys, glob
@@ -71,7 +72,29 @@ def step_ml():
                    "probability and median shortfall in disruption years, per state). est_lmt is the CFPP KMS 2026-27 paddy estimate downloaded "
                    "27 Oct 2026 (no public API exists for it); hub coordinates are city centres.")
     json.dump(net, open(J("static", "network_inputs.json"), "w"), indent=1)
+    wheat = wheat_inputs(tab.get("network_by_crop", {}).get("Wheat", []), net)
+    if wheat: json.dump(wheat, open(J("static", "network_inputs_wheat.json"), "w"), indent=1)
     print("ml:", r["metrics"])
+
+WHEAT_MIN_LMT = 1.0          # states procuring at least 1 LMT of wheat in the latest RMS year
+WHEAT_XY = {"Rajasthan": (25.98, 75.23), "Uttar Pradesh": (26.38, 80.12)}   # mean of the state outline (states.geojson)
+
+def wheat_inputs(ml_rows, rice_net):
+    """Wheat network inputs: origins = states procuring >= WHEAT_MIN_LMT in the latest RMS year (Rajya Sabha via
+    data.gov.in, site/data/wheat/procurement.json), est_lmt = that year's procurement, p_disrupt and sev from the wheat
+    rows of the ML step; the same 6 hubs as rice. Coordinates: the rice origin where the state is in both networks."""
+    f = J("wheat", "procurement.json")
+    if not os.path.exists(f) or not ml_rows: print("wheat: procurement or ML rows missing; wheat inputs not refreshed"); return None
+    rows = json.load(open(f))["data"]["rows"]; last = max(r["rms"] for r in rows)
+    ml_by = {x["state"]: x for x in ml_rows}; xy = {o["state"]: (o["lat"], o["lon"]) for o in rice_net["origins"]}; xy.update({k: v for k, v in WHEAT_XY.items() if k not in xy})
+    origins = []
+    for r in sorted(rows, key=lambda r: -r["lmt"]):
+        s = r["state"]
+        if r["rms"] != last or r["lmt"] < WHEAT_MIN_LMT or s not in ml_by or s not in xy: continue
+        origins.append(dict(state=s, lat=xy[s][0], lon=xy[s][1], p_disrupt=ml_by[s]["p_disrupt"], sev=ml_by[s]["sev"], est_lmt=r["lmt"]))
+    return dict(note=f"Wheat: est_lmt is central-pool wheat procurement in RMS {last} (Rajya Sabha, data.gov.in); p_disrupt and sev are the mean "
+                     "held-out wheat probability and median wheat shortfall in disruption years from the ML step; same hubs as rice.",
+                rms=last, origins=origins, hubs=rice_net["hubs"])
 
 def step_abs(mc, keep_experiments=False):
     from agri_scm import abs_export
@@ -83,8 +106,15 @@ def step_abs(mc, keep_experiments=False):
         old = json.load(open(prev))
         for k in abs_export.EXPERIMENTS:
             if k in old: out[k] = old[k]
-    out["provenance"] = provenance([J("static", "network_inputs.json"), J("derived", "network_live.json")],
+    out["provenance"] = provenance([J("static", "network_inputs.json"), J("derived", "network_live.json"), J("static", "network_inputs_wheat.json")],
                                    dict(montecarlo=2026, experiments=2026, bootstrap=1, mc_seasons=mc, experiments_from="previous file" if keep_experiments else "this run"))
+    wf = J("static", "network_inputs_wheat.json")
+    if os.path.exists(wf):          # wheat: the same engine, second crop configuration
+        out["wheat"] = abs_export.build_wheat(json.load(open(wf)), mc, experiments=not keep_experiments)
+        if keep_experiments and os.path.exists(prev):
+            ow = json.load(open(prev)).get("wheat") or {}
+            for k in abs_export.EXPERIMENTS:
+                if k in ow: out["wheat"][k] = ow[k]
     os.makedirs(J("model"), exist_ok=True); json.dump(out, open(J("model", "abs_results.json"), "w"), indent=1)
     print("abs: routes =", out["routes"], "| Monte Carlo mean unmet", round(out["montecarlo"]["mean_unmet_pct"], 3), "%")
 

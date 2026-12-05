@@ -1,0 +1,78 @@
+{
+ "note": "Wheat: est_lmt is central-pool wheat procurement in RMS 2024-25 (Rajya Sabha, data.gov.in); p_disrupt and sev are the mean held-out wheat probability and median wheat shortfall in disruption years from the ML step; same hubs as rice.",
+ "rms": "2024-25",
+ "origins": [
+  {
+   "state": "Punjab",
+   "lat": 30.9023,
+   "lon": 75.4233,
+   "p_disrupt": 0.0707,
+   "sev": 0.2186,
+   "est_lmt": 124.56
+  },
+  {
+   "state": "Haryana",
+   "lat": 29.1411,
+   "lon": 76.5642,
+   "p_disrupt": 0.0484,
+   "sev": 0.199,
+   "est_lmt": 71.5
+  },
+  {
+   "state": "Madhya Pradesh",
+   "lat": 23.7575,
+   "lon": 78.2717,
+   "p_disrupt": 0.0804,
+   "sev": 0.2251,
+   "est_lmt": 48.39
+  },
+  {
+   "state": "Rajasthan",
+   "lat": 25.98,
+   "lon": 75.23,
+   "p_disrupt": 0.0597,
+   "sev": 0.2233,
+   "est_lmt": 12.06
+  },
+  {
+   "state": "Uttar Pradesh",
+   "lat": 26.38,
+   "lon": 80.12,
+   "p_disrupt": 0.0338,
+   "sev": 0.25,
+   "est_lmt": 9.31
+  }
+ ],
+ "hubs": [
+  {
+   "hub": "Delhi NCR",
+   "lat": 28.61,
+   "lon": 77.21
+  },
+  {
+   "hub": "Mumbai",
+   "lat": 19.08,
+   "lon": 72.88
+  },
+  {
+   "hub": "Kolkata",
+   "lat": 22.57,
+   "lon": 88.36
+  },
+  {
+   "hub": "Chennai",
+   "lat": 13.08,
+   "lon": 80.27
+  },
+  {
+   "hub": "Bengaluru",
+   "lat": 12.97,
+   "lon": 77.59
+  },
+  {
+   "hub": "Hyderabad",
+   "lat": 17.39,
+   "lon": 78.49
+  }
+ ]
+}

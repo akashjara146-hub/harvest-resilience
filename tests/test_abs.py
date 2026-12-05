@@ -138,3 +138,20 @@ def test_sensitivity_sweep_shapes_and_defaults_match_main_experiment():
     # arms only appear where they can act
     assert not [r for r in S["rows"] if r["arm"] == "transfer" and r["scenario"] != "warehouse"]
     import json; json.dumps(S, allow_nan=False)
+
+def test_wheat_is_a_second_configuration_of_the_same_engine():
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("run_all", os.path.join(HERE, "..", "scripts", "run_all.py")); ra = importlib.util.module_from_spec(spec); spec.loader.exec_module(ra)
+    rows = [dict(state=s, p_disrupt=p, sev=0.2) for s, p in [("Punjab", .1), ("Haryana", .12), ("Madhya Pradesh", .2), ("Rajasthan", .15), ("Uttar Pradesh", .18), ("Bihar", .2)]]
+    W = ra.wheat_inputs(rows, NET)
+    names = [o["state"] for o in W["origins"]]
+    assert names[0] == "Punjab" and "Bihar" not in names and all(o["est_lmt"] >= ra.WHEAT_MIN_LMT for o in W["origins"])   # 1 LMT floor, largest first
+    assert W["hubs"] == H and W["rms"] == "2024-25"
+    out = abs_export.build_wheat(W, mc_seasons=20, experiments=True)
+    assert out["crop"] == "Wheat" and out["assumptions"]["K"] == 1.0 and out["montecarlo"]["n"] == 20
+    assert out["assumptions"]["hub_cover_days"] == max(7, out["assumptions"]["longest_haul_days"] + abs_export.WHEAT_COVER_MARGIN)
+    assert Network(W["origins"], H, K=1.0, COVER=out["assumptions"]["hub_cover_days"]).run()["unmet_pct"] < 1e-9   # no shortfall without a shock
+    assert out["mitigation_analysis"]["n_tests"] == 5 * 6 * 5 and len(out["criticality"]) == len(W["origins"])
+    f = {x["state"]: x for x in out["ml_to_farmer"]}["Punjab"]
+    assert f["volume_t"] == round(124.56 * 1e5)                                # wheat is grain: no paddy-to-rice factor
+    json.dumps(out, allow_nan=False)

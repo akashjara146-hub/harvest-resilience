@@ -196,6 +196,7 @@ def evaluate(df, from_year, seed=42, boot=400, compare=True):
     out = dict(from_year=int(from_year), n=int(len(P)), clusters="state-year", final_model=FINAL, labels=BASELINES, per_year=per_year, pooled=pooled, ci=ci,
                gap_ci=gap_ci, years_model_wins=years_won, n_years=len(per_year), calibration=cal)
     out["severity_check"] = severity_check(df, P)
+    out["severity_check_wheat"] = severity_check(df, P, crop="Wheat")     # the wheat network's severity, checked the same way
     if compare:
         mods = {}
         for k in ("xgboost", "random_forest"):
@@ -436,12 +437,20 @@ def lookup_tables(oof, auc):
                  year_min=int(oof["year"].min()), year_max=int(oof["year"].max()))
     return index, docs
 
-def risk_tables(preds, crop_for_network="Rice"):
-    """Dashboard tables from HELD-OUT predictions (records the model never trained on). Not forecasts."""
-    st = preds.groupby("state").agg(n=("pred", "size"), disruptions=("disrupted", "sum"), mean_p=("pred", "mean")).reset_index().sort_values("mean_p", ascending=False)
-    r = preds[preds["crop"].str.lower() == crop_for_network.lower()]
+NETWORK_CROPS = ("Rice", "Wheat")     # crops with a supply network (rice: CFPP paddy; wheat: RMS procurement)
+
+def _network_table(preds, crop):
+    """Per state, for one crop: mean held-out probability and median shortfall in disruption years (the ABS inputs)."""
+    r = preds[preds["crop"].str.lower() == crop.lower()]
     net = r.groupby("state").agg(p_disrupt=("pred", "mean"), n=("pred", "size"))
     sev = (_sev_table(r) / 100).rename("sev")
     net = net.join(sev); net["sev"] = net["sev"].fillna(SEV_DEFAULT / 100)
-    return dict(states=json.loads(st.round(4).to_json(orient="records")), network=json.loads(net.round(4).reset_index().to_json(orient="records")),
+    return json.loads(net.round(4).reset_index().to_json(orient="records"))
+
+def risk_tables(preds, crop_for_network="Rice"):
+    """Dashboard tables from HELD-OUT predictions (records the model never trained on). Not forecasts.
+    network = the rice table (kept for the rice network); network_by_crop has one table per crop in NETWORK_CROPS."""
+    st = preds.groupby("state").agg(n=("pred", "size"), disruptions=("disrupted", "sum"), mean_p=("pred", "mean")).reset_index().sort_values("mean_p", ascending=False)
+    by = {c: _network_table(preds, c) for c in dict.fromkeys((crop_for_network,) + NETWORK_CROPS)}
+    return dict(states=json.loads(st.round(4).to_json(orient="records")), network=by[crop_for_network], network_by_crop=by,
                 global_mean_p=float(preds["pred"].mean()))

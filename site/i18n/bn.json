@@ -529,5 +529,22 @@
 "of": "এর মধ্যে",
 "seasons that change": "যে মরসুমে পরিবর্তন হয়",
 "The average change is not clearly different from 0, because a few seasons dominate it.": "গড় পরিবর্তন 0 থেকে স্পষ্টভাবে আলাদা নয়, কারণ কয়েকটি মরসুম এতে প্রাধান্য পায়।",
-"Yet rain does not improve out-of-time ROC-AUC": "তবু বৃষ্টি সময়-বহির্ভূত ROC-AUC বাড়ায় না"
+"Yet rain does not improve out-of-time ROC-AUC": "তবু বৃষ্টি সময়-বহির্ভূত ROC-AUC বাড়ায় না",
+"? = the 95% interval of the average change includes 0.": "? = গড় পরিবর্তনের 95% ব্যবধান 0 অন্তর্ভুক্ত করে।",
+"Against no mitigation, same seasons for every response · – = not triggered": "প্রশমন ছাড়া তুলনায়, প্রতিটি পদক্ষেপের জন্য একই মরসুম · – = চালু হয়নি",
+"Change in unmet wheat demand, by response": "গমের অপূর্ণ চাহিদার পরিবর্তন, পদক্ষেপ অনুযায়ী",
+"Expected farm loss, kt": "প্রত্যাশিত খামার ক্ষতি, kt",
+"ML-risk shocks / uniform shocks": "ML-ঝুঁকি ধাক্কা / সমান ধাক্কা",
+"Procured, LMT": "সংগ্রহ, LMT",
+"Procurement in the latest RMS year; ML wheat risk from held-out records": "সর্বশেষ RMS বছরের সংগ্রহ; হোল্ড-আউট রেকর্ড থেকে ML গমের ঝুঁকি",
+"Routes are great-circle distances; the 90-day arrival curve is read as the rabi season; hub demand is equal across hubs.": "পথগুলি সরলরেখা (গ্রেট-সার্কেল) দূরত্ব; 90-দিনের আগমন বক্ররেখাকে রবি মরসুম ধরা হয়েছে; সব হাবের চাহিদা সমান।",
+"Wheat network: the same agents, a second crop": "গম নেটওয়ার্ক: একই এজেন্ট, দ্বিতীয় ফসল",
+"Wheat results are illustrative: the arrival curve, equal hub demand and great-circle routes are assumptions, and no real wheat flow data exist to validate them.": "গমের ফলাফল দৃষ্টান্তমূলক: আগমন বক্ররেখা, সমান হাব চাহিদা ও গ্রেট-সার্কেল পথ অনুমান, এবং এগুলি যাচাইয়ের জন্য গম প্রবাহের কোনো বাস্তব তথ্য নেই।",
+"Wheat states": "গম রাজ্য",
+"Wheat uses the same network engine, agents and mitigation responses as rice, with the states that procure wheat, their procurement volumes and the ML wheat probability and severity.": "গম ধানের মতোই একই নেটওয়ার্ক ইঞ্জিন, এজেন্ট ও প্রশমন পদক্ষেপ ব্যবহার করে, গম সংগ্রহকারী রাজ্য, তাদের সংগ্রহের পরিমাণ এবং ML গমের সম্ভাবনা ও তীব্রতা সহ।",
+"mean unmet hub demand": "গড় অপূর্ণ হাব চাহিদা",
+"no single response helps": "কোনো একক পদক্ষেপ সাহায্য করে না",
+"seasons": "মরসুম",
+"seasons with a shortfall": "ঘাটতির মরসুম",
+"wheat procured,": "গম সংগৃহীত,"
 }

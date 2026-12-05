@@ -33,6 +33,7 @@ def test_model_learns_synthetic_risk_and_tables():
     assert r["metrics"]["roc_auc_random_split"] > 0.6
     t = ml.risk_tables(r["preds"])
     assert t["states"] and t["network"] and all(0 <= x["p_disrupt"] <= 1 for x in t["network"]) and all(0.15 <= x["sev"] <= 0.6 for x in t["network"])
+    assert set(t["network_by_crop"]) >= {"Rice", "Wheat"} and t["network_by_crop"]["Rice"] == t["network"]   # one table per network crop
 
 def test_lookup_is_out_of_fold_and_nested():
     df = ml.add_labels(synth().assign(**{"yield": lambda d: d.production / d.area}))

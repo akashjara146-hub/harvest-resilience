@@ -383,6 +383,18 @@ tr[data-row]{cursor:pointer}tr.sel{background:var(--surface-2)}
     </div>
     <div class="callout warn">These are model rankings, not operational advice. The network is illustrative and has no storage, spoilage or trucking costs, so it cannot say whether a response pays for itself.</div>
   </div>
+  <div id="wheat" hidden>
+    <h3 class="sub-h" style="margin-top:6px">Wheat network: the same agents, a second crop</h3>
+    <p class="panel-sub" id="wheat-sub"></p>
+    <div class="kpi-row mb" id="wheat-kpis"></div>
+    <div class="grid-2b mb">
+      <div class="panel"><h3>Wheat states</h3><div class="panel-sub">Procurement in the latest RMS year; ML wheat risk from held-out records</div>
+        <div class="table-wrap"><table><thead><tr><th>State</th><th class="num">Procured, LMT</th><th class="num">ML probability</th><th class="num">Typical shortfall</th><th class="num">Expected farm loss, kt</th></tr></thead><tbody id="wheat-states"></tbody></table></div></div>
+      <div class="panel"><h3>Change in unmet wheat demand, by response</h3><div class="panel-sub">Against no mitigation, same seasons for every response · – = not triggered</div>
+        <div class="table-wrap"><table><thead><tr id="wheat-mit-h"></tr></thead><tbody id="wheat-mit"></tbody></table></div></div>
+    </div>
+    <div class="callout warn mb" id="wheat-read"></div>
+  </div>
   <details class="more" id="mit-old" hidden><summary>Earlier experiments: does the risk model change the answer?</summary>
   <div id="rvu" hidden>
     <h3 class="sub-h" style="margin-top:6px">Does the risk model change the answer?</h3>
@@ -966,6 +978,25 @@ if(risk&&risk.states){ const sts=risk.states.filter(r=>r.n>=100).sort((a,b)=>b.m
   $('risk-type').innerHTML=rows.slice().sort((a,b)=>b.p_disrupt-a.p_disrupt).map(r=>`<tr><td><b>${esc(r.state)}</b></td><td class="num" style="color:${ramp(r.p_disrupt,.1,.15)}">${pct(100*r.p_disrupt)}</td><td class="num">${pct(100*r.sev)}</td><td style="white-space:normal;min-width:180px">${typeOf(r)}</td></tr>`).join('')||'<tr><td colspan="4" class="empty">No live data yet.</td></tr>'; }
 
 /* Module 2: risk mitigation analysis (pipeline: every response on the same seasons, Wilcoxon + Holm) */
+{ const W=abs&&abs.wheat;
+  if(W&&W.origins&&W.origins.length){ $('wheat').hidden=false; const S_=s=>`<span>${esc(s)}</span>`, pc=v=>(100*v).toFixed(1)+'%';
+    const tot=W.origins.reduce((s,o)=>s+o.est_lmt,0), MC=W.montecarlo, RU=W.risk_vs_uniform, MA=W.mitigation_analysis;
+    $('wheat-sub').innerHTML=S_('Wheat uses the same network engine, agents and mitigation responses as rice, with the states that procure wheat, their procurement volumes and the ML wheat probability and severity.')+' '+S_('Routes are great-circle distances; the 90-day arrival curve is read as the rabi season; hub demand is equal across hubs.');
+    const k=[[tot.toFixed(1)+' LMT',S_('wheat procured, ')+W.origins.length+' '+S_('states')+(W.note&&/RMS (\S+)/.test(W.note)?' (RMS '+W.note.match(/RMS (\S+)/)[1]+')':'')],
+      MC?[MC.mean_unmet_pct.toFixed(3)+'%',S_('mean unmet hub demand')+` (${MC.n.toLocaleString('en-IN')} `+S_('seasons')+')']:null,
+      RU?[RU.risk.mean_unmet_pct.toFixed(3)+'% / '+RU.uniform.mean_unmet_pct.toFixed(3)+'%',S_('ML-risk shocks / uniform shocks')+` (95% CI ${RU.diff_unmet_ci.slice(1).map(v=>v.toFixed(3)).join(' '+S_('to')+' ')})`]:null].filter(Boolean);
+    $('wheat-kpis').innerHTML=k.map(([v,l])=>`<div class="kpi"><div class="kpi-v">${v}</div><div class="kpi-l">${l}</div></div>`).join('');
+    const F={}; (W.ml_to_farmer||[]).forEach(f=>F[f.state]=f);
+    $('wheat-states').innerHTML=W.origins.slice().sort((a,b)=>b.p_disrupt-a.p_disrupt).map(o=>`<tr><td>${esc(o.state)}</td><td class="num">${o.est_lmt.toFixed(1)}</td><td class="num">${pc(o.p_disrupt)}</td><td class="num">${pc(o.sev)}</td><td class="num">${F[o.state]?Math.round(F[o.state].expected_farm_loss_t/1000).toLocaleString('en-IN'):'–'}</td></tr>`).join('');
+    if(MA){ const arms=MA.arms.filter(a=>a.arm!=='none');
+      $('wheat-mit-h').innerHTML='<th>'+S_('Scenario')+'</th>'+arms.map(a=>`<th class="num">${S_(a.label)}</th>`).join('');
+      $('wheat-mit').innerHTML=MA.scenarios.map(sc=>'<tr><td>'+S_(sc.label)+'</td>'+arms.map(a=>{ const A=sc.arms.find(x=>x.arm===a.arm), q=A&&A.kpis[1], v=q&&q.improvement_pct;
+        const none=!q||(q.seasons_better===0&&q.seasons_worse===0), ok=q&&(q.diff_ci[1]>0||q.diff_ci[2]<0);
+        return `<td class="num" style="color:${none?'var(--text-2)':v>0&&ok?'var(--blue)':v<0&&ok?'var(--crit)':'var(--text-2)'}">${none||v==null?'–':(v>0?'−':'+')+Math.abs(v).toFixed(0)+'%'+(ok?'':' ?')}</td>`; }).join('')+'</tr>').join('');
+      const best=MA.scenarios.map(sc=>{ const c=sc.arms.filter(a=>a.arm!=='none'&&a.arm!=='all'&&a.kpis[1].improvement_pct>0).sort((x,y)=>x.kpis[1].mean-y.kpis[1].mean)[0];
+        return S_(sc.label)+` (${sc.seasons_with_shortfall} / ${MA.seasons} `+S_('seasons with a shortfall')+'): '+(c?S_(c.label):S_('no single response helps')); }).join(' · ');
+      $('wheat-read').innerHTML='<b>'+S_('Best single response')+'</b>: '+best+'. '+S_('? = the 95% interval of the average change includes 0.')+' '+S_('Wheat results are illustrative: the arrival curve, equal hub demand and great-circle routes are assumptions, and no real wheat flow data exist to validate them.'); }
+  } }
 { const MA=abs&&abs.mitigation_analysis;
   if(!MA){ $('mit-none').hidden=false; $('mit-none').innerHTML=abs?S_('The mitigation experiment has not run yet: it is added by the weekly full pipeline. Until then, try the responses in the simulator (Module 3).'):S_('Simulation results not generated yet.'); }
   else { $('mit-body').hidden=false;

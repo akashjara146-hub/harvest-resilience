@@ -529,5 +529,22 @@
 "of": "ਵਿੱਚੋਂ",
 "seasons that change": "ਬਦਲਣ ਵਾਲੇ ਮੌਸਮ",
 "The average change is not clearly different from 0, because a few seasons dominate it.": "ਔਸਤ ਬਦਲਾਅ 0 ਤੋਂ ਸਾਫ਼ ਵੱਖਰਾ ਨਹੀਂ, ਕਿਉਂਕਿ ਕੁਝ ਮੌਸਮ ਇਸ ਉੱਤੇ ਹਾਵੀ ਹਨ।",
-"Yet rain does not improve out-of-time ROC-AUC": "ਫਿਰ ਵੀ ਮੀਂਹ ਸਮੇਂ-ਬਾਹਰ ROC-AUC ਨਹੀਂ ਸੁਧਾਰਦਾ"
+"Yet rain does not improve out-of-time ROC-AUC": "ਫਿਰ ਵੀ ਮੀਂਹ ਸਮੇਂ-ਬਾਹਰ ROC-AUC ਨਹੀਂ ਸੁਧਾਰਦਾ",
+"? = the 95% interval of the average change includes 0.": "? = ਔਸਤ ਬਦਲਾਅ ਦਾ 95% ਅੰਤਰਾਲ 0 ਨੂੰ ਸ਼ਾਮਲ ਕਰਦਾ ਹੈ।",
+"Against no mitigation, same seasons for every response · – = not triggered": "ਬਿਨਾਂ ਰੋਕਥਾਮ ਦੇ ਮੁਕਾਬਲੇ, ਹਰ ਉਪਾਅ ਲਈ ਉਹੀ ਮੌਸਮ · – = ਲਾਗੂ ਨਹੀਂ ਹੋਇਆ",
+"Change in unmet wheat demand, by response": "ਕਣਕ ਦੀ ਅਧੂਰੀ ਮੰਗ ਵਿੱਚ ਬਦਲਾਅ, ਉਪਾਅ ਅਨੁਸਾਰ",
+"Expected farm loss, kt": "ਉਮੀਦਤ ਖੇਤੀ ਨੁਕਸਾਨ, kt",
+"ML-risk shocks / uniform shocks": "ML-ਜੋਖਮ ਝਟਕੇ / ਇਕਸਾਰ ਝਟਕੇ",
+"Procured, LMT": "ਖਰੀਦ, LMT",
+"Procurement in the latest RMS year; ML wheat risk from held-out records": "ਨਵੀਨਤਮ RMS ਸਾਲ ਦੀ ਖਰੀਦ; ਹੋਲਡ-ਆਊਟ ਰਿਕਾਰਡਾਂ ਤੋਂ ML ਕਣਕ ਜੋਖਮ",
+"Routes are great-circle distances; the 90-day arrival curve is read as the rabi season; hub demand is equal across hubs.": "ਰਸਤੇ ਸਿੱਧੀਆਂ (ਗ੍ਰੇਟ-ਸਰਕਲ) ਦੂਰੀਆਂ ਹਨ; 90-ਦਿਨ ਦੀ ਆਮਦ ਵਕਰ ਨੂੰ ਹਾੜ੍ਹੀ ਮੌਸਮ ਮੰਨਿਆ ਗਿਆ ਹੈ; ਸਾਰੇ ਹੱਬਾਂ ਦੀ ਮੰਗ ਬਰਾਬਰ ਹੈ।",
+"Wheat network: the same agents, a second crop": "ਕਣਕ ਨੈੱਟਵਰਕ: ਉਹੀ ਏਜੰਟ, ਦੂਜੀ ਫ਼ਸਲ",
+"Wheat results are illustrative: the arrival curve, equal hub demand and great-circle routes are assumptions, and no real wheat flow data exist to validate them.": "ਕਣਕ ਦੇ ਨਤੀਜੇ ਉਦਾਹਰਣੀ ਹਨ: ਆਮਦ ਵਕਰ, ਬਰਾਬਰ ਹੱਬ ਮੰਗ ਅਤੇ ਗ੍ਰੇਟ-ਸਰਕਲ ਰਸਤੇ ਧਾਰਨਾਵਾਂ ਹਨ, ਅਤੇ ਇਹਨਾਂ ਨੂੰ ਜਾਂਚਣ ਲਈ ਕਣਕ ਦੇ ਵਹਾਅ ਦਾ ਕੋਈ ਅਸਲ ਡੇਟਾ ਨਹੀਂ ਹੈ।",
+"Wheat states": "ਕਣਕ ਰਾਜ",
+"Wheat uses the same network engine, agents and mitigation responses as rice, with the states that procure wheat, their procurement volumes and the ML wheat probability and severity.": "ਕਣਕ ਚੌਲਾਂ ਵਾਲਾ ਹੀ ਨੈੱਟਵਰਕ ਇੰਜਣ, ਏਜੰਟ ਅਤੇ ਰੋਕਥਾਮ ਉਪਾਅ ਵਰਤਦੀ ਹੈ, ਕਣਕ ਖਰੀਦਣ ਵਾਲੇ ਰਾਜਾਂ, ਉਹਨਾਂ ਦੀ ਖਰੀਦ ਮਾਤਰਾ ਅਤੇ ML ਕਣਕ ਸੰਭਾਵਨਾ ਤੇ ਗੰਭੀਰਤਾ ਨਾਲ।",
+"mean unmet hub demand": "ਔਸਤ ਅਧੂਰੀ ਹੱਬ ਮੰਗ",
+"no single response helps": "ਕੋਈ ਇਕੱਲਾ ਉਪਾਅ ਮਦਦ ਨਹੀਂ ਕਰਦਾ",
+"seasons": "ਮੌਸਮ",
+"seasons with a shortfall": "ਘਾਟ ਵਾਲੇ ਮੌਸਮ",
+"wheat procured,": "ਕਣਕ ਖਰੀਦੀ ਗਈ,"
 }

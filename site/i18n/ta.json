@@ -529,5 +529,22 @@
 "of": "இல்",
 "seasons that change": "மாறும் பருவங்கள்",
 "The average change is not clearly different from 0, because a few seasons dominate it.": "சராசரி மாற்றம் 0-இலிருந்து தெளிவாக வேறுபடவில்லை, சில பருவங்கள் அதை ஆதிக்கம் செய்வதால்.",
-"Yet rain does not improve out-of-time ROC-AUC": "ஆனாலும் மழை கால-வெளி ROC-AUC-ஐ மேம்படுத்தவில்லை"
+"Yet rain does not improve out-of-time ROC-AUC": "ஆனாலும் மழை கால-வெளி ROC-AUC-ஐ மேம்படுத்தவில்லை",
+"? = the 95% interval of the average change includes 0.": "? = சராசரி மாற்றத்தின் 95% இடைவெளி 0 ஐ உள்ளடக்கியது.",
+"Against no mitigation, same seasons for every response · – = not triggered": "தணிப்பு இல்லாததுடன் ஒப்பிட்டு, ஒவ்வொரு நடவடிக்கைக்கும் அதே பருவங்கள் · – = தூண்டப்படவில்லை",
+"Change in unmet wheat demand, by response": "கோதுமை நிறைவேறாத தேவையில் மாற்றம், நடவடிக்கை வாரியாக",
+"Expected farm loss, kt": "எதிர்பார்க்கப்படும் பண்ணை இழப்பு, kt",
+"ML-risk shocks / uniform shocks": "ML-அபாய அதிர்ச்சிகள் / சீரான அதிர்ச்சிகள்",
+"Procured, LMT": "கொள்முதல், LMT",
+"Procurement in the latest RMS year; ML wheat risk from held-out records": "சமீபத்திய RMS ஆண்டின் கொள்முதல்; ஒதுக்கப்பட்ட பதிவுகளிலிருந்து ML கோதுமை அபாயம்",
+"Routes are great-circle distances; the 90-day arrival curve is read as the rabi season; hub demand is equal across hubs.": "வழிகள் நேர்கோட்டு (கிரேட்-சர்க்கிள்) தூரங்கள்; 90-நாள் வரவு வளைவு ரபி பருவமாக எடுக்கப்பட்டது; எல்லா மையங்களின் தேவையும் சமம்.",
+"Wheat network: the same agents, a second crop": "கோதுமை வலையமைப்பு: அதே முகவர்கள், இரண்டாவது பயிர்",
+"Wheat results are illustrative: the arrival curve, equal hub demand and great-circle routes are assumptions, and no real wheat flow data exist to validate them.": "கோதுமை முடிவுகள் விளக்கத்திற்கானவை: வரவு வளைவு, சமமான மைய தேவை, கிரேட்-சர்க்கிள் வழிகள் அனுமானங்கள்; இவற்றைச் சரிபார்க்க உண்மையான கோதுமை ஓட்டத் தரவு இல்லை.",
+"Wheat states": "கோதுமை மாநிலங்கள்",
+"Wheat uses the same network engine, agents and mitigation responses as rice, with the states that procure wheat, their procurement volumes and the ML wheat probability and severity.": "கோதுமை அரிசியைப் போலவே அதே வலையமைப்பு இயந்திரம், முகவர்கள், தணிப்பு நடவடிக்கைகளைப் பயன்படுத்துகிறது; கோதுமை கொள்முதல் செய்யும் மாநிலங்கள், அவற்றின் கொள்முதல் அளவு, ML கோதுமை நிகழ்தகவு மற்றும் தீவிரத்துடன்.",
+"mean unmet hub demand": "சராசரி நிறைவேறாத மைய தேவை",
+"no single response helps": "எந்த ஒரு நடவடிக்கையும் உதவவில்லை",
+"seasons": "பருவங்கள்",
+"seasons with a shortfall": "பற்றாக்குறை பருவங்கள்",
+"wheat procured,": "கொள்முதல் செய்த கோதுமை,"
 }

@@ -924,5 +924,22 @@
 "of": "में से",
 "seasons that change": "बदलने वाले मौसम",
 "The average change is not clearly different from 0, because a few seasons dominate it.": "औसत बदलाव 0 से साफ़ अलग नहीं है, क्योंकि कुछ मौसम इस पर हावी हैं।",
-"Yet rain does not improve out-of-time ROC-AUC": "फिर भी बारिश समय-बाहर ROC-AUC नहीं सुधारती"
+"Yet rain does not improve out-of-time ROC-AUC": "फिर भी बारिश समय-बाहर ROC-AUC नहीं सुधारती",
+"? = the 95% interval of the average change includes 0.": "? = औसत बदलाव का 95% अंतराल 0 को शामिल करता है।",
+"Against no mitigation, same seasons for every response · – = not triggered": "बिना शमन की तुलना में, हर उपाय के लिए वही मौसम · – = लागू नहीं हुआ",
+"Change in unmet wheat demand, by response": "गेहूँ की अपूर्ण माँग में बदलाव, उपाय के अनुसार",
+"Expected farm loss, kt": "अपेक्षित कृषि हानि, kt",
+"ML-risk shocks / uniform shocks": "ML-जोखिम झटके / समान झटके",
+"Procured, LMT": "खरीद, LMT",
+"Procurement in the latest RMS year; ML wheat risk from held-out records": "नवीनतम RMS वर्ष की खरीद; होल्ड-आउट रिकॉर्ड से ML गेहूँ जोखिम",
+"Routes are great-circle distances; the 90-day arrival curve is read as the rabi season; hub demand is equal across hubs.": "मार्ग सीधी (ग्रेट-सर्कल) दूरियाँ हैं; 90-दिन की आवक वक्र को रबी मौसम माना गया है; सभी हब की माँग बराबर है।",
+"Wheat network: the same agents, a second crop": "गेहूँ नेटवर्क: वही एजेंट, दूसरी फसल",
+"Wheat results are illustrative: the arrival curve, equal hub demand and great-circle routes are assumptions, and no real wheat flow data exist to validate them.": "गेहूँ के परिणाम उदाहरणात्मक हैं: आवक वक्र, बराबर हब माँग और ग्रेट-सर्कल मार्ग मान्यताएँ हैं, और इन्हें जाँचने के लिए गेहूँ प्रवाह का कोई वास्तविक डेटा नहीं है।",
+"Wheat states": "गेहूँ राज्य",
+"Wheat uses the same network engine, agents and mitigation responses as rice, with the states that procure wheat, their procurement volumes and the ML wheat probability and severity.": "गेहूँ चावल जैसा ही नेटवर्क इंजन, एजेंट और शमन उपाय इस्तेमाल करता है, गेहूँ खरीदने वाले राज्यों, उनकी खरीद मात्रा और ML गेहूँ संभावना व गंभीरता के साथ।",
+"mean unmet hub demand": "औसत अपूर्ण हब माँग",
+"no single response helps": "कोई एक उपाय मदद नहीं करता",
+"seasons": "मौसम",
+"seasons with a shortfall": "कमी वाले मौसम",
+"wheat procured,": "गेहूँ खरीदा गया,"
 }

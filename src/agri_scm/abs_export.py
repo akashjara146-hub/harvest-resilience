@@ -45,7 +45,7 @@ def risk_vs_uniform(O, H, kw, seasons=1000, seed=2026):
     for name, P, x in [("+2 days of cover at every hub", dict(COVER=cover(list(range(len(H))), 2)), {}),
                        ("+6 days of cover at the 2 most exposed hubs (" + " and ".join(hubs[j] for j in top2) + ")", dict(COVER=cover(top2, 6)), {}),
                        ("2x dispatch in the 3 highest-risk states (" + ", ".join(names[i] for i in top3) + ")", {}, dict(thru_o=dict(i=top3, mult=2.0, start=0, dur=120)))]:
-        A, _ = mc(Network(O, H, **kw, **P), p, sev, **x)
+        A, _ = mc(Network(O, H, **{**kw, **P}), p, sev, **x)
         levers.append(dict(lever=name, mean_unmet_pct=round(float(A[:, 0].mean()), 5), mean_stockout_hub_days=round(float(A[:, 1].mean()), 4),
                            unmet_cut_pct=round(100 * (1 - A[:, 0].mean() / A_r[:, 0].mean()), 1) if A_r[:, 0].mean() > 0 else None,
                            diff_unmet_ci=_ci(A[:, 0] - A_r[:, 0])))
@@ -93,7 +93,7 @@ def risk_aware(O, H, kw, seasons=1000, seed=2026, extra_hub_days=None):
                          vs_even_unmet_ci=None if k in ("fixed", "even") else _ci(A[:, 0] - E[:, 0])))
     # mechanism: is the buyers' harm caused by the dispatch limit of the states they shift towards?
     nm = min(seasons, 1000); free = dict(THRU=10.0)
-    f0, b0 = mc(Network(O, H, **kw, **free), nm), mc(Network(O, H, **kw, **free, SOURCING="risk", RISK_AVERSION=1.0), nm)
+    f0, b0 = mc(Network(O, H, **{**kw, **free}), nm), mc(Network(O, H, **kw, **free, SOURCING="risk", RISK_AVERSION=1.0), nm)
     mech = dict(seasons=nm, dispatch_limit_x_peak=10.0, fixed_unmet_pct=round(float(f0[:, 0].mean()), 5), ml_buyers_unmet_pct=round(float(b0[:, 0].mean()), 5),
                 diff_unmet_ci=_ci(b0[:, 0] - f0[:, 0]))
     return dict(seasons=seasons, extra_hub_days=extra, top_risk_states=[names[i] for i in top3],
@@ -160,7 +160,7 @@ def mitigation_analysis(O, H, kw, seasons=500, seed=2026):
     levels = np.quantile([o["p_disrupt"] for o in O], [1 / 3, 2 / 3])
     risk = [dict(state=o["state"], p_disrupt=o["p_disrupt"], sev=o["sev"],
                  level="High" if o["p_disrupt"] > levels[1] else "Medium" if o["p_disrupt"] > levels[0] else "Low") for o in O]
-    nets = {k: Network(O, H, **kw, **P) for k, _, P in ARMS}; out = []; tests = []
+    nets = {k: Network(O, H, **{**kw, **P}) for k, _, P in ARMS}; out = []; tests = []
     for si, (sk, sl, sd) in enumerate(MIT_SCEN):
         specs = _seasons(sk, O, H, seasons, seed + si)
         R = {}
@@ -300,7 +300,7 @@ def build(net_inputs, live=None, mc_seasons=1000, experiments=True):
                        "Punjab + Haryana warehouse failure": storage(PH), "Chhattisgarh harvest -50%": harvest(["Chhattisgarh"], .5)}.items():
         rows = []
         for sn, p in STRATS:
-            nn = Network(O, H, **kw, **p); r = nn.run(cuts); base = nn.run()
+            nn = Network(O, H, **{**kw, **p}); r = nn.run(cuts); base = nn.run()
             ia = [idx[s] for s in PH] if "Punjab" in name else [idx["Chhattisgarh"]]
             off = float(r["shipped_o"][ia].sum() / r["proc_o"][ia].sum()); offb = float(base["shipped_o"][ia].sum() / base["proc_o"][ia].sum())
             rows.append(dict(strategy=sn, **_m(r), farmer_offtake=round(off, 4), farmer_offtake_normal=round(offb, 4)))
@@ -308,7 +308,7 @@ def build(net_inputs, live=None, mc_seasons=1000, experiments=True):
     out["mitigation"] = mit
     cp, bs = Network(O, H, **kw), Network(O, H, **kw, COVER=14, THRU=2.0); farm = []
     for s, i in idx.items():
-        o = O[i]; vol = o["est_lmt"] * 1e5 * 0.67; hit = harvest([s], o["sev"])
+        o = O[i]; vol = o["est_lmt"] * 1e5 * n.P["K"]; hit = harvest([s], o["sev"])
         farm.append(dict(state=s, p_disrupt=o["p_disrupt"], sev=o["sev"], volume_t=round(vol), expected_farm_loss_t=round(o["p_disrupt"] * o["sev"] * vol),
                          hub_unmet_now_pct=round(float(cp.run(hit)["unmet_pct"]), 4), hub_unmet_buffer_surge_pct=round(float(bs.run(hit)["unmet_pct"]), 4)))
     out["ml_to_farmer"] = sorted(farm, key=lambda x: -x["expected_farm_loss_t"])
@@ -317,4 +317,40 @@ def build(net_inputs, live=None, mc_seasons=1000, experiments=True):
         out["risk_aware"] = risk_aware(O, H, kw, mc_seasons)
         out["mitigation_analysis"] = mitigation_analysis(O, H, kw, min(mc_seasons, 600))
         out["sensitivity"] = sensitivity(O, H, kw, min(mc_seasons, 200))
+    return out
+
+
+# --- Wheat: the same engine, a second crop configuration ---------------------------------------------------------------
+WHEAT_K = 1.0      # procured wheat is grain already (rice: K = 0.67 turns paddy into rice)
+WHEAT_COVER_MARGIN = 3   # days of hub cover beyond the longest wheat haul
+
+def build_wheat(net_inputs, mc_seasons=1000, experiments=True):
+    """Wheat network: the same agents, rules, scenarios and mitigation arms as rice, with wheat origins (RMS procurement
+    states), the wheat ML probability and severity, K = 1. Road distances are great-circle x 1.3 (the live routes cover the
+    rice states only). The arrival curve keeps the 90-day shape of the rice engine, read as the rabi marketing season
+    (April to June); hub demand is again equal across hubs."""
+    O, H = net_inputs["origins"], net_inputs["hubs"]; idx = {o["state"]: i for i, o in enumerate(O)}
+    # hub cover: wheat comes from 5 northern and central states, so the southern hubs are up to a week away. The rice
+    # cover (7 days) would leave them empty before the first delivery in every season, even with no disruption, so
+    # wheat hubs hold the longest haul plus WHEAT_COVER_MARGIN days (central-pool stock is held all year).
+    lag = Network(O, H, K=WHEAT_K).lag; cover = max(7, int(lag.max()) + WHEAT_COVER_MARGIN)
+    kw = dict(K=WHEAT_K, COVER=cover)
+    n = Network(O, H, **kw)
+    out = dict(generated_at=dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), crop="Wheat", routes="great-circle x 1.3 (assumption)",
+               note=net_inputs.get("note"), origins=[dict(state=o["state"], est_lmt=o["est_lmt"], p_disrupt=o["p_disrupt"], sev=o["sev"]) for o in O],
+               assumptions=dict(hub_cover_days=cover, longest_haul_days=int(lag.max()), demand_share_of_supply=0.95, dispatch_limit_x_peak=1.25, equal_hub_demand=True, K=WHEAT_K,
+                                arrival="90-day curve of the rice engine, read as the rabi season (April-June)",
+                                note="Illustrative and not validated: no real node-to-node flow data."))
+    out["montecarlo"] = n.monte_carlo(mc_seasons)
+    crit, farm = [], []
+    for s, i in idx.items():
+        o = O[i]; r = n.run([dict(i=i, start=0, dur=90, cut=.5, kind="harvest")])
+        crit.append(dict(state=s, est_lmt=o["est_lmt"], unmet_pct_harvest_minus50=round(float(r["unmet_pct"]), 4), p_disrupt=o["p_disrupt"]))
+        vol = o["est_lmt"] * 1e5 * WHEAT_K
+        farm.append(dict(state=s, p_disrupt=o["p_disrupt"], sev=o["sev"], volume_t=round(vol), expected_farm_loss_t=round(o["p_disrupt"] * o["sev"] * vol)))
+    out["criticality"] = sorted(crit, key=lambda x: -x["unmet_pct_harvest_minus50"])
+    out["ml_to_farmer"] = sorted(farm, key=lambda x: -x["expected_farm_loss_t"])
+    if experiments:
+        out["risk_vs_uniform"] = risk_vs_uniform(O, H, kw, mc_seasons)
+        out["mitigation_analysis"] = mitigation_analysis(O, H, kw, min(mc_seasons, 600))
     return out
