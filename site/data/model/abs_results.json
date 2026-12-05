@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-04T19:28:27Z",
+ "generated_at": "2026-12-05T01:44:57Z",
  "routes": "live road routes",
  "assumptions": {
   "hub_cover_days": 7,
@@ -66,11 +66,11 @@
   }
  ],
  "montecarlo": {
-  "n": 500,
-  "mean_unmet_pct": 0.032185434358637535,
+  "n": 4000,
+  "mean_unmet_pct": 0.05936629131236413,
   "p90_unmet_pct": 0.0,
-  "p_over_1pct": 0.012,
-  "mean_states_disrupted": 1.916
+  "p_over_1pct": 0.0205,
+  "mean_states_disrupted": 2.01825
  },
  "criticality": [
   {
@@ -5924,48 +5924,8 @@
       "real": false
      },
      {
-      "scenario": "drought",
+      "scenario": "transport",
       "arm": "sourcing",
-      "verdicts": {
-       "4": "better",
-       "7": "better",
-       "14": "no shortfall"
-      },
-      "real": false
-     },
-     {
-      "scenario": "drought",
-      "arm": "rebalance",
-      "verdicts": {
-       "4": "better",
-       "7": "better",
-       "14": "no shortfall"
-      },
-      "real": false
-     },
-     {
-      "scenario": "warehouse",
-      "arm": "transfer",
-      "verdicts": {
-       "4": "unclear",
-       "7": "better",
-       "14": "no shortfall"
-      },
-      "real": true
-     },
-     {
-      "scenario": "warehouse",
-      "arm": "sourcing",
-      "verdicts": {
-       "4": "better",
-       "7": "better",
-       "14": "no shortfall"
-      },
-      "real": false
-     },
-     {
-      "scenario": "warehouse",
-      "arm": "rebalance",
       "verdicts": {
        "4": "better",
        "7": "better",
@@ -5975,17 +5935,7 @@
      },
      {
       "scenario": "transport",
-      "arm": "farmer",
-      "verdicts": {
-       "4": "better",
-       "7": "better",
-       "14": "no shortfall"
-      },
-      "real": false
-     },
-     {
-      "scenario": "transport",
-      "arm": "sourcing",
+      "arm": "rebalance",
       "verdicts": {
        "4": "better",
        "7": "better",
@@ -6005,7 +5955,7 @@
      },
      {
       "scenario": "transport",
-      "arm": "rebalance",
+      "arm": "farmer",
       "verdicts": {
        "4": "better",
        "7": "better",
@@ -6015,17 +5965,17 @@
      },
      {
       "scenario": "flood",
-      "arm": "farmer",
+      "arm": "sourcing",
       "verdicts": {
-       "4": "unclear",
+       "4": "better",
        "7": "better",
        "14": "no shortfall"
       },
-      "real": true
+      "real": false
      },
      {
       "scenario": "flood",
-      "arm": "sourcing",
+      "arm": "rebalance",
       "verdicts": {
        "4": "better",
        "7": "better",
@@ -6045,6 +5995,56 @@
      },
      {
       "scenario": "flood",
+      "arm": "farmer",
+      "verdicts": {
+       "4": "unclear",
+       "7": "better",
+       "14": "no shortfall"
+      },
+      "real": true
+     },
+     {
+      "scenario": "drought",
+      "arm": "sourcing",
+      "verdicts": {
+       "4": "better",
+       "7": "better",
+       "14": "no shortfall"
+      },
+      "real": false
+     },
+     {
+      "scenario": "drought",
+      "arm": "rebalance",
+      "verdicts": {
+       "4": "better",
+       "7": "better",
+       "14": "no shortfall"
+      },
+      "real": false
+     },
+     {
+      "scenario": "warehouse",
+      "arm": "sourcing",
+      "verdicts": {
+       "4": "better",
+       "7": "better",
+       "14": "no shortfall"
+      },
+      "real": false
+     },
+     {
+      "scenario": "warehouse",
+      "arm": "transfer",
+      "verdicts": {
+       "4": "unclear",
+       "7": "better",
+       "14": "no shortfall"
+      },
+      "real": true
+     },
+     {
+      "scenario": "warehouse",
       "arm": "rebalance",
       "verdicts": {
        "4": "better",
@@ -6154,9 +6154,9 @@
   "method": "One parameter at a time, others at defaults; same simulated seasons for every value and arm (common random numbers); improvement = (unmet without - unmet with) / unmet without; 95% bootstrap interval of the paired difference in tonnes. A verdict is better or worse when the interval excludes 0, else unclear; 'no shortfall' when mean unmet demand without mitigation is under 1,000 t. verdict_changes lists every arm whose verdict differs across the values; real = it changes between better, worse and unclear, not only to 'no shortfall'."
  },
  "provenance": {
-  "generated_at": "2026-12-04T19:28:32Z",
-  "code_commit": "73e887a0710f59aad7b0781b135480f383c2fa75",
-  "run": "https://github.com/akashjara146-hub/harvest-resilience/actions/runs/47408113518",
+  "generated_at": "2026-12-05T02:00:22Z",
+  "code_commit": "0938c80c72e0d1ac58af818e0e8c6fab387abc2e",
+  "run": "https://github.com/akashjara146-hub/harvest-resilience/actions/runs/47461366422",
   "machine": "Linux x86_64, Python 3.12.16",
   "libraries": {
    "numpy": "2.5.5",
@@ -6168,13 +6168,13 @@
   "inputs": [
    {
     "file": "site/data/static/network_inputs.json",
-    "sha256_lf": "68a87bbabcad219459219b1c814a2a2a56b639de8c506ba96e21213f1e9b53f7",
+    "sha256_lf": "2440470f150fde73e6258145f7fd33ecb5d5214c468a6e69f44caf3381d6212d",
     "bytes": 2701,
     "rows": 156
    },
    {
     "file": "site/data/derived/network_live.json",
-    "sha256_lf": "df1a55f3a5803bf573612a041eded2ee452b89e2f7296305cafabc34f48a596e",
+    "sha256_lf": "95b3718655b8172e7bc8a4a27267bce6d96698c1ee82ec0b6eb71ad4c61ee38b",
     "bytes": 2259,
     "rows": 273
    }
@@ -6183,8 +6183,8 @@
    "montecarlo": 2026,
    "experiments": 2026,
    "bootstrap": 1,
-   "mc_seasons": 500,
-   "experiments_from": "previous file"
+   "mc_seasons": 4000,
+   "experiments_from": "this run"
   }
  }
 }

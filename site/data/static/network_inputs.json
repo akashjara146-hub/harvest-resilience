@@ -1,5 +1,5 @@
 {
- "note": "p_disrupt and sev come from the ML step of 2026-12-04 (UPAg retrain; mean held-out rice probability and median shortfall in disruption years, per state). est_lmt is the CFPP KMS 2026-27 paddy estimate downloaded 27 Oct 2026 (no public API exists for it); hub coordinates are city centres.",
+ "note": "p_disrupt and sev come from the ML step of 2026-12-05 (UPAg retrain; mean held-out rice probability and median shortfall in disruption years, per state). est_lmt is the CFPP KMS 2026-27 paddy estimate downloaded 27 Oct 2026 (no public API exists for it); hub coordinates are city centres.",
  "origins": [
   {
    "state": "Andhra Pradesh",

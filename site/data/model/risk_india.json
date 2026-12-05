@@ -895,7 +895,7 @@
    "per_year": {
     "2020": {
      "model": 0.7214,
-     "xgboost": 0.7045,
+     "xgboost": 0.7028,
      "random_forest": 0.7214,
      "last_year_fell_short": 0.6318,
      "last_year_yield": 0.6417,
@@ -903,7 +903,7 @@
     },
     "2021": {
      "model": 0.7004,
-     "xgboost": 0.6896,
+     "xgboost": 0.686,
      "random_forest": 0.7004,
      "last_year_fell_short": 0.6412,
      "last_year_yield": 0.6735,
@@ -911,7 +911,7 @@
     },
     "2022": {
      "model": 0.7151,
-     "xgboost": 0.7078,
+     "xgboost": 0.708,
      "random_forest": 0.7151,
      "last_year_fell_short": 0.652,
      "last_year_yield": 0.6677,
@@ -919,7 +919,7 @@
     },
     "2023": {
      "model": 0.7095,
-     "xgboost": 0.7029,
+     "xgboost": 0.7069,
      "random_forest": 0.7095,
      "last_year_fell_short": 0.6219,
      "last_year_yield": 0.6707,
@@ -936,7 +936,7 @@
    },
    "pooled": {
     "model": 0.7148,
-    "xgboost": 0.705,
+    "xgboost": 0.7044,
     "random_forest": 0.7148,
     "last_year_fell_short": 0.6379,
     "last_year_yield": 0.6678,
@@ -948,8 +948,8 @@
      0.7377
     ],
     "xgboost": [
-     0.6798,
-     0.7291
+     0.6794,
+     0.7288
     ],
     "random_forest": [
      0.69,
@@ -970,8 +970,8 @@
    },
    "gap_ci": {
     "xgboost": [
-     0.0033,
-     0.0165
+     0.0044,
+     0.0171
     ],
     "random_forest": [
      0.0,
@@ -1258,24 +1258,24 @@
     "benchmark": "xgboost",
     "metrics": {
      "xgboost": {
-      "roc_auc": 0.705,
+      "roc_auc": 0.7044,
       "roc_auc_ci": [
-       0.6798,
-       0.7291
+       0.6794,
+       0.7288
       ],
-      "pr_auc": 0.3331,
-      "brier": 0.11746,
-      "brier_skill": 0.0879,
-      "ece": 0.0195,
-      "mean_pred": 0.1535,
-      "fit_seconds": 2.3,
+      "pr_auc": 0.3284,
+      "brier": 0.11779,
+      "brier_skill": 0.0853,
+      "ece": 0.0202,
+      "mean_pred": 0.1532,
+      "fit_seconds": 0.7,
       "perm_importance": {
-       "place": 0.0487,
-       "crop_season": 0.0296,
+       "place": 0.0486,
+       "crop_season": 0.0304,
        "year": 0.0,
-       "area": 0.0103,
-       "last_year": 0.0948,
-       "rain": 0.0067
+       "area": 0.011,
+       "last_year": 0.094,
+       "rain": 0.0078
       }
      },
      "random_forest": {
@@ -1289,7 +1289,7 @@
       "brier_skill": 0.0969,
       "ece": 0.0228,
       "mean_pred": 0.1626,
-      "fit_seconds": 7.2,
+      "fit_seconds": 15.3,
       "perm_importance": {
        "place": 0.0573,
        "crop_season": 0.0344,
@@ -1310,12 +1310,12 @@
     },
     "pr_auc_base_rate": 0.1509,
     "gap_ci": [
-     0.0033,
-     0.0165
+     0.0044,
+     0.0171
     ],
     "years_final_wins": 4,
     "n_years": 5,
-    "state_rank_spearman": 0.9783,
+    "state_rank_spearman": 0.9793,
     "n_states": 29,
     "settings": {
      "model": "XGBoost: 300 trees, depth 6, learning rate 0.1, row and column subsample 0.8",
@@ -1326,10 +1326,10 @@
   "final_model_reason": "Random Forest has the higher out-of-time ROC-AUC (0.715 vs 0.704 for XGBoost; the 95% interval of the difference excludes 0) and is better in 4 of 5 test years. XGBoost is kept as the benchmark model. Both rank states almost the same (Spearman 0.98), so the network inputs change little.",
   "oof_roc_auc": 0.7893,
   "provenance": {
-   "generated_at": "2026-12-04T07:00:51Z",
-   "code_commit": "02dd01e231bc2c9561d13a32a1076902853160ac",
-   "run": null,
-   "machine": "Windows AMD64, Python 3.13.14",
+   "generated_at": "2026-12-05T01:44:57Z",
+   "code_commit": "0938c80c72e0d1ac58af818e0e8c6fab387abc2e",
+   "run": "https://github.com/akashjara146-hub/harvest-resilience/actions/runs/47461366422",
+   "machine": "Linux x86_64, Python 3.12.16",
    "libraries": {
     "numpy": "2.5.5",
     "pandas": "3.1.2",
@@ -1347,7 +1347,7 @@
     {
      "file": "data/derived/rain_district_season.csv",
      "sha256_lf": "ea89d06b7b103dda3661aef2294d13f59a33924f5861480e0277529ec74409fc",
-     "bytes": 1459470,
+     "bytes": 1438469,
      "rows": 21000
     }
    ],
