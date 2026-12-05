@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-05T01:12:06Z",
+ "generated_at": "2026-12-05T02:33:51Z",
  "routes": "live road routes",
  "assumptions": {
   "hub_cover_days": 7,
@@ -66,11 +66,11 @@
   }
  ],
  "montecarlo": {
-  "n": 4000,
-  "mean_unmet_pct": 0.05936629131236413,
+  "n": 500,
+  "mean_unmet_pct": 0.032185434358637535,
   "p90_unmet_pct": 0.0,
-  "p_over_1pct": 0.0205,
-  "mean_states_disrupted": 2.01825
+  "p_over_1pct": 0.012,
+  "mean_states_disrupted": 1.916
  },
  "criticality": [
   {
@@ -6154,10 +6154,10 @@
   "method": "One parameter at a time, others at defaults; same simulated seasons for every value and arm (common random numbers); improvement = (unmet without - unmet with) / unmet without; 95% bootstrap interval of the paired difference in tonnes. A verdict is better or worse when the interval excludes 0, else unclear; 'no shortfall' when mean unmet demand without mitigation is under 1,000 t. verdict_changes lists every arm whose verdict differs across the values; real = it changes between better, worse and unclear, not only to 'no shortfall'."
  },
  "provenance": {
-  "generated_at": "2026-12-05T01:40:26Z",
-  "code_commit": "0938c80c72e0d1ac58af818e0e8c6fab387abc2e",
-  "run": null,
-  "machine": "Windows AMD64, Python 3.13.14",
+  "generated_at": "2026-12-05T02:33:59Z",
+  "code_commit": "a368e27e40499b99d78ddffb43b3940acc1e82d1",
+  "run": "https://github.com/akashjara146-hub/harvest-resilience/actions/runs/47467494587",
+  "machine": "Linux x86_64, Python 3.12.16",
   "libraries": {
    "numpy": "2.5.5",
    "pandas": "3.1.2",
@@ -6169,19 +6169,19 @@
    {
     "file": "site/data/static/network_inputs.json",
     "sha256_lf": "2440470f150fde73e6258145f7fd33ecb5d5214c468a6e69f44caf3381d6212d",
-    "bytes": 2857,
+    "bytes": 2701,
     "rows": 156
    },
    {
     "file": "site/data/derived/network_live.json",
-    "sha256_lf": "df1a55f3a5803bf573612a041eded2ee452b89e2f7296305cafabc34f48a596e",
-    "bytes": 2532,
+    "sha256_lf": "1490a5ff6e9b68be410eb549dc902b7972cb78ae20cd4077004ba611f393ac93",
+    "bytes": 2259,
     "rows": 273
    },
    {
     "file": "site/data/static/network_inputs_wheat.json",
     "sha256_lf": "9a0cf12d1367862d579d9413dea6b6df4a60911159284bf6067124658c9a3bdc",
-    "bytes": 1420,
+    "bytes": 1343,
     "rows": 77
    }
   ],
@@ -6189,12 +6189,12 @@
    "montecarlo": 2026,
    "experiments": 2026,
    "bootstrap": 1,
-   "mc_seasons": 4000,
-   "experiments_from": "this run"
+   "mc_seasons": 500,
+   "experiments_from": "previous file"
   }
  },
  "wheat": {
-  "generated_at": "2026-12-05T01:57:38Z",
+  "generated_at": "2026-12-05T02:33:59Z",
   "crop": "Wheat",
   "routes": "great-circle x 1.3 (assumption)",
   "note": "Wheat: est_lmt is central-pool wheat procurement in RMS 2024-25 (Rajya Sabha, data.gov.in); p_disrupt and sev are the mean held-out wheat probability and median wheat shortfall in disruption years from the ML step; same hubs as rice.",
@@ -6241,11 +6241,11 @@
    "note": "Illustrative and not validated: no real node-to-node flow data."
   },
   "montecarlo": {
-   "n": 4000,
-   "mean_unmet_pct": 0.014098098868213015,
+   "n": 500,
+   "mean_unmet_pct": 0.010059856023736845,
    "p90_unmet_pct": 0.0,
-   "p_over_1pct": 0.004,
-   "mean_states_disrupted": 0.274
+   "p_over_1pct": 0.002,
+   "mean_states_disrupted": 0.276
   },
   "criticality": [
    {
