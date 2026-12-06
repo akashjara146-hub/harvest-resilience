@@ -43,25 +43,37 @@ def routes(origins, hubs):
             "hours": [[None if v is None else round(v / 3600, 2) for v in row] for row in r["durations"]]}
 
 AGMARK = "https://api.data.gov.in/resource/9ef84268-d588-465a-a308-a864a43d0070"
-def mandi(commodities=("Paddy(Dhan)(Common)", "Rice")):
-    """Agmarknet daily mandi prices through data.gov.in (needs a free API key in DATA_GOV_IN_API_KEY)."""
+def mandi(commodities=("Paddy(Dhan)(Common)", "Rice", "Wheat"), pages=5):
+    """Agmarknet daily mandi prices through data.gov.in (needs a free API key in DATA_GOV_IN_API_KEY).
+    One row per state and commodity (median across markets); 'districts' holds the same per district, for the farmer panel."""
     key = os.environ.get("DATA_GOV_IN_API_KEY")
     if not key:
         raise NotConfigured("DATA_GOV_IN_API_KEY is not set. Get a free key at data.gov.in and add it as a repository secret.")
-    rows = []
+    rows, limit = [], 1000
     for c in commodities:
-        r = http_json(AGMARK, {"api-key": key, "format": "json", "limit": 1000, "filters[commodity]": c})
-        for x in r.get("records", []):
-            try:
-                rows.append({"state": x["state"], "market": x["market"], "commodity": c, "date": x["arrival_date"], "modal": float(x["modal_price"])})
-            except (KeyError, ValueError, TypeError):
-                continue
+        for page in range(pages):                    # a busy day can have more than 1,000 rows for one commodity
+            r = http_json(AGMARK, {"api-key": key, "format": "json", "limit": limit, "offset": page * limit, "filters[commodity]": c})
+            recs = r.get("records", [])
+            for x in recs:
+                try:
+                    rows.append({"state": x["state"], "district": x.get("district") or "", "market": x["market"], "commodity": c, "date": x["arrival_date"], "modal": float(x["modal_price"])})
+                except (KeyError, ValueError, TypeError):
+                    continue
+            if len(recs) < limit: break
     if not rows:
         raise RuntimeError("API answered but returned no usable price rows")
+    newest = lambda v: max((x["date"] for x in v), key=lambda d: d.split("/")[::-1])   # dates are dd/mm/yyyy: compare as yyyy, mm, dd
+    agg = lambda v: {"n_markets": len({x["market"] for x in v}), "median_modal_rs_per_quintal": statistics.median(x["modal"] for x in v), "latest_date": newest(v)}
     out = {}
     for r in rows:
         out.setdefault((r["state"], r["commodity"]), []).append(r)
-    return [{"state": s, "commodity": c, "n_markets": len({x["market"] for x in v}), "median_modal_rs_per_quintal": statistics.median(x["modal"] for x in v), "latest_date": max((x["date"] for x in v), key=lambda d: d.split("/")[::-1])} for (s, c), v in sorted(out.items())]  # dates are dd/mm/yyyy: compare as yyyy, mm, dd
+    res = []
+    for (s, c), v in sorted(out.items()):
+        dist = {}
+        for x in v:
+            if x["district"]: dist.setdefault(x["district"], []).append(x)
+        res.append({"state": s, "commodity": c, **agg(v), "districts": [{"district": d, **agg(w)} for d, w in sorted(dist.items())]})
+    return res
 
 def reports():
     """Newest crop-situation reports: Agriculture Dept JSON index and the UPAg report catalogue (titles and dates only)."""

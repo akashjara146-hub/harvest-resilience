@@ -96,6 +96,8 @@ storage options.
 **Wording rules:** label it "decision support, not a recommendation", and make no claims about income or welfare, as in
 the thesis. Field validation with farmers is needed before any benefit is claimed.
 
+**Started (2026-12-06), English only:** a district table on the dashboard (yield-shortfall history and out-of-fold risk from UPAg, district mandi medians from Agmarknet via the PC refresh, WDRA-registered warehouses by district). Crop calendars were not added: the panel shows the season from UPAg and the procurement window instead. Translations wait for the native-speaker review.
+
 ## Smaller items
 
 - **Downloadable simulation report** (PDF or CSV of a what-if run) from the dashboard.

@@ -1,0 +1,3262 @@
+{
+ "source": "https://wdra.gov.in/registered-wh-public",
+ "fetched_at": "2026-12-06T13:13:32Z",
+ "note": "python scripts/fetch_wdra_warehouses.py",
+ "states": {
+  "Andhra Pradesh": {
+   "n_active": 194,
+   "capacity_t_active": 2473885,
+   "n_listed": 285,
+   "districts": [
+    {
+     "district": "Ananthapuramu",
+     "n_active": 19,
+     "capacity_t_active": 131542,
+     "n_listed": 22,
+     "capacity_t_listed": 144751
+    },
+    {
+     "district": "Chittoor",
+     "n_active": 5,
+     "capacity_t_active": 37800,
+     "n_listed": 6,
+     "capacity_t_listed": 43930
+    },
+    {
+     "district": "East Godavari",
+     "n_active": 20,
+     "capacity_t_active": 415784,
+     "n_listed": 28,
+     "capacity_t_listed": 604863
+    },
+    {
+     "district": "Guntur",
+     "n_active": 35,
+     "capacity_t_active": 467512,
+     "n_listed": 43,
+     "capacity_t_listed": 517512
+    },
+    {
+     "district": "Kakinada",
+     "n_active": 1,
+     "capacity_t_active": 15000,
+     "n_listed": 1,
+     "capacity_t_listed": 15000
+    },
+    {
+     "district": "Krishna",
+     "n_active": 15,
+     "capacity_t_active": 360724,
+     "n_listed": 21,
+     "capacity_t_listed": 395623
+    },
+    {
+     "district": "Kurnool",
+     "n_active": 21,
+     "capacity_t_active": 153809,
+     "n_listed": 37,
+     "capacity_t_listed": 233621
+    },
+    {
+     "district": "Nandyal",
+     "n_active": 2,
+     "capacity_t_active": 15906,
+     "n_listed": 2,
+     "capacity_t_listed": 15906
+    },
+    {
+     "district": "Ntr",
+     "n_active": 2,
+     "capacity_t_active": 12000,
+     "n_listed": 2,
+     "capacity_t_listed": 12000
+    },
+    {
+     "district": "Palnadu",
+     "n_active": 2,
+     "capacity_t_active": 11360,
+     "n_listed": 2,
+     "capacity_t_listed": 11360
+    },
+    {
+     "district": "Prakasam",
+     "n_active": 10,
+     "capacity_t_active": 92349,
+     "n_listed": 14,
+     "capacity_t_listed": 173759
+    },
+    {
+     "district": "Sri Potti Sriramulu Nellore",
+     "n_active": 8,
+     "capacity_t_active": 162000,
+     "n_listed": 9,
+     "capacity_t_listed": 163915
+    },
+    {
+     "district": "Srikakulam",
+     "n_active": 17,
+     "capacity_t_active": 186266,
+     "n_listed": 24,
+     "capacity_t_listed": 289201
+    },
+    {
+     "district": "Visakhapatnam",
+     "n_active": 3,
+     "capacity_t_active": 32163,
+     "n_listed": 4,
+     "capacity_t_listed": 82163
+    },
+    {
+     "district": "Vizianagaram",
+     "n_active": 8,
+     "capacity_t_active": 73072,
+     "n_listed": 18,
+     "capacity_t_listed": 215396
+    },
+    {
+     "district": "West Godavari",
+     "n_active": 12,
+     "capacity_t_active": 184641,
+     "n_listed": 32,
+     "capacity_t_listed": 338489
+    },
+    {
+     "district": "Y.S.R. Kadapa",
+     "n_active": 14,
+     "capacity_t_active": 121957,
+     "n_listed": 20,
+     "capacity_t_listed": 172424
+    }
+   ]
+  },
+  "Assam": {
+   "n_active": 3,
+   "capacity_t_active": 42138,
+   "n_listed": 11,
+   "districts": [
+    {
+     "district": "Barpeta",
+     "n_active": 1,
+     "capacity_t_active": 19629,
+     "n_listed": 1,
+     "capacity_t_listed": 19629
+    },
+    {
+     "district": "Bongaigaon",
+     "n_active": 0,
+     "capacity_t_active": 0,
+     "n_listed": 1,
+     "capacity_t_listed": 23467
+    },
+    {
+     "district": "Dhubri",
+     "n_active": 1,
+     "capacity_t_active": 11530,
+     "n_listed": 2,
+     "capacity_t_listed": 16290
+    },
+    {
+     "district": "Goalpara",
+     "n_active": 0,
+     "capacity_t_active": 0,
+     "n_listed": 1,
+     "capacity_t_listed": 8111
+    },
+    {
+     "district": "Golaghat",
+     "n_active": 0,
+     "capacity_t_active": 0,
+     "n_listed": 1,
+     "capacity_t_listed": 2500
+    },
+    {
+     "district": "Jorhat",
+     "n_active": 1,
+     "capacity_t_active": 10979,
+     "n_listed": 1,
+     "capacity_t_listed": 10979
+    },
+    {
+     "district": "Kamrup",
+     "n_active": 0,
+     "capacity_t_active": 0,
+     "n_listed": 1,
+     "capacity_t_listed": 50000
+    },
+    {
+     "district": "Nagaon",
+     "n_active": 0,
+     "capacity_t_active": 0,
+     "n_listed": 2,
+     "capacity_t_listed": 18970
+    },
+    {
+     "district": "Tinsukia",
+     "n_active": 0,
+     "capacity_t_active": 0,
+     "n_listed": 1,
+     "capacity_t_listed": 7455
+    }
+   ]
+  },
+  "Bihar": {
+   "n_active": 91,
+   "capacity_t_active": 667582,
+   "n_listed": 155,
+   "districts": [
+    {
+     "district": "Araria",
+     "n_active": 6,
+     "capacity_t_active": 47304,
+     "n_listed": 9,
+     "capacity_t_listed": 62304
+    },
+    {
+     "district": "Begusarai",
+     "n_active": 9,
+     "capacity_t_active": 48573,
+     "n_listed": 14,
+     "capacity_t_listed": 75458
+    },
+    {
+     "district": "Bhagalpur",
+     "n_active": 3,
+     "capacity_t_active": 50890,
+     "n_listed": 6,
+     "capacity_t_listed": 56869
+    },
+    {
+     "district": "Bhojpur",
+     "n_active": 2,
+     "capacity_t_active": 15000,
+     "n_listed": 2,
+     "capacity_t_listed": 15000
+    },
+    {
+     "district": "Buxar",
+     "n_active": 0,
+     "capacity_t_active": 0,
+     "n_listed": 1,
+     "capacity_t_listed": 598
+    },
+    {
+     "district": "Darbhanga",
+     "n_active": 1,
+     "capacity_t_active": 6220,
+     "n_listed": 1,
+     "capacity_t_listed": 6220
+    },
+    {
+     "district": "Gaya",
+     "n_active": 0,
+     "capacity_t_active": 0,
+     "n_listed": 1,
+     "capacity_t_listed": 3400
+    },
+    {
+     "district": "Gopalganj",
+     "n_active": 0,
+     "capacity_t_active": 0,
+     "n_listed": 1,
+     "capacity_t_listed": 15000
+    },
+    {
+     "district": "Jamui",
+     "n_active": 0,
+     "capacity_t_active": 0,
+     "n_listed": 1,
+     "capacity_t_listed": 5000
+    },
+    {
+     "district": "Jehanabad",
+     "n_active": 1,
+     "capacity_t_active": 5000,
+     "n_listed": 1,
+     "capacity_t_listed": 5000
+    },
+    {
+     "district": "Kaimur (Bhabua)",
+     "n_active": 2,
+     "capacity_t_active": 11933,
+     "n_listed": 2,
+     "capacity_t_listed": 11933
+    },
+    {
+     "district": "Katihar",
+     "n_active": 4,
+     "capacity_t_active": 30262,
+     "n_listed": 6,
+     "capacity_t_listed": 34595
+    },
+    {
+     "district": "Khagaria",
+     "n_active": 0,
+     "capacity_t_active": 0,
+     "n_listed": 2,
+     "capacity_t_listed": 12400
+    },
+    {
+     "district": "Kishanganj",
+     "n_active": 2,
+     "capacity_t_active": 16200,
+     "n_listed": 3,
+     "capacity_t_listed": 19572
+    },
+    {
+     "district": "Lakhisarai",
+     "n_active": 0,
+     "capacity_t_active": 0,
+     "n_listed": 1,
+     "capacity_t_listed": 1913
+    },
+    {
+     "district": "Madhepura",
+     "n_active": 5,
+     "capacity_t_active": 12457,
+     "n_listed": 7,
+     "capacity_t_listed": 18572
+    },
+    {
+     "district": "Madhubani",
+     "n_active": 1,
+     "capacity_t_active": 15000,
+     "n_listed": 3,
+     "capacity_t_listed": 19947
+    },
+    {
+     "district": "Munger",
+     "n_active": 1,
+     "capacity_t_active": 21322,
+     "n_listed": 1,
+     "capacity_t_listed": 21322
+    },
+    {
+     "district": "Muzaffarpur",
+     "n_active": 3,
+     "capacity_t_active": 13111,
+     "n_listed": 4,
+     "capacity_t_listed": 15632
+    },
+    {
+     "district": "Nawada",
+     "n_active": 0,
+     "capacity_t_active": 0,
+     "n_listed": 1,
+     "capacity_t_listed": 3467
+    },
+    {
+     "district": "Pashchim Champaran",
+     "n_active": 2,
+     "capacity_t_active": 33780,
+     "n_listed": 2,
+     "capacity_t_listed": 33780
+    },
+    {
+     "district": "Patna",
+     "n_active": 4,
+     "capacity_t_active": 27032,
+     "n_listed": 4,
+     "capacity_t_listed": 27032
+    },
+    {
+     "district": "Purbi Champaran",
+     "n_active": 3,
+     "capacity_t_active": 17080,
+     "n_listed": 4,
+     "capacity_t_listed": 37080
+    },
+    {
+     "district": "Purnia",
+     "n_active": 24,
+     "capacity_t_active": 128213,
+     "n_listed": 51,
+     "capacity_t_listed": 213408
+    },
+    {
+     "district": "Rohtas",
+     "n_active": 4,
+     "capacity_t_active": 55423,
+     "n_listed": 5,
+     "capacity_t_listed": 57943
+    },
+    {
+     "district": "Saharsa",
+     "n_active": 2,
+     "capacity_t_active": 15205,
+     "n_listed": 2,
+     "capacity_t_listed": 15205
+    },
+    {
+     "district": "Samastipur",
+     "n_active": 7,
+     "capacity_t_active": 41960,
+     "n_listed": 8,
+     "capacity_t_listed": 44475
+    },
+    {
+     "district": "Saran",
+     "n_active": 1,
+     "capacity_t_active": 10000,
+     "n_listed": 1,
+     "capacity_t_listed": 10000
+    },
+    {
+     "district": "Sitamarhi",
+     "n_active": 1,
+     "capacity_t_active": 6650,
+     "n_listed": 1,
+     "capacity_t_listed": 6650
+    },
+    {
+     "district": "Siwan",
+     "n_active": 1,
+     "capacity_t_active": 19751,
+     "n_listed": 2,
+     "capacity_t_listed": 22516
+    },
+    {
+     "district": "Supaul",
+     "n_active": 2,
+     "capacity_t_active": 19216,
+     "n_listed": 3,
+     "capacity_t_listed": 25170
+    },
+    {
+     "district": "Vaishali",
+     "n_active": 0,
+     "capacity_t_active": 0,
+     "n_listed": 5,
+     "capacity_t_listed": 18810
+    }
+   ]
+  },
+  "Chhattisgarh": {
+   "n_active": 207,
+   "capacity_t_active": 2449541,
+   "n_listed": 217,
+   "districts": [
+    {
+     "district": "Bastar",
+     "n_active": 11,
+     "capacity_t_active": 78425,
+     "n_listed": 11,
+     "capacity_t_listed": 78425
+    },
+    {
+     "district": "Bijapur",
+     "n_active": 4,
+     "capacity_t_active": 12247,
+     "n_listed": 4,
+     "capacity_t_listed": 12247
+    },
+    {
+     "district": "Bilaspur",
+     "n_active": 22,
+     "capacity_t_active": 259807,
+     "n_listed": 24,
+     "capacity_t_listed": 271712
+    },
+    {
+     "district": "Dakshin Bastar Dantewada",
+     "n_active": 6,
+     "capacity_t_active": 16708,
+     "n_listed": 6,
+     "capacity_t_listed": 16708
+    },
+    {
+     "district": "Dhamtari",
+     "n_active": 7,
+     "capacity_t_active": 160236,
+     "n_listed": 7,
+     "capacity_t_listed": 160236
+    },
+    {
+     "district": "Durg",
+     "n_active": 24,
+     "capacity_t_active": 347302,
+     "n_listed": 25,
+     "capacity_t_listed": 351180
+    },
+    {
+     "district": "Janjgir-Champa",
+     "n_active": 17,
+     "capacity_t_active": 216865,
+     "n_listed": 17,
+     "capacity_t_listed": 216865
+    },
+    {
+     "district": "Jashpur",
+     "n_active": 9,
+     "capacity_t_active": 50765,
+     "n_listed": 9,
+     "capacity_t_listed": 50765
+    },
+    {
+     "district": "Kabeerdham",
+     "n_active": 7,
+     "capacity_t_active": 62082,
+     "n_listed": 7,
+     "capacity_t_listed": 62082
+    },
+    {
+     "district": "Korba",
+     "n_active": 6,
+     "capacity_t_active": 70583,
+     "n_listed": 6,
+     "capacity_t_listed": 70583
+    },
+    {
+     "district": "Korea",
+     "n_active": 7,
+     "capacity_t_active": 49712,
+     "n_listed": 7,
+     "capacity_t_listed": 49712
+    },
+    {
+     "district": "Mahasamund",
+     "n_active": 6,
+     "capacity_t_active": 191935,
+     "n_listed": 7,
+     "capacity_t_listed": 196547
+    },
+    {
+     "district": "Narayanpur",
+     "n_active": 1,
+     "capacity_t_active": 6496,
+     "n_listed": 1,
+     "capacity_t_listed": 6496
+    },
+    {
+     "district": "Raigarh",
+     "n_active": 12,
+     "capacity_t_active": 185475,
+     "n_listed": 12,
+     "capacity_t_listed": 185475
+    },
+    {
+     "district": "Raipur",
+     "n_active": 26,
+     "capacity_t_active": 340401,
+     "n_listed": 31,
+     "capacity_t_listed": 375657
+    },
+    {
+     "district": "Rajnandgaon",
+     "n_active": 11,
+     "capacity_t_active": 119453,
+     "n_listed": 11,
+     "capacity_t_listed": 119453
+    },
+    {
+     "district": "Surguja",
+     "n_active": 24,
+     "capacity_t_active": 195472,
+     "n_listed": 25,
+     "capacity_t_listed": 201304
+    },
+    {
+     "district": "Uttar Bastar Kanker",
+     "n_active": 7,
+     "capacity_t_active": 85577,
+     "n_listed": 7,
+     "capacity_t_listed": 85577
+    }
+   ]
+  },
+  "Haryana": {
+   "n_active": 172,
+   "capacity_t_active": 2595785,
+   "n_listed": 279,
+   "districts": [
+    {
+     "district": "Ambala",
+     "n_active": 7,
+     "capacity_t_active": 119163,
+     "n_listed": 7,
+     "capacity_t_listed": 119163
+    },
+    {
+     "district": "Bhiwani",
+     "n_active": 4,
+     "capacity_t_active": 56930,
+     "n_listed": 9,
+     "capacity_t_listed": 106930
+    },
+    {
+     "district": "Faridabad",
+     "n_active": 1,
+     "capacity_t_active": 10865,
+     "n_listed": 1,
+     "capacity_t_listed": 10865
+    },
+    {
+     "district": "Fatehabad",
+     "n_active": 12,
+     "capacity_t_active": 214409,
+     "n_listed": 19,
+     "capacity_t_listed": 409368
+    },
+    {
+     "district": "Gurugram",
+     "n_active": 4,
+     "capacity_t_active": 46340,
+     "n_listed": 5,
+     "capacity_t_listed": 62990
+    },
+    {
+     "district": "Hisar",
+     "n_active": 15,
+     "capacity_t_active": 264656,
+     "n_listed": 26,
+     "capacity_t_listed": 499019
+    },
+    {
+     "district": "Jhajjar",
+     "n_active": 1,
+     "capacity_t_active": 7400,
+     "n_listed": 3,
+     "capacity_t_listed": 50960
+    },
+    {
+     "district": "Jind",
+     "n_active": 14,
+     "capacity_t_active": 222530,
+     "n_listed": 27,
+     "capacity_t_listed": 530947
+    },
+    {
+     "district": "Kaithal",
+     "n_active": 18,
+     "capacity_t_active": 311871,
+     "n_listed": 22,
+     "capacity_t_listed": 369131
+    },
+    {
+     "district": "Karnal",
+     "n_active": 25,
+     "capacity_t_active": 352002,
+     "n_listed": 34,
+     "capacity_t_listed": 397588
+    },
+    {
+     "district": "Kurukshetra",
+     "n_active": 9,
+     "capacity_t_active": 165610,
+     "n_listed": 16,
+     "capacity_t_listed": 281377
+    },
+    {
+     "district": "Mahendragarh",
+     "n_active": 6,
+     "capacity_t_active": 37181,
+     "n_listed": 9,
+     "capacity_t_listed": 67201
+    },
+    {
+     "district": "Nuh",
+     "n_active": 4,
+     "capacity_t_active": 37006,
+     "n_listed": 6,
+     "capacity_t_listed": 45606
+    },
+    {
+     "district": "Palwal",
+     "n_active": 9,
+     "capacity_t_active": 129336,
+     "n_listed": 10,
+     "capacity_t_listed": 147336
+    },
+    {
+     "district": "Panipat",
+     "n_active": 7,
+     "capacity_t_active": 91263,
+     "n_listed": 12,
+     "capacity_t_listed": 131568
+    },
+    {
+     "district": "Rewari",
+     "n_active": 3,
+     "capacity_t_active": 51457,
+     "n_listed": 4,
+     "capacity_t_listed": 53681
+    },
+    {
+     "district": "Rohtak",
+     "n_active": 7,
+     "capacity_t_active": 105130,
+     "n_listed": 9,
+     "capacity_t_listed": 135179
+    },
+    {
+     "district": "Sirsa",
+     "n_active": 13,
+     "capacity_t_active": 196140,
+     "n_listed": 31,
+     "capacity_t_listed": 885590
+    },
+    {
+     "district": "Sonipat",
+     "n_active": 9,
+     "capacity_t_active": 122922,
+     "n_listed": 17,
+     "capacity_t_listed": 230272
+    },
+    {
+     "district": "Yamunanagar",
+     "n_active": 4,
+     "capacity_t_active": 53574,
+     "n_listed": 12,
+     "capacity_t_listed": 179409
+    }
+   ]
+  },
+  "Jharkhand": {
+   "n_active": 5,
+   "capacity_t_active": 44576,
+   "n_listed": 34,
+   "districts": [
+    {
+     "district": "Bokaro",
+     "n_active": 0,
+     "capacity_t_active": 0,
+     "n_listed": 2,
+     "capacity_t_listed": 23900
+    },
+    {
+     "district": "Chatra",
+     "n_active": 0,
+     "capacity_t_active": 0,
+     "n_listed": 2,
+     "capacity_t_listed": 11178
+    },
+    {
+     "district": "Deoghar",
+     "n_active": 1,
+     "capacity_t_active": 5000,
+     "n_listed": 1,
+     "capacity_t_listed": 5000
+    },
+    {
+     "district": "Dhanbad",
+     "n_active": 0,
+     "capacity_t_active": 0,
+     "n_listed": 2,
+     "capacity_t_listed": 33000
+    },
+    {
+     "district": "Dumka",
+     "n_active": 0,
+     "capacity_t_active": 0,
+     "n_listed": 3,
+     "capacity_t_listed": 10066
+    },
+    {
+     "district": "Garhwa",
+     "n_active": 1,
+     "capacity_t_active": 2908,
+     "n_listed": 2,
+     "capacity_t_listed": 12908
+    },
+    {
+     "district": "Giridih",
+     "n_active": 0,
+     "capacity_t_active": 0,
+     "n_listed": 2,
+     "capacity_t_listed": 10315
+    },
+    {
+     "district": "Godda",
+     "n_active": 0,
+     "capacity_t_active": 0,
+     "n_listed": 1,
+     "capacity_t_listed": 4768
+    },
+    {
+     "district": "Gumla",
+     "n_active": 0,
+     "capacity_t_active": 0,
+     "n_listed": 2,
+     "capacity_t_listed": 15000
+    },
+    {
+     "district": "Hazaribagh",
+     "n_active": 1,
+     "capacity_t_active": 15300,
+     "n_listed": 2,
+     "capacity_t_listed": 30300
+    },
+    {
+     "district": "Jamtara",
+     "n_active": 0,
+     "capacity_t_active": 0,
+     "n_listed": 1,
+     "capacity_t_listed": 5000
+    },
+    {
+     "district": "Khunti",
+     "n_active": 0,
+     "capacity_t_active": 0,
+     "n_listed": 1,
+     "capacity_t_listed": 10000
+    },
+    {
+     "district": "Koderma",
+     "n_active": 0,
+     "capacity_t_active": 0,
+     "n_listed": 1,
+     "capacity_t_listed": 15000
+    },
+    {
+     "district": "Latehar",
+     "n_active": 0,
+     "capacity_t_active": 0,
+     "n_listed": 1,
+     "capacity_t_listed": 5000
+    },
+    {
+     "district": "Lohardaga",
+     "n_active": 0,
+     "capacity_t_active": 0,
+     "n_listed": 2,
+     "capacity_t_listed": 12400
+    },
+    {
+     "district": "Pakur",
+     "n_active": 0,
+     "capacity_t_active": 0,
+     "n_listed": 2,
+     "capacity_t_listed": 17457
+    },
+    {
+     "district": "Palamu",
+     "n_active": 0,
+     "capacity_t_active": 0,
+     "n_listed": 2,
+     "capacity_t_listed": 20000
+    },
+    {
+     "district": "Ranchi",
+     "n_active": 1,
+     "capacity_t_active": 15448,
+     "n_listed": 2,
+     "capacity_t_listed": 30448
+    },
+    {
+     "district": "Saraikela Kharsawan",
+     "n_active": 1,
+     "capacity_t_active": 5920,
+     "n_listed": 2,
+     "capacity_t_listed": 10920
+    },
+    {
+     "district": "West Singhbhum",
+     "n_active": 0,
+     "capacity_t_active": 0,
+     "n_listed": 1,
+     "capacity_t_listed": 7320
+    }
+   ]
+  },
+  "Kerala": {
+   "n_active": 28,
+   "capacity_t_active": 208384,
+   "n_listed": 29,
+   "districts": [
+    {
+     "district": "Ernakulam",
+     "n_active": 5,
+     "capacity_t_active": 50741,
+     "n_listed": 5,
+     "capacity_t_listed": 50741
+    },
+    {
+     "district": "Idukki",
+     "n_active": 3,
+     "capacity_t_active": 8854,
+     "n_listed": 4,
+     "capacity_t_listed": 9054
+    },
+    {
+     "district": "Kannur",
+     "n_active": 4,
+     "capacity_t_active": 25867,
+     "n_listed": 4,
+     "capacity_t_listed": 25867
+    },
+    {
+     "district": "Kasaragod",
+     "n_active": 2,
+     "capacity_t_active": 11382,
+     "n_listed": 2,
+     "capacity_t_listed": 11382
+    },
+    {
+     "district": "Kollam",
+     "n_active": 2,
+     "capacity_t_active": 4663,
+     "n_listed": 2,
+     "capacity_t_listed": 4663
+    },
+    {
+     "district": "Kottayam",
+     "n_active": 3,
+     "capacity_t_active": 1894,
+     "n_listed": 3,
+     "capacity_t_listed": 1894
+    },
+    {
+     "district": "Malappuram",
+     "n_active": 1,
+     "capacity_t_active": 15168,
+     "n_listed": 1,
+     "capacity_t_listed": 15168
+    },
+    {
+     "district": "Palakkad",
+     "n_active": 2,
+     "capacity_t_active": 22579,
+     "n_listed": 2,
+     "capacity_t_listed": 22579
+    },
+    {
+     "district": "Pathanamthitta",
+     "n_active": 1,
+     "capacity_t_active": 13360,
+     "n_listed": 1,
+     "capacity_t_listed": 13360
+    },
+    {
+     "district": "Thiruvananthapuram",
+     "n_active": 2,
+     "capacity_t_active": 19550,
+     "n_listed": 2,
+     "capacity_t_listed": 19550
+    },
+    {
+     "district": "Thrissur",
+     "n_active": 1,
+     "capacity_t_active": 32590,
+     "n_listed": 1,
+     "capacity_t_listed": 32590
+    },
+    {
+     "district": "Wayanad",
+     "n_active": 2,
+     "capacity_t_active": 1736,
+     "n_listed": 2,
+     "capacity_t_listed": 1736
+    }
+   ]
+  },
+  "Madhya Pradesh": {
+   "n_active": 675,
+   "capacity_t_active": 3962324,
+   "n_listed": 3735,
+   "districts": [
+    {
+     "district": "Agar-Malwa",
+     "n_active": 1,
+     "capacity_t_active": 5500,
+     "n_listed": 1,
+     "capacity_t_listed": 5500
+    },
+    {
+     "district": "Alirajpur",
+     "n_active": 0,
+     "capacity_t_active": 0,
+     "n_listed": 3,
+     "capacity_t_listed": 7085
+    },
+    {
+     "district": "Anuppur",
+     "n_active": 0,
+     "capacity_t_active": 0,
+     "n_listed": 9,
+     "capacity_t_listed": 66791
+    },
+    {
+     "district": "Ashoknagar",
+     "n_active": 10,
+     "capacity_t_active": 65199,
+     "n_listed": 26,
+     "capacity_t_listed": 169003
+    },
+    {
+     "district": "Balaghat",
+     "n_active": 6,
+     "capacity_t_active": 44759,
+     "n_listed": 26,
+     "capacity_t_listed": 137447
+    },
+    {
+     "district": "Barwani",
+     "n_active": 4,
+     "capacity_t_active": 16531,
+     "n_listed": 9,
+     "capacity_t_listed": 64238
+    },
+    {
+     "district": "Betul",
+     "n_active": 11,
+     "capacity_t_active": 52874,
+     "n_listed": 65,
+     "capacity_t_listed": 267131
+    },
+    {
+     "district": "Bhind",
+     "n_active": 11,
+     "capacity_t_active": 85787,
+     "n_listed": 32,
+     "capacity_t_listed": 191237
+    },
+    {
+     "district": "Bhopal",
+     "n_active": 5,
+     "capacity_t_active": 69410,
+     "n_listed": 95,
+     "capacity_t_listed": 530748
+    },
+    {
+     "district": "Burhanpur",
+     "n_active": 3,
+     "capacity_t_active": 34536,
+     "n_listed": 5,
+     "capacity_t_listed": 43836
+    },
+    {
+     "district": "Chhatarpur",
+     "n_active": 20,
+     "capacity_t_active": 67051,
+     "n_listed": 69,
+     "capacity_t_listed": 282892
+    },
+    {
+     "district": "Chhindwara",
+     "n_active": 6,
+     "capacity_t_active": 74708,
+     "n_listed": 53,
+     "capacity_t_listed": 330549
+    },
+    {
+     "district": "Damoh",
+     "n_active": 8,
+     "capacity_t_active": 32256,
+     "n_listed": 54,
+     "capacity_t_listed": 248829
+    },
+    {
+     "district": "Datia",
+     "n_active": 9,
+     "capacity_t_active": 36458,
+     "n_listed": 26,
+     "capacity_t_listed": 127687
+    },
+    {
+     "district": "Dewas",
+     "n_active": 12,
+     "capacity_t_active": 96597,
+     "n_listed": 124,
+     "capacity_t_listed": 642810
+    },
+    {
+     "district": "Dhar",
+     "n_active": 9,
+     "capacity_t_active": 57632,
+     "n_listed": 41,
+     "capacity_t_listed": 208349
+    },
+    {
+     "district": "Dindori",
+     "n_active": 1,
+     "capacity_t_active": 6474,
+     "n_listed": 7,
+     "capacity_t_listed": 81604
+    },
+    {
+     "district": "Guna",
+     "n_active": 19,
+     "capacity_t_active": 89957,
+     "n_listed": 32,
+     "capacity_t_listed": 144251
+    },
+    {
+     "district": "Gwalior",
+     "n_active": 17,
+     "capacity_t_active": 166900,
+     "n_listed": 38,
+     "capacity_t_listed": 317329
+    },
+    {
+     "district": "Harda",
+     "n_active": 18,
+     "capacity_t_active": 106898,
+     "n_listed": 108,
+     "capacity_t_listed": 621505
+    },
+    {
+     "district": "Indore",
+     "n_active": 18,
+     "capacity_t_active": 135016,
+     "n_listed": 53,
+     "capacity_t_listed": 312455
+    },
+    {
+     "district": "Jabalpur",
+     "n_active": 13,
+     "capacity_t_active": 53577,
+     "n_listed": 135,
+     "capacity_t_listed": 697246
+    },
+    {
+     "district": "Jhabua",
+     "n_active": 2,
+     "capacity_t_active": 10765,
+     "n_listed": 10,
+     "capacity_t_listed": 60571
+    },
+    {
+     "district": "Katni",
+     "n_active": 17,
+     "capacity_t_active": 99255,
+     "n_listed": 89,
+     "capacity_t_listed": 526586
+    },
+    {
+     "district": "Khandwa (East Nimar)",
+     "n_active": 11,
+     "capacity_t_active": 166146,
+     "n_listed": 43,
+     "capacity_t_listed": 306850
+    },
+    {
+     "district": "Khargone (West Nimar)",
+     "n_active": 10,
+     "capacity_t_active": 79306,
+     "n_listed": 53,
+     "capacity_t_listed": 269520
+    },
+    {
+     "district": "Mandla",
+     "n_active": 3,
+     "capacity_t_active": 16104,
+     "n_listed": 36,
+     "capacity_t_listed": 177623
+    },
+    {
+     "district": "Mandsaur",
+     "n_active": 10,
+     "capacity_t_active": 75908,
+     "n_listed": 71,
+     "capacity_t_listed": 383975
+    },
+    {
+     "district": "Morena",
+     "n_active": 21,
+     "capacity_t_active": 159204,
+     "n_listed": 44,
+     "capacity_t_listed": 274882
+    },
+    {
+     "district": "Narmadapuram",
+     "n_active": 114,
+     "capacity_t_active": 599899,
+     "n_listed": 403,
+     "capacity_t_listed": 2209384
+    },
+    {
+     "district": "Narsimhapur",
+     "n_active": 27,
+     "capacity_t_active": 101091,
+     "n_listed": 87,
+     "capacity_t_listed": 404433
+    },
+    {
+     "district": "Neemuch",
+     "n_active": 6,
+     "capacity_t_active": 18578,
+     "n_listed": 8,
+     "capacity_t_listed": 39675
+    },
+    {
+     "district": "Panna",
+     "n_active": 3,
+     "capacity_t_active": 12030,
+     "n_listed": 38,
+     "capacity_t_listed": 202887
+    },
+    {
+     "district": "Raisen",
+     "n_active": 55,
+     "capacity_t_active": 263066,
+     "n_listed": 364,
+     "capacity_t_listed": 1872111
+    },
+    {
+     "district": "Rajgarh",
+     "n_active": 15,
+     "capacity_t_active": 75383,
+     "n_listed": 117,
+     "capacity_t_listed": 614042
+    },
+    {
+     "district": "Ratlam",
+     "n_active": 2,
+     "capacity_t_active": 22895,
+     "n_listed": 9,
+     "capacity_t_listed": 60024
+    },
+    {
+     "district": "Rewa",
+     "n_active": 13,
+     "capacity_t_active": 75893,
+     "n_listed": 74,
+     "capacity_t_listed": 527594
+    },
+    {
+     "district": "Sagar",
+     "n_active": 22,
+     "capacity_t_active": 63338,
+     "n_listed": 138,
+     "capacity_t_listed": 554018
+    },
+    {
+     "district": "Satna",
+     "n_active": 35,
+     "capacity_t_active": 238540,
+     "n_listed": 144,
+     "capacity_t_listed": 912056
+    },
+    {
+     "district": "Sehore",
+     "n_active": 24,
+     "capacity_t_active": 92057,
+     "n_listed": 297,
+     "capacity_t_listed": 1398088
+    },
+    {
+     "district": "Seoni",
+     "n_active": 9,
+     "capacity_t_active": 50678,
+     "n_listed": 132,
+     "capacity_t_listed": 853301
+    },
+    {
+     "district": "Shahdol",
+     "n_active": 5,
+     "capacity_t_active": 31119,
+     "n_listed": 21,
+     "capacity_t_listed": 113131
+    },
+    {
+     "district": "Shajapur",
+     "n_active": 15,
+     "capacity_t_active": 95668,
+     "n_listed": 94,
+     "capacity_t_listed": 442156
+    },
+    {
+     "district": "Sheopur",
+     "n_active": 2,
+     "capacity_t_active": 51000,
+     "n_listed": 9,
+     "capacity_t_listed": 76952
+    },
+    {
+     "district": "Shivpuri",
+     "n_active": 12,
+     "capacity_t_active": 59315,
+     "n_listed": 48,
+     "capacity_t_listed": 266582
+    },
+    {
+     "district": "Sidhi",
+     "n_active": 3,
+     "capacity_t_active": 18511,
+     "n_listed": 20,
+     "capacity_t_listed": 135491
+    },
+    {
+     "district": "Singrauli",
+     "n_active": 0,
+     "capacity_t_active": 0,
+     "n_listed": 10,
+     "capacity_t_listed": 91465
+    },
+    {
+     "district": "Tikamgarh",
+     "n_active": 10,
+     "capacity_t_active": 19719,
+     "n_listed": 39,
+     "capacity_t_listed": 249376
+    },
+    {
+     "district": "Ujjain",
+     "n_active": 4,
+     "capacity_t_active": 53427,
+     "n_listed": 33,
+     "capacity_t_listed": 197593
+    },
+    {
+     "district": "Umaria",
+     "n_active": 0,
+     "capacity_t_active": 0,
+     "n_listed": 20,
+     "capacity_t_listed": 124648
+    },
+    {
+     "district": "Vidisha",
+     "n_active": 24,
+     "capacity_t_active": 115309,
+     "n_listed": 273,
+     "capacity_t_listed": 1354866
+    }
+   ]
+  },
+  "Maharashtra": {
+   "n_active": 309,
+   "capacity_t_active": 2445872,
+   "n_listed": 434,
+   "districts": [
+    {
+     "district": "Ahilyanagar",
+     "n_active": 17,
+     "capacity_t_active": 100914,
+     "n_listed": 20,
+     "capacity_t_listed": 103914
+    },
+    {
+     "district": "Akola",
+     "n_active": 27,
+     "capacity_t_active": 177914,
+     "n_listed": 38,
+     "capacity_t_listed": 226636
+    },
+    {
+     "district": "Amravati",
+     "n_active": 11,
+     "capacity_t_active": 91943,
+     "n_listed": 14,
+     "capacity_t_listed": 125445
+    },
+    {
+     "district": "Beed",
+     "n_active": 6,
+     "capacity_t_active": 50540,
+     "n_listed": 13,
+     "capacity_t_listed": 93551
+    },
+    {
+     "district": "Bhandara",
+     "n_active": 5,
+     "capacity_t_active": 16187,
+     "n_listed": 9,
+     "capacity_t_listed": 20628
+    },
+    {
+     "district": "Buldhana",
+     "n_active": 10,
+     "capacity_t_active": 75410,
+     "n_listed": 16,
+     "capacity_t_listed": 129715
+    },
+    {
+     "district": "Chandrapur",
+     "n_active": 2,
+     "capacity_t_active": 28350,
+     "n_listed": 12,
+     "capacity_t_listed": 39673
+    },
+    {
+     "district": "Chhatrapati Sambhajinagar",
+     "n_active": 13,
+     "capacity_t_active": 102762,
+     "n_listed": 15,
+     "capacity_t_listed": 114885
+    },
+    {
+     "district": "Dharashiv",
+     "n_active": 6,
+     "capacity_t_active": 20397,
+     "n_listed": 10,
+     "capacity_t_listed": 75202
+    },
+    {
+     "district": "Dhule",
+     "n_active": 6,
+     "capacity_t_active": 66461,
+     "n_listed": 7,
+     "capacity_t_listed": 67461
+    },
+    {
+     "district": "Gadchiroli",
+     "n_active": 2,
+     "capacity_t_active": 13050,
+     "n_listed": 5,
+     "capacity_t_listed": 16491
+    },
+    {
+     "district": "Gondia",
+     "n_active": 4,
+     "capacity_t_active": 43614,
+     "n_listed": 7,
+     "capacity_t_listed": 47055
+    },
+    {
+     "district": "Hingoli",
+     "n_active": 7,
+     "capacity_t_active": 44043,
+     "n_listed": 10,
+     "capacity_t_listed": 63143
+    },
+    {
+     "district": "Jalgaon",
+     "n_active": 15,
+     "capacity_t_active": 155062,
+     "n_listed": 17,
+     "capacity_t_listed": 171921
+    },
+    {
+     "district": "Jalna",
+     "n_active": 6,
+     "capacity_t_active": 55041,
+     "n_listed": 6,
+     "capacity_t_listed": 55041
+    },
+    {
+     "district": "Kolhapur",
+     "n_active": 5,
+     "capacity_t_active": 44353,
+     "n_listed": 6,
+     "capacity_t_listed": 47031
+    },
+    {
+     "district": "Latur",
+     "n_active": 13,
+     "capacity_t_active": 120341,
+     "n_listed": 16,
+     "capacity_t_listed": 147701
+    },
+    {
+     "district": "Nagpur",
+     "n_active": 5,
+     "capacity_t_active": 55185,
+     "n_listed": 13,
+     "capacity_t_listed": 68888
+    },
+    {
+     "district": "Nanded",
+     "n_active": 15,
+     "capacity_t_active": 87980,
+     "n_listed": 18,
+     "capacity_t_listed": 102317
+    },
+    {
+     "district": "Nandurbar",
+     "n_active": 3,
+     "capacity_t_active": 20620,
+     "n_listed": 6,
+     "capacity_t_listed": 64924
+    },
+    {
+     "district": "Nashik",
+     "n_active": 15,
+     "capacity_t_active": 106325,
+     "n_listed": 21,
+     "capacity_t_listed": 113795
+    },
+    {
+     "district": "Parbhani",
+     "n_active": 10,
+     "capacity_t_active": 91086,
+     "n_listed": 12,
+     "capacity_t_listed": 134051
+    },
+    {
+     "district": "Pune",
+     "n_active": 9,
+     "capacity_t_active": 68519,
+     "n_listed": 15,
+     "capacity_t_listed": 111836
+    },
+    {
+     "district": "Raigad",
+     "n_active": 6,
+     "capacity_t_active": 39267,
+     "n_listed": 8,
+     "capacity_t_listed": 50267
+    },
+    {
+     "district": "Ratnagiri",
+     "n_active": 3,
+     "capacity_t_active": 38193,
+     "n_listed": 3,
+     "capacity_t_listed": 38193
+    },
+    {
+     "district": "Sangli",
+     "n_active": 27,
+     "capacity_t_active": 175030,
+     "n_listed": 33,
+     "capacity_t_listed": 190437
+    },
+    {
+     "district": "Satara",
+     "n_active": 8,
+     "capacity_t_active": 90206,
+     "n_listed": 11,
+     "capacity_t_listed": 108206
+    },
+    {
+     "district": "Sindhudurg",
+     "n_active": 1,
+     "capacity_t_active": 9821,
+     "n_listed": 1,
+     "capacity_t_listed": 9821
+    },
+    {
+     "district": "Solapur",
+     "n_active": 17,
+     "capacity_t_active": 141866,
+     "n_listed": 22,
+     "capacity_t_listed": 164953
+    },
+    {
+     "district": "Thane",
+     "n_active": 7,
+     "capacity_t_active": 87951,
+     "n_listed": 8,
+     "capacity_t_listed": 88199
+    },
+    {
+     "district": "Wardha",
+     "n_active": 14,
+     "capacity_t_active": 117328,
+     "n_listed": 22,
+     "capacity_t_listed": 146819
+    },
+    {
+     "district": "Washim",
+     "n_active": 6,
+     "capacity_t_active": 28900,
+     "n_listed": 8,
+     "capacity_t_listed": 80866
+    },
+    {
+     "district": "Yavatmal",
+     "n_active": 8,
+     "capacity_t_active": 81213,
+     "n_listed": 12,
+     "capacity_t_listed": 84508
+    }
+   ]
+  },
+  "Odisha": {
+   "n_active": 29,
+   "capacity_t_active": 418650,
+   "n_listed": 101,
+   "districts": [
+    {
+     "district": "Angul",
+     "n_active": 0,
+     "capacity_t_active": 0,
+     "n_listed": 3,
+     "capacity_t_listed": 10700
+    },
+    {
+     "district": "Balangir",
+     "n_active": 1,
+     "capacity_t_active": 30100,
+     "n_listed": 6,
+     "capacity_t_listed": 100800
+    },
+    {
+     "district": "Balasore",
+     "n_active": 2,
+     "capacity_t_active": 20860,
+     "n_listed": 3,
+     "capacity_t_listed": 26360
+    },
+    {
+     "district": "Bargarh",
+     "n_active": 4,
+     "capacity_t_active": 76620,
+     "n_listed": 9,
+     "capacity_t_listed": 146440
+    },
+    {
+     "district": "Bhadrak",
+     "n_active": 1,
+     "capacity_t_active": 10080,
+     "n_listed": 3,
+     "capacity_t_listed": 14280
+    },
+    {
+     "district": "Boudh",
+     "n_active": 0,
+     "capacity_t_active": 0,
+     "n_listed": 3,
+     "capacity_t_listed": 14000
+    },
+    {
+     "district": "Cuttack",
+     "n_active": 2,
+     "capacity_t_active": 30200,
+     "n_listed": 3,
+     "capacity_t_listed": 59700
+    },
+    {
+     "district": "Deogarh",
+     "n_active": 0,
+     "capacity_t_active": 0,
+     "n_listed": 2,
+     "capacity_t_listed": 7500
+    },
+    {
+     "district": "Dhenkanal",
+     "n_active": 0,
+     "capacity_t_active": 0,
+     "n_listed": 1,
+     "capacity_t_listed": 5000
+    },
+    {
+     "district": "Ganjam",
+     "n_active": 5,
+     "capacity_t_active": 62940,
+     "n_listed": 10,
+     "capacity_t_listed": 80440
+    },
+    {
+     "district": "Jagatsinghapur",
+     "n_active": 0,
+     "capacity_t_active": 0,
+     "n_listed": 2,
+     "capacity_t_listed": 9500
+    },
+    {
+     "district": "Jajpur",
+     "n_active": 1,
+     "capacity_t_active": 10080,
+     "n_listed": 2,
+     "capacity_t_listed": 21080
+    },
+    {
+     "district": "Jharsuguda",
+     "n_active": 0,
+     "capacity_t_active": 0,
+     "n_listed": 1,
+     "capacity_t_listed": 3500
+    },
+    {
+     "district": "Kalahandi",
+     "n_active": 2,
+     "capacity_t_active": 44198,
+     "n_listed": 8,
+     "capacity_t_listed": 110198
+    },
+    {
+     "district": "Kandhamal",
+     "n_active": 0,
+     "capacity_t_active": 0,
+     "n_listed": 2,
+     "capacity_t_listed": 10200
+    },
+    {
+     "district": "Kendrapara",
+     "n_active": 1,
+     "capacity_t_active": 10920,
+     "n_listed": 2,
+     "capacity_t_listed": 11920
+    },
+    {
+     "district": "Keonjhar",
+     "n_active": 0,
+     "capacity_t_active": 0,
+     "n_listed": 1,
+     "capacity_t_listed": 10500
+    },
+    {
+     "district": "Khordha",
+     "n_active": 2,
+     "capacity_t_active": 26840,
+     "n_listed": 3,
+     "capacity_t_listed": 33840
+    },
+    {
+     "district": "Koraput",
+     "n_active": 2,
+     "capacity_t_active": 29260,
+     "n_listed": 7,
+     "capacity_t_listed": 46260
+    },
+    {
+     "district": "Malkangiri",
+     "n_active": 0,
+     "capacity_t_active": 0,
+     "n_listed": 3,
+     "capacity_t_listed": 16300
+    },
+    {
+     "district": "Mayurbhanj",
+     "n_active": 1,
+     "capacity_t_active": 2500,
+     "n_listed": 4,
+     "capacity_t_listed": 15500
+    },
+    {
+     "district": "Nabarangpur",
+     "n_active": 1,
+     "capacity_t_active": 20160,
+     "n_listed": 5,
+     "capacity_t_listed": 34660
+    },
+    {
+     "district": "Nayagarh",
+     "n_active": 0,
+     "capacity_t_active": 0,
+     "n_listed": 1,
+     "capacity_t_listed": 10000
+    },
+    {
+     "district": "Nuapada",
+     "n_active": 0,
+     "capacity_t_active": 0,
+     "n_listed": 1,
+     "capacity_t_listed": 5000
+    },
+    {
+     "district": "Puri",
+     "n_active": 0,
+     "capacity_t_active": 0,
+     "n_listed": 2,
+     "capacity_t_listed": 8500
+    },
+    {
+     "district": "Rayagada",
+     "n_active": 2,
+     "capacity_t_active": 13652,
+     "n_listed": 4,
+     "capacity_t_listed": 35852
+    },
+    {
+     "district": "Sambalpur",
+     "n_active": 1,
+     "capacity_t_active": 20160,
+     "n_listed": 4,
+     "capacity_t_listed": 54960
+    },
+    {
+     "district": "Sonepur",
+     "n_active": 1,
+     "capacity_t_active": 10080,
+     "n_listed": 2,
+     "capacity_t_listed": 20080
+    },
+    {
+     "district": "Sundargarh",
+     "n_active": 0,
+     "capacity_t_active": 0,
+     "n_listed": 4,
+     "capacity_t_listed": 15632
+    }
+   ]
+  },
+  "Punjab": {
+   "n_active": 61,
+   "capacity_t_active": 2037654,
+   "n_listed": 108,
+   "districts": [
+    {
+     "district": "Amritsar",
+     "n_active": 3,
+     "capacity_t_active": 91983,
+     "n_listed": 3,
+     "capacity_t_listed": 91983
+    },
+    {
+     "district": "Barnala",
+     "n_active": 1,
+     "capacity_t_active": 46700,
+     "n_listed": 4,
+     "capacity_t_listed": 77708
+    },
+    {
+     "district": "Bathinda",
+     "n_active": 5,
+     "capacity_t_active": 111160,
+     "n_listed": 8,
+     "capacity_t_listed": 143160
+    },
+    {
+     "district": "Fatehgarh Sahib",
+     "n_active": 3,
+     "capacity_t_active": 45078,
+     "n_listed": 3,
+     "capacity_t_listed": 45078
+    },
+    {
+     "district": "Ferozepur",
+     "n_active": 5,
+     "capacity_t_active": 139664,
+     "n_listed": 12,
+     "capacity_t_listed": 280493
+    },
+    {
+     "district": "Gurdaspur",
+     "n_active": 3,
+     "capacity_t_active": 65140,
+     "n_listed": 3,
+     "capacity_t_listed": 65140
+    },
+    {
+     "district": "Hoshiarpur",
+     "n_active": 2,
+     "capacity_t_active": 116431,
+     "n_listed": 2,
+     "capacity_t_listed": 116431
+    },
+    {
+     "district": "Jalandhar",
+     "n_active": 1,
+     "capacity_t_active": 18474,
+     "n_listed": 1,
+     "capacity_t_listed": 18474
+    },
+    {
+     "district": "Kapurthala",
+     "n_active": 0,
+     "capacity_t_active": 0,
+     "n_listed": 1,
+     "capacity_t_listed": 38220
+    },
+    {
+     "district": "Ludhiana",
+     "n_active": 4,
+     "capacity_t_active": 23668,
+     "n_listed": 5,
+     "capacity_t_listed": 24368
+    },
+    {
+     "district": "Mansa",
+     "n_active": 2,
+     "capacity_t_active": 122005,
+     "n_listed": 6,
+     "capacity_t_listed": 175525
+    },
+    {
+     "district": "Moga",
+     "n_active": 8,
+     "capacity_t_active": 275068,
+     "n_listed": 9,
+     "capacity_t_listed": 284938
+    },
+    {
+     "district": "Patiala",
+     "n_active": 7,
+     "capacity_t_active": 198917,
+     "n_listed": 10,
+     "capacity_t_listed": 232654
+    },
+    {
+     "district": "Rupnagar",
+     "n_active": 1,
+     "capacity_t_active": 16619,
+     "n_listed": 1,
+     "capacity_t_listed": 16619
+    },
+    {
+     "district": "S.A.S Nagar",
+     "n_active": 3,
+     "capacity_t_active": 26742,
+     "n_listed": 3,
+     "capacity_t_listed": 26742
+    },
+    {
+     "district": "Sangrur",
+     "n_active": 7,
+     "capacity_t_active": 53831,
+     "n_listed": 25,
+     "capacity_t_listed": 203655
+    },
+    {
+     "district": "Shahid Bhagat Singh Nagar",
+     "n_active": 0,
+     "capacity_t_active": 0,
+     "n_listed": 1,
+     "capacity_t_listed": 14600
+    },
+    {
+     "district": "Sri Muktsar Sahib",
+     "n_active": 5,
+     "capacity_t_active": 441674,
+     "n_listed": 7,
+     "capacity_t_listed": 483934
+    },
+    {
+     "district": "Tarn Taran",
+     "n_active": 1,
+     "capacity_t_active": 244500,
+     "n_listed": 4,
+     "capacity_t_listed": 264446
+    }
+   ]
+  },
+  "Rajasthan": {
+   "n_active": 407,
+   "capacity_t_active": 3456303,
+   "n_listed": 589,
+   "districts": [
+    {
+     "district": "Ajmer",
+     "n_active": 11,
+     "capacity_t_active": 70690,
+     "n_listed": 15,
+     "capacity_t_listed": 92475
+    },
+    {
+     "district": "Alwar",
+     "n_active": 5,
+     "capacity_t_active": 60924,
+     "n_listed": 5,
+     "capacity_t_listed": 60924
+    },
+    {
+     "district": "Banswara",
+     "n_active": 3,
+     "capacity_t_active": 13200,
+     "n_listed": 3,
+     "capacity_t_listed": 13200
+    },
+    {
+     "district": "Baran",
+     "n_active": 8,
+     "capacity_t_active": 120661,
+     "n_listed": 11,
+     "capacity_t_listed": 134530
+    },
+    {
+     "district": "Barmer",
+     "n_active": 2,
+     "capacity_t_active": 10440,
+     "n_listed": 3,
+     "capacity_t_listed": 20520
+    },
+    {
+     "district": "Bharatpur",
+     "n_active": 7,
+     "capacity_t_active": 61658,
+     "n_listed": 10,
+     "capacity_t_listed": 85253
+    },
+    {
+     "district": "Bhilwara",
+     "n_active": 13,
+     "capacity_t_active": 59059,
+     "n_listed": 15,
+     "capacity_t_listed": 88869
+    },
+    {
+     "district": "Bikaner",
+     "n_active": 55,
+     "capacity_t_active": 410421,
+     "n_listed": 75,
+     "capacity_t_listed": 508736
+    },
+    {
+     "district": "Bundi",
+     "n_active": 9,
+     "capacity_t_active": 58558,
+     "n_listed": 12,
+     "capacity_t_listed": 78178
+    },
+    {
+     "district": "Chittorgarh",
+     "n_active": 12,
+     "capacity_t_active": 53917,
+     "n_listed": 14,
+     "capacity_t_listed": 60165
+    },
+    {
+     "district": "Churu",
+     "n_active": 3,
+     "capacity_t_active": 31421,
+     "n_listed": 4,
+     "capacity_t_listed": 48361
+    },
+    {
+     "district": "Dausa",
+     "n_active": 5,
+     "capacity_t_active": 45110,
+     "n_listed": 5,
+     "capacity_t_listed": 45110
+    },
+    {
+     "district": "Deeg",
+     "n_active": 1,
+     "capacity_t_active": 2812,
+     "n_listed": 1,
+     "capacity_t_listed": 2812
+    },
+    {
+     "district": "Dholpur",
+     "n_active": 4,
+     "capacity_t_active": 19903,
+     "n_listed": 7,
+     "capacity_t_listed": 34152
+    },
+    {
+     "district": "Didwana-Kuchaman",
+     "n_active": 3,
+     "capacity_t_active": 3000,
+     "n_listed": 3,
+     "capacity_t_listed": 3000
+    },
+    {
+     "district": "Dungarpur",
+     "n_active": 1,
+     "capacity_t_active": 5100,
+     "n_listed": 1,
+     "capacity_t_listed": 5100
+    },
+    {
+     "district": "Ganganagar",
+     "n_active": 39,
+     "capacity_t_active": 693357,
+     "n_listed": 71,
+     "capacity_t_listed": 902935
+    },
+    {
+     "district": "Hanumangarh",
+     "n_active": 37,
+     "capacity_t_active": 345977,
+     "n_listed": 66,
+     "capacity_t_listed": 561804
+    },
+    {
+     "district": "Jaipur",
+     "n_active": 24,
+     "capacity_t_active": 326406,
+     "n_listed": 28,
+     "capacity_t_listed": 348077
+    },
+    {
+     "district": "Jaisalmer",
+     "n_active": 3,
+     "capacity_t_active": 19800,
+     "n_listed": 3,
+     "capacity_t_listed": 19800
+    },
+    {
+     "district": "Jalore",
+     "n_active": 4,
+     "capacity_t_active": 17970,
+     "n_listed": 4,
+     "capacity_t_listed": 17970
+    },
+    {
+     "district": "Jhalawar",
+     "n_active": 8,
+     "capacity_t_active": 57694,
+     "n_listed": 10,
+     "capacity_t_listed": 69029
+    },
+    {
+     "district": "Jhunjhunu",
+     "n_active": 4,
+     "capacity_t_active": 38309,
+     "n_listed": 5,
+     "capacity_t_listed": 48309
+    },
+    {
+     "district": "Jodhpur",
+     "n_active": 54,
+     "capacity_t_active": 250028,
+     "n_listed": 94,
+     "capacity_t_listed": 421915
+    },
+    {
+     "district": "Karauli",
+     "n_active": 4,
+     "capacity_t_active": 47350,
+     "n_listed": 4,
+     "capacity_t_listed": 47350
+    },
+    {
+     "district": "Kota",
+     "n_active": 24,
+     "capacity_t_active": 212708,
+     "n_listed": 30,
+     "capacity_t_listed": 225190
+    },
+    {
+     "district": "Kotputli-Behror",
+     "n_active": 1,
+     "capacity_t_active": 500,
+     "n_listed": 1,
+     "capacity_t_listed": 500
+    },
+    {
+     "district": "Nagaur",
+     "n_active": 16,
+     "capacity_t_active": 141721,
+     "n_listed": 23,
+     "capacity_t_listed": 173914
+    },
+    {
+     "district": "Pali",
+     "n_active": 6,
+     "capacity_t_active": 47997,
+     "n_listed": 7,
+     "capacity_t_listed": 48497
+    },
+    {
+     "district": "Phalodi",
+     "n_active": 1,
+     "capacity_t_active": 500,
+     "n_listed": 1,
+     "capacity_t_listed": 500
+    },
+    {
+     "district": "Pratapgarh",
+     "n_active": 1,
+     "capacity_t_active": 18450,
+     "n_listed": 7,
+     "capacity_t_listed": 35523
+    },
+    {
+     "district": "Rajsamand",
+     "n_active": 3,
+     "capacity_t_active": 16000,
+     "n_listed": 5,
+     "capacity_t_listed": 71378
+    },
+    {
+     "district": "Salumbar",
+     "n_active": 1,
+     "capacity_t_active": 500,
+     "n_listed": 1,
+     "capacity_t_listed": 500
+    },
+    {
+     "district": "Sawai Madhopur",
+     "n_active": 8,
+     "capacity_t_active": 32697,
+     "n_listed": 8,
+     "capacity_t_listed": 32697
+    },
+    {
+     "district": "Sikar",
+     "n_active": 12,
+     "capacity_t_active": 65647,
+     "n_listed": 15,
+     "capacity_t_listed": 81367
+    },
+    {
+     "district": "Sirohi",
+     "n_active": 2,
+     "capacity_t_active": 3200,
+     "n_listed": 3,
+     "capacity_t_listed": 16560
+    },
+    {
+     "district": "Tonk",
+     "n_active": 10,
+     "capacity_t_active": 56818,
+     "n_listed": 16,
+     "capacity_t_listed": 100469
+    },
+    {
+     "district": "Udaipur",
+     "n_active": 3,
+     "capacity_t_active": 35800,
+     "n_listed": 3,
+     "capacity_t_listed": 35800
+    }
+   ]
+  },
+  "Tamil Nadu": {
+   "n_active": 449,
+   "capacity_t_active": 1611788,
+   "n_listed": 973,
+   "districts": [
+    {
+     "district": "Ariyalur",
+     "n_active": 2,
+     "capacity_t_active": 4000,
+     "n_listed": 3,
+     "capacity_t_listed": 4100
+    },
+    {
+     "district": "Chennai",
+     "n_active": 4,
+     "capacity_t_active": 9948,
+     "n_listed": 4,
+     "capacity_t_listed": 9948
+    },
+    {
+     "district": "Coimbatore",
+     "n_active": 20,
+     "capacity_t_active": 55445,
+     "n_listed": 69,
+     "capacity_t_listed": 72795
+    },
+    {
+     "district": "Cuddalore",
+     "n_active": 15,
+     "capacity_t_active": 76703,
+     "n_listed": 33,
+     "capacity_t_listed": 79939
+    },
+    {
+     "district": "Dharmapuri",
+     "n_active": 11,
+     "capacity_t_active": 19050,
+     "n_listed": 48,
+     "capacity_t_listed": 22750
+    },
+    {
+     "district": "Dindigul",
+     "n_active": 14,
+     "capacity_t_active": 38800,
+     "n_listed": 36,
+     "capacity_t_listed": 41000
+    },
+    {
+     "district": "Erode",
+     "n_active": 53,
+     "capacity_t_active": 89566,
+     "n_listed": 68,
+     "capacity_t_listed": 106809
+    },
+    {
+     "district": "Kallakurichi",
+     "n_active": 1,
+     "capacity_t_active": 100,
+     "n_listed": 1,
+     "capacity_t_listed": 100
+    },
+    {
+     "district": "Kancheepuram",
+     "n_active": 2,
+     "capacity_t_active": 22400,
+     "n_listed": 29,
+     "capacity_t_listed": 47624
+    },
+    {
+     "district": "Kanniyakumari",
+     "n_active": 2,
+     "capacity_t_active": 7120,
+     "n_listed": 11,
+     "capacity_t_listed": 13320
+    },
+    {
+     "district": "Karur",
+     "n_active": 24,
+     "capacity_t_active": 18500,
+     "n_listed": 25,
+     "capacity_t_listed": 18600
+    },
+    {
+     "district": "Krishnagiri",
+     "n_active": 9,
+     "capacity_t_active": 28300,
+     "n_listed": 22,
+     "capacity_t_listed": 29600
+    },
+    {
+     "district": "Madurai",
+     "n_active": 6,
+     "capacity_t_active": 58284,
+     "n_listed": 10,
+     "capacity_t_listed": 62184
+    },
+    {
+     "district": "Nagapattinam",
+     "n_active": 2,
+     "capacity_t_active": 42300,
+     "n_listed": 42,
+     "capacity_t_listed": 60900
+    },
+    {
+     "district": "Namakkal",
+     "n_active": 34,
+     "capacity_t_active": 17900,
+     "n_listed": 100,
+     "capacity_t_listed": 55800
+    },
+    {
+     "district": "Perambalur",
+     "n_active": 5,
+     "capacity_t_active": 2800,
+     "n_listed": 13,
+     "capacity_t_listed": 3600
+    },
+    {
+     "district": "Pudukkottai",
+     "n_active": 7,
+     "capacity_t_active": 36807,
+     "n_listed": 9,
+     "capacity_t_listed": 38307
+    },
+    {
+     "district": "Ramanathapuram",
+     "n_active": 15,
+     "capacity_t_active": 32200,
+     "n_listed": 15,
+     "capacity_t_listed": 32200
+    },
+    {
+     "district": "Salem",
+     "n_active": 27,
+     "capacity_t_active": 79700,
+     "n_listed": 38,
+     "capacity_t_listed": 91200
+    },
+    {
+     "district": "Sivaganga",
+     "n_active": 14,
+     "capacity_t_active": 59700,
+     "n_listed": 23,
+     "capacity_t_listed": 60700
+    },
+    {
+     "district": "Thanjavur",
+     "n_active": 26,
+     "capacity_t_active": 152869,
+     "n_listed": 30,
+     "capacity_t_listed": 153269
+    },
+    {
+     "district": "The Nilgiris",
+     "n_active": 1,
+     "capacity_t_active": 100,
+     "n_listed": 1,
+     "capacity_t_listed": 100
+    },
+    {
+     "district": "Theni",
+     "n_active": 11,
+     "capacity_t_active": 13000,
+     "n_listed": 21,
+     "capacity_t_listed": 35900
+    },
+    {
+     "district": "Thiruvallur",
+     "n_active": 3,
+     "capacity_t_active": 20400,
+     "n_listed": 13,
+     "capacity_t_listed": 77150
+    },
+    {
+     "district": "Thiruvarur",
+     "n_active": 3,
+     "capacity_t_active": 22775,
+     "n_listed": 7,
+     "capacity_t_listed": 24775
+    },
+    {
+     "district": "Thoothukkudi",
+     "n_active": 19,
+     "capacity_t_active": 63750,
+     "n_listed": 35,
+     "capacity_t_listed": 65350
+    },
+    {
+     "district": "Tiruchirappalli",
+     "n_active": 13,
+     "capacity_t_active": 128940,
+     "n_listed": 45,
+     "capacity_t_listed": 147990
+    },
+    {
+     "district": "Tirunelveli",
+     "n_active": 19,
+     "capacity_t_active": 92800,
+     "n_listed": 30,
+     "capacity_t_listed": 93900
+    },
+    {
+     "district": "Tiruppur",
+     "n_active": 38,
+     "capacity_t_active": 169001,
+     "n_listed": 83,
+     "capacity_t_listed": 188883
+    },
+    {
+     "district": "Tiruvannamalai",
+     "n_active": 23,
+     "capacity_t_active": 89800,
+     "n_listed": 29,
+     "capacity_t_listed": 90800
+    },
+    {
+     "district": "Vellore",
+     "n_active": 3,
+     "capacity_t_active": 55100,
+     "n_listed": 21,
+     "capacity_t_listed": 71400
+    },
+    {
+     "district": "Viluppuram",
+     "n_active": 17,
+     "capacity_t_active": 63200,
+     "n_listed": 22,
+     "capacity_t_listed": 83600
+    },
+    {
+     "district": "Virudhunagar",
+     "n_active": 6,
+     "capacity_t_active": 40430,
+     "n_listed": 37,
+     "capacity_t_listed": 60230
+    }
+   ]
+  },
+  "Telangana": {
+   "n_active": 50,
+   "capacity_t_active": 751292,
+   "n_listed": 240,
+   "districts": [
+    {
+     "district": "Adilabad",
+     "n_active": 1,
+     "capacity_t_active": 35000,
+     "n_listed": 4,
+     "capacity_t_listed": 51547
+    },
+    {
+     "district": "Hyderabad",
+     "n_active": 2,
+     "capacity_t_active": 13382,
+     "n_listed": 3,
+     "capacity_t_listed": 23382
+    },
+    {
+     "district": "Jagitial",
+     "n_active": 0,
+     "capacity_t_active": 0,
+     "n_listed": 6,
+     "capacity_t_listed": 106500
+    },
+    {
+     "district": "Jangoan",
+     "n_active": 1,
+     "capacity_t_active": 7590,
+     "n_listed": 13,
+     "capacity_t_listed": 74590
+    },
+    {
+     "district": "Jogulamba Gadwal",
+     "n_active": 1,
+     "capacity_t_active": 24244,
+     "n_listed": 2,
+     "capacity_t_listed": 34244
+    },
+    {
+     "district": "Kamareddy",
+     "n_active": 0,
+     "capacity_t_active": 0,
+     "n_listed": 6,
+     "capacity_t_listed": 90001
+    },
+    {
+     "district": "Karimnagar",
+     "n_active": 2,
+     "capacity_t_active": 74432,
+     "n_listed": 12,
+     "capacity_t_listed": 269528
+    },
+    {
+     "district": "Khammam",
+     "n_active": 18,
+     "capacity_t_active": 139222,
+     "n_listed": 22,
+     "capacity_t_listed": 198283
+    },
+    {
+     "district": "Mahabubabad",
+     "n_active": 0,
+     "capacity_t_active": 0,
+     "n_listed": 3,
+     "capacity_t_listed": 16000
+    },
+    {
+     "district": "Mahabubnagar",
+     "n_active": 1,
+     "capacity_t_active": 40000,
+     "n_listed": 21,
+     "capacity_t_listed": 289374
+    },
+    {
+     "district": "Mahisagar",
+     "n_active": 0,
+     "capacity_t_active": 0,
+     "n_listed": 1,
+     "capacity_t_listed": 50000
+    },
+    {
+     "district": "Mancherial",
+     "n_active": 0,
+     "capacity_t_active": 0,
+     "n_listed": 2,
+     "capacity_t_listed": 25000
+    },
+    {
+     "district": "Medak",
+     "n_active": 1,
+     "capacity_t_active": 11566,
+     "n_listed": 3,
+     "capacity_t_listed": 41566
+    },
+    {
+     "district": "Medchal Malkajgiri",
+     "n_active": 0,
+     "capacity_t_active": 0,
+     "n_listed": 1,
+     "capacity_t_listed": 7514
+    },
+    {
+     "district": "Nalgonda",
+     "n_active": 2,
+     "capacity_t_active": 38600,
+     "n_listed": 13,
+     "capacity_t_listed": 235800
+    },
+    {
+     "district": "Nirmal",
+     "n_active": 0,
+     "capacity_t_active": 0,
+     "n_listed": 1,
+     "capacity_t_listed": 20000
+    },
+    {
+     "district": "Nizamabad",
+     "n_active": 8,
+     "capacity_t_active": 191154,
+     "n_listed": 28,
+     "capacity_t_listed": 380670
+    },
+    {
+     "district": "Peddapalli",
+     "n_active": 1,
+     "capacity_t_active": 30000,
+     "n_listed": 19,
+     "capacity_t_listed": 230831
+    },
+    {
+     "district": "Ranga Reddy",
+     "n_active": 0,
+     "capacity_t_active": 0,
+     "n_listed": 1,
+     "capacity_t_listed": 35090
+    },
+    {
+     "district": "Sepahijala",
+     "n_active": 0,
+     "capacity_t_active": 0,
+     "n_listed": 1,
+     "capacity_t_listed": 5000
+    },
+    {
+     "district": "Siddipet",
+     "n_active": 1,
+     "capacity_t_active": 19095,
+     "n_listed": 13,
+     "capacity_t_listed": 116449
+    },
+    {
+     "district": "South East",
+     "n_active": 0,
+     "capacity_t_active": 0,
+     "n_listed": 1,
+     "capacity_t_listed": 12500
+    },
+    {
+     "district": "South West Khasi Hills",
+     "n_active": 0,
+     "capacity_t_active": 0,
+     "n_listed": 1,
+     "capacity_t_listed": 44631
+    },
+    {
+     "district": "Suryapet",
+     "n_active": 5,
+     "capacity_t_active": 74803,
+     "n_listed": 9,
+     "capacity_t_listed": 138603
+    },
+    {
+     "district": "Wanaparthy",
+     "n_active": 0,
+     "capacity_t_active": 0,
+     "n_listed": 9,
+     "capacity_t_listed": 88400
+    },
+    {
+     "district": "Warangal",
+     "n_active": 6,
+     "capacity_t_active": 52204,
+     "n_listed": 30,
+     "capacity_t_listed": 291226
+    },
+    {
+     "district": "Yadadri Bhuvanagiri",
+     "n_active": 0,
+     "capacity_t_active": 0,
+     "n_listed": 15,
+     "capacity_t_listed": 130045
+    }
+   ]
+  },
+  "Uttar Pradesh": {
+   "n_active": 193,
+   "capacity_t_active": 2958256,
+   "n_listed": 251,
+   "districts": [
+    {
+     "district": "Agra",
+     "n_active": 2,
+     "capacity_t_active": 27190,
+     "n_listed": 4,
+     "capacity_t_listed": 35851
+    },
+    {
+     "district": "Aligarh",
+     "n_active": 1,
+     "capacity_t_active": 10824,
+     "n_listed": 1,
+     "capacity_t_listed": 10824
+    },
+    {
+     "district": "Amroha",
+     "n_active": 2,
+     "capacity_t_active": 66576,
+     "n_listed": 2,
+     "capacity_t_listed": 66576
+    },
+    {
+     "district": "Auraiya",
+     "n_active": 2,
+     "capacity_t_active": 16640,
+     "n_listed": 3,
+     "capacity_t_listed": 56640
+    },
+    {
+     "district": "Ayodhya",
+     "n_active": 1,
+     "capacity_t_active": 8910,
+     "n_listed": 1,
+     "capacity_t_listed": 8910
+    },
+    {
+     "district": "Azamgarh",
+     "n_active": 1,
+     "capacity_t_active": 75000,
+     "n_listed": 1,
+     "capacity_t_listed": 75000
+    },
+    {
+     "district": "Baghpat",
+     "n_active": 0,
+     "capacity_t_active": 0,
+     "n_listed": 1,
+     "capacity_t_listed": 15000
+    },
+    {
+     "district": "Bahraich",
+     "n_active": 4,
+     "capacity_t_active": 30663,
+     "n_listed": 5,
+     "capacity_t_listed": 110663
+    },
+    {
+     "district": "Ballia",
+     "n_active": 5,
+     "capacity_t_active": 75000,
+     "n_listed": 5,
+     "capacity_t_listed": 75000
+    },
+    {
+     "district": "Balrampur",
+     "n_active": 1,
+     "capacity_t_active": 5000,
+     "n_listed": 1,
+     "capacity_t_listed": 5000
+    },
+    {
+     "district": "Banda",
+     "n_active": 4,
+     "capacity_t_active": 50582,
+     "n_listed": 4,
+     "capacity_t_listed": 50582
+    },
+    {
+     "district": "Bara Banki",
+     "n_active": 5,
+     "capacity_t_active": 53374,
+     "n_listed": 6,
+     "capacity_t_listed": 58428
+    },
+    {
+     "district": "Bareilly",
+     "n_active": 5,
+     "capacity_t_active": 129154,
+     "n_listed": 6,
+     "capacity_t_listed": 139257
+    },
+    {
+     "district": "Basti",
+     "n_active": 2,
+     "capacity_t_active": 40640,
+     "n_listed": 2,
+     "capacity_t_listed": 40640
+    },
+    {
+     "district": "Bhadohi",
+     "n_active": 2,
+     "capacity_t_active": 26358,
+     "n_listed": 2,
+     "capacity_t_listed": 26358
+    },
+    {
+     "district": "Bijnor",
+     "n_active": 2,
+     "capacity_t_active": 31838,
+     "n_listed": 2,
+     "capacity_t_listed": 31838
+    },
+    {
+     "district": "Budaun",
+     "n_active": 5,
+     "capacity_t_active": 73531,
+     "n_listed": 6,
+     "capacity_t_listed": 78531
+    },
+    {
+     "district": "Bulandshahr",
+     "n_active": 4,
+     "capacity_t_active": 50406,
+     "n_listed": 6,
+     "capacity_t_listed": 58721
+    },
+    {
+     "district": "Chandauli",
+     "n_active": 2,
+     "capacity_t_active": 30000,
+     "n_listed": 2,
+     "capacity_t_listed": 30000
+    },
+    {
+     "district": "Chitrakoot",
+     "n_active": 1,
+     "capacity_t_active": 8000,
+     "n_listed": 1,
+     "capacity_t_listed": 8000
+    },
+    {
+     "district": "Etawah",
+     "n_active": 2,
+     "capacity_t_active": 35310,
+     "n_listed": 3,
+     "capacity_t_listed": 60310
+    },
+    {
+     "district": "Farrukhabad",
+     "n_active": 1,
+     "capacity_t_active": 5000,
+     "n_listed": 2,
+     "capacity_t_listed": 20106
+    },
+    {
+     "district": "Fatehpur",
+     "n_active": 2,
+     "capacity_t_active": 9999,
+     "n_listed": 2,
+     "capacity_t_listed": 9999
+    },
+    {
+     "district": "Firozabad",
+     "n_active": 1,
+     "capacity_t_active": 68890,
+     "n_listed": 1,
+     "capacity_t_listed": 68890
+    },
+    {
+     "district": "Gautam Buddha Nagar",
+     "n_active": 2,
+     "capacity_t_active": 42072,
+     "n_listed": 2,
+     "capacity_t_listed": 42072
+    },
+    {
+     "district": "Ghaziabad",
+     "n_active": 1,
+     "capacity_t_active": 12460,
+     "n_listed": 1,
+     "capacity_t_listed": 12460
+    },
+    {
+     "district": "Ghazipur",
+     "n_active": 3,
+     "capacity_t_active": 14940,
+     "n_listed": 4,
+     "capacity_t_listed": 33638
+    },
+    {
+     "district": "Gonda",
+     "n_active": 2,
+     "capacity_t_active": 25890,
+     "n_listed": 7,
+     "capacity_t_listed": 56741
+    },
+    {
+     "district": "Gorakhpur",
+     "n_active": 2,
+     "capacity_t_active": 34700,
+     "n_listed": 3,
+     "capacity_t_listed": 35300
+    },
+    {
+     "district": "Hamirpur",
+     "n_active": 3,
+     "capacity_t_active": 26400,
+     "n_listed": 3,
+     "capacity_t_listed": 26400
+    },
+    {
+     "district": "Hardoi",
+     "n_active": 5,
+     "capacity_t_active": 141407,
+     "n_listed": 6,
+     "capacity_t_listed": 143407
+    },
+    {
+     "district": "Jalaun",
+     "n_active": 6,
+     "capacity_t_active": 52933,
+     "n_listed": 8,
+     "capacity_t_listed": 59733
+    },
+    {
+     "district": "Jaunpur",
+     "n_active": 2,
+     "capacity_t_active": 62940,
+     "n_listed": 2,
+     "capacity_t_listed": 62940
+    },
+    {
+     "district": "Jhansi",
+     "n_active": 7,
+     "capacity_t_active": 59260,
+     "n_listed": 10,
+     "capacity_t_listed": 82600
+    },
+    {
+     "district": "Kannauj",
+     "n_active": 1,
+     "capacity_t_active": 9540,
+     "n_listed": 1,
+     "capacity_t_listed": 9540
+    },
+    {
+     "district": "Kanpur Dehat",
+     "n_active": 5,
+     "capacity_t_active": 51959,
+     "n_listed": 6,
+     "capacity_t_listed": 56978
+    },
+    {
+     "district": "Kanpur Nagar",
+     "n_active": 4,
+     "capacity_t_active": 71140,
+     "n_listed": 4,
+     "capacity_t_listed": 71140
+    },
+    {
+     "district": "Kasganj",
+     "n_active": 1,
+     "capacity_t_active": 6253,
+     "n_listed": 2,
+     "capacity_t_listed": 10707
+    },
+    {
+     "district": "Kaushambi",
+     "n_active": 2,
+     "capacity_t_active": 6878,
+     "n_listed": 2,
+     "capacity_t_listed": 6878
+    },
+    {
+     "district": "Kheri",
+     "n_active": 10,
+     "capacity_t_active": 157598,
+     "n_listed": 10,
+     "capacity_t_listed": 157598
+    },
+    {
+     "district": "Kushinagar",
+     "n_active": 1,
+     "capacity_t_active": 90000,
+     "n_listed": 1,
+     "capacity_t_listed": 90000
+    },
+    {
+     "district": "Lalitpur",
+     "n_active": 6,
+     "capacity_t_active": 35784,
+     "n_listed": 8,
+     "capacity_t_listed": 46184
+    },
+    {
+     "district": "Lucknow",
+     "n_active": 1,
+     "capacity_t_active": 26400,
+     "n_listed": 2,
+     "capacity_t_listed": 32075
+    },
+    {
+     "district": "Mahoba",
+     "n_active": 4,
+     "capacity_t_active": 36260,
+     "n_listed": 4,
+     "capacity_t_listed": 36260
+    },
+    {
+     "district": "Mahrajganj",
+     "n_active": 3,
+     "capacity_t_active": 55000,
+     "n_listed": 3,
+     "capacity_t_listed": 55000
+    },
+    {
+     "district": "Mainpuri",
+     "n_active": 2,
+     "capacity_t_active": 19430,
+     "n_listed": 2,
+     "capacity_t_listed": 19430
+    },
+    {
+     "district": "Mathura",
+     "n_active": 4,
+     "capacity_t_active": 52186,
+     "n_listed": 4,
+     "capacity_t_listed": 52186
+    },
+    {
+     "district": "Mau",
+     "n_active": 1,
+     "capacity_t_active": 14980,
+     "n_listed": 1,
+     "capacity_t_listed": 14980
+    },
+    {
+     "district": "Meerut",
+     "n_active": 1,
+     "capacity_t_active": 13460,
+     "n_listed": 1,
+     "capacity_t_listed": 13460
+    },
+    {
+     "district": "Mirzapur",
+     "n_active": 3,
+     "capacity_t_active": 50540,
+     "n_listed": 5,
+     "capacity_t_listed": 113940
+    },
+    {
+     "district": "Moradabad",
+     "n_active": 7,
+     "capacity_t_active": 93352,
+     "n_listed": 9,
+     "capacity_t_listed": 108267
+    },
+    {
+     "district": "Muzaffarnagar",
+     "n_active": 4,
+     "capacity_t_active": 162333,
+     "n_listed": 5,
+     "capacity_t_listed": 168333
+    },
+    {
+     "district": "Pilibhit",
+     "n_active": 10,
+     "capacity_t_active": 135341,
+     "n_listed": 11,
+     "capacity_t_listed": 140467
+    },
+    {
+     "district": "Pratapgarh",
+     "n_active": 1,
+     "capacity_t_active": 7680,
+     "n_listed": 4,
+     "capacity_t_listed": 57680
+    },
+    {
+     "district": "Prayagraj",
+     "n_active": 2,
+     "capacity_t_active": 36895,
+     "n_listed": 3,
+     "capacity_t_listed": 36995
+    },
+    {
+     "district": "Rae Bareli",
+     "n_active": 4,
+     "capacity_t_active": 41302,
+     "n_listed": 4,
+     "capacity_t_listed": 41302
+    },
+    {
+     "district": "Rampur",
+     "n_active": 3,
+     "capacity_t_active": 59828,
+     "n_listed": 4,
+     "capacity_t_listed": 67328
+    },
+    {
+     "district": "Saharanpur",
+     "n_active": 3,
+     "capacity_t_active": 85213,
+     "n_listed": 3,
+     "capacity_t_listed": 85213
+    },
+    {
+     "district": "Sant Kabir Nagar",
+     "n_active": 1,
+     "capacity_t_active": 5040,
+     "n_listed": 2,
+     "capacity_t_listed": 25040
+    },
+    {
+     "district": "Shahjahanpur",
+     "n_active": 6,
+     "capacity_t_active": 85169,
+     "n_listed": 10,
+     "capacity_t_listed": 110657
+    },
+    {
+     "district": "Shamli",
+     "n_active": 1,
+     "capacity_t_active": 20000,
+     "n_listed": 1,
+     "capacity_t_listed": 20000
+    },
+    {
+     "district": "Shrawasti",
+     "n_active": 0,
+     "capacity_t_active": 0,
+     "n_listed": 3,
+     "capacity_t_listed": 17941
+    },
+    {
+     "district": "Siddharthnagar",
+     "n_active": 2,
+     "capacity_t_active": 15000,
+     "n_listed": 3,
+     "capacity_t_listed": 70000
+    },
+    {
+     "district": "Sitapur",
+     "n_active": 4,
+     "capacity_t_active": 43518,
+     "n_listed": 4,
+     "capacity_t_listed": 43518
+    },
+    {
+     "district": "Sonbhadra",
+     "n_active": 1,
+     "capacity_t_active": 6860,
+     "n_listed": 2,
+     "capacity_t_listed": 25652
+    },
+    {
+     "district": "Sultanpur",
+     "n_active": 2,
+     "capacity_t_active": 16320,
+     "n_listed": 8,
+     "capacity_t_listed": 45623
+    },
+    {
+     "district": "Unnao",
+     "n_active": 2,
+     "capacity_t_active": 25670,
+     "n_listed": 3,
+     "capacity_t_listed": 31132
+    },
+    {
+     "district": "Varanasi",
+     "n_active": 1,
+     "capacity_t_active": 19440,
+     "n_listed": 1,
+     "capacity_t_listed": 19440
+    }
+   ]
+  },
+  "Uttarakhand": {
+   "n_active": 11,
+   "capacity_t_active": 106132,
+   "n_listed": 11,
+   "districts": [
+    {
+     "district": "Almora",
+     "n_active": 1,
+     "capacity_t_active": 5000,
+     "n_listed": 1,
+     "capacity_t_listed": 5000
+    },
+    {
+     "district": "Dehradun",
+     "n_active": 1,
+     "capacity_t_active": 10240,
+     "n_listed": 1,
+     "capacity_t_listed": 10240
+    },
+    {
+     "district": "Haridwar",
+     "n_active": 2,
+     "capacity_t_active": 8942,
+     "n_listed": 2,
+     "capacity_t_listed": 8942
+    },
+    {
+     "district": "Pauri Garhwal",
+     "n_active": 1,
+     "capacity_t_active": 7536,
+     "n_listed": 1,
+     "capacity_t_listed": 7536
+    },
+    {
+     "district": "Udham Singh Nagar",
+     "n_active": 6,
+     "capacity_t_active": 74414,
+     "n_listed": 6,
+     "capacity_t_listed": 74414
+    }
+   ]
+  },
+  "West Bengal": {
+   "n_active": 28,
+   "capacity_t_active": 441725,
+   "n_listed": 51,
+   "districts": [
+    {
+     "district": "Bankura",
+     "n_active": 1,
+     "capacity_t_active": 16000,
+     "n_listed": 2,
+     "capacity_t_listed": 21579
+    },
+    {
+     "district": "Birbhum",
+     "n_active": 1,
+     "capacity_t_active": 1388,
+     "n_listed": 1,
+     "capacity_t_listed": 1388
+    },
+    {
+     "district": "Cooch Behar",
+     "n_active": 1,
+     "capacity_t_active": 7534,
+     "n_listed": 2,
+     "capacity_t_listed": 14186
+    },
+    {
+     "district": "Dakshin Dinajpur",
+     "n_active": 0,
+     "capacity_t_active": 0,
+     "n_listed": 1,
+     "capacity_t_listed": 4950
+    },
+    {
+     "district": "Darjeeling",
+     "n_active": 1,
+     "capacity_t_active": 5000,
+     "n_listed": 1,
+     "capacity_t_listed": 5000
+    },
+    {
+     "district": "Hooghly",
+     "n_active": 3,
+     "capacity_t_active": 20921,
+     "n_listed": 8,
+     "capacity_t_listed": 40189
+    },
+    {
+     "district": "Howrah",
+     "n_active": 2,
+     "capacity_t_active": 55710,
+     "n_listed": 4,
+     "capacity_t_listed": 63212
+    },
+    {
+     "district": "Jalpaiguri",
+     "n_active": 2,
+     "capacity_t_active": 34123,
+     "n_listed": 6,
+     "capacity_t_listed": 74250
+    },
+    {
+     "district": "Kolkata",
+     "n_active": 5,
+     "capacity_t_active": 51984,
+     "n_listed": 5,
+     "capacity_t_listed": 51984
+    },
+    {
+     "district": "Malda",
+     "n_active": 1,
+     "capacity_t_active": 18664,
+     "n_listed": 2,
+     "capacity_t_listed": 28155
+    },
+    {
+     "district": "Murshidabad",
+     "n_active": 2,
+     "capacity_t_active": 51192,
+     "n_listed": 2,
+     "capacity_t_listed": 51192
+    },
+    {
+     "district": "Nadia",
+     "n_active": 0,
+     "capacity_t_active": 0,
+     "n_listed": 2,
+     "capacity_t_listed": 13670
+    },
+    {
+     "district": "North 24 Parganas",
+     "n_active": 1,
+     "capacity_t_active": 34447,
+     "n_listed": 1,
+     "capacity_t_listed": 34447
+    },
+    {
+     "district": "Paschim Medinipur",
+     "n_active": 3,
+     "capacity_t_active": 57200,
+     "n_listed": 5,
+     "capacity_t_listed": 69402
+    },
+    {
+     "district": "Purba Bardhaman",
+     "n_active": 3,
+     "capacity_t_active": 40162,
+     "n_listed": 4,
+     "capacity_t_listed": 41358
+    },
+    {
+     "district": "Purba Medinipur",
+     "n_active": 2,
+     "capacity_t_active": 47400,
+     "n_listed": 3,
+     "capacity_t_listed": 48510
+    },
+    {
+     "district": "Uttar Dinajpur",
+     "n_active": 0,
+     "capacity_t_active": 0,
+     "n_listed": 2,
+     "capacity_t_listed": 17079
+    }
+   ]
+  }
+ }
+}

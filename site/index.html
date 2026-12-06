@@ -564,6 +564,14 @@ tr[data-row]{cursor:pointer}tr.sel{background:var(--surface-2)}
     <div class="seg" role="group" aria-label="Commodity" id="mandi-seg"></div>
     <div class="kpi-row tight mb" id="mandi-kpis"></div>
     <div id="mandi-bars"></div></div>
+  <div class="panel" id="farm" hidden style="margin-top:16px"><h3>Farmer panel: district risk, mandi prices and storage</h3>
+    <div class="callout warn mb"><b>Decision support, not a recommendation.</b> This table puts three public sources side by side for each district. It does not say when or where to sell or store, it has not been tested with farmers, and no effect on income is claimed.</div>
+    <style>#farm td.wrap{white-space:normal;min-width:120px}#farm th{white-space:normal}</style>
+    <div style="display:flex;gap:12px;flex-wrap:wrap"><div class="ctrl" style="max-width:200px"><label for="farm-crop"><span>Crop</span></label><select id="farm-crop"><option value="Rice">Rice (paddy)</option><option value="Wheat">Wheat</option></select></div>
+      <div class="ctrl" style="max-width:240px"><label for="farm-state"><span>State</span></label><select id="farm-state"></select></div></div>
+    <div class="kpi-row tight mb" id="farm-kpis"></div>
+    <div class="table-wrap"><table><thead><tr><th>District</th><th>Season</th><th class="num">Seasons short</th><th class="num">Last short</th><th class="num">Model risk</th><th class="num">Mandi price, ₹/quintal</th><th class="num">Registered warehouses (active)</th></tr></thead><tbody id="farm-tab"></tbody></table></div>
+    <div class="panel-sub" id="farm-note" style="margin:10px 0 0"></div></div>
 </section>
 
 <!-- LIMITS -->
@@ -1296,6 +1304,42 @@ if(md.length){ const comms=[...new Set(md.map(r=>r.commodity))]; let cur=comms.f
  };
   $('mandi-seg').onclick=e=>{ const b=e.target.closest('[data-c]'); if(b){ cur=b.dataset.c; show(); } }; show();
 } else { $('mandi-seg').style.display='none'; $('mandi-bars').innerHTML=`<div class="empty">${mandi&&mandi.error?esc(mandi.error):'Not fetched yet.'}</div>`; }
+
+/* farmer panel: district risk history (lookup), district mandi medians (Agmarknet, PC refresh), WDRA registered warehouses */
+{ const IDX=await get('data/model/lookup/index.json'), WH=await get('data/static/wdra_warehouses.json'), DOCS={};
+  const COMM={Rice:'Paddy(Dhan)(Common)',Wheat:'Wheat'}, WIN={Rice:'Kharif marketing season: October to September',Wheat:'Rabi marketing season: mostly April to June'};
+  const NETS={Rice:O.map(o=>o.state),Wheat:[]}; try{ const w=await get('data/static/network_inputs_wheat.json'); NETS.Wheat=((w&&w.origins)||[]).map(o=>o.state); }catch(e){}
+  /* source spellings -> lookup (UPAg) spellings, compared after dropping case, spaces and punctuation */
+  const ALIAS={angul:'anugola',balasore:'baleshwar',bargarh:'baragada',cuttack:'kataka',deogarh:'debagada',kandhamal:'kandhamala',kendrapara:'kendrapada',keonjhar:'kendujhar',
+    nayagarh:'nayagada',sonepur:'subarnapur',sundargarh:'sundaragada',bolangir:'balangir',jagatsinghpur:'jagatsinghapur',khurda:'khordha',nawarangpur:'nabarangpur',baudh:'boudh'};
+  const nk=s=>{ const k=String(s||'').toLowerCase().replace(/[^a-z]/g,''); return ALIAS[k]||k; };
+  if(IDX&&IDX.states){ $('farm').hidden=false; const slug={}; IDX.states.forEach(s=>{ slug[s.state]=s.doc; });
+    const fillStates=()=>{ const c=$('farm-crop').value, keep=$('farm-state').value; const st=NETS[c].filter(s=>slug[s]).sort();
+      $('farm-state').innerHTML=st.map(s=>`<option value="${esc(s)}">${esc(s)}</option>`).join('');
+      let pick=keep; if(!st.includes(pick)){ try{ pick=(JSON.parse(localStorage.getItem('hr-focus')||'{}').state)||''; }catch(e){ pick=''; } }
+      $('farm-state').value=st.includes(pick)?pick:st[0]; };
+    const show=async()=>{ const c=$('farm-crop').value, s=$('farm-state').value; if(!s) return;
+      const doc=DOCS[s]||(DOCS[s]=await get('data/model/lookup/'+slug[s]+'.json')); if(!doc) return;
+      const mrow=((mandi&&mandi.data)||[]).find(x=>x.state===s&&x.commodity===COMM[c]), mp={}, pend=!((mandi&&mandi.data)||[]).some(x=>x.commodity===COMM[c]&&x.districts); ((mrow&&mrow.districts)||[]).forEach(d=>{ mp[nk(d.district)]=d; });
+      const wst=WH&&WH.states&&WH.states[s], wp={}; ((wst&&wst.districts)||[]).forEach(d=>{ const k=nk(d.district); if(wp[k]){ ['n_active','capacity_t_active','n_listed','capacity_t_listed'].forEach(f=>wp[k][f]+=d[f]); } else wp[k]=Object.assign({},d); });
+      const rows=doc.districts.map(d=>{ const ser=d.crops.filter(x=>x.crop===c).sort((a,b)=>b.n-a.n)[0]; return ser?{d:d.district,ser,m:mp[nk(d.district)],w:wp[nk(d.district)]}:null; }).filter(Boolean).sort((a,b)=>b.ser.mean_p-a.ser.mean_p);
+      const used=new Set(rows.map(r=>nk(r.d))), mMiss=Object.keys(mp).filter(k=>!used.has(k)).length, wMiss=Object.keys(wp).filter(k=>!used.has(k)).length;
+      const t=n=>Math.round(n).toLocaleString('en-IN'), rc=p=>ramp(p,.15,.25);
+      $('farm-kpis').innerHTML=[kpi('Districts with '+c.toLowerCase()+' records',rows.length,doc.state),
+        kpi('State mandi median',mrow?'₹'+t(mrow.median_modal_rs_per_quintal):'–',mrow?mrow.n_markets+' markets · '+esc(mrow.latest_date):pend?'from the next PC refresh':'no report in the latest fetch'),
+        kpi('Registered warehouses',wst?t(wst.n_active):'–',wst?t(wst.capacity_t_active)+' t active capacity':'not fetched'),
+        kpi('Procurement window',c==='Rice'?'Oct–Sep':'Apr–Jun',WIN[c])].join('');
+      $('farm-tab').innerHTML=rows.length?rows.map(r=>{ const x=r.ser;
+        return `<tr><td><b>${esc(r.d)}</b></td><td>${esc(x.season)}</td><td class="num">${x.disruptions} of ${x.n}</td><td class="num">${x.last_disrupted||'–'}</td><td class="num"><span style="color:${rc(x.mean_p)};font-weight:600">${pct(100*x.mean_p)}</span></td>`+
+          `<td class="num">${r.m?'₹'+t(r.m.median_modal_rs_per_quintal)+` <span class="muted">· ${r.m.n_markets} mkt · ${esc(r.m.latest_date)}</span>`:(pend?'<span class="muted">from next refresh</span>':'<span class="muted">no report</span>')}</td>`+
+          `<td class="num">${r.w?t(r.w.n_active)+` <span class="muted">· ${t(r.w.capacity_t_active)} t</span>`:'<span class="muted">none listed</span>'}</td></tr>`; }).join('')
+        :`<tr><td colspan="7" class="empty">No ${esc(c.toLowerCase())} records for this state.</td></tr>`;
+      $('farm-note').innerHTML=[`<b>Seasons short</b>: seasons in which the district's ${esc(c.toLowerCase())} yield fell more than 15% below the median of earlier years (UPAg, ${IDX.year_min}–${IDX.year_max}), for the season with the longest record. The data do not say whether a shortfall came from drought, flood or pests, so no cause is given. <b>Model risk</b>: the Random Forest's out-of-fold probability, averaged over those seasons; it ranks how shortfall-prone the district has been, not this season's forecast.`,
+        `<b>Mandi price</b>: median modal price of ${esc(COMM[c].replace('(Dhan)(Common)',' (common)'))} across the district's reporting markets in the latest Agmarknet fetch (data.gov.in, refreshed from a PC in India, fetched ${ago(mandi&&mandi.last_ok)}). A district with no market reporting that day shows "no report".${pend?' District prices appear after the next PC refresh; the copy on the page predates them.':''}`,
+        `<b>Registered warehouses</b>: warehouses registered with WDRA and active, with their capacity (WDRA public list, fetched ${WH?esc(WH.fetched_at.slice(0,10)):'–'}). FCI and state-agency godowns are mostly not on this list, so a low count does not mean no storage. Owner names and contact numbers on the WDRA list are not copied here.`,
+        (mMiss||wMiss)?`${mMiss?mMiss+' mandi district'+(mMiss>1?'s':''):''}${mMiss&&wMiss?' and ':''}${wMiss?wMiss+' warehouse district'+(wMiss>1?'s':''):''} in ${esc(s)} could not be matched to a UPAg district (newer districts or different spellings) and are left out.`:''].filter(Boolean).join('<br>'); };
+    fillStates(); show();
+    $('farm-crop').onchange=()=>{ fillStates(); show(); }; $('farm-state').onchange=show; } }
 
 /* ===== Risk lookup: one place (state -> district -> crop) drives all six modules ===== */
 { const LK=await get('data/model/lookup/index.json'), DOCS={};

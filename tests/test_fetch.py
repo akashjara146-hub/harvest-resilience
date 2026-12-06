@@ -41,10 +41,12 @@ def test_mandi_needs_key_and_never_fakes(tmp_path, monkeypatch):
 def test_mandi_aggregates(tmp_path, monkeypatch):
     c, s, d = setup(tmp_path, monkeypatch)
     monkeypatch.setenv("DATA_GOV_IN_API_KEY", "k")
-    recs = [{"state": "Punjab", "market": m, "arrival_date": "01/12/2026", "modal_price": str(p)} for m, p in (("a", 2200), ("b", 2400), ("c", 2300))]
+    recs = [{"state": "Punjab", "district": d, "market": m, "arrival_date": dt, "modal_price": str(p)} for d, m, p, dt in (("Moga", "a", 2200, "30/11/2026"), ("Moga", "b", 2400, "01/12/2026"), ("Sangrur", "c", 2300, "01/12/2026"))]
     monkeypatch.setattr(s, "http_json", lambda url, params=None, **k: {"records": recs} if params["filters[commodity]"].startswith("Paddy") else {"records": []})
     out = s.mandi()
-    assert out == [{"state": "Punjab", "commodity": "Paddy(Dhan)(Common)", "n_markets": 3, "median_modal_rs_per_quintal": 2300, "latest_date": "01/12/2026"}]
+    assert out == [{"state": "Punjab", "commodity": "Paddy(Dhan)(Common)", "n_markets": 3, "median_modal_rs_per_quintal": 2300, "latest_date": "01/12/2026",
+                    "districts": [{"district": "Moga", "n_markets": 2, "median_modal_rs_per_quintal": 2300, "latest_date": "01/12/2026"},
+                                  {"district": "Sangrur", "n_markets": 1, "median_modal_rs_per_quintal": 2300, "latest_date": "01/12/2026"}]}]
 
 def test_routes_to_transit_days(tmp_path, monkeypatch):
     c, s, d = setup(tmp_path, monkeypatch)

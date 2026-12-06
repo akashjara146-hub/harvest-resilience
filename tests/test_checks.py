@@ -165,3 +165,18 @@ def test_state_validation_is_consistent():
     for k in ("direction", "direction_yoy"):
         x = d[k]; lo, hi = x["spearman_ci"]; assert lo <= x["spearman"] <= hi
         assert x["n"] == len(x["rows"]) == 15 * len(x["seasons"])
+
+def test_wdra_warehouses_keep_counts_only():
+    """Per-district counts add up to the state totals, and nothing but counts and capacity is stored (no owner names or phone numbers)."""
+    path = os.path.join(ROOT, "site", "data", "static", "wdra_warehouses.json")
+    if not os.path.exists(path): pytest.skip("wdra_warehouses.json not fetched")
+    d = load(path)
+    assert d["source"].startswith("https://wdra.gov.in/") and d["fetched_at"]
+    net = load(os.path.join(ROOT, "site", "data", "static", "network_inputs.json"))
+    assert {o["state"] for o in net["origins"]} <= set(d["states"])
+    for s, v in d["states"].items():
+        assert set(v) == {"n_active", "capacity_t_active", "n_listed", "districts"}
+        assert sum(x["n_active"] for x in v["districts"]) == v["n_active"] and sum(x["n_listed"] for x in v["districts"]) == v["n_listed"]
+        for x in v["districts"]:
+            assert set(x) == {"district", "n_active", "capacity_t_active", "n_listed", "capacity_t_listed"}
+            assert 0 <= x["n_active"] <= x["n_listed"] and 0 <= x["capacity_t_active"] <= x["capacity_t_listed"]
