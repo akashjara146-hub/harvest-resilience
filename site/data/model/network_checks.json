@@ -1,0 +1,864 @@
+{
+ "generated_at": "2026-12-06T05:33:20Z",
+ "code_commit": "886bfcff97184d0659466f54ca0949c90293c310",
+ "note": "Network dependence checks of thesis Section 6.6, on the frozen model's rice inputs (site/data/static/network_inputs.json)\nand the unchanged engine. Run on demand only. Writes site/data/model/network_checks.json; nothing else is touched.",
+ "routes": "live road routes",
+ "baseline": {
+  "volume": [
+   {
+    "state": "Punjab",
+    "unmet_t": 1369413,
+    "unmet_pct": 3.2793,
+    "est_lmt": 180.0
+   },
+   {
+    "state": "Chhattisgarh",
+    "unmet_t": 55838,
+    "unmet_pct": 0.1337,
+    "est_lmt": 109.0
+   },
+   {
+    "state": "Odisha",
+    "unmet_t": 0,
+    "unmet_pct": 0.0,
+    "est_lmt": 64.0
+   },
+   {
+    "state": "Haryana",
+    "unmet_t": 0,
+    "unmet_pct": 0.0,
+    "est_lmt": 58.0
+   },
+   {
+    "state": "Telangana",
+    "unmet_t": 0,
+    "unmet_pct": 0.0,
+    "est_lmt": 57.0
+   },
+   {
+    "state": "Madhya Pradesh",
+    "unmet_t": 0,
+    "unmet_pct": 0.0,
+    "est_lmt": 46.0
+   },
+   {
+    "state": "Bihar",
+    "unmet_t": 0,
+    "unmet_pct": 0.0,
+    "est_lmt": 35.0
+   },
+   {
+    "state": "Tamil Nadu",
+    "unmet_t": 0,
+    "unmet_pct": 0.0,
+    "est_lmt": 28.29
+   },
+   {
+    "state": "Andhra Pradesh",
+    "unmet_t": 0,
+    "unmet_pct": 0.0,
+    "est_lmt": 25.0
+   },
+   {
+    "state": "West Bengal",
+    "unmet_t": 0,
+    "unmet_pct": 0.0,
+    "est_lmt": 24.0
+   },
+   {
+    "state": "Maharashtra",
+    "unmet_t": 0,
+    "unmet_pct": 0.0,
+    "est_lmt": 10.0
+   },
+   {
+    "state": "Assam",
+    "unmet_t": 0,
+    "unmet_pct": 0.0,
+    "est_lmt": 8.49
+   },
+   {
+    "state": "Uttarakhand",
+    "unmet_t": 0,
+    "unmet_pct": 0.0,
+    "est_lmt": 7.0
+   },
+   {
+    "state": "Kerala",
+    "unmet_t": 0,
+    "unmet_pct": 0.0,
+    "est_lmt": 2.34
+   },
+   {
+    "state": "Jharkhand",
+    "unmet_t": 0,
+    "unmet_pct": 0.0,
+    "est_lmt": 1.96
+   }
+  ],
+  "risk": [
+   {
+    "state": "Chhattisgarh",
+    "exposure_t_day": 1979.6,
+    "p_disrupt": 0.146,
+    "sev": 0.2458
+   },
+   {
+    "state": "Telangana",
+    "exposure_t_day": 1557.19,
+    "p_disrupt": 0.121,
+    "sev": 0.1799
+   },
+   {
+    "state": "Odisha",
+    "exposure_t_day": 1371.63,
+    "p_disrupt": 0.1531,
+    "sev": 0.292
+   },
+   {
+    "state": "Punjab",
+    "exposure_t_day": 1332.12,
+    "p_disrupt": 0.0784,
+    "sev": 0.25
+   },
+   {
+    "state": "Tamil Nadu",
+    "exposure_t_day": 1297.98,
+    "p_disrupt": 0.2201,
+    "sev": 0.2115
+   },
+   {
+    "state": "Madhya Pradesh",
+    "exposure_t_day": 1130.45,
+    "p_disrupt": 0.1797,
+    "sev": 0.2925
+   },
+   {
+    "state": "Andhra Pradesh",
+    "exposure_t_day": 763.64,
+    "p_disrupt": 0.1403,
+    "sev": 0.2742
+   },
+   {
+    "state": "Haryana",
+    "exposure_t_day": 701.33,
+    "p_disrupt": 0.0977,
+    "sev": 0.1826
+   },
+   {
+    "state": "Bihar",
+    "exposure_t_day": 630.57,
+    "p_disrupt": 0.1667,
+    "sev": 0.253
+   },
+   {
+    "state": "West Bengal",
+    "exposure_t_day": 398.19,
+    "p_disrupt": 0.0942,
+    "sev": 0.2618
+   },
+   {
+    "state": "Maharashtra",
+    "exposure_t_day": 281.57,
+    "p_disrupt": 0.1517,
+    "sev": 0.2594
+   },
+   {
+    "state": "Assam",
+    "exposure_t_day": 74.25,
+    "p_disrupt": 0.1313,
+    "sev": 0.234
+   },
+   {
+    "state": "Kerala",
+    "exposure_t_day": 65.06,
+    "p_disrupt": 0.1457,
+    "sev": 0.2971
+   },
+   {
+    "state": "Jharkhand",
+    "exposure_t_day": 47.4,
+    "p_disrupt": 0.1717,
+    "sev": 0.2893
+   },
+   {
+    "state": "Uttarakhand",
+    "exposure_t_day": 46.61,
+    "p_disrupt": 0.0715,
+    "sev": 0.25
+   }
+  ],
+  "volume_top3": [
+   "Punjab",
+   "Chhattisgarh",
+   "Odisha"
+  ],
+  "risk_top3": [
+   "Chhattisgarh",
+   "Telangana",
+   "Odisha"
+  ],
+  "states_with_unmet": [
+   "Punjab",
+   "Chhattisgarh"
+  ]
+ },
+ "city_weights": {
+  "weights": {
+   "Delhi NCR": 0.222,
+   "Mumbai": 0.2497,
+   "Kolkata": 0.1909,
+   "Chennai": 0.1175,
+   "Bengaluru": 0.1157,
+   "Hyderabad": 0.1042
+  },
+  "source": "Census of India 2011, urban-agglomeration population",
+  "volume": [
+   {
+    "state": "Punjab",
+    "unmet_t": 1299998,
+    "unmet_pct": 3.1131,
+    "est_lmt": 180.0
+   },
+   {
+    "state": "Chhattisgarh",
+    "unmet_t": 0,
+    "unmet_pct": 0.0,
+    "est_lmt": 109.0
+   },
+   {
+    "state": "Odisha",
+    "unmet_t": 0,
+    "unmet_pct": 0.0,
+    "est_lmt": 64.0
+   },
+   {
+    "state": "Haryana",
+    "unmet_t": 0,
+    "unmet_pct": 0.0,
+    "est_lmt": 58.0
+   },
+   {
+    "state": "Telangana",
+    "unmet_t": 0,
+    "unmet_pct": 0.0,
+    "est_lmt": 57.0
+   },
+   {
+    "state": "Madhya Pradesh",
+    "unmet_t": 0,
+    "unmet_pct": 0.0,
+    "est_lmt": 46.0
+   },
+   {
+    "state": "Bihar",
+    "unmet_t": 0,
+    "unmet_pct": 0.0,
+    "est_lmt": 35.0
+   },
+   {
+    "state": "Tamil Nadu",
+    "unmet_t": 0,
+    "unmet_pct": 0.0,
+    "est_lmt": 28.29
+   },
+   {
+    "state": "Andhra Pradesh",
+    "unmet_t": 0,
+    "unmet_pct": 0.0,
+    "est_lmt": 25.0
+   },
+   {
+    "state": "West Bengal",
+    "unmet_t": 0,
+    "unmet_pct": 0.0,
+    "est_lmt": 24.0
+   },
+   {
+    "state": "Maharashtra",
+    "unmet_t": 0,
+    "unmet_pct": 0.0,
+    "est_lmt": 10.0
+   },
+   {
+    "state": "Assam",
+    "unmet_t": 0,
+    "unmet_pct": 0.0,
+    "est_lmt": 8.49
+   },
+   {
+    "state": "Uttarakhand",
+    "unmet_t": 0,
+    "unmet_pct": 0.0,
+    "est_lmt": 7.0
+   },
+   {
+    "state": "Kerala",
+    "unmet_t": 0,
+    "unmet_pct": 0.0,
+    "est_lmt": 2.34
+   },
+   {
+    "state": "Jharkhand",
+    "unmet_t": 0,
+    "unmet_pct": 0.0,
+    "est_lmt": 1.96
+   }
+  ],
+  "risk": [
+   {
+    "state": "Chhattisgarh",
+    "exposure_t_day": 1996.4,
+    "p_disrupt": 0.146,
+    "sev": 0.2458
+   },
+   {
+    "state": "Punjab",
+    "exposure_t_day": 1511.44,
+    "p_disrupt": 0.0784,
+    "sev": 0.25
+   },
+   {
+    "state": "Odisha",
+    "exposure_t_day": 1382.08,
+    "p_disrupt": 0.1531,
+    "sev": 0.292
+   },
+   {
+    "state": "Telangana",
+    "exposure_t_day": 1245.3,
+    "p_disrupt": 0.121,
+    "sev": 0.1799
+   },
+   {
+    "state": "Madhya Pradesh",
+    "exposure_t_day": 1208.52,
+    "p_disrupt": 0.1797,
+    "sev": 0.2925
+   },
+   {
+    "state": "Tamil Nadu",
+    "exposure_t_day": 1043.41,
+    "p_disrupt": 0.2201,
+    "sev": 0.2115
+   },
+   {
+    "state": "Haryana",
+    "exposure_t_day": 847.22,
+    "p_disrupt": 0.0977,
+    "sev": 0.1826
+   },
+   {
+    "state": "Bihar",
+    "exposure_t_day": 670.77,
+    "p_disrupt": 0.1667,
+    "sev": 0.253
+   },
+   {
+    "state": "Andhra Pradesh",
+    "exposure_t_day": 660.71,
+    "p_disrupt": 0.1403,
+    "sev": 0.2742
+   },
+   {
+    "state": "West Bengal",
+    "exposure_t_day": 430.73,
+    "p_disrupt": 0.0942,
+    "sev": 0.2618
+   },
+   {
+    "state": "Maharashtra",
+    "exposure_t_day": 299.29,
+    "p_disrupt": 0.1517,
+    "sev": 0.2594
+   },
+   {
+    "state": "Assam",
+    "exposure_t_day": 77.15,
+    "p_disrupt": 0.1313,
+    "sev": 0.234
+   },
+   {
+    "state": "Kerala",
+    "exposure_t_day": 55.44,
+    "p_disrupt": 0.1457,
+    "sev": 0.2971
+   },
+   {
+    "state": "Uttarakhand",
+    "exposure_t_day": 52.12,
+    "p_disrupt": 0.0715,
+    "sev": 0.25
+   },
+   {
+    "state": "Jharkhand",
+    "exposure_t_day": 50.13,
+    "p_disrupt": 0.1717,
+    "sev": 0.2893
+   }
+  ],
+  "volume_top3": [
+   "Punjab",
+   "Chhattisgarh",
+   "Odisha"
+  ],
+  "risk_top3": [
+   "Chhattisgarh",
+   "Punjab",
+   "Odisha"
+  ],
+  "states_with_unmet": [
+   "Punjab"
+  ]
+ },
+ "settings_18": {
+  "rows": [
+   {
+    "cover": 4,
+    "draw": 0.9,
+    "thru": 1.0,
+    "any_unmet": true,
+    "first": "Punjab",
+    "top3": [
+     "Punjab",
+     "Chhattisgarh",
+     "Odisha"
+    ],
+    "states_with_unmet": [
+     "Punjab",
+     "Chhattisgarh",
+     "Odisha",
+     "Telangana"
+    ],
+    "overlap": 1.0,
+    "unmet_pct": {
+     "Punjab": 2.6864,
+     "Chhattisgarh": 0.9724,
+     "Odisha": 0.1282,
+     "Telangana": 0.0545
+    }
+   },
+   {
+    "cover": 4,
+    "draw": 0.9,
+    "thru": 1.25,
+    "any_unmet": true,
+    "first": "Punjab",
+    "top3": [
+     "Punjab",
+     "Chhattisgarh",
+     "Odisha"
+    ],
+    "states_with_unmet": [
+     "Punjab",
+     "Chhattisgarh",
+     "Odisha",
+     "Madhya Pradesh",
+     "Telangana"
+    ],
+    "overlap": 1.0,
+    "unmet_pct": {
+     "Punjab": 1.7181,
+     "Chhattisgarh": 0.4796,
+     "Odisha": 0.1104,
+     "Madhya Pradesh": 0.0238,
+     "Telangana": 0.01
+    }
+   },
+   {
+    "cover": 4,
+    "draw": 0.9,
+    "thru": 1.5,
+    "any_unmet": true,
+    "first": "Punjab",
+    "top3": [
+     "Punjab",
+     "Chhattisgarh",
+     "Odisha"
+    ],
+    "states_with_unmet": [
+     "Punjab",
+     "Chhattisgarh",
+     "Odisha",
+     "Madhya Pradesh",
+     "Telangana"
+    ],
+    "overlap": 1.0,
+    "unmet_pct": {
+     "Punjab": 1.6245,
+     "Chhattisgarh": 0.256,
+     "Odisha": 0.0724,
+     "Madhya Pradesh": 0.0227,
+     "Telangana": 0.0028
+    }
+   },
+   {
+    "cover": 4,
+    "draw": 0.95,
+    "thru": 1.0,
+    "any_unmet": true,
+    "first": "Punjab",
+    "top3": [
+     "Punjab",
+     "Chhattisgarh",
+     "Odisha"
+    ],
+    "states_with_unmet": [
+     "Punjab",
+     "Chhattisgarh",
+     "Odisha",
+     "Telangana",
+     "Madhya Pradesh",
+     "Haryana",
+     "Bihar",
+     "Tamil Nadu",
+     "Andhra Pradesh",
+     "West Bengal",
+     "Maharashtra",
+     "Uttarakhand",
+     "Kerala",
+     "Jharkhand",
+     "Assam"
+    ],
+    "overlap": 1.0,
+    "unmet_pct": {
+     "Punjab": 6.3228,
+     "Chhattisgarh": 3.1371,
+     "Odisha": 1.6449,
+     "Telangana": 1.3238,
+     "Madhya Pradesh": 0.8947,
+     "Haryana": 0.7682,
+     "Bihar": 0.4539,
+     "Tamil Nadu": 0.3968,
+     "Andhra Pradesh": 0.3363,
+     "West Bengal": 0.3128,
+     "Maharashtra": 0.1249,
+     "Uttarakhand": 0.0895,
+     "Kerala": 0.0847,
+     "Jharkhand": 0.0746,
+     "Assam": 0.0713
+    }
+   },
+   {
+    "cover": 4,
+    "draw": 0.95,
+    "thru": 1.25,
+    "any_unmet": true,
+    "first": "Punjab",
+    "top3": [
+     "Punjab",
+     "Chhattisgarh",
+     "Odisha"
+    ],
+    "states_with_unmet": [
+     "Punjab",
+     "Chhattisgarh",
+     "Odisha",
+     "Telangana",
+     "Madhya Pradesh",
+     "Haryana",
+     "Bihar",
+     "Tamil Nadu",
+     "Andhra Pradesh",
+     "West Bengal",
+     "Maharashtra",
+     "Uttarakhand",
+     "Jharkhand",
+     "Assam",
+     "Kerala"
+    ],
+    "overlap": 1.0,
+    "unmet_pct": {
+     "Punjab": 6.0037,
+     "Chhattisgarh": 2.0736,
+     "Odisha": 1.048,
+     "Telangana": 0.7565,
+     "Madhya Pradesh": 0.5978,
+     "Haryana": 0.4319,
+     "Bihar": 0.3422,
+     "Tamil Nadu": 0.2278,
+     "Andhra Pradesh": 0.2026,
+     "West Bengal": 0.1767,
+     "Maharashtra": 0.0448,
+     "Uttarakhand": 0.0214,
+     "Jharkhand": 0.0212,
+     "Assam": 0.0212,
+     "Kerala": 0.02
+    }
+   },
+   {
+    "cover": 4,
+    "draw": 0.95,
+    "thru": 1.5,
+    "any_unmet": true,
+    "first": "Punjab",
+    "top3": [
+     "Punjab",
+     "Chhattisgarh",
+     "Odisha"
+    ],
+    "states_with_unmet": [
+     "Punjab",
+     "Chhattisgarh",
+     "Odisha",
+     "Telangana",
+     "Madhya Pradesh",
+     "Bihar",
+     "Haryana",
+     "Tamil Nadu",
+     "Andhra Pradesh",
+     "West Bengal",
+     "Maharashtra",
+     "Uttarakhand",
+     "Kerala",
+     "Jharkhand",
+     "Assam"
+    ],
+    "overlap": 1.0,
+    "unmet_pct": {
+     "Punjab": 5.8851,
+     "Chhattisgarh": 1.2842,
+     "Odisha": 0.4671,
+     "Telangana": 0.3895,
+     "Madhya Pradesh": 0.3277,
+     "Bihar": 0.2828,
+     "Haryana": 0.2809,
+     "Tamil Nadu": 0.1869,
+     "Andhra Pradesh": 0.1649,
+     "West Bengal": 0.1404,
+     "Maharashtra": 0.0573,
+     "Uttarakhand": 0.0196,
+     "Kerala": 0.0179,
+     "Jharkhand": 0.0165,
+     "Assam": 0.0136
+    }
+   },
+   {
+    "cover": 7,
+    "draw": 0.9,
+    "thru": 1.0,
+    "any_unmet": true,
+    "first": "Punjab",
+    "top3": [
+     "Punjab",
+     "Chhattisgarh",
+     "Odisha"
+    ],
+    "states_with_unmet": [
+     "Punjab"
+    ],
+    "overlap": 1.0,
+    "unmet_pct": {
+     "Punjab": 0.4304
+    }
+   },
+   {
+    "cover": 7,
+    "draw": 0.9,
+    "thru": 1.25,
+    "any_unmet": false,
+    "first": null,
+    "top3": [
+     "Punjab",
+     "Chhattisgarh",
+     "Odisha"
+    ],
+    "states_with_unmet": [],
+    "overlap": 1.0,
+    "unmet_pct": {}
+   },
+   {
+    "cover": 7,
+    "draw": 0.9,
+    "thru": 1.5,
+    "any_unmet": false,
+    "first": null,
+    "top3": [
+     "Punjab",
+     "Chhattisgarh",
+     "Odisha"
+    ],
+    "states_with_unmet": [],
+    "overlap": 1.0,
+    "unmet_pct": {}
+   },
+   {
+    "cover": 7,
+    "draw": 0.95,
+    "thru": 1.0,
+    "any_unmet": true,
+    "first": "Punjab",
+    "top3": [
+     "Punjab",
+     "Chhattisgarh",
+     "Odisha"
+    ],
+    "states_with_unmet": [
+     "Punjab",
+     "Chhattisgarh",
+     "Odisha"
+    ],
+    "overlap": 1.0,
+    "unmet_pct": {
+     "Punjab": 3.5998,
+     "Chhattisgarh": 0.8666,
+     "Odisha": 0.0236
+    }
+   },
+   {
+    "cover": 7,
+    "draw": 0.95,
+    "thru": 1.25,
+    "any_unmet": true,
+    "first": "Punjab",
+    "top3": [
+     "Punjab",
+     "Chhattisgarh",
+     "Odisha"
+    ],
+    "states_with_unmet": [
+     "Punjab",
+     "Chhattisgarh"
+    ],
+    "overlap": 1.0,
+    "unmet_pct": {
+     "Punjab": 3.2793,
+     "Chhattisgarh": 0.1337
+    }
+   },
+   {
+    "cover": 7,
+    "draw": 0.95,
+    "thru": 1.5,
+    "any_unmet": true,
+    "first": "Punjab",
+    "top3": [
+     "Punjab",
+     "Chhattisgarh",
+     "Odisha"
+    ],
+    "states_with_unmet": [
+     "Punjab"
+    ],
+    "overlap": 1.0,
+    "unmet_pct": {
+     "Punjab": 3.1582
+    }
+   },
+   {
+    "cover": 14,
+    "draw": 0.9,
+    "thru": 1.0,
+    "any_unmet": false,
+    "first": null,
+    "top3": [
+     "Punjab",
+     "Chhattisgarh",
+     "Odisha"
+    ],
+    "states_with_unmet": [],
+    "overlap": 1.0,
+    "unmet_pct": {}
+   },
+   {
+    "cover": 14,
+    "draw": 0.9,
+    "thru": 1.25,
+    "any_unmet": false,
+    "first": null,
+    "top3": [
+     "Punjab",
+     "Chhattisgarh",
+     "Odisha"
+    ],
+    "states_with_unmet": [],
+    "overlap": 1.0,
+    "unmet_pct": {}
+   },
+   {
+    "cover": 14,
+    "draw": 0.9,
+    "thru": 1.5,
+    "any_unmet": false,
+    "first": null,
+    "top3": [
+     "Punjab",
+     "Chhattisgarh",
+     "Odisha"
+    ],
+    "states_with_unmet": [],
+    "overlap": 1.0,
+    "unmet_pct": {}
+   },
+   {
+    "cover": 14,
+    "draw": 0.95,
+    "thru": 1.0,
+    "any_unmet": false,
+    "first": null,
+    "top3": [
+     "Punjab",
+     "Chhattisgarh",
+     "Odisha"
+    ],
+    "states_with_unmet": [],
+    "overlap": 1.0,
+    "unmet_pct": {}
+   },
+   {
+    "cover": 14,
+    "draw": 0.95,
+    "thru": 1.25,
+    "any_unmet": false,
+    "first": null,
+    "top3": [
+     "Punjab",
+     "Chhattisgarh",
+     "Odisha"
+    ],
+    "states_with_unmet": [],
+    "overlap": 1.0,
+    "unmet_pct": {}
+   },
+   {
+    "cover": 14,
+    "draw": 0.95,
+    "thru": 1.5,
+    "any_unmet": false,
+    "first": null,
+    "top3": [
+     "Punjab",
+     "Chhattisgarh",
+     "Odisha"
+    ],
+    "states_with_unmet": [],
+    "overlap": 1.0,
+    "unmet_pct": {}
+   }
+  ],
+  "n_any_unmet": 10,
+  "first_counts": {
+   "Punjab": 10
+  },
+  "overlap_mean": 1.0,
+  "overlap_min": 1.0,
+  "top3_counts": {
+   "Chhattisgarh": 18,
+   "Odisha": 18,
+   "Punjab": 18
+  }
+ },
+ "risk_pm30": {
+  "draws": 200,
+  "seed": 2026,
+  "in_top3_share": {
+   "Chhattisgarh": 0.89,
+   "Telangana": 0.625,
+   "Punjab": 0.47,
+   "Odisha": 0.415,
+   "Tamil Nadu": 0.4,
+   "Madhya Pradesh": 0.2
+  },
+  "same_top3_as_baseline": 0.155
+ }
+}
