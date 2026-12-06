@@ -1,6 +1,20 @@
 {
- "generated_at": "2026-12-06T09:19:10Z",
- "code_commit": "b5482c9be19546f63055088a63504d33f1c506da",
+ "generated_at": "2026-12-06T11:39:43Z",
+ "code_commit": "0a9b180156ee92f9c66466c4af30ebbe5c7f40d9",
+ "inputs": [
+  {
+   "file": "site/data/static/network_inputs.json",
+   "sha256_lf": "9613daeee766bdc1177850f4381a78ccbbdcc204477ccaae4f186c3da48641ee"
+  },
+  {
+   "file": "site/data/derived/network_live.json",
+   "sha256_lf": "e2178a13c8d66c7932a945677015eae31f15a28584172a73d8ef4e1dcfa3fdf1"
+  },
+  {
+   "file": "data/raw/cropwise-area-production-yield-upag.csv",
+   "sha256_lf": "e324ab91375f1e04e16e1135838a7ffa4b9df320987366bc1e470e63dfefe5a1"
+  }
+ ],
  "note": "National-level historical check of the rice network, run on demand only. Writes site/data/model/historical_check.json.",
  "method": "Each crop year 2016-2024 is replayed through the unchanged rice network with the shortfalls that actually happened:\nfor every supply state, its pooled rice yield that year (UPAg, all districts and seasons) is set against the median of\nits three previous years, and a fall is applied as a whole-season harvest cut. The simulated outcome is set beside the few national figures that are public and reachable:\n  - central-pool rice stock against the buffer norm (news reports of FCI data, 2023 and 2024);\n  - national rice / paddy procurement, year on year (Rajya Sabha answers via data.gov.in and search results).\nThis is a plausibility check at national level only. State-wise procurement and depot-level stocks were not available,\nso it cannot test which states or hubs the network gets right. UPAg year y is read as crop year y-(y+1).",
  "years": [

@@ -1,0 +1,133 @@
+"""The on-demand checks (data quality, network dependence, national historical check) and the data files the dashboard reads.
+
+Reproduction tests rerun a check and compare it with the committed JSON only while the inputs recorded in that JSON
+(LF-normalised SHA-256) are unchanged; when an input has changed (for example the weekly road-route refresh) the test is
+skipped with a note to rerun the script, so a stale check never blocks the live refresh."""
+import json, os, sys
+import numpy as np, pandas as pd, pytest
+HERE = os.path.dirname(__file__); ROOT = os.path.join(HERE, "..")
+sys.path.insert(0, os.path.join(ROOT, "src")); sys.path.insert(0, os.path.join(ROOT, "scripts"))
+import data_quality as dq
+M = lambda f: os.path.join(ROOT, "site", "data", "model", f)
+load = lambda p: json.load(open(p, encoding="utf-8"))
+
+# --- data quality --------------------------------------------------------------------------------------------------
+def _panel():
+    rows = []
+    for y in range(2016, 2022):
+        for d in range(4):                                   # 4 districts every year; a 5th... 7th from 2020
+            rows.append(dict(state="A", district=f"D{d}", crop="Rice", season="Rabi" if y < 2020 else "Kharif", year=str(y), area=100.0, production=300.0, yield_=3000))
+        if y >= 2020:
+            for d in range(4, 8): rows.append(dict(state="A", district=f"D{d}", crop="Rice", season="Kharif", year=str(y), area=100.0, production=300.0, yield_=3000))
+        rows.append(dict(state="B", district="E0", crop="Wheat", season="Rabi", year=str(y), area=50.0, production=100.0, yield_=2000))
+    rows.append(dict(state="B", district="E0", crop="Wheat", season="Rabi", year="2021", area=50.0, production=120.0, yield_=2400))   # duplicate key, other value
+    rows.append(dict(state="B", district="E1", crop="Wheat", season="Rabi", year="2021", area=50.0, production=None, yield_=None))    # missing
+    rows.append(dict(state="B", district="E2", crop="Wheat", season="Rabi", year="2021", area=1.0, production=100.0, yield_=100000))  # abnormal
+    rows.append(dict(state="B", district="E3", crop="Wheat", season="Rabi", year="2021", area=50.0, production=100.0, yield_=5000))    # unit mismatch
+    df = pd.DataFrame(rows).rename(columns={"yield_": "yield"})
+    cm = {k: k for k in ("state", "district", "crop", "season", "year", "area", "production")}
+    df.to_csv("_dq_tmp.csv", index=False)
+    try: return dq.read_raw(["_dq_tmp.csv"], cm)
+    finally: os.remove("_dq_tmp.csv")
+
+def test_data_quality_flags_each_kind_of_problem():
+    q = dq.assess(_panel(), "Rice", ["A"])
+    assert q["missing"]["records"] == 1 and q["missing"]["by_reason"]["no_production"] == 1
+    assert q["duplicates"]["records"] == 1 and q["duplicates"]["keys_with_different_values"] == 1
+    assert q["abnormal_yield"]["records"] == 1 and q["abnormal_yield"]["top_crops"][0]["crop"] == "Wheat"
+    assert q["yield_units"]["differ_over_5pct"] == 1
+    assert q["season_changes"]["focus"] == [dict(state="A", year=2020, from_season="Rabi", to_season="Kharif")]
+    assert [(r["state"], r["year"], r["districts_before"], r["districts"]) for r in q["district_changes"]["rows"]] == [("A", 2020, 4, 8)]
+
+# --- national historical check -------------------------------------------------------------------------------------
+def test_historical_losses_use_yield_and_ignore_season_relabels_and_district_splits():
+    import historical_check as hc
+    rows = []
+    for y in range(2013, 2019):
+        # state S: main season relabelled in 2017 and districts split in 2017, yield unchanged -> no loss
+        for d in (["D0", "D1"] if y < 2017 else ["D0", "D1", "D2", "D3"]):
+            a = 100.0 if y < 2017 else 50.0
+            rows.append(dict(state="S", district=d, crop="Rice", season="Rabi" if y < 2017 else "Kharif", year=y, area=a, production=3 * a))
+        # state T: a real 20% yield fall in 2018
+        rows.append(dict(state="T", district="X", crop="Rice", season="Kharif", year=y, area=100.0, production=240.0 if y == 2018 else 300.0))
+    L = hc.state_losses(pd.DataFrame(rows), ["S", "T"], [2017, 2018])
+    assert abs(L[2017]["S"]["change"]) < 1e-12 and abs(L[2018]["S"]["change"]) < 1e-12
+    assert abs(L[2018]["T"]["change"] + 0.2) < 1e-12 and abs(L[2017]["T"]["change"]) < 1e-12
+
+# --- reproduction of the committed results while their inputs are unchanged ----------------------------------------
+STAMP = ("generated_at", "code_commit", "inputs")
+def _same_inputs(res):
+    from data_quality import sha_lf
+    for i in res.get("inputs", []):
+        f = os.path.join(ROOT, i["file"])
+        if not os.path.exists(f): return f"{i['file']} is missing"
+        if sha_lf(f) != i["sha256_lf"]: return f"{i['file']} changed since the check was run"
+    return None if res.get("inputs") else "no input hashes recorded"
+
+def _strip(d): return {k: v for k, v in d.items() if k not in STAMP}
+
+@pytest.mark.parametrize("name", ["historical_check", "network_checks"])
+def test_check_reproduces_committed_result(name):
+    path = M(name + ".json")
+    if not os.path.exists(path): pytest.skip(f"{name}.json not generated")
+    old = load(path); why = _same_inputs(old)
+    if why: pytest.skip(f"{why}: rerun scripts/{name}.py")
+    mod = __import__(name)
+    assert _strip(json.loads(json.dumps(mod.compute()))) == _strip(old)
+
+def test_data_quality_reproduces_committed_result():
+    path = M("data_quality.json")
+    if not os.path.exists(path): pytest.skip("data_quality.json not generated")
+    old = load(path); why = _same_inputs(old)
+    if why: pytest.skip(f"{why}: rerun scripts/data_quality.py")
+    cfg = load(os.path.join(ROOT, "config.json"))["india"]
+    files = [os.path.join(ROOT, i["file"]) for i in old["inputs"]]
+    states = [o["state"] for o in load(os.path.join(ROOT, "site", "data", "static", "network_inputs.json"))["origins"]]
+    new = json.loads(json.dumps(dq.assess(dq.read_raw(files, cfg["columns"]), "Rice", states)))
+    assert new == {k: v for k, v in old.items() if k in new}
+
+# --- what the dashboard reads -------------------------------------------------------------------------------------
+def _need(obj, path, where):
+    """path like 'years[].crop_year': every element of a list must have the field."""
+    head, _, rest = path.partition(".")
+    lst = head.endswith("[]"); key = head[:-2] if lst else head
+    assert isinstance(obj, dict) and key in obj, f"{where}: missing {key!r}"
+    val = obj[key]
+    if lst:
+        assert isinstance(val, list) and val, f"{where}: {key!r} is not a non-empty list"
+        if rest:
+            for k, v in enumerate(val): _need(v, rest, f"{where}.{key}[{k}]")
+    elif rest: _need(val, rest, f"{where}.{key}")
+
+SCHEMA = {   # fields the dashboard script uses from each file (page_template.html)
+    "model/network_checks.json": ["generated_at", "code_commit", "baseline.volume[].state", "baseline.volume[].unmet_pct", "baseline.volume[].unmet_t",
+        "baseline.risk[].state", "baseline.risk[].exposure_t_day", "baseline.risk_top3", "city_weights.volume[].unmet_pct", "city_weights.risk[].exposure_t_day",
+        "city_weights.risk_top3", "settings_18.rows[].cover", "settings_18.rows[].draw", "settings_18.rows[].thru", "settings_18.rows[].states_with_unmet",
+        "settings_18.rows[].unmet_pct", "settings_18.n_any_unmet", "settings_18.first_counts", "risk_pm30.draws", "risk_pm30.in_top3_share", "risk_pm30.same_top3_as_baseline"],
+    "model/historical_check.json": ["generated_at", "code_commit", "years[].year", "years[].crop_year", "years[].states_hit", "years[].network_supply_change_pct",
+        "years[].unmet_pct", "years[].unmet_pct_cover4", "observed_stocks[].item", "observed_stocks[].value", "observed_stocks[].vs", "observed_stocks[].below_norm",
+        "observed_stocks[].source", "observed_procurement[].kms", "observed_procurement[].unit", "observed_procurement[].change_pct", "observed_procurement[].year"],
+    "model/data_quality.json": ["generated_at", "code_commit", "records", "years", "states", "districts", "crops", "missing.records", "missing.share",
+        "duplicates.records", "duplicates.keys_with_different_values", "abnormal_yield.records", "abnormal_yield.share", "abnormal_yield.top_crops[].crop",
+        "season_changes.changes", "season_changes.series", "season_changes.focus", "district_changes.rows"],
+    "model/abs_results.json": ["montecarlo.mean_unmet_pct", "criticality[].state", "criticality[].unmet_pct_harvest_minus50", "mitigation_analysis.scenarios[].arms",
+        "mitigation_analysis.best_single", "sensitivity.params[].param", "sensitivity.rows", "ml_to_farmer[].state", "provenance.generated_at"],
+    "model/risk_india.json": ["metrics.roc_auc_random_split", "metrics.backtest_mean", "metrics.provenance.generated_at"],
+    "static/network_inputs.json": ["origins[].state", "origins[].p_disrupt", "origins[].sev", "origins[].est_lmt", "hubs[].hub"],
+}
+
+@pytest.mark.parametrize("rel", sorted(SCHEMA))
+def test_dashboard_data_file_has_the_fields_the_page_uses(rel):
+    path = os.path.join(ROOT, "site", "data", *rel.split("/"))
+    if not os.path.exists(path): pytest.skip(f"{rel} not present")
+    d = load(path)
+    for p in SCHEMA[rel]: _need(d, p, rel)
+
+def test_historical_check_values_are_in_range():
+    path = M("historical_check.json")
+    if not os.path.exists(path): pytest.skip("historical_check.json not generated")
+    d = load(path)
+    for r in d["years"]:
+        assert 0 <= r["unmet_pct"] <= r["unmet_pct_cover4"] + 1e-9 <= 100       # less cover never leaves less unmet
+        assert all(0 < c <= 0.9 for _, c in r["states_hit"])
+    assert [r["year"] for r in d["years"]] == sorted(r["year"] for r in d["years"])

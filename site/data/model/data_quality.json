@@ -1,0 +1,229 @@
+{
+ "generated_at": "2026-12-06T11:40:21Z",
+ "code_commit": "0a9b180156ee92f9c66466c4af30ebbe5c7f40d9",
+ "note": "Data-quality status of the UPAg district crop panel, run on demand only. Writes site/data/model/data_quality.json.",
+ "inputs": [
+  {
+   "file": "data/raw/cropwise-area-production-yield-upag.csv",
+   "sha256_lf": "e324ab91375f1e04e16e1135838a7ffa4b9df320987366bc1e470e63dfefe5a1"
+  }
+ ],
+ "records": 156189,
+ "missing": {
+  "records": 1130,
+  "share": 0.0072,
+  "by_reason": {
+   "no_year": 0,
+   "no_area": 10,
+   "no_production": 1114,
+   "area_not_positive": 9,
+   "production_negative": 0
+  }
+ },
+ "years": [
+  2013,
+  2024
+ ],
+ "states": 34,
+ "districts": 751,
+ "crops": 30,
+ "duplicates": {
+  "records": 0,
+  "keys": 0,
+  "keys_with_different_values": 0
+ },
+ "yield_units": {
+  "checked": 154618,
+  "differ_over_5pct": 140,
+  "share": 0.0009
+ },
+ "abnormal_yield": {
+  "records": 1643,
+  "share": 0.0106,
+  "rule": "yield more than 10x above or below the crop's median",
+  "top_crops": [
+   {
+    "crop": "Sugarcane",
+    "records": 494
+   },
+   {
+    "crop": "Other Pulses",
+    "records": 130
+   },
+   {
+    "crop": "Cotton",
+    "records": 105
+   },
+   {
+    "crop": "Sesamum",
+    "records": 83
+   },
+   {
+    "crop": "Mesta",
+    "records": 71
+   },
+   {
+    "crop": "Jute",
+    "records": 71
+   },
+   {
+    "crop": "Moong",
+    "records": 70
+   },
+   {
+    "crop": "Barley",
+    "records": 50
+   }
+  ]
+ },
+ "season_changes": {
+  "series": 122,
+  "changes": 207,
+  "rule": "the season with the largest area differs from the year before",
+  "focus": [
+   {
+    "state": "Assam",
+    "year": 2023,
+    "from_season": "Rabi",
+    "to_season": "Kharif"
+   },
+   {
+    "state": "Bihar",
+    "year": 2023,
+    "from_season": "Rabi",
+    "to_season": "Kharif"
+   },
+   {
+    "state": "Jharkhand",
+    "year": 2017,
+    "from_season": "Rabi",
+    "to_season": "Kharif"
+   },
+   {
+    "state": "Jharkhand",
+    "year": 2022,
+    "from_season": "Kharif",
+    "to_season": "Rabi"
+   },
+   {
+    "state": "Jharkhand",
+    "year": 2023,
+    "from_season": "Rabi",
+    "to_season": "Kharif"
+   },
+   {
+    "state": "Odisha",
+    "year": 2023,
+    "from_season": "Rabi",
+    "to_season": "Kharif"
+   },
+   {
+    "state": "Tamil Nadu",
+    "year": 2017,
+    "from_season": "Kharif",
+    "to_season": "Rabi"
+   },
+   {
+    "state": "Telangana",
+    "year": 2016,
+    "from_season": "Kharif",
+    "to_season": "Rabi"
+   },
+   {
+    "state": "Telangana",
+    "year": 2017,
+    "from_season": "Rabi",
+    "to_season": "Kharif"
+   },
+   {
+    "state": "West Bengal",
+    "year": 2023,
+    "from_season": "Rabi",
+    "to_season": "Kharif"
+   }
+  ]
+ },
+ "district_changes": {
+  "changes": 9,
+  "rule": "reporting districts change by at least 20% and at least 3 from the year before",
+  "rows": [
+   {
+    "state": "Andhra Pradesh",
+    "year": 2022,
+    "districts_before": 13,
+    "districts": 26,
+    "network_state": true
+   },
+   {
+    "state": "Assam",
+    "year": 2020,
+    "districts_before": 27,
+    "districts": 33,
+    "network_state": true
+   },
+   {
+    "state": "Chhattisgarh",
+    "year": 2014,
+    "districts_before": 18,
+    "districts": 27,
+    "network_state": true
+   },
+   {
+    "state": "Gujarat",
+    "year": 2014,
+    "districts_before": 26,
+    "districts": 33,
+    "network_state": false
+   },
+   {
+    "state": "Mizoram",
+    "year": 2020,
+    "districts_before": 8,
+    "districts": 11,
+    "network_state": false
+   },
+   {
+    "state": "Nagaland",
+    "year": 2022,
+    "districts_before": 12,
+    "districts": 16,
+    "network_state": false
+   },
+   {
+    "state": "Rajasthan",
+    "year": 2024,
+    "districts_before": 33,
+    "districts": 41,
+    "network_state": false
+   },
+   {
+    "state": "Telangana",
+    "year": 2016,
+    "districts_before": 9,
+    "districts": 30,
+    "network_state": true
+   },
+   {
+    "state": "West Bengal",
+    "year": 2016,
+    "districts_before": 18,
+    "districts": 22,
+    "network_state": true
+   }
+  ]
+ },
+ "records_by_year": {
+  "2013": 11463,
+  "2014": 11439,
+  "2015": 11706,
+  "2016": 12300,
+  "2017": 12806,
+  "2018": 13005,
+  "2019": 13555,
+  "2020": 13671,
+  "2021": 13503,
+  "2022": 14066,
+  "2023": 13709,
+  "2024": 13836
+ }
+}

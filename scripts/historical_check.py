@@ -17,6 +17,18 @@ sys.path.insert(0, os.path.join(ROOT, "src")); sys.path.insert(0, os.path.dirnam
 from agri_scm import ml
 from agri_scm.network import Network
 from robustness import setups, J
+from data_quality import sha_lf
+
+def input_files(cfg_files=True):
+    """Files the result depends on; their LF-normalised SHA-256 is stored so a test can tell whether the result still
+    matches the inputs (tests/test_checks.py)."""
+    f = [J("static", "network_inputs.json"), J("derived", "network_live.json")]
+    if cfg_files:
+        cfg = json.load(open(os.path.join(ROOT, "config.json")))["india"]
+        f += [x for pat in cfg["files"] for x in glob.glob(os.path.join(ROOT, pat))]
+    return [x for x in f if os.path.exists(x)]
+
+def hashes(files): return [dict(file=os.path.relpath(f, ROOT).replace(os.sep, "/"), sha256_lf=sha_lf(f)) for f in files]
 
 # Public national figures (as reported; see sources). Units as printed.
 OBSERVED = [
@@ -51,7 +63,7 @@ def state_losses(df, states, years):
                   else dict(change=None) for s in states}
     return out
 
-def main():
+def compute():
     crop, O, H, kw = setups()[0]; assert crop == "Rice"
     cfg = json.load(open(os.path.join(ROOT, "config.json")))["india"]
     files = [f for pat in cfg["files"] for f in glob.glob(os.path.join(ROOT, pat))]
@@ -72,8 +84,12 @@ def main():
     for p in PROCUREMENT: p["change_pct"] = round(100 * (p["after"] / p["before"] - 1), 1)
     res = dict(generated_at=dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
                code_commit=subprocess.run(["git", "rev-parse", "HEAD"], cwd=ROOT, capture_output=True, text=True).stdout.strip(),
-               note=__doc__.split("\n\n")[0], method=__doc__.split("\n\n")[1].strip(), years=rows, observed_stocks=OBSERVED, observed_procurement=PROCUREMENT,
+               inputs=hashes(input_files()), note=__doc__.split("\n\n")[0], method=__doc__.split("\n\n")[1].strip(), years=rows, observed_stocks=OBSERVED, observed_procurement=PROCUREMENT,
                state_changes={str(y): {s: (None if v["change"] is None else round(100 * v["change"], 1)) for s, v in d.items()} for y, d in L.items()})
+    return res
+
+def main():
+    res = compute(); rows = res["years"]
     json.dump(res, open(J("model", "historical_check.json"), "w"), indent=1)
     for r in rows: print(r["crop_year"], "supply chg", r["network_supply_change_pct"], "loss", r["network_supply_loss_pct"], "unmet", r["unmet_pct"], "cover4", r["unmet_pct_cover4"], r["states_hit"][:5])
     for p in PROCUREMENT: print(p["kms"], p["change_pct"], "%")

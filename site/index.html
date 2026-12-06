@@ -556,6 +556,13 @@ tr[data-row]{cursor:pointer}tr.sel{background:var(--surface-2)}
     <div class="panel"><h3>What is live, what is not</h3><div class="callout" id="static-note"></div></div>
     <div class="panel"><h3>Open limitations</h3><div class="callout warn" id="limits-open"></div><h3 style="font-size:14px;margin:14px 0 8px">Reduced so far</h3><div class="callout" id="limits-done"></div></div>
   </div>
+  <div class="panel" id="dq" hidden style="margin-top:16px"><h3>Data quality of the crop panel (UPAg)</h3><div class="panel-sub" id="dq-sub"></div>
+    <div class="kpi-row mb" id="dq-kpis"></div>
+    <div class="grid-2b">
+      <div><h3 style="font-size:14px;margin:0 0 8px">Rice: main season relabelled, network states</h3><div class="table-wrap"><table><thead><tr><th>State</th><th class="num">Year</th><th>From</th><th>To</th></tr></thead><tbody id="dq-seas"></tbody></table></div></div>
+      <div><h3 style="font-size:14px;margin:0 0 8px">Reporting districts changed</h3><div class="table-wrap"><table><thead><tr><th>State</th><th class="num">Year</th><th class="num">Districts</th></tr></thead><tbody id="dq-dist"></tbody></table></div></div>
+    </div>
+    <div class="callout" id="dq-read" style="margin-top:12px"></div></div>
   </details>
 </section>
 
@@ -1139,6 +1146,20 @@ get('data/model/network_checks.json').then(NC=>{ if(!NC||!NC.baseline) return; $
     +`By risk ${esc(lead[0])} is the only steady leader; below it the order is close. `
     +(cityChange?`Weighting hub demand by city size (Census 2011) changes the risk-weighted top three to ${C.risk_top3.map(esc).join(', ')}. `:'')
     +`A planner reading only volume would watch ${esc(B.volume[0].state)}; reading both also points to the states where risk and reach coincide. The ML ranking is predicted probability alone, so it differs from both by design.`;
+});
+/* data quality of the UPAg panel (scripts/data_quality.py, run on demand) */
+get('data/model/data_quality.json').then(Q=>{ if(!Q||!Q.records) return; $('dq').hidden=false; const n=v=>(+v).toLocaleString('en-IN'), sh=v=>(100*v).toFixed(v<0.01?2:1)+'%';
+  $('dq-sub').innerHTML=`${n(Q.records)} records, ${Q.years[0]}–${Q.years[1]}, ${Q.states} states, ${n(Q.districts)} districts, ${Q.crops} crops · run ${esc(new Date(Q.generated_at).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'}))}, code ${esc((Q.code_commit||'').slice(0,7))} · flagged records are listed, not removed`;
+  $('dq-kpis').innerHTML=[
+    kpi('Missing or invalid',n(Q.missing.records),`${sh(Q.missing.share)} · dropped before training`),
+    kpi('Duplicates',n(Q.duplicates.records),Q.duplicates.keys_with_different_values?`${Q.duplicates.keys_with_different_values} with different values`:'same state, district, crop, season, year'),
+    kpi('Yield ≠ production ÷ area',Q.yield_units?n(Q.yield_units.differ_over_5pct):'–',Q.yield_units?`by more than 5%, of ${n(Q.yield_units.checked)}`:''),
+    kpi('Abnormal yields',n(Q.abnormal_yield.records),`${sh(Q.abnormal_yield.share)} · over 10× from the crop median; most: ${Q.abnormal_yield.top_crops.slice(0,2).map(c=>esc(c.crop)).join(', ')}`),
+    kpi('Main season changes',n(Q.season_changes.changes),`in ${Q.season_changes.series} state-crop series`)].join('');
+  $('dq-seas').innerHTML=Q.season_changes.focus.map(r=>`<tr><td>${esc(r.state)}</td><td class="num">${r.year}</td><td>${esc(r.from_season)}</td><td>${esc(r.to_season)}</td></tr>`).join('')||'<tr><td colspan="4" class="muted">none</td></tr>';
+  $('dq-dist').innerHTML=Q.district_changes.rows.map(r=>`<tr><td>${esc(r.state)}${r.network_state?' <span class="pill ns">network</span>':''}</td><td class="num">${r.year}</td><td class="num">${r.districts_before} → ${r.districts}</td></tr>`).join('')||'<tr><td colspan="3" class="muted">none</td></tr>';
+  $('dq-read').innerHTML='<b>What this means.</b> The risk model compares each district, crop and season with its own earlier years, so a relabelled season or a split district starts a new series and its first years carry no label. '
+    +'Totals by state jump in those years, which is why the national historical check (Module 3) uses each state\'s yield rather than its production. Missing and duplicate records are dropped before training; abnormal yields are kept and flagged here.';
 });
 /* national historical check (scripts/historical_check.py, run on demand) */
 get('data/model/historical_check.json').then(HC=>{ if(!HC||!HC.years) return; $('hck').hidden=false;

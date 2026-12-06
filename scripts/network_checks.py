@@ -23,6 +23,7 @@ ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 sys.path.insert(0, os.path.join(ROOT, "src")); sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from agri_scm.network import Network
 from robustness import setups, J
+from historical_check import input_files, hashes
 
 CENSUS_2011_UA = {"Delhi NCR": 16349831, "Mumbai": 18394912, "Kolkata": 14057991, "Chennai": 8653521, "Bengaluru": 8520435, "Hyderabad": 7677018}
 
@@ -42,11 +43,11 @@ def risk_rank(O, H, kw):
 top3 = lambda rows: [r["state"] for r in rows[:3]]
 any_unmet = lambda rows: [r["state"] for r in rows if r["unmet_t"] > 0]
 
-def main():
+def compute():
     crop, O, H, kw = setups()[0]; assert crop == "Rice"
     res = dict(generated_at=dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
                code_commit=subprocess.run(["git", "rev-parse", "HEAD"], cwd=ROOT, capture_output=True, text=True).stdout.strip(),
-               note=__doc__.split("\n\n")[0], routes="live road routes" if kw else "great-circle x 1.3")
+               inputs=hashes(input_files(cfg_files=False)), note=__doc__.split("\n\n")[0], routes="live road routes" if kw else "great-circle x 1.3")
     base_v, base_r = volume_rank(O, H, kw), risk_rank(O, H, kw)
     res["baseline"] = dict(volume=base_v, risk=base_r, volume_top3=top3(base_v), risk_top3=top3(base_r), states_with_unmet=any_unmet(base_v))
 
@@ -80,6 +81,10 @@ def main():
         for s in t: counts[s] += 1
     res["risk_pm30"] = dict(draws=200, seed=2026, in_top3_share={s: round(c / 200, 3) for s, c in sorted(counts.items(), key=lambda x: -x[1]) if c},
                             same_top3_as_baseline=round(float(np.mean([set(t) == set(top3(base_r)) for t in tops])), 3))
+    return res
+
+def main():
+    res = compute(); B, v1, r1, grid = res["baseline"], res["city_weights"]["volume"], res["city_weights"]["risk"], res["settings_18"]["rows"]
     json.dump(res, open(J("model", "network_checks.json"), "w"), indent=1)
     print(json.dumps(dict(baseline=dict(volume_top3=res["baseline"]["volume_top3"], risk_top3=res["baseline"]["risk_top3"], unmet=res["baseline"]["states_with_unmet"]),
                           city=dict(volume_top3=v1 and top3(v1), risk_top3=top3(r1), unmet=any_unmet(v1), w=res["city_weights"]["weights"]),

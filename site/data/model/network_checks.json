@@ -1,6 +1,16 @@
 {
- "generated_at": "2026-12-06T05:33:20Z",
- "code_commit": "886bfcff97184d0659466f54ca0949c90293c310",
+ "generated_at": "2026-12-06T11:38:38Z",
+ "code_commit": "0a9b180156ee92f9c66466c4af30ebbe5c7f40d9",
+ "inputs": [
+  {
+   "file": "site/data/static/network_inputs.json",
+   "sha256_lf": "9613daeee766bdc1177850f4381a78ccbbdcc204477ccaae4f186c3da48641ee"
+  },
+  {
+   "file": "site/data/derived/network_live.json",
+   "sha256_lf": "e2178a13c8d66c7932a945677015eae31f15a28584172a73d8ef4e1dcfa3fdf1"
+  }
+ ],
  "note": "Network dependence checks of thesis Section 6.6, on the frozen model's rice inputs (site/data/static/network_inputs.json)\nand the unchanged engine. Run on demand only. Writes site/data/model/network_checks.json; nothing else is touched.",
  "routes": "live road routes",
  "baseline": {
