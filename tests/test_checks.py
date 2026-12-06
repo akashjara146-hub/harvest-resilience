@@ -111,7 +111,10 @@ SCHEMA = {   # fields the dashboard script uses from each file (page_template.ht
         "duplicates.records", "duplicates.keys_with_different_values", "abnormal_yield.records", "abnormal_yield.share", "abnormal_yield.top_crops[].crop",
         "season_changes.changes", "season_changes.series", "season_changes.focus", "district_changes.rows"],
     "model/abs_results.json": ["montecarlo.mean_unmet_pct", "criticality[].state", "criticality[].unmet_pct_harvest_minus50", "mitigation_analysis.scenarios[].arms",
-        "mitigation_analysis.best_single", "sensitivity.params[].param", "sensitivity.rows", "ml_to_farmer[].state", "provenance.generated_at"],
+        "mitigation_analysis.best_single", "mitigation_analysis.seasons", "mitigation_analysis.scenarios[].seasons_with_shortfall",
+        "mitigation_analysis.scenarios[].arms[].kpis[].mean", "mitigation_analysis.best_single[].arm",
+        "montecarlo_weekly.p_over_1pct", "montecarlo_weekly.mean_states_disrupted", "risk_vs_uniform.levers[].diff_unmet_ci", "risk_vs_uniform.levers[].unmet_cut_pct",
+        "wheat.mitigation_analysis.scenarios[].arms[].kpis[].mean", "wheat.mitigation_analysis.best_single[].arm", "wheat.montecarlo_weekly.p_over_1pct", "sensitivity.params[].param", "sensitivity.rows", "ml_to_farmer[].state", "provenance.generated_at"],
     "model/risk_india.json": ["metrics.roc_auc_random_split", "metrics.backtest_mean", "metrics.provenance.generated_at"],
     "static/network_inputs.json": ["origins[].state", "origins[].p_disrupt", "origins[].sev", "origins[].est_lmt", "hubs[].hub"],
 }
@@ -131,3 +134,20 @@ def test_historical_check_values_are_in_range():
         assert 0 <= r["unmet_pct"] <= r["unmet_pct_cover4"] + 1e-9 <= 100       # less cover never leaves less unmet
         assert all(0 < c <= 0.9 for _, c in r["states_hit"])
     assert [r["year"] for r in d["years"]] == sorted(r["year"] for r in d["years"])
+
+def test_scorecard_best_responses_have_intervals():
+    """The resilience scorecard reads, for each disruption, the best single response's paired interval and Holm p."""
+    path = M("abs_results.json")
+    if not os.path.exists(path): pytest.skip("abs_results.json not present")
+    d = load(path)
+    for R in (d, d.get("wheat")):
+        if not R or "mitigation_analysis" not in R: continue
+        MA = R["mitigation_analysis"]
+        for s in MA["scenarios"]:
+            b = next(x for x in MA["best_single"] if x["scenario"] == s["scenario"])
+            arm = next(a for a in s["arms"] if a["arm"] == b["arm"])
+            k = {x["kpi"]: x for x in arm["kpis"]}
+            for kk in ("unmet_t", "recovery_days", "stockout_hub_days"): assert kk in k
+            lo, hi = k["unmet_t"]["diff_ci"][1:]; assert lo <= hi and "p_holm" in k["unmet_t"] and "improvement_pct" in k["unmet_t"]
+            none = {x["kpi"]: x for x in next(a for a in s["arms"] if a["arm"] == "none")["kpis"]}
+            assert 0 <= none["fill_rate"]["mean"] <= 100 and 0 <= s["seasons_with_shortfall"] <= MA["seasons"]

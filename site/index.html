@@ -404,6 +404,14 @@ tr[data-row]{cursor:pointer}tr.sel{background:var(--surface-2)}
     </div>
     <div class="callout warn mb" id="wheat-read"></div>
   </div>
+  <style>#score th{white-space:normal;vertical-align:bottom}#score td.resp{white-space:normal;min-width:140px}</style>
+  <div class="panel mb" id="score" hidden style="margin-top:16px"><h3>Resilience scorecard: preparedness, response, recovery</h3><div class="panel-sub" id="score-sub"></div>
+    <div class="ctrl" style="max-width:220px"><label for="score-crop"><span>Network</span></label><select id="score-crop"></select></div>
+    <h3 style="font-size:14px;margin:4px 0 8px">Preparedness: exposure before any response</h3>
+    <div class="kpi-row mb" id="score-prep"></div>
+    <div class="table-wrap"><table><thead><tr><th rowspan="2">Disruption</th><th colspan="2" style="text-align:center">Preparedness · no response</th><th colspan="2" style="text-align:center">Response · best single response by mean</th><th colspan="2" style="text-align:center">Recovery · no response → best response</th></tr>
+      <tr><th class="num">Seasons short</th><th class="num">Fill rate</th><th>Response</th><th class="num">Unmet demand, change (95% CI, t)</th><th class="num">Recovery, days</th><th class="num">Stockout hub-days</th></tr></thead><tbody id="score-tab"></tbody></table></div>
+    <div class="callout" id="score-read" style="margin-top:12px"></div></div>
   <details class="more" id="mit-old" hidden><summary>Earlier experiments: does the risk model change the answer?</summary>
   <div id="rvu" hidden>
     <h3 class="sub-h" style="margin-top:6px">Does the risk model change the answer?</h3>
@@ -1176,6 +1184,31 @@ get('data/model/historical_check.json').then(HC=>{ if(!HC||!HC.years) return; $(
     +`The network's supply change matches national procurement in 2016–17 but not in 2023–24, where procurement fell while yields in the network's states rose on balance; procurement also follows policy. With 4 days of cover more years show a shortfall, so the result rests on the cover assumption. `
     +`Odisha's fall in 2023 is probably UPAg relabelling its main season, not a real loss. This cannot show which states or hubs the network gets right: that needs state-wise procurement and depot stocks.`;
 });
+/* resilience scorecard: existing results grouped, no combined score */
+{ const NETS=[['Rice',abs],['Wheat',abs&&abs.wheat]].filter(([,R])=>R&&R.mitigation_analysis);
+  if(NETS.length){ $('score').hidden=false; let ci=0;
+    $('score-crop').innerHTML=NETS.map(([n],i)=>`<option value="${i}">${n}</option>`).join('');
+    const SHN={sourcing:'Other-state sourcing',route:'Alternative routes',transfer:'Stock transfer',rebalance:'Hub rebalancing',farmer:'Nearby centres',all:'All five'}, kp=(a,k)=>a.kpis.find(x=>x.kpi===k), f0=v=>(v<0?'−':'')+(Math.abs(v)>=1000?(Math.abs(v)/1000).toFixed(Math.abs(v)<1e4?1:0)+'k':Math.round(Math.abs(v))), f1=v=>(+v).toFixed(v<10?2:1);
+    function showScore(){ const [name,R]=NETS[ci], M=R.mitigation_analysis, W=R.montecarlo_weekly||R.montecarlo, L=(R.risk_vs_uniform||{}).levers||[];
+      $('score-sub').innerHTML=`${name} network · existing results grouped, nothing recomputed · ${M.seasons} paired seasons per disruption, ${(W&&W.n||0).toLocaleString('en-IN')}-season Monte Carlo · <b>no combined score</b>: each measure is read on its own`;
+      $('score-prep').innerHTML=(W?[kpi('Mean unmet demand',pct(W.mean_unmet_pct,3),`${W.n.toLocaleString('en-IN')} seasons, ML risk, no response`),
+        kpi('Seasons over 1% unmet',pct(100*W.p_over_1pct,1),`about ${W.mean_states_disrupted.toFixed(1)} states hit per season`)]:[]).concat(
+        L.map(l=>kpi(esc(l.lever.replace(/ \([^)]*\)/,'')),(l.unmet_cut_pct>0?'−':l.unmet_cut_pct<0?'+':'')+Math.abs(l.unmet_cut_pct).toFixed(0)+'%',
+          `unmet demand · 95% CI ${l.diff_unmet_ci[1].toFixed(3).replace('-','−')} to ${l.diff_unmet_ci[2].toFixed(3).replace('-','−')} pts${l.diff_unmet_ci[1]<0&&l.diff_unmet_ci[2]>0?' · <b>not significant</b>':''}`,l.diff_unmet_ci[2]<0?'var(--good)':null))).join('');
+      let worst=null;
+      $('score-tab').innerHTML=M.scenarios.map(s=>{ const none=s.arms.find(a=>a.arm==='none'), b=M.best_single.find(x=>x.scenario===s.scenario), ba=b&&s.arms.find(a=>a.arm===b.arm);
+        const u=ba&&kp(ba,'unmet_t'), sig=u&&u.p_holm!=null&&u.p_holm<0.05&&(u.diff_ci[2]<0||u.diff_ci[1]>0);
+        const r0=kp(none,'recovery_days').mean, r1=ba?kp(ba,'recovery_days').mean:null, s0=kp(none,'stockout_hub_days').mean, s1=ba?kp(ba,'stockout_hub_days').mean:null;
+        if(!worst||kp(none,'fill_rate').mean<worst[1]) worst=[s.label,kp(none,'fill_rate').mean];
+        return `<tr><td><b>${esc(s.label)}</b></td><td class="num">${s.seasons_with_shortfall} / ${M.seasons}</td><td class="num">${kp(none,'fill_rate').mean.toFixed(2)}%</td>`
+          +`<td class="resp">${ba?esc(SHN[ba.arm]||ba.label):'–'}${u&&!sig?'<br><span class="pill ns">not significant</span>':''}</td>`
+          +`<td class="num"${sig?' style="color:var(--good)"':''}>${u?`${u.improvement_pct>0?'−':'+'}${Math.abs(u.improvement_pct).toFixed(Math.abs(u.improvement_pct)<1?1:0)}% <br><span class="muted">${f0(u.diff_ci[1])} to ${f0(u.diff_ci[2])}</span>`:'–'}</td>`
+          +`<td class="num">${f1(r0)} → ${r1==null?'–':f1(r1)}</td><td class="num">${f1(s0)} → ${s1==null?'–':f1(s1)}</td></tr>`; }).join('');
+      const ns=M.scenarios.filter(s=>{ const b=M.best_single.find(x=>x.scenario===s.scenario), u=b&&kp(s.arms.find(a=>a.arm===b.arm),'unmet_t'); return u&&!(u.p_holm<0.05); }).map(s=>s.label);
+      $('score-read').innerHTML=`<b>Reading.</b> Preparedness: with no response the network meets ${worst?worst[1].toFixed(2):'–'}% or more of hub demand in every disruption (lowest: ${esc(worst?worst[0]:'')}), and extra hub stock is the strongest preparedness lever. `
+        +`Response: the best single response by mean, with its paired 95% interval in tonnes per season (negative = less unmet demand)${ns.length?`; not significant after the Holm correction in ${ns.map(esc).join(', ')}, so there no response is shown to work`:''}. `
+        +`Recovery: mean days hubs take to refill and hub-days without stock, with no response and with the best response. Read each column on its own; the measures are not added up or weighted.`; }
+    $('score-crop').onchange=()=>{ ci=+$('score-crop').value; showScore(); }; showScore(); } }
 if(abs){ $('mit-old').hidden=!(abs.risk_vs_uniform||abs.risk_aware);
   /* Module 4: does Stage 1 change Stage 2? (risk-driven vs uniform shocks, same expected tonnage) */
   { const R=abs.risk_vs_uniform;
