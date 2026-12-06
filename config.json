@@ -4,6 +4,6 @@
     "columns": {"state": "state_name", "district": "district_name", "crop": "crop_name", "season": "season", "year": "year", "area": "area", "production": "production"},
     "temporal_from": 2020,
     "final_model": "random_forest",
-    "final_model_reason": "Random Forest has the higher out-of-time ROC-AUC (0.715 vs 0.704 for XGBoost; the 95% interval of the difference excludes 0) and is better in 4 of 5 test years. XGBoost is kept as the benchmark model. Both rank states almost the same (Spearman 0.98), so the network inputs change little."
+    "final_model_reason": "Random Forest has the higher out-of-time ROC-AUC (0.724 vs 0.716 for XGBoost on 2020-2024; the 95% interval of the difference, +0.002 to +0.015, excludes 0) and is better in 4 of 5 test years. Both models get the same features, including the yield-history group added on 5 Dec 2026. XGBoost is kept as the benchmark model. Both rank states almost the same (Spearman 0.97), so the network inputs change little."
   }
 }
