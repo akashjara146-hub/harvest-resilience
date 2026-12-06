@@ -24,6 +24,30 @@ number stays traceable to that tag.
 **Done when:** a state x year agreement table is published with intervals, with text that says plainly where the network
 agrees and where it does not.
 
+**Data found (2026-12-06):** state-wise rice procurement, KMS 2016-17 to 2024-25, from five DFPD Foodgrains Bulletins
+(Dec 2019, Apr 2021, Apr 2023, Nov 2024, May 2026; three via the Internet Archive). Each season is taken from the latest
+issue dated after that season ended. Extracted by `scripts/extract_dfpd_procurement.py` into
+`data/raw/dfpd_rice_procurement_state_kms.csv`; all 15 network states, all nine seasons. Depot or regional stocks were
+not found, so the hub-shortfall comparison is not possible yet.
+
+**Metrics, fixed on 2026-12-06 before any comparison was computed** (`scripts/state_validation.py`):
+- Units: the 15 network states; UPAg crop year y = KMS y-(y+1). The network, its inputs and the yield-based shock rule of
+  the national check are used unchanged.
+- *M1, volume weights:* Spearman rank correlation, across the 15 states, between the network's paddy volume (`est_lmt`)
+  and mean rice procurement 2016-17 to 2024-25, with a 95% bootstrap interval over states. Each state's share of network
+  volume is set against its share of procurement; a state is reported as off when the ratio is below 0.67 or above 1.5
+  (a reporting convention, not a test).
+- *M2, shock direction (primary):* for each state and season 2019-20 to 2024-25, the network's shock signal (pooled UPAg
+  rice yield against the median of the three previous years, as in the national check) and the procurement change
+  against the median of the state's three previous seasons. Pooled Spearman correlation over the 90 state-seasons, with a
+  95% cluster-bootstrap interval resampling states. Then the share of state-seasons with procurement below its baseline,
+  among those the network cuts (yield below baseline) and among those it does not, and the difference with its interval.
+- *M2b (secondary):* the same with year-on-year changes, seasons 2017-18 to 2024-25 (120 state-seasons).
+- Per-season correlations across the 15 states are reported but not tested (n = 15).
+- 2,000 bootstrap resamples, seed 2026. No retuning of the network to fit, whatever the result.
+- Known confounder, not adjusted: procurement also follows policy (state bonuses over MSP, decentralised procurement,
+  coverage drives), so a weak link between yield and procurement does not by itself mean the network is wrong.
+
 **Blocker:** access. PIB pages return 403 to automated fetches, and the Lok Sabha library (eparlib) did not resolve
 from the working PC. Download the files in a browser and add them under `data/raw/`, with their sources.
 

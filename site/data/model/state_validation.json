@@ -1,0 +1,2312 @@
+{
+ "generated_at": "2026-12-06T12:47:20Z",
+ "code_commit": "6f8c3f5b8ba40241688f9143304838b0122f3a4f",
+ "inputs": [
+  {
+   "file": "site/data/static/network_inputs.json",
+   "sha256_lf": "9613daeee766bdc1177850f4381a78ccbbdcc204477ccaae4f186c3da48641ee"
+  },
+  {
+   "file": "data/raw/dfpd_rice_procurement_state_kms.csv",
+   "sha256_lf": "5492ae8515bbbcda01ed559a6968428af8424b0c980e61003f6be86a0825696d"
+  },
+  {
+   "file": "data/raw/cropwise-area-production-yield-upag.csv",
+   "sha256_lf": "e324ab91375f1e04e16e1135838a7ffa4b9df320987366bc1e470e63dfefe5a1"
+  }
+ ],
+ "note": "State-wise check of the rice network against actual procurement, run on demand only. Writes site/data/model/state_validation.json.",
+ "method": "The metrics were fixed before any comparison was computed (POST_SUBMISSION_PLAN.md, item 1, 2026-12-06). The network,\nits inputs and the yield-based shock rule of the national check (historical_check.state_losses) are used unchanged;\nnothing is retuned to fit.\n  M1  volume weights: network paddy volume (est_lmt) against mean rice procurement 2016-17 to 2024-25, across states.\n  M2  shock direction (primary): yield against the median of the three previous years, and procurement against the\n      median of the state's three previous seasons, seasons 2019-20 to 2024-25.\n  M2b the same with year-on-year changes, seasons 2017-18 to 2024-25.\nProcurement: DFPD Foodgrains Bulletins (data/raw/dfpd_rice_procurement_state_kms.csv). Procurement also follows policy\n(state bonuses, decentralised procurement), which is not adjusted for.",
+ "bootstrap": {
+  "resamples": 2000,
+  "seed": 2026
+ },
+ "volume": {
+  "spearman": 0.907,
+  "spearman_ci": [
+   0.68,
+   0.989
+  ],
+  "seasons": "2016-17 to 2024-25",
+  "rows": [
+   {
+    "state": "Punjab",
+    "est_lmt": 180.0,
+    "mean_proc_lmt": 119.4,
+    "network_share_pct": 27.44,
+    "procurement_share_pct": 25.68,
+    "ratio": 1.07,
+    "off": false
+   },
+   {
+    "state": "Telangana",
+    "est_lmt": 57.0,
+    "mean_proc_lmt": 62.26,
+    "network_share_pct": 8.69,
+    "procurement_share_pct": 13.39,
+    "ratio": 0.65,
+    "off": true
+   },
+   {
+    "state": "Chhattisgarh",
+    "est_lmt": 109.0,
+    "mean_proc_lmt": 54.85,
+    "network_share_pct": 16.61,
+    "procurement_share_pct": 11.8,
+    "ratio": 1.41,
+    "off": false
+   },
+   {
+    "state": "Odisha",
+    "est_lmt": 64.0,
+    "mean_proc_lmt": 46.97,
+    "network_share_pct": 9.75,
+    "procurement_share_pct": 10.1,
+    "ratio": 0.97,
+    "off": false
+   },
+   {
+    "state": "Andhra Pradesh",
+    "est_lmt": 25.0,
+    "mean_proc_lmt": 39.49,
+    "network_share_pct": 3.81,
+    "procurement_share_pct": 8.49,
+    "ratio": 0.45,
+    "off": true
+   },
+   {
+    "state": "Haryana",
+    "est_lmt": 58.0,
+    "mean_proc_lmt": 38.74,
+    "network_share_pct": 8.84,
+    "procurement_share_pct": 8.33,
+    "ratio": 1.06,
+    "off": false
+   },
+   {
+    "state": "Madhya Pradesh",
+    "est_lmt": 46.0,
+    "mean_proc_lmt": 22.16,
+    "network_share_pct": 7.01,
+    "procurement_share_pct": 4.77,
+    "ratio": 1.47,
+    "off": false
+   },
+   {
+    "state": "West Bengal",
+    "est_lmt": 24.0,
+    "mean_proc_lmt": 19.51,
+    "network_share_pct": 3.66,
+    "procurement_share_pct": 4.2,
+    "ratio": 0.87,
+    "off": false
+   },
+   {
+    "state": "Tamil Nadu",
+    "est_lmt": 28.29,
+    "mean_proc_lmt": 19.47,
+    "network_share_pct": 4.31,
+    "procurement_share_pct": 4.19,
+    "ratio": 1.03,
+    "off": false
+   },
+   {
+    "state": "Bihar",
+    "est_lmt": 35.0,
+    "mean_proc_lmt": 19.13,
+    "network_share_pct": 5.33,
+    "procurement_share_pct": 4.11,
+    "ratio": 1.3,
+    "off": false
+   },
+   {
+    "state": "Maharashtra",
+    "est_lmt": 10.0,
+    "mean_proc_lmt": 8.69,
+    "network_share_pct": 1.52,
+    "procurement_share_pct": 1.87,
+    "ratio": 0.82,
+    "off": false
+   },
+   {
+    "state": "Uttarakhand",
+    "est_lmt": 7.0,
+    "mean_proc_lmt": 5.47,
+    "network_share_pct": 1.07,
+    "procurement_share_pct": 1.18,
+    "ratio": 0.91,
+    "off": false
+   },
+   {
+    "state": "Kerala",
+    "est_lmt": 2.34,
+    "mean_proc_lmt": 4.3,
+    "network_share_pct": 0.36,
+    "procurement_share_pct": 0.93,
+    "ratio": 0.39,
+    "off": true
+   },
+   {
+    "state": "Assam",
+    "est_lmt": 8.49,
+    "mean_proc_lmt": 2.39,
+    "network_share_pct": 1.29,
+    "procurement_share_pct": 0.51,
+    "ratio": 2.52,
+    "off": true
+   },
+   {
+    "state": "Jharkhand",
+    "est_lmt": 1.96,
+    "mean_proc_lmt": 2.15,
+    "network_share_pct": 0.3,
+    "procurement_share_pct": 0.46,
+    "ratio": 0.65,
+    "off": true
+   }
+  ]
+ },
+ "direction": {
+  "mode": "median3",
+  "seasons": [
+   "2019-20",
+   "2020-21",
+   "2021-22",
+   "2022-23",
+   "2023-24",
+   "2024-25"
+  ],
+  "n": 90,
+  "spearman": 0.248,
+  "spearman_ci": [
+   -0.051,
+   0.531
+  ],
+  "cut_n": 27,
+  "down_when_cut": 0.444,
+  "down_when_not_cut": 0.349,
+  "down_gap": 0.095,
+  "down_gap_ci": [
+   -0.131,
+   0.329
+  ],
+  "sign_agreement": 0.589,
+  "per_year": [
+   {
+    "year": 2019,
+    "crop_year": "2019-20",
+    "n": 15,
+    "spearman": -0.018
+   },
+   {
+    "year": 2020,
+    "crop_year": "2020-21",
+    "n": 15,
+    "spearman": 0.132
+   },
+   {
+    "year": 2021,
+    "crop_year": "2021-22",
+    "n": 15,
+    "spearman": 0.218
+   },
+   {
+    "year": 2022,
+    "crop_year": "2022-23",
+    "n": 15,
+    "spearman": 0.629
+   },
+   {
+    "year": 2023,
+    "crop_year": "2023-24",
+    "n": 15,
+    "spearman": 0.114
+   },
+   {
+    "year": 2024,
+    "crop_year": "2024-25",
+    "n": 15,
+    "spearman": -0.043
+   }
+  ],
+  "rows": [
+   {
+    "state": "Andhra Pradesh",
+    "year": 2019,
+    "yield_change_pct": 2.1,
+    "procurement_change_pct": 38.3,
+    "network_cuts": false,
+    "procurement_down": false,
+    "agree": true
+   },
+   {
+    "state": "Assam",
+    "year": 2019,
+    "yield_change_pct": 0.0,
+    "procurement_change_pct": 348.9,
+    "network_cuts": false,
+    "procurement_down": false,
+    "agree": true
+   },
+   {
+    "state": "Bihar",
+    "year": 2019,
+    "yield_change_pct": -8.3,
+    "procurement_change_pct": 41.3,
+    "network_cuts": true,
+    "procurement_down": false,
+    "agree": false
+   },
+   {
+    "state": "Chhattisgarh",
+    "year": 2019,
+    "yield_change_pct": 27.8,
+    "procurement_change_pct": 31.5,
+    "network_cuts": false,
+    "procurement_down": false,
+    "agree": true
+   },
+   {
+    "state": "Haryana",
+    "year": 2019,
+    "yield_change_pct": 3.7,
+    "procurement_change_pct": 9.3,
+    "network_cuts": false,
+    "procurement_down": false,
+    "agree": true
+   },
+   {
+    "state": "Jharkhand",
+    "year": 2019,
+    "yield_change_pct": 35.0,
+    "procurement_change_pct": 78.3,
+    "network_cuts": false,
+    "procurement_down": false,
+    "agree": true
+   },
+   {
+    "state": "Kerala",
+    "year": 2019,
+    "yield_change_pct": 10.8,
+    "procurement_change_pct": 46.5,
+    "network_cuts": false,
+    "procurement_down": false,
+    "agree": true
+   },
+   {
+    "state": "Madhya Pradesh",
+    "year": 2019,
+    "yield_change_pct": -0.8,
+    "procurement_change_pct": 32.4,
+    "network_cuts": true,
+    "procurement_down": false,
+    "agree": false
+   },
+   {
+    "state": "Maharashtra",
+    "year": 2019,
+    "yield_change_pct": -16.6,
+    "procurement_change_pct": 277.7,
+    "network_cuts": true,
+    "procurement_down": false,
+    "agree": false
+   },
+   {
+    "state": "Odisha",
+    "year": 2019,
+    "yield_change_pct": 23.5,
+    "procurement_change_pct": 32.2,
+    "network_cuts": false,
+    "procurement_down": false,
+    "agree": true
+   },
+   {
+    "state": "Punjab",
+    "year": 2019,
+    "yield_change_pct": -2.8,
+    "procurement_change_pct": -4.0,
+    "network_cuts": true,
+    "procurement_down": true,
+    "agree": true
+   },
+   {
+    "state": "Tamil Nadu",
+    "year": 2019,
+    "yield_change_pct": 6.9,
+    "procurement_change_pct": 118.0,
+    "network_cuts": false,
+    "procurement_down": false,
+    "agree": true
+   },
+   {
+    "state": "Telangana",
+    "year": 2019,
+    "yield_change_pct": 7.0,
+    "procurement_change_pct": 106.0,
+    "network_cuts": false,
+    "procurement_down": false,
+    "agree": true
+   },
+   {
+    "state": "Uttarakhand",
+    "year": 2019,
+    "yield_change_pct": 8.8,
+    "procurement_change_pct": 47.6,
+    "network_cuts": false,
+    "procurement_down": false,
+    "agree": true
+   },
+   {
+    "state": "West Bengal",
+    "year": 2019,
+    "yield_change_pct": 1.8,
+    "procurement_change_pct": -4.4,
+    "network_cuts": false,
+    "procurement_down": true,
+    "agree": false
+   },
+   {
+    "state": "Andhra Pradesh",
+    "year": 2020,
+    "yield_change_pct": -10.4,
+    "procurement_change_pct": 17.9,
+    "network_cuts": true,
+    "procurement_down": false,
+    "agree": false
+   },
+   {
+    "state": "Assam",
+    "year": 2020,
+    "yield_change_pct": 1.7,
+    "procurement_change_pct": 39.6,
+    "network_cuts": false,
+    "procurement_down": false,
+    "agree": true
+   },
+   {
+    "state": "Bihar",
+    "year": 2020,
+    "yield_change_pct": 9.0,
+    "procurement_change_pct": 151.2,
+    "network_cuts": false,
+    "procurement_down": false,
+    "agree": true
+   },
+   {
+    "state": "Chhattisgarh",
+    "year": 2020,
+    "yield_change_pct": 35.6,
+    "procurement_change_pct": 19.9,
+    "network_cuts": false,
+    "procurement_down": false,
+    "agree": true
+   },
+   {
+    "state": "Haryana",
+    "year": 2020,
+    "yield_change_pct": 10.8,
+    "procurement_change_pct": -5.1,
+    "network_cuts": false,
+    "procurement_down": true,
+    "agree": false
+   },
+   {
+    "state": "Jharkhand",
+    "year": 2020,
+    "yield_change_pct": 48.4,
+    "procurement_change_pct": 179.7,
+    "network_cuts": false,
+    "procurement_down": false,
+    "agree": true
+   },
+   {
+    "state": "Kerala",
+    "year": 2020,
+    "yield_change_pct": 6.3,
+    "procurement_change_pct": 11.8,
+    "network_cuts": false,
+    "procurement_down": false,
+    "agree": true
+   },
+   {
+    "state": "Madhya Pradesh",
+    "year": 2020,
+    "yield_change_pct": 2.2,
+    "procurement_change_pct": 79.0,
+    "network_cuts": false,
+    "procurement_down": false,
+    "agree": true
+   },
+   {
+    "state": "Maharashtra",
+    "year": 2020,
+    "yield_change_pct": 12.1,
+    "procurement_change_pct": 119.3,
+    "network_cuts": false,
+    "procurement_down": false,
+    "agree": true
+   },
+   {
+    "state": "Odisha",
+    "year": 2020,
+    "yield_change_pct": 36.2,
+    "procurement_change_pct": 18.2,
+    "network_cuts": false,
+    "procurement_down": false,
+    "agree": true
+   },
+   {
+    "state": "Punjab",
+    "year": 2020,
+    "yield_change_pct": 7.5,
+    "procurement_change_pct": 19.9,
+    "network_cuts": false,
+    "procurement_down": false,
+    "agree": true
+   },
+   {
+    "state": "Tamil Nadu",
+    "year": 2020,
+    "yield_change_pct": -6.9,
+    "procurement_change_pct": 135.9,
+    "network_cuts": true,
+    "procurement_down": false,
+    "agree": false
+   },
+   {
+    "state": "Telangana",
+    "year": 2020,
+    "yield_change_pct": 0.0,
+    "procurement_change_pct": 82.1,
+    "network_cuts": false,
+    "procurement_down": false,
+    "agree": true
+   },
+   {
+    "state": "Uttarakhand",
+    "year": 2020,
+    "yield_change_pct": 10.3,
+    "procurement_change_pct": 55.4,
+    "network_cuts": false,
+    "procurement_down": false,
+    "agree": true
+   },
+   {
+    "state": "West Bengal",
+    "year": 2020,
+    "yield_change_pct": 1.1,
+    "procurement_change_pct": 2.8,
+    "network_cuts": false,
+    "procurement_down": false,
+    "agree": true
+   },
+   {
+    "state": "Andhra Pradesh",
+    "year": 2021,
+    "yield_change_pct": -9.2,
+    "procurement_change_pct": -19.4,
+    "network_cuts": true,
+    "procurement_down": true,
+    "agree": true
+   },
+   {
+    "state": "Assam",
+    "year": 2021,
+    "yield_change_pct": -15.7,
+    "procurement_change_pct": 168.8,
+    "network_cuts": true,
+    "procurement_down": false,
+    "agree": false
+   },
+   {
+    "state": "Bihar",
+    "year": 2021,
+    "yield_change_pct": 11.2,
+    "procurement_change_pct": 124.4,
+    "network_cuts": false,
+    "procurement_down": false,
+    "agree": true
+   },
+   {
+    "state": "Chhattisgarh",
+    "year": 2021,
+    "yield_change_pct": 1.0,
+    "procurement_change_pct": 29.5,
+    "network_cuts": false,
+    "procurement_down": false,
+    "agree": true
+   },
+   {
+    "state": "Haryana",
+    "year": 2021,
+    "yield_change_pct": 7.8,
+    "procurement_change_pct": -6.0,
+    "network_cuts": false,
+    "procurement_down": true,
+    "agree": false
+   },
+   {
+    "state": "Jharkhand",
+    "year": 2021,
+    "yield_change_pct": 14.3,
+    "procurement_change_pct": 100.8,
+    "network_cuts": false,
+    "procurement_down": false,
+    "agree": true
+   },
+   {
+    "state": "Kerala",
+    "year": 2021,
+    "yield_change_pct": -6.0,
+    "procurement_change_pct": 5.6,
+    "network_cuts": true,
+    "procurement_down": false,
+    "agree": false
+   },
+   {
+    "state": "Madhya Pradesh",
+    "year": 2021,
+    "yield_change_pct": -3.7,
+    "procurement_change_pct": 76.4,
+    "network_cuts": true,
+    "procurement_down": false,
+    "agree": false
+   },
+   {
+    "state": "Maharashtra",
+    "year": 2021,
+    "yield_change_pct": 3.4,
+    "procurement_change_pct": 5.1,
+    "network_cuts": false,
+    "procurement_down": false,
+    "agree": true
+   },
+   {
+    "state": "Odisha",
+    "year": 2021,
+    "yield_change_pct": -4.9,
+    "procurement_change_pct": 0.7,
+    "network_cuts": true,
+    "procurement_down": false,
+    "agree": false
+   },
+   {
+    "state": "Punjab",
+    "year": 2021,
+    "yield_change_pct": 5.0,
+    "procurement_change_pct": 10.7,
+    "network_cuts": false,
+    "procurement_down": false,
+    "agree": true
+   },
+   {
+    "state": "Tamil Nadu",
+    "year": 2021,
+    "yield_change_pct": 0.1,
+    "procurement_change_pct": -14.9,
+    "network_cuts": false,
+    "procurement_down": true,
+    "agree": false
+   },
+   {
+    "state": "Telangana",
+    "year": 2021,
+    "yield_change_pct": -1.6,
+    "procurement_change_pct": -0.8,
+    "network_cuts": true,
+    "procurement_down": true,
+    "agree": true
+   },
+   {
+    "state": "Uttarakhand",
+    "year": 2021,
+    "yield_change_pct": 6.5,
+    "procurement_change_pct": 13.5,
+    "network_cuts": false,
+    "procurement_down": false,
+    "agree": true
+   },
+   {
+    "state": "West Bengal",
+    "year": 2021,
+    "yield_change_pct": 0.9,
+    "procurement_change_pct": 27.0,
+    "network_cuts": false,
+    "procurement_down": false,
+    "agree": true
+   },
+   {
+    "state": "Andhra Pradesh",
+    "year": 2022,
+    "yield_change_pct": 15.6,
+    "procurement_change_pct": -50.2,
+    "network_cuts": false,
+    "procurement_down": true,
+    "agree": false
+   },
+   {
+    "state": "Assam",
+    "year": 2022,
+    "yield_change_pct": 20.6,
+    "procurement_change_pct": 90.0,
+    "network_cuts": false,
+    "procurement_down": false,
+    "agree": true
+   },
+   {
+    "state": "Bihar",
+    "year": 2022,
+    "yield_change_pct": 9.6,
+    "procurement_change_pct": 18.2,
+    "network_cuts": false,
+    "procurement_down": false,
+    "agree": true
+   },
+   {
+    "state": "Chhattisgarh",
+    "year": 2022,
+    "yield_change_pct": 27.6,
+    "procurement_change_pct": 12.3,
+    "network_cuts": false,
+    "procurement_down": false,
+    "agree": true
+   },
+   {
+    "state": "Haryana",
+    "year": 2022,
+    "yield_change_pct": -0.8,
+    "procurement_change_pct": 5.0,
+    "network_cuts": true,
+    "procurement_down": false,
+    "agree": false
+   },
+   {
+    "state": "Jharkhand",
+    "year": 2022,
+    "yield_change_pct": -18.4,
+    "procurement_change_pct": -72.7,
+    "network_cuts": true,
+    "procurement_down": true,
+    "agree": true
+   },
+   {
+    "state": "Kerala",
+    "year": 2022,
+    "yield_change_pct": 2.0,
+    "procurement_change_pct": -2.4,
+    "network_cuts": false,
+    "procurement_down": true,
+    "agree": false
+   },
+   {
+    "state": "Madhya Pradesh",
+    "year": 2022,
+    "yield_change_pct": 43.9,
+    "procurement_change_pct": 24.2,
+    "network_cuts": false,
+    "procurement_down": false,
+    "agree": true
+   },
+   {
+    "state": "Maharashtra",
+    "year": 2022,
+    "yield_change_pct": 11.4,
+    "procurement_change_pct": 0.9,
+    "network_cuts": false,
+    "procurement_down": false,
+    "agree": true
+   },
+   {
+    "state": "Odisha",
+    "year": 2022,
+    "yield_change_pct": 18.6,
+    "procurement_change_pct": 11.4,
+    "network_cuts": false,
+    "procurement_down": false,
+    "agree": true
+   },
+   {
+    "state": "Punjab",
+    "year": 2022,
+    "yield_change_pct": 0.0,
+    "procurement_change_pct": -2.8,
+    "network_cuts": false,
+    "procurement_down": true,
+    "agree": false
+   },
+   {
+    "state": "Tamil Nadu",
+    "year": 2022,
+    "yield_change_pct": -1.8,
+    "procurement_change_pct": 4.4,
+    "network_cuts": true,
+    "procurement_down": false,
+    "agree": false
+   },
+   {
+    "state": "Telangana",
+    "year": 2022,
+    "yield_change_pct": 0.6,
+    "procurement_change_pct": -15.6,
+    "network_cuts": false,
+    "procurement_down": true,
+    "agree": false
+   },
+   {
+    "state": "Uttarakhand",
+    "year": 2022,
+    "yield_change_pct": -8.9,
+    "procurement_change_pct": -16.4,
+    "network_cuts": true,
+    "procurement_down": true,
+    "agree": true
+   },
+   {
+    "state": "West Bengal",
+    "year": 2022,
+    "yield_change_pct": 0.9,
+    "procurement_change_pct": 15.4,
+    "network_cuts": false,
+    "procurement_down": false,
+    "agree": true
+   },
+   {
+    "state": "Andhra Pradesh",
+    "year": 2023,
+    "yield_change_pct": 11.8,
+    "procurement_change_pct": -54.3,
+    "network_cuts": false,
+    "procurement_down": true,
+    "agree": false
+   },
+   {
+    "state": "Assam",
+    "year": 2023,
+    "yield_change_pct": 9.2,
+    "procurement_change_pct": -30.3,
+    "network_cuts": false,
+    "procurement_down": true,
+    "agree": false
+   },
+   {
+    "state": "Bihar",
+    "year": 2023,
+    "yield_change_pct": 1.8,
+    "procurement_change_pct": -26.8,
+    "network_cuts": false,
+    "procurement_down": true,
+    "agree": false
+   },
+   {
+    "state": "Chhattisgarh",
+    "year": 2023,
+    "yield_change_pct": 19.1,
+    "procurement_change_pct": 41.5,
+    "network_cuts": false,
+    "procurement_down": false,
+    "agree": true
+   },
+   {
+    "state": "Haryana",
+    "year": 2023,
+    "yield_change_pct": 6.4,
+    "procurement_change_pct": 4.2,
+    "network_cuts": false,
+    "procurement_down": false,
+    "agree": true
+   },
+   {
+    "state": "Jharkhand",
+    "year": 2023,
+    "yield_change_pct": -52.9,
+    "procurement_change_pct": -88.3,
+    "network_cuts": true,
+    "procurement_down": true,
+    "agree": true
+   },
+   {
+    "state": "Kerala",
+    "year": 2023,
+    "yield_change_pct": -8.1,
+    "procurement_change_pct": -25.3,
+    "network_cuts": true,
+    "procurement_down": true,
+    "agree": true
+   },
+   {
+    "state": "Madhya Pradesh",
+    "year": 2023,
+    "yield_change_pct": -14.1,
+    "procurement_change_pct": -8.0,
+    "network_cuts": true,
+    "procurement_down": true,
+    "agree": true
+   },
+   {
+    "state": "Maharashtra",
+    "year": 2023,
+    "yield_change_pct": 5.6,
+    "procurement_change_pct": -37.0,
+    "network_cuts": false,
+    "procurement_down": true,
+    "agree": false
+   },
+   {
+    "state": "Odisha",
+    "year": 2023,
+    "yield_change_pct": -27.9,
+    "procurement_change_pct": -8.3,
+    "network_cuts": true,
+    "procurement_down": true,
+    "agree": true
+   },
+   {
+    "state": "Punjab",
+    "year": 2023,
+    "yield_change_pct": 4.0,
+    "procurement_change_pct": -1.1,
+    "network_cuts": false,
+    "procurement_down": true,
+    "agree": false
+   },
+   {
+    "state": "Tamil Nadu",
+    "year": 2023,
+    "yield_change_pct": -7.6,
+    "procurement_change_pct": 3.3,
+    "network_cuts": true,
+    "procurement_down": false,
+    "agree": false
+   },
+   {
+    "state": "Telangana",
+    "year": 2023,
+    "yield_change_pct": 4.3,
+    "procurement_change_pct": -13.6,
+    "network_cuts": false,
+    "procurement_down": true,
+    "agree": false
+   },
+   {
+    "state": "Uttarakhand",
+    "year": 2023,
+    "yield_change_pct": -5.4,
+    "procurement_change_pct": -31.9,
+    "network_cuts": true,
+    "procurement_down": true,
+    "agree": true
+   },
+   {
+    "state": "West Bengal",
+    "year": 2023,
+    "yield_change_pct": 1.2,
+    "procurement_change_pct": -23.1,
+    "network_cuts": false,
+    "procurement_down": true,
+    "agree": false
+   },
+   {
+    "state": "Andhra Pradesh",
+    "year": 2024,
+    "yield_change_pct": 2.8,
+    "procurement_change_pct": -7.1,
+    "network_cuts": false,
+    "procurement_down": true,
+    "agree": false
+   },
+   {
+    "state": "Assam",
+    "year": 2024,
+    "yield_change_pct": -7.8,
+    "procurement_change_pct": 50.4,
+    "network_cuts": true,
+    "procurement_down": false,
+    "agree": false
+   },
+   {
+    "state": "Bihar",
+    "year": 2024,
+    "yield_change_pct": 0.8,
+    "procurement_change_pct": -6.7,
+    "network_cuts": false,
+    "procurement_down": true,
+    "agree": false
+   },
+   {
+    "state": "Chhattisgarh",
+    "year": 2024,
+    "yield_change_pct": 4.6,
+    "procurement_change_pct": 26.5,
+    "network_cuts": false,
+    "procurement_down": false,
+    "agree": true
+   },
+   {
+    "state": "Haryana",
+    "year": 2024,
+    "yield_change_pct": 4.8,
+    "procurement_change_pct": -8.4,
+    "network_cuts": false,
+    "procurement_down": true,
+    "agree": false
+   },
+   {
+    "state": "Jharkhand",
+    "year": 2024,
+    "yield_change_pct": -20.7,
+    "procurement_change_pct": 19.7,
+    "network_cuts": true,
+    "procurement_down": false,
+    "agree": false
+   },
+   {
+    "state": "Kerala",
+    "year": 2024,
+    "yield_change_pct": 1.8,
+    "procurement_change_pct": -22.9,
+    "network_cuts": false,
+    "procurement_down": true,
+    "agree": false
+   },
+   {
+    "state": "Madhya Pradesh",
+    "year": 2024,
+    "yield_change_pct": 2.7,
+    "procurement_change_pct": -5.2,
+    "network_cuts": false,
+    "procurement_down": true,
+    "agree": false
+   },
+   {
+    "state": "Maharashtra",
+    "year": 2024,
+    "yield_change_pct": -0.2,
+    "procurement_change_pct": -13.0,
+    "network_cuts": true,
+    "procurement_down": true,
+    "agree": true
+   },
+   {
+    "state": "Odisha",
+    "year": 2024,
+    "yield_change_pct": 5.6,
+    "procurement_change_pct": 20.4,
+    "network_cuts": false,
+    "procurement_down": false,
+    "agree": true
+   },
+   {
+    "state": "Punjab",
+    "year": 2024,
+    "yield_change_pct": 2.0,
+    "procurement_change_pct": -6.5,
+    "network_cuts": false,
+    "procurement_down": true,
+    "agree": false
+   },
+   {
+    "state": "Tamil Nadu",
+    "year": 2024,
+    "yield_change_pct": -6.1,
+    "procurement_change_pct": 41.8,
+    "network_cuts": true,
+    "procurement_down": false,
+    "agree": false
+   },
+   {
+    "state": "Telangana",
+    "year": 2024,
+    "yield_change_pct": 4.4,
+    "procurement_change_pct": 4.3,
+    "network_cuts": false,
+    "procurement_down": false,
+    "agree": true
+   },
+   {
+    "state": "Uttarakhand",
+    "year": 2024,
+    "yield_change_pct": 2.4,
+    "procurement_change_pct": -24.8,
+    "network_cuts": false,
+    "procurement_down": true,
+    "agree": false
+   },
+   {
+    "state": "West Bengal",
+    "year": 2024,
+    "yield_change_pct": -6.2,
+    "procurement_change_pct": -8.8,
+    "network_cuts": true,
+    "procurement_down": true,
+    "agree": true
+   }
+  ]
+ },
+ "direction_yoy": {
+  "mode": "yoy",
+  "seasons": [
+   "2017-18",
+   "2018-19",
+   "2019-20",
+   "2020-21",
+   "2021-22",
+   "2022-23",
+   "2023-24",
+   "2024-25"
+  ],
+  "n": 120,
+  "spearman": 0.264,
+  "spearman_ci": [
+   0.054,
+   0.491
+  ],
+  "cut_n": 49,
+  "down_when_cut": 0.51,
+  "down_when_not_cut": 0.31,
+  "down_gap": 0.2,
+  "down_gap_ci": [
+   -0.019,
+   0.426
+  ],
+  "sign_agreement": 0.617,
+  "per_year": [
+   {
+    "year": 2017,
+    "crop_year": "2017-18",
+    "n": 15,
+    "spearman": 0.421
+   },
+   {
+    "year": 2018,
+    "crop_year": "2018-19",
+    "n": 15,
+    "spearman": 0.525
+   },
+   {
+    "year": 2019,
+    "crop_year": "2019-20",
+    "n": 15,
+    "spearman": 0.039
+   },
+   {
+    "year": 2020,
+    "crop_year": "2020-21",
+    "n": 15,
+    "spearman": 0.071
+   },
+   {
+    "year": 2021,
+    "crop_year": "2021-22",
+    "n": 15,
+    "spearman": -0.246
+   },
+   {
+    "year": 2022,
+    "crop_year": "2022-23",
+    "n": 15,
+    "spearman": 0.3
+   },
+   {
+    "year": 2023,
+    "crop_year": "2023-24",
+    "n": 15,
+    "spearman": 0.379
+   },
+   {
+    "year": 2024,
+    "crop_year": "2024-25",
+    "n": 15,
+    "spearman": 0.064
+   }
+  ],
+  "rows": [
+   {
+    "state": "Andhra Pradesh",
+    "year": 2017,
+    "yield_change_pct": 0.3,
+    "procurement_change_pct": 7.4,
+    "network_cuts": false,
+    "procurement_down": false,
+    "agree": true
+   },
+   {
+    "state": "Assam",
+    "year": 2017,
+    "yield_change_pct": 4.5,
+    "procurement_change_pct": -25.5,
+    "network_cuts": false,
+    "procurement_down": true,
+    "agree": false
+   },
+   {
+    "state": "Bihar",
+    "year": 2017,
+    "yield_change_pct": -0.8,
+    "procurement_change_pct": -35.7,
+    "network_cuts": true,
+    "procurement_down": true,
+    "agree": true
+   },
+   {
+    "state": "Chhattisgarh",
+    "year": 2017,
+    "yield_change_pct": -33.4,
+    "procurement_change_pct": -19.1,
+    "network_cuts": true,
+    "procurement_down": true,
+    "agree": true
+   },
+   {
+    "state": "Haryana",
+    "year": 2017,
+    "yield_change_pct": 6.8,
+    "procurement_change_pct": 11.4,
+    "network_cuts": false,
+    "procurement_down": false,
+    "agree": true
+   },
+   {
+    "state": "Jharkhand",
+    "year": 2017,
+    "yield_change_pct": -4.7,
+    "procurement_change_pct": 2.9,
+    "network_cuts": true,
+    "procurement_down": false,
+    "agree": false
+   },
+   {
+    "state": "Kerala",
+    "year": 2017,
+    "yield_change_pct": 8.3,
+    "procurement_change_pct": 6.8,
+    "network_cuts": false,
+    "procurement_down": false,
+    "agree": true
+   },
+   {
+    "state": "Madhya Pradesh",
+    "year": 2017,
+    "yield_change_pct": 0.7,
+    "procurement_change_pct": -16.6,
+    "network_cuts": false,
+    "procurement_down": true,
+    "agree": false
+   },
+   {
+    "state": "Maharashtra",
+    "year": 2017,
+    "yield_change_pct": -19.3,
+    "procurement_change_pct": -42.1,
+    "network_cuts": true,
+    "procurement_down": true,
+    "agree": true
+   },
+   {
+    "state": "Odisha",
+    "year": 2017,
+    "yield_change_pct": -29.6,
+    "procurement_change_pct": -9.4,
+    "network_cuts": true,
+    "procurement_down": true,
+    "agree": true
+   },
+   {
+    "state": "Punjab",
+    "year": 2017,
+    "yield_change_pct": 5.2,
+    "procurement_change_pct": 7.1,
+    "network_cuts": false,
+    "procurement_down": false,
+    "agree": true
+   },
+   {
+    "state": "Tamil Nadu",
+    "year": 2017,
+    "yield_change_pct": 47.4,
+    "procurement_change_pct": 602.1,
+    "network_cuts": false,
+    "procurement_down": false,
+    "agree": true
+   },
+   {
+    "state": "Telangana",
+    "year": 2017,
+    "yield_change_pct": -11.6,
+    "procurement_change_pct": 0.6,
+    "network_cuts": true,
+    "procurement_down": false,
+    "agree": false
+   },
+   {
+    "state": "Uttarakhand",
+    "year": 2017,
+    "yield_change_pct": 6.4,
+    "procurement_change_pct": -94.6,
+    "network_cuts": false,
+    "procurement_down": true,
+    "agree": false
+   },
+   {
+    "state": "West Bengal",
+    "year": 2017,
+    "yield_change_pct": 1.6,
+    "procurement_change_pct": -13.0,
+    "network_cuts": false,
+    "procurement_down": true,
+    "agree": false
+   },
+   {
+    "state": "Andhra Pradesh",
+    "year": 2018,
+    "yield_change_pct": -2.2,
+    "procurement_change_pct": 20.2,
+    "network_cuts": true,
+    "procurement_down": false,
+    "agree": false
+   },
+   {
+    "state": "Assam",
+    "year": 2018,
+    "yield_change_pct": 3.3,
+    "procurement_change_pct": 188.6,
+    "network_cuts": false,
+    "procurement_down": false,
+    "agree": true
+   },
+   {
+    "state": "Bihar",
+    "year": 2018,
+    "yield_change_pct": -20.4,
+    "procurement_change_pct": 19.7,
+    "network_cuts": true,
+    "procurement_down": false,
+    "agree": false
+   },
+   {
+    "state": "Chhattisgarh",
+    "year": 2018,
+    "yield_change_pct": 8.7,
+    "procurement_change_pct": 22.0,
+    "network_cuts": false,
+    "procurement_down": false,
+    "agree": true
+   },
+   {
+    "state": "Haryana",
+    "year": 2018,
+    "yield_change_pct": -9.1,
+    "procurement_change_pct": -1.3,
+    "network_cuts": true,
+    "procurement_down": true,
+    "agree": true
+   },
+   {
+    "state": "Jharkhand",
+    "year": 2018,
+    "yield_change_pct": -3.9,
+    "procurement_change_pct": 7.0,
+    "network_cuts": true,
+    "procurement_down": false,
+    "agree": false
+   },
+   {
+    "state": "Kerala",
+    "year": 2018,
+    "yield_change_pct": 5.9,
+    "procurement_change_pct": 41.3,
+    "network_cuts": false,
+    "procurement_down": false,
+    "agree": true
+   },
+   {
+    "state": "Madhya Pradesh",
+    "year": 2018,
+    "yield_change_pct": -22.1,
+    "procurement_change_pct": 27.3,
+    "network_cuts": true,
+    "procurement_down": false,
+    "agree": false
+   },
+   {
+    "state": "Maharashtra",
+    "year": 2018,
+    "yield_change_pct": 18.8,
+    "procurement_change_pct": 224.0,
+    "network_cuts": false,
+    "procurement_down": false,
+    "agree": true
+   },
+   {
+    "state": "Odisha",
+    "year": 2018,
+    "yield_change_pct": 15.2,
+    "procurement_change_pct": 35.3,
+    "network_cuts": false,
+    "procurement_down": false,
+    "agree": true
+   },
+   {
+    "state": "Punjab",
+    "year": 2018,
+    "yield_change_pct": -5.4,
+    "procurement_change_pct": -4.2,
+    "network_cuts": true,
+    "procurement_down": true,
+    "agree": true
+   },
+   {
+    "state": "Tamil Nadu",
+    "year": 2018,
+    "yield_change_pct": -1.8,
+    "procurement_change_pct": 28.0,
+    "network_cuts": true,
+    "procurement_down": false,
+    "agree": false
+   },
+   {
+    "state": "Telangana",
+    "year": 2018,
+    "yield_change_pct": 8.2,
+    "procurement_change_pct": 43.4,
+    "network_cuts": false,
+    "procurement_down": false,
+    "agree": true
+   },
+   {
+    "state": "Uttarakhand",
+    "year": 2018,
+    "yield_change_pct": -5.4,
+    "procurement_change_pct": 1115.8,
+    "network_cuts": true,
+    "procurement_down": false,
+    "agree": false
+   },
+   {
+    "state": "West Bengal",
+    "year": 2018,
+    "yield_change_pct": 1.6,
+    "procurement_change_pct": 18.3,
+    "network_cuts": false,
+    "procurement_down": false,
+    "agree": true
+   },
+   {
+    "state": "Andhra Pradesh",
+    "year": 2019,
+    "yield_change_pct": 4.0,
+    "procurement_change_pct": 15.1,
+    "network_cuts": false,
+    "procurement_down": false,
+    "agree": true
+   },
+   {
+    "state": "Assam",
+    "year": 2019,
+    "yield_change_pct": -3.1,
+    "procurement_change_pct": 108.9,
+    "network_cuts": true,
+    "procurement_down": false,
+    "agree": false
+   },
+   {
+    "state": "Bihar",
+    "year": 2019,
+    "yield_change_pct": 15.2,
+    "procurement_change_pct": 41.3,
+    "network_cuts": false,
+    "procurement_down": false,
+    "agree": true
+   },
+   {
+    "state": "Chhattisgarh",
+    "year": 2019,
+    "yield_change_pct": 27.8,
+    "procurement_change_pct": 31.5,
+    "network_cuts": false,
+    "procurement_down": false,
+    "agree": true
+   },
+   {
+    "state": "Haryana",
+    "year": 2019,
+    "yield_change_pct": 6.8,
+    "procurement_change_pct": 9.3,
+    "network_cuts": false,
+    "procurement_down": false,
+    "agree": true
+   },
+   {
+    "state": "Jharkhand",
+    "year": 2019,
+    "yield_change_pct": 40.4,
+    "procurement_change_pct": 66.7,
+    "network_cuts": false,
+    "procurement_down": false,
+    "agree": true
+   },
+   {
+    "state": "Kerala",
+    "year": 2019,
+    "yield_change_pct": 4.6,
+    "procurement_change_pct": 3.7,
+    "network_cuts": false,
+    "procurement_down": false,
+    "agree": true
+   },
+   {
+    "state": "Madhya Pradesh",
+    "year": 2019,
+    "yield_change_pct": 26.4,
+    "procurement_change_pct": 24.7,
+    "network_cuts": false,
+    "procurement_down": false,
+    "agree": true
+   },
+   {
+    "state": "Maharashtra",
+    "year": 2019,
+    "yield_change_pct": -16.6,
+    "procurement_change_pct": 101.2,
+    "network_cuts": true,
+    "procurement_down": false,
+    "agree": false
+   },
+   {
+    "state": "Odisha",
+    "year": 2019,
+    "yield_change_pct": 23.5,
+    "procurement_change_pct": 7.9,
+    "network_cuts": false,
+    "procurement_down": false,
+    "agree": true
+   },
+   {
+    "state": "Punjab",
+    "year": 2019,
+    "yield_change_pct": -2.4,
+    "procurement_change_pct": -4.0,
+    "network_cuts": true,
+    "procurement_down": true,
+    "agree": true
+   },
+   {
+    "state": "Tamil Nadu",
+    "year": 2019,
+    "yield_change_pct": 6.9,
+    "procurement_change_pct": 70.3,
+    "network_cuts": false,
+    "procurement_down": false,
+    "agree": true
+   },
+   {
+    "state": "Telangana",
+    "year": 2019,
+    "yield_change_pct": 7.0,
+    "procurement_change_pct": 43.6,
+    "network_cuts": false,
+    "procurement_down": false,
+    "agree": true
+   },
+   {
+    "state": "Uttarakhand",
+    "year": 2019,
+    "yield_change_pct": 8.8,
+    "procurement_change_pct": 47.6,
+    "network_cuts": false,
+    "procurement_down": false,
+    "agree": true
+   },
+   {
+    "state": "West Bengal",
+    "year": 2019,
+    "yield_change_pct": 0.2,
+    "procurement_change_pct": -7.1,
+    "network_cuts": false,
+    "procurement_down": true,
+    "agree": false
+   },
+   {
+    "state": "Andhra Pradesh",
+    "year": 2020,
+    "yield_change_pct": -11.9,
+    "procurement_change_pct": 2.4,
+    "network_cuts": true,
+    "procurement_down": false,
+    "agree": false
+   },
+   {
+    "state": "Assam",
+    "year": 2020,
+    "yield_change_pct": 1.7,
+    "procurement_change_pct": -33.2,
+    "network_cuts": false,
+    "procurement_down": true,
+    "agree": false
+   },
+   {
+    "state": "Bihar",
+    "year": 2020,
+    "yield_change_pct": 9.0,
+    "procurement_change_pct": 77.8,
+    "network_cuts": false,
+    "procurement_down": false,
+    "agree": true
+   },
+   {
+    "state": "Chhattisgarh",
+    "year": 2020,
+    "yield_change_pct": 6.1,
+    "procurement_change_pct": -8.8,
+    "network_cuts": false,
+    "procurement_down": true,
+    "agree": false
+   },
+   {
+    "state": "Haryana",
+    "year": 2020,
+    "yield_change_pct": 10.8,
+    "procurement_change_pct": -12.0,
+    "network_cuts": false,
+    "procurement_down": true,
+    "agree": false
+   },
+   {
+    "state": "Jharkhand",
+    "year": 2020,
+    "yield_change_pct": 10.0,
+    "procurement_change_pct": 67.8,
+    "network_cuts": false,
+    "procurement_down": false,
+    "agree": true
+   },
+   {
+    "state": "Kerala",
+    "year": 2020,
+    "yield_change_pct": 1.6,
+    "procurement_change_pct": 7.9,
+    "network_cuts": false,
+    "procurement_down": false,
+    "agree": true
+   },
+   {
+    "state": "Madhya Pradesh",
+    "year": 2020,
+    "yield_change_pct": 2.2,
+    "procurement_change_pct": 43.5,
+    "network_cuts": false,
+    "procurement_down": false,
+    "agree": true
+   },
+   {
+    "state": "Maharashtra",
+    "year": 2020,
+    "yield_change_pct": 13.0,
+    "procurement_change_pct": 9.0,
+    "network_cuts": false,
+    "procurement_down": false,
+    "agree": true
+   },
+   {
+    "state": "Odisha",
+    "year": 2020,
+    "yield_change_pct": 10.3,
+    "procurement_change_pct": 9.6,
+    "network_cuts": false,
+    "procurement_down": false,
+    "agree": true
+   },
+   {
+    "state": "Punjab",
+    "year": 2020,
+    "yield_change_pct": 10.1,
+    "procurement_change_pct": 24.9,
+    "network_cuts": false,
+    "procurement_down": false,
+    "agree": true
+   },
+   {
+    "state": "Tamil Nadu",
+    "year": 2020,
+    "yield_change_pct": -11.3,
+    "procurement_change_pct": 38.5,
+    "network_cuts": true,
+    "procurement_down": false,
+    "agree": false
+   },
+   {
+    "state": "Telangana",
+    "year": 2020,
+    "yield_change_pct": -6.5,
+    "procurement_change_pct": 26.8,
+    "network_cuts": true,
+    "procurement_down": false,
+    "agree": false
+   },
+   {
+    "state": "Uttarakhand",
+    "year": 2020,
+    "yield_change_pct": 7.2,
+    "procurement_change_pct": 5.3,
+    "network_cuts": false,
+    "procurement_down": false,
+    "agree": true
+   },
+   {
+    "state": "West Bengal",
+    "year": 2020,
+    "yield_change_pct": 0.9,
+    "procurement_change_pct": 2.8,
+    "network_cuts": false,
+    "procurement_down": false,
+    "agree": true
+   },
+   {
+    "state": "Andhra Pradesh",
+    "year": 2021,
+    "yield_change_pct": -0.9,
+    "procurement_change_pct": -21.3,
+    "network_cuts": true,
+    "procurement_down": true,
+    "agree": true
+   },
+   {
+    "state": "Assam",
+    "year": 2021,
+    "yield_change_pct": -15.7,
+    "procurement_change_pct": 168.8,
+    "network_cuts": true,
+    "procurement_down": false,
+    "agree": false
+   },
+   {
+    "state": "Bihar",
+    "year": 2021,
+    "yield_change_pct": 2.0,
+    "procurement_change_pct": 26.2,
+    "network_cuts": false,
+    "procurement_down": false,
+    "agree": true
+   },
+   {
+    "state": "Chhattisgarh",
+    "year": 2021,
+    "yield_change_pct": -4.8,
+    "procurement_change_pct": 29.5,
+    "network_cuts": true,
+    "procurement_down": false,
+    "agree": false
+   },
+   {
+    "state": "Haryana",
+    "year": 2021,
+    "yield_change_pct": -2.7,
+    "procurement_change_pct": -2.2,
+    "network_cuts": true,
+    "procurement_down": true,
+    "agree": true
+   },
+   {
+    "state": "Jharkhand",
+    "year": 2021,
+    "yield_change_pct": 4.0,
+    "procurement_change_pct": 19.6,
+    "network_cuts": false,
+    "procurement_down": false,
+    "agree": true
+   },
+   {
+    "state": "Kerala",
+    "year": 2021,
+    "yield_change_pct": -7.5,
+    "procurement_change_pct": -2.1,
+    "network_cuts": true,
+    "procurement_down": true,
+    "agree": true
+   },
+   {
+    "state": "Madhya Pradesh",
+    "year": 2021,
+    "yield_change_pct": -5.8,
+    "procurement_change_pct": 22.9,
+    "network_cuts": true,
+    "procurement_down": false,
+    "agree": false
+   },
+   {
+    "state": "Maharashtra",
+    "year": 2021,
+    "yield_change_pct": 3.4,
+    "procurement_change_pct": -3.5,
+    "network_cuts": false,
+    "procurement_down": true,
+    "agree": false
+   },
+   {
+    "state": "Odisha",
+    "year": 2021,
+    "yield_change_pct": -13.8,
+    "procurement_change_pct": -8.1,
+    "network_cuts": true,
+    "procurement_down": true,
+    "agree": true
+   },
+   {
+    "state": "Punjab",
+    "year": 2021,
+    "yield_change_pct": -2.3,
+    "procurement_change_pct": -7.7,
+    "network_cuts": true,
+    "procurement_down": true,
+    "agree": true
+   },
+   {
+    "state": "Tamil Nadu",
+    "year": 2021,
+    "yield_change_pct": 5.5,
+    "procurement_change_pct": -38.6,
+    "network_cuts": false,
+    "procurement_down": true,
+    "agree": false
+   },
+   {
+    "state": "Telangana",
+    "year": 2021,
+    "yield_change_pct": -1.6,
+    "procurement_change_pct": -21.8,
+    "network_cuts": true,
+    "procurement_down": true,
+    "agree": true
+   },
+   {
+    "state": "Uttarakhand",
+    "year": 2021,
+    "yield_change_pct": -0.6,
+    "procurement_change_pct": 7.8,
+    "network_cuts": true,
+    "procurement_down": false,
+    "agree": false
+   },
+   {
+    "state": "West Bengal",
+    "year": 2021,
+    "yield_change_pct": 0.0,
+    "procurement_change_pct": 27.0,
+    "network_cuts": false,
+    "procurement_down": false,
+    "agree": true
+   },
+   {
+    "state": "Andhra Pradesh",
+    "year": 2022,
+    "yield_change_pct": 16.7,
+    "procurement_change_pct": -38.2,
+    "network_cuts": false,
+    "procurement_down": true,
+    "agree": false
+   },
+   {
+    "state": "Assam",
+    "year": 2022,
+    "yield_change_pct": 40.6,
+    "procurement_change_pct": 5.8,
+    "network_cuts": false,
+    "procurement_down": false,
+    "agree": true
+   },
+   {
+    "state": "Bihar",
+    "year": 2022,
+    "yield_change_pct": 7.5,
+    "procurement_change_pct": -6.4,
+    "network_cuts": false,
+    "procurement_down": true,
+    "agree": false
+   },
+   {
+    "state": "Chhattisgarh",
+    "year": 2022,
+    "yield_change_pct": 27.6,
+    "procurement_change_pct": -4.9,
+    "network_cuts": false,
+    "procurement_down": true,
+    "agree": false
+   },
+   {
+    "state": "Haryana",
+    "year": 2022,
+    "yield_change_pct": -0.8,
+    "procurement_change_pct": 7.3,
+    "network_cuts": true,
+    "procurement_down": false,
+    "agree": false
+   },
+   {
+    "state": "Jharkhand",
+    "year": 2022,
+    "yield_change_pct": -21.5,
+    "procurement_change_pct": -77.1,
+    "network_cuts": true,
+    "procurement_down": true,
+    "agree": true
+   },
+   {
+    "state": "Kerala",
+    "year": 2022,
+    "yield_change_pct": 8.5,
+    "procurement_change_pct": -2.4,
+    "network_cuts": false,
+    "procurement_down": true,
+    "agree": false
+   },
+   {
+    "state": "Madhya Pradesh",
+    "year": 2022,
+    "yield_change_pct": 49.5,
+    "procurement_change_pct": 1.0,
+    "network_cuts": false,
+    "procurement_down": false,
+    "agree": true
+   },
+   {
+    "state": "Maharashtra",
+    "year": 2022,
+    "yield_change_pct": 7.7,
+    "procurement_change_pct": 0.9,
+    "network_cuts": false,
+    "procurement_down": false,
+    "agree": true
+   },
+   {
+    "state": "Odisha",
+    "year": 2022,
+    "yield_change_pct": 24.8,
+    "procurement_change_pct": 11.4,
+    "network_cuts": false,
+    "procurement_down": false,
+    "agree": true
+   },
+   {
+    "state": "Punjab",
+    "year": 2022,
+    "yield_change_pct": 0.0,
+    "procurement_change_pct": -2.8,
+    "network_cuts": false,
+    "procurement_down": true,
+    "agree": false
+   },
+   {
+    "state": "Tamil Nadu",
+    "year": 2022,
+    "yield_change_pct": -1.8,
+    "procurement_change_pct": 22.7,
+    "network_cuts": true,
+    "procurement_down": false,
+    "agree": false
+   },
+   {
+    "state": "Telangana",
+    "year": 2022,
+    "yield_change_pct": 2.2,
+    "procurement_change_pct": -14.9,
+    "network_cuts": false,
+    "procurement_down": true,
+    "agree": false
+   },
+   {
+    "state": "Uttarakhand",
+    "year": 2022,
+    "yield_change_pct": -8.9,
+    "procurement_change_pct": -22.5,
+    "network_cuts": true,
+    "procurement_down": true,
+    "agree": true
+   },
+   {
+    "state": "West Bengal",
+    "year": 2022,
+    "yield_change_pct": 0.8,
+    "procurement_change_pct": -9.1,
+    "network_cuts": false,
+    "procurement_down": true,
+    "agree": false
+   },
+   {
+    "state": "Andhra Pradesh",
+    "year": 2023,
+    "yield_change_pct": -3.3,
+    "procurement_change_pct": -26.0,
+    "network_cuts": true,
+    "procurement_down": true,
+    "agree": true
+   },
+   {
+    "state": "Assam",
+    "year": 2023,
+    "yield_change_pct": -7.9,
+    "procurement_change_pct": -34.2,
+    "network_cuts": true,
+    "procurement_down": true,
+    "agree": true
+   },
+   {
+    "state": "Bihar",
+    "year": 2023,
+    "yield_change_pct": -5.3,
+    "procurement_change_pct": -26.8,
+    "network_cuts": true,
+    "procurement_down": true,
+    "agree": true
+   },
+   {
+    "state": "Chhattisgarh",
+    "year": 2023,
+    "yield_change_pct": -1.9,
+    "procurement_change_pct": 41.5,
+    "network_cuts": true,
+    "procurement_down": false,
+    "agree": false
+   },
+   {
+    "state": "Haryana",
+    "year": 2023,
+    "yield_change_pct": 7.2,
+    "procurement_change_pct": -0.7,
+    "network_cuts": false,
+    "procurement_down": true,
+    "agree": false
+   },
+   {
+    "state": "Jharkhand",
+    "year": 2023,
+    "yield_change_pct": -42.3,
+    "procurement_change_pct": -57.3,
+    "network_cuts": true,
+    "procurement_down": true,
+    "agree": true
+   },
+   {
+    "state": "Kerala",
+    "year": 2023,
+    "yield_change_pct": -8.4,
+    "procurement_change_pct": -23.5,
+    "network_cuts": true,
+    "procurement_down": true,
+    "agree": true
+   },
+   {
+    "state": "Madhya Pradesh",
+    "year": 2023,
+    "yield_change_pct": -39.0,
+    "procurement_change_pct": -8.9,
+    "network_cuts": true,
+    "procurement_down": true,
+    "agree": true
+   },
+   {
+    "state": "Maharashtra",
+    "year": 2023,
+    "yield_change_pct": -1.9,
+    "procurement_change_pct": -37.0,
+    "network_cuts": true,
+    "procurement_down": true,
+    "agree": true
+   },
+   {
+    "state": "Odisha",
+    "year": 2023,
+    "yield_change_pct": -33.0,
+    "procurement_change_pct": -10.5,
+    "network_cuts": true,
+    "procurement_down": true,
+    "agree": true
+   },
+   {
+    "state": "Punjab",
+    "year": 2023,
+    "yield_change_pct": 4.0,
+    "procurement_change_pct": 1.7,
+    "network_cuts": false,
+    "procurement_down": false,
+    "agree": true
+   },
+   {
+    "state": "Tamil Nadu",
+    "year": 2023,
+    "yield_change_pct": -7.6,
+    "procurement_change_pct": 3.3,
+    "network_cuts": true,
+    "procurement_down": false,
+    "agree": false
+   },
+   {
+    "state": "Telangana",
+    "year": 2023,
+    "yield_change_pct": 3.7,
+    "procurement_change_pct": 1.5,
+    "network_cuts": false,
+    "procurement_down": false,
+    "agree": true
+   },
+   {
+    "state": "Uttarakhand",
+    "year": 2023,
+    "yield_change_pct": 3.9,
+    "procurement_change_pct": -18.5,
+    "network_cuts": false,
+    "procurement_down": true,
+    "agree": false
+   },
+   {
+    "state": "West Bengal",
+    "year": 2023,
+    "yield_change_pct": 0.4,
+    "procurement_change_pct": -23.1,
+    "network_cuts": false,
+    "procurement_down": true,
+    "agree": false
+   },
+   {
+    "state": "Andhra Pradesh",
+    "year": 2024,
+    "yield_change_pct": 2.8,
+    "procurement_change_pct": 25.6,
+    "network_cuts": false,
+    "procurement_down": false,
+    "agree": true
+   },
+   {
+    "state": "Assam",
+    "year": 2024,
+    "yield_change_pct": -7.8,
+    "procurement_change_pct": 115.9,
+    "network_cuts": true,
+    "procurement_down": false,
+    "agree": false
+   },
+   {
+    "state": "Bihar",
+    "year": 2024,
+    "yield_change_pct": 0.8,
+    "procurement_change_pct": 27.4,
+    "network_cuts": false,
+    "procurement_down": false,
+    "agree": true
+   },
+   {
+    "state": "Chhattisgarh",
+    "year": 2024,
+    "yield_change_pct": 4.6,
+    "procurement_change_pct": -6.0,
+    "network_cuts": false,
+    "procurement_down": true,
+    "agree": false
+   },
+   {
+    "state": "Haryana",
+    "year": 2024,
+    "yield_change_pct": -1.5,
+    "procurement_change_pct": -8.4,
+    "network_cuts": true,
+    "procurement_down": true,
+    "agree": true
+   },
+   {
+    "state": "Jharkhand",
+    "year": 2024,
+    "yield_change_pct": 37.4,
+    "procurement_change_pct": 180.0,
+    "network_cuts": false,
+    "procurement_down": false,
+    "agree": true
+   },
+   {
+    "state": "Kerala",
+    "year": 2024,
+    "yield_change_pct": 2.4,
+    "procurement_change_pct": 0.8,
+    "network_cuts": false,
+    "procurement_down": false,
+    "agree": true
+   },
+   {
+    "state": "Madhya Pradesh",
+    "year": 2024,
+    "yield_change_pct": 12.7,
+    "procurement_change_pct": 3.0,
+    "network_cuts": false,
+    "procurement_down": false,
+    "agree": true
+   },
+   {
+    "state": "Maharashtra",
+    "year": 2024,
+    "yield_change_pct": -0.2,
+    "procurement_change_pct": 36.8,
+    "network_cuts": true,
+    "procurement_down": false,
+    "agree": false
+   },
+   {
+    "state": "Odisha",
+    "year": 2024,
+    "yield_change_pct": 26.3,
+    "procurement_change_pct": 20.7,
+    "network_cuts": false,
+    "procurement_down": false,
+    "agree": true
+   },
+   {
+    "state": "Punjab",
+    "year": 2024,
+    "yield_change_pct": -2.0,
+    "procurement_change_pct": -6.5,
+    "network_cuts": true,
+    "procurement_down": true,
+    "agree": true
+   },
+   {
+    "state": "Tamil Nadu",
+    "year": 2024,
+    "yield_change_pct": 1.6,
+    "procurement_change_pct": 37.3,
+    "network_cuts": false,
+    "procurement_down": false,
+    "agree": true
+   },
+   {
+    "state": "Telangana",
+    "year": 2024,
+    "yield_change_pct": 0.7,
+    "procurement_change_pct": 4.3,
+    "network_cuts": false,
+    "procurement_down": false,
+    "agree": true
+   },
+   {
+    "state": "Uttarakhand",
+    "year": 2024,
+    "yield_change_pct": 2.4,
+    "procurement_change_pct": -7.8,
+    "network_cuts": false,
+    "procurement_down": true,
+    "agree": false
+   },
+   {
+    "state": "West Bengal",
+    "year": 2024,
+    "yield_change_pct": -6.5,
+    "procurement_change_pct": 18.6,
+    "network_cuts": true,
+    "procurement_down": false,
+    "agree": false
+   }
+  ]
+ },
+ "by_state": [
+  {
+   "state": "Andhra Pradesh",
+   "seasons": 6,
+   "agree": 2,
+   "cuts": 2,
+   "spearman": -0.657
+  },
+  {
+   "state": "Assam",
+   "seasons": 6,
+   "agree": 3,
+   "cuts": 2,
+   "spearman": -0.429
+  },
+  {
+   "state": "Bihar",
+   "seasons": 6,
+   "agree": 3,
+   "cuts": 1,
+   "spearman": 0.371
+  },
+  {
+   "state": "Chhattisgarh",
+   "seasons": 6,
+   "agree": 6,
+   "cuts": 0,
+   "spearman": -0.257
+  },
+  {
+   "state": "Haryana",
+   "seasons": 6,
+   "agree": 2,
+   "cuts": 1,
+   "spearman": -0.543
+  },
+  {
+   "state": "Jharkhand",
+   "seasons": 6,
+   "agree": 5,
+   "cuts": 3,
+   "spearman": 0.886
+  },
+  {
+   "state": "Kerala",
+   "seasons": 6,
+   "agree": 3,
+   "cuts": 2,
+   "spearman": 0.829
+  },
+  {
+   "state": "Madhya Pradesh",
+   "seasons": 6,
+   "agree": 3,
+   "cuts": 3,
+   "spearman": 0.086
+  },
+  {
+   "state": "Maharashtra",
+   "seasons": 6,
+   "agree": 4,
+   "cuts": 2,
+   "spearman": -0.143
+  },
+  {
+   "state": "Odisha",
+   "seasons": 6,
+   "agree": 5,
+   "cuts": 2,
+   "spearman": 0.714
+  },
+  {
+   "state": "Punjab",
+   "seasons": 6,
+   "agree": 3,
+   "cuts": 1,
+   "spearman": 0.829
+  },
+  {
+   "state": "Tamil Nadu",
+   "seasons": 6,
+   "agree": 1,
+   "cuts": 4,
+   "spearman": -0.029
+  },
+  {
+   "state": "Telangana",
+   "seasons": 6,
+   "agree": 4,
+   "cuts": 1,
+   "spearman": 0.371
+  },
+  {
+   "state": "Uttarakhand",
+   "seasons": 6,
+   "agree": 5,
+   "cuts": 2,
+   "spearman": 0.829
+  },
+  {
+   "state": "West Bengal",
+   "seasons": 6,
+   "agree": 4,
+   "cuts": 1,
+   "spearman": -0.29
+  }
+ ]
+}

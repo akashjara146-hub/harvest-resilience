@@ -516,9 +516,18 @@ tr[data-row]{cursor:pointer}tr.sel{background:var(--surface-2)}
     <div class="panel-sub" id="hck-sub" style="margin:0 0 12px"></div>
     <div class="panel mb"><h3>Each crop year replayed with the shortfalls that happened</h3><div class="panel-sub">Each supply state's rice yield against its previous three years; a fall becomes a whole-season harvest cut · unmet = share of hub demand</div>
       <div class="table-wrap"><table><thead><tr><th>Crop year</th><th>Largest yield falls</th><th class="num">Network supply change</th><th class="num">Unmet, 7 days cover</th><th class="num">Unmet, 4 days cover</th></tr></thead><tbody id="hck-tab"></tbody></table></div></div>
-    <div class="panel mb"><h3>What was observed</h3><div class="panel-sub">The only national figures that are public and reachable · state-wise procurement and depot stocks were not</div>
+    <div class="panel mb"><h3>What was observed</h3><div class="panel-sub">National figures that are public and reachable · state-wise procurement is in the state-wise check below; depot stocks were not found</div>
       <div class="table-wrap"><table><thead><tr><th>Observed</th><th>Value</th><th>Against</th><th>Simulated</th></tr></thead><tbody id="hck-obs"></tbody></table></div><div class="panel-sub" id="hck-notes" style="margin:10px 0 0"></div></div>
     <div class="callout warn" id="hck-read" style="margin-bottom:16px"></div>
+  </details>
+  <details class="more" id="svl" hidden><summary>Does the network get the right states? State-wise check against procurement</summary>
+    <div class="panel-sub" id="svl-sub" style="margin:0 0 12px"></div>
+    <div class="kpi-row mb" id="svl-kpi"></div>
+    <div class="panel mb"><h3>By state: volume and direction</h3><div class="panel-sub">Share of network paddy volume against share of actual rice procurement, 2016–17 to 2024–25 · direction: does procurement fall where the network cuts, 2019–20 to 2024–25, against each state's previous three seasons</div>
+      <div class="table-wrap"><table><thead><tr><th>State</th><th class="num">Network share</th><th class="num">Procurement share</th><th class="num">Ratio</th><th class="num">Direction agrees</th><th class="num">Spearman, 6 seasons</th></tr></thead><tbody id="svl-tab"></tbody></table></div></div>
+    <div class="panel mb"><h3>State × season: yield change / procurement change</h3><div class="panel-sub">Both against the median of the three previous seasons, % · ✓ same direction, ✗ opposite · a yield fall is where the network cuts</div>
+      <div class="table-wrap"><table><thead id="svl-gh"></thead><tbody id="svl-grid"></tbody></table></div></div>
+    <div class="callout warn" id="svl-read" style="margin-bottom:16px"></div>
   </details>
 </section>
 
@@ -1182,7 +1191,26 @@ get('data/model/historical_check.json').then(HC=>{ if(!HC||!HC.years) return; $(
   const hit=HC.years.filter(r=>r.unmet_pct>0);
   $('hck-read').innerHTML=`<b>Reading.</b> At 7 days of hub cover the network leaves demand unmet only in ${hit.length?hit.map(r=>`${esc(r.crop_year)} (${pct(r.unmet_pct,2)})`).join(', '):'no year'}, and central-pool rice stock stayed above the buffer norm in every year with stock data, so the two agree. `
     +`The network's supply change matches national procurement in 2016–17 but not in 2023–24, where procurement fell while yields in the network's states rose on balance; procurement also follows policy. With 4 days of cover more years show a shortfall, so the result rests on the cover assumption. `
-    +`Odisha's fall in 2023 is probably UPAg relabelling its main season, not a real loss. This cannot show which states or hubs the network gets right: that needs state-wise procurement and depot stocks.`;
+    +`Odisha's fall in 2023 is probably UPAg relabelling its main season, not a real loss. Which states the network gets right is tested in the state-wise check below; depot stocks are still missing, so hubs are not tested.`;
+});
+get('data/model/state_validation.json').then(SV=>{ if(!SV||!SV.volume) return; $('svl').hidden=false;
+  const V=SV.volume, D=SV.direction, Y=SV.direction_yoy, ci=c=>`${c[0].toFixed(2)} to ${c[1].toFixed(2)}`.replace(/-/g,'−'), sp=v=>v==null?'–':v.toFixed(2).replace('-','−');
+  $('svl-sub').innerHTML=`Rice network, 15 states · procurement from the DFPD Foodgrains Bulletin, KMS 2016–17 to 2024–25 · run ${esc(new Date(SV.generated_at).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'}))}, code ${esc((SV.code_commit||'').slice(0,7))} · metrics fixed before computing; network not retuned · 95% bootstrap intervals over states`;
+  $('svl-kpi').innerHTML=[kpi('Volume ranking',sp(V.spearman),`Spearman, network volume vs procurement · ${ci(V.spearman_ci)}`,V.spearman_ci[0]>0?'var(--good)':null),
+    kpi('Shock direction',sp(D.spearman),`Spearman, yield vs procurement change, ${D.n} state-seasons · ${ci(D.spearman_ci)}${D.spearman_ci[0]<=0?' · <b>interval includes 0</b>':''}`),
+    kpi('Procurement fell where cut',pct(100*D.down_when_cut,0),`vs ${pct(100*D.down_when_not_cut,0)} where not cut · gap ${D.down_gap_ci.map(x=>(x>0?'+':x<0?'−':'')+Math.abs(100*x).toFixed(0)).join(' to ')} pts (95%)`),
+    kpi('Year on year',sp(Y.spearman),`${Y.n} state-seasons · ${ci(Y.spearman_ci)}`)].join('');
+  const ag=Object.fromEntries(SV.by_state.map(b=>[b.state,b]));
+  $('svl-tab').innerHTML=V.rows.map(r=>{ const b=ag[r.state]||{}; return `<tr><td>${esc(r.state)}</td><td class="num">${r.network_share_pct.toFixed(1)}%</td><td class="num">${r.procurement_share_pct.toFixed(1)}%</td>`
+    +`<td class="num"${r.off?' style="color:var(--warn)"':''}>${r.ratio.toFixed(2)}${r.off?' · off':''}</td><td class="num">${b.agree} / ${b.seasons}</td><td class="num">${sp(b.spearman)}</td></tr>`; }).join('');
+  const seas=D.seasons, yrs=[...new Set(D.rows.map(r=>r.year))].sort();
+  $('svl-gh').innerHTML=`<tr><th>State</th>${seas.map(s=>`<th class="num">${esc(s)}</th>`).join('')}</tr>`;
+  const f=v=>(v>0?'+':v<0?'−':'')+Math.abs(v).toFixed(0);
+  $('svl-grid').innerHTML=SV.by_state.map(b=>`<tr><td>${esc(b.state)}</td>${yrs.map(y=>{ const r=D.rows.find(x=>x.state===b.state&&x.year===y); return r?`<td class="num"${r.agree?'':' style="color:var(--text-mute)"'}>${r.agree?'✓':'✗'} ${f(r.yield_change_pct)} / ${f(r.procurement_change_pct)}</td>`:'<td class="num">–</td>'; }).join('')}</tr>`).join('');
+  const off=V.rows.filter(r=>r.off), good=SV.by_state.filter(b=>b.agree>=5).map(b=>b.state), bad=SV.by_state.filter(b=>b.agree<=2).map(b=>b.state);
+  $('svl-read').innerHTML=`<b>Reading.</b> The network's state volumes rank much as actual procurement does (Spearman ${sp(V.spearman)}), but ${off.map(r=>`${esc(r.state)} (${r.ratio.toFixed(2)}×)`).join(', ')} are off by more than half. `
+    +`The yield-based shocks match procurement only weakly: procurement fell in ${pct(100*D.down_when_cut,0)} of the state-seasons the network cuts against ${pct(100*D.down_when_not_cut,0)} of the others, and the correlation's interval ${D.spearman_ci[0]<=0?'includes zero':'excludes zero'} (year on year it ${Y.spearman_ci[0]>0?'just excludes':'includes'} zero). `
+    +`Direction agrees in 5 or 6 of 6 seasons in ${good.map(esc).join(', ')}; in 2 or fewer in ${bad.map(esc).join(', ')}. Procurement also follows policy (state bonuses, decentralised procurement), which is not adjusted for, so a weak link does not by itself show the network is wrong. Depot stocks are still missing, so hub shortfalls are not tested.`;
 });
 /* resilience scorecard: existing results grouped, no combined score */
 { const NETS=[['Rice',abs],['Wheat',abs&&abs.wheat]].filter(([,R])=>R&&R.mitigation_analysis);

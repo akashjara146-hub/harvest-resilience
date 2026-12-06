@@ -66,7 +66,7 @@ def _same_inputs(res):
 
 def _strip(d): return {k: v for k, v in d.items() if k not in STAMP}
 
-@pytest.mark.parametrize("name", ["historical_check", "network_checks"])
+@pytest.mark.parametrize("name", ["historical_check", "network_checks", "state_validation"])
 def test_check_reproduces_committed_result(name):
     path = M(name + ".json")
     if not os.path.exists(path): pytest.skip(f"{name}.json not generated")
@@ -115,6 +115,9 @@ SCHEMA = {   # fields the dashboard script uses from each file (page_template.ht
         "mitigation_analysis.scenarios[].arms[].kpis[].mean", "mitigation_analysis.best_single[].arm",
         "montecarlo_weekly.p_over_1pct", "montecarlo_weekly.mean_states_disrupted", "risk_vs_uniform.levers[].diff_unmet_ci", "risk_vs_uniform.levers[].unmet_cut_pct",
         "wheat.mitigation_analysis.scenarios[].arms[].kpis[].mean", "wheat.mitigation_analysis.best_single[].arm", "wheat.montecarlo_weekly.p_over_1pct", "sensitivity.params[].param", "sensitivity.rows", "ml_to_farmer[].state", "provenance.generated_at"],
+    "model/state_validation.json": ["generated_at", "code_commit", "volume.spearman", "volume.spearman_ci", "volume.rows[].state", "volume.rows[].network_share_pct",
+        "volume.rows[].procurement_share_pct", "volume.rows[].ratio", "direction.spearman", "direction.spearman_ci", "direction.down_gap_ci", "direction.rows[].agree",
+        "direction.per_year[].spearman", "direction_yoy.spearman_ci", "by_state[].state", "by_state[].agree"],
     "model/risk_india.json": ["metrics.roc_auc_random_split", "metrics.backtest_mean", "metrics.provenance.generated_at"],
     "static/network_inputs.json": ["origins[].state", "origins[].p_disrupt", "origins[].sev", "origins[].est_lmt", "hubs[].hub"],
 }
@@ -151,3 +154,14 @@ def test_scorecard_best_responses_have_intervals():
             lo, hi = k["unmet_t"]["diff_ci"][1:]; assert lo <= hi and "p_holm" in k["unmet_t"] and "improvement_pct" in k["unmet_t"]
             none = {x["kpi"]: x for x in next(a for a in s["arms"] if a["arm"] == "none")["kpis"]}
             assert 0 <= none["fill_rate"]["mean"] <= 100 and 0 <= s["seasons_with_shortfall"] <= MA["seasons"]
+
+def test_state_validation_is_consistent():
+    """Shares sum to 100, intervals contain their estimate, and every network state appears in every season."""
+    path = M("state_validation.json")
+    if not os.path.exists(path): pytest.skip("state_validation.json not generated")
+    d = load(path)
+    assert abs(sum(r["network_share_pct"] for r in d["volume"]["rows"]) - 100) < 0.1
+    assert abs(sum(r["procurement_share_pct"] for r in d["volume"]["rows"]) - 100) < 0.1
+    for k in ("direction", "direction_yoy"):
+        x = d[k]; lo, hi = x["spearman_ci"]; assert lo <= x["spearman"] <= hi
+        assert x["n"] == len(x["rows"]) == 15 * len(x["seasons"])
