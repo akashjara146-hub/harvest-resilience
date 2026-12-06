@@ -180,3 +180,20 @@ def test_wdra_warehouses_keep_counts_only():
         for x in v["districts"]:
             assert set(x) == {"district", "n_active", "capacity_t_active", "n_listed", "capacity_t_listed"}
             assert 0 <= x["n_active"] <= x["n_listed"] and 0 <= x["capacity_t_active"] <= x["capacity_t_listed"]
+
+def test_adaptive_procurement_is_budget_matched_and_adjusted():
+    """Adaptive arms hold the same extra stock as the static arm (calibration seeds), and every test is Holm-adjusted."""
+    path = M("adaptive_procurement.json")
+    if not os.path.exists(path): pytest.skip("adaptive_procurement.json not generated")
+    d = load(path)
+    for c in d["calibration"].values():
+        assert abs(c["extra_tonne_days"] - c["target_extra_tonne_days"]) <= 0.01 * c["target_extra_tonne_days"]
+    n = 0
+    for b in d["scenarios"]:
+        assert [r["arm"] for r in b["arms"]] == ["fixed", "even", "ml_hubs", "adaptive", "adaptive_ml"]
+        for r in b["arms"]:
+            for ref in ("vs_fixed", "vs_even"):
+                if ref in r:
+                    t = r[ref]; n += 1; lo, hi = t["diff_unmet_pct_ci"][1:]
+                    assert lo <= t["diff_unmet_pct_ci"][0] <= hi and t["p_holm"] >= t["p"]
+    assert n == d["n_tests"] and set(d["verdict"]) == {"adaptive", "adaptive_ml"}

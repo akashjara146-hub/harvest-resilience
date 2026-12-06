@@ -159,3 +159,13 @@ def test_wheat_is_a_second_configuration_of_the_same_engine():
     assert r["routes"] == "live road routes" and r["assumptions"]["longest_haul_days"] == 2 and r["assumptions"]["hub_cover_days"] == 7   # road routes used, cover follows them
     assert abs_export.build_wheat(W, mc_seasons=10, experiments=False, live=dict(live, missing_pairs=1))["routes"].startswith("great-circle")   # any gap: fall back
     json.dumps(out, allow_nan=False)
+
+def test_adaptive_hubs_reduce_to_fixed_rules_and_react_only_to_a_shortfall():
+    """Post-submission ADAPT rule: no shortfall or zero strength gives today's hubs exactly; a harvest cut raises hub stock."""
+    fixed = Network(O, H); cut = [dict(i=IDX[s], start=0, dur=90, cut=.35, kind="harvest") for s in PH]
+    for a in (Network(O, H, ADAPT=True), Network(O, H, ADAPT=True, ADAPT_K=0.0)):
+        for c in ([], cut if a.P["ADAPT_K"] == 0 else []):
+            r0, r1 = fixed.run(c), a.run(c)
+            assert r0["unmet_pct"] == r1["unmet_pct"] and r0["hub_tonne_days"] == r1["hub_tonne_days"]
+    assert Network(O, H, ADAPT=True).run(cut)["hub_tonne_days"] > fixed.run(cut)["hub_tonne_days"]
+    assert Network(O, H, ADAPT=True, ADAPT_ML=True).run()["hub_tonne_days"] > fixed.run()["hub_tonne_days"]   # the ML term acts with no shock

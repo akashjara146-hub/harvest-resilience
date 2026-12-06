@@ -82,6 +82,8 @@ invented weights.**
 
 **Risk:** it reopens the simulation, so publish it as a separate experiment and leave the frozen tables untouched.
 
+**Run (2026-12-06) as an upper bound with no storage cap** (storage, milling and daily rice procurement data were not found): justification, plan and results in `docs/adaptive_procurement_plan.md`, output `site/data/model/adaptive_procurement.json` from `scripts/adaptive_procurement.py`. With the same extra stock as +2 days at every hub, an in-season rule that raises hub cover when procurement falls behind is worse than holding that stock all season in every rice scenario (adaptive + ML: no clear difference under flood only). No better arm was found, so nothing changes in the simulation's responses.
+
 ## 4. Farmer advisory panel
 
 **Goal:** a decision-support table per state or district: risk level, likely type of disruption, nearby markets and

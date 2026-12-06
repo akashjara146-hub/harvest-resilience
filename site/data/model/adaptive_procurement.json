@@ -1,0 +1,990 @@
+{
+ "generated_at": "2026-12-06T15:41:24Z",
+ "code_commit": "fd045937019f2a19a55aa594913f79364d8f148f",
+ "note": "Adaptive procurement agent: post-submission experiment, run on demand only (not in the 6-hourly or weekly workflows).",
+ "upper_bound": "Follows docs/adaptive_procurement_plan.md, fixed before this was run. Rice network, frozen risk inputs, unchanged engine\nexcept the ADAPT rule (off by default). Writes site/data/model/adaptive_procurement.json; abs_results.json is not touched.",
+ "plan": "docs/adaptive_procurement_plan.md",
+ "crop": "Rice",
+ "base_cover_days": 7.0,
+ "extra_days_static": 2.0,
+ "seeds": {
+  "evaluation": 2026,
+  "calibration": 7,
+  "calibration_seasons": 500
+ },
+ "calibration": {
+  "adaptive": {
+   "scale": 6.6025,
+   "adapt_k": 13.2049,
+   "adapt_max_days": 26.4098,
+   "extra_tonne_days": 113321977,
+   "target_extra_tonne_days": 113321976
+  },
+  "adaptive_ml": {
+   "scale": 2.9384,
+   "adapt_k": 5.8767,
+   "adapt_max_days": 11.7535,
+   "extra_tonne_days": 113321976,
+   "target_extra_tonne_days": 113321976
+  }
+ },
+ "decision_rule": "Better only if the paired 95% interval against static even excludes zero in its favour and the Holm-adjusted Wilcoxon p is below 0.05.",
+ "verdict": {
+  "adaptive": {
+   "ml": "worse than static even",
+   "drought": "worse than static even",
+   "flood": "worse than static even",
+   "transport": "worse than static even",
+   "warehouse": "worse than static even",
+   "demand": "worse than static even"
+  },
+  "adaptive_ml": {
+   "ml": "worse than static even",
+   "drought": "worse than static even",
+   "flood": "no clear difference",
+   "transport": "worse than static even",
+   "warehouse": "worse than static even",
+   "demand": "worse than static even"
+  }
+ },
+ "scenarios": [
+  {
+   "scenario": "ml",
+   "label": "Harvest shocks from the ML probabilities and severities",
+   "seasons": 4000,
+   "seasons_with_shortfall": 308,
+   "arms": [
+    {
+     "arm": "fixed",
+     "label": "Fixed rules (7 days of cover)",
+     "mean_unmet_pct": 0.06726,
+     "mean_unmet_t": 28089,
+     "mean_stockout_hub_days": 0.8137,
+     "mean_recovery_days": 0.203,
+     "extra_hub_tonne_days": 0,
+     "haul_km": 1081.9
+    },
+    {
+     "arm": "even",
+     "label": "+2 days of cover at every hub, all season",
+     "mean_unmet_pct": 0.01864,
+     "mean_unmet_t": 7783,
+     "mean_stockout_hub_days": 0.2032,
+     "mean_recovery_days": 0.059,
+     "extra_hub_tonne_days": 113223544,
+     "haul_km": 1081.9,
+     "vs_fixed": {
+      "scenario": "ml",
+      "arm": "even",
+      "vs": "fixed",
+      "diff_unmet_pct_ci": [
+       -0.04862,
+       -0.05557,
+       -0.04163
+      ],
+      "p": 2.98e-52,
+      "seasons_better": 308,
+      "seasons_worse": 0,
+      "p_holm": 1.22e-50
+     }
+    },
+    {
+     "arm": "ml_hubs",
+     "label": "ML-aware hubs: the same extra cover-days shared by exposure",
+     "mean_unmet_pct": 0.0191,
+     "mean_unmet_t": 7976,
+     "mean_stockout_hub_days": 0.2037,
+     "mean_recovery_days": 0.067,
+     "extra_hub_tonne_days": 113229932,
+     "haul_km": 1081.9,
+     "vs_fixed": {
+      "scenario": "ml",
+      "arm": "ml_hubs",
+      "vs": "fixed",
+      "diff_unmet_pct_ci": [
+       -0.04816,
+       -0.05502,
+       -0.04128
+      ],
+      "p": 2.98e-52,
+      "seasons_better": 308,
+      "seasons_worse": 0,
+      "p_holm": 1.22e-50
+     },
+     "vs_even": {
+      "scenario": "ml",
+      "arm": "ml_hubs",
+      "vs": "even",
+      "diff_unmet_pct_ci": [
+       0.00046,
+       0.0003,
+       0.00062
+      ],
+      "p": 4.43e-08,
+      "seasons_better": 23,
+      "seasons_worse": 89,
+      "p_holm": 1.28e-06
+     }
+    },
+    {
+     "arm": "adaptive",
+     "label": "Adaptive: cover raised with the observed procurement shortfall",
+     "mean_unmet_pct": 0.06705,
+     "mean_unmet_t": 27999,
+     "mean_stockout_hub_days": 0.5437,
+     "mean_recovery_days": 0.32,
+     "extra_hub_tonne_days": 110056206,
+     "haul_km": 1087.8,
+     "vs_fixed": {
+      "scenario": "ml",
+      "arm": "adaptive",
+      "vs": "fixed",
+      "diff_unmet_pct_ci": [
+       -0.00022,
+       -0.00475,
+       0.00469
+      ],
+      "p": 0.164,
+      "seasons_better": 238,
+      "seasons_worse": 259,
+      "p_holm": 1.0
+     },
+     "vs_even": {
+      "scenario": "ml",
+      "arm": "adaptive",
+      "vs": "even",
+      "diff_unmet_pct_ci": [
+       0.04841,
+       0.04208,
+       0.05478
+      ],
+      "p": 1.54e-66,
+      "seasons_better": 12,
+      "seasons_worse": 407,
+      "p_holm": 6.46e-65
+     }
+    },
+    {
+     "arm": "adaptive_ml",
+     "label": "Adaptive + ML: observed shortfall plus the ML expected loss",
+     "mean_unmet_pct": 0.04527,
+     "mean_unmet_t": 18905,
+     "mean_stockout_hub_days": 0.4012,
+     "mean_recovery_days": 0.169,
+     "extra_hub_tonne_days": 111891721,
+     "haul_km": 1089.1,
+     "vs_fixed": {
+      "scenario": "ml",
+      "arm": "adaptive_ml",
+      "vs": "fixed",
+      "diff_unmet_pct_ci": [
+       -0.02199,
+       -0.02619,
+       -0.01785
+      ],
+      "p": 1.41e-28,
+      "seasons_better": 282,
+      "seasons_worse": 79,
+      "p_holm": 5.34e-27
+     },
+     "vs_even": {
+      "scenario": "ml",
+      "arm": "adaptive_ml",
+      "vs": "even",
+      "diff_unmet_pct_ci": [
+       0.02663,
+       0.02161,
+       0.03144
+      ],
+      "p": 1.48e-35,
+      "seasons_better": 26,
+      "seasons_worse": 241,
+      "p_holm": 5.78e-34
+     }
+    }
+   ]
+  },
+  {
+   "scenario": "drought",
+   "label": "Drought",
+   "seasons": 600,
+   "seasons_with_shortfall": 48,
+   "arms": [
+    {
+     "arm": "fixed",
+     "label": "Fixed rules (7 days of cover)",
+     "mean_unmet_pct": 0.05859,
+     "mean_unmet_t": 24466,
+     "mean_stockout_hub_days": 0.79,
+     "mean_recovery_days": 0.218,
+     "extra_hub_tonne_days": 0,
+     "haul_km": 1082.3
+    },
+    {
+     "arm": "even",
+     "label": "+2 days of cover at every hub, all season",
+     "mean_unmet_pct": 0.01614,
+     "mean_unmet_t": 6741,
+     "mean_stockout_hub_days": 0.1983,
+     "mean_recovery_days": 0.065,
+     "extra_hub_tonne_days": 113302612,
+     "haul_km": 1082.4,
+     "vs_fixed": {
+      "scenario": "drought",
+      "arm": "even",
+      "vs": "fixed",
+      "diff_unmet_pct_ci": [
+       -0.04245,
+       -0.05871,
+       -0.02777
+      ],
+      "p": 1.63e-09,
+      "seasons_better": 48,
+      "seasons_worse": 0,
+      "p_holm": 5.05e-08
+     }
+    },
+    {
+     "arm": "ml_hubs",
+     "label": "ML-aware hubs: the same extra cover-days shared by exposure",
+     "mean_unmet_pct": 0.01642,
+     "mean_unmet_t": 6855,
+     "mean_stockout_hub_days": 0.1967,
+     "mean_recovery_days": 0.072,
+     "extra_hub_tonne_days": 113306436,
+     "haul_km": 1082.4,
+     "vs_fixed": {
+      "scenario": "drought",
+      "arm": "ml_hubs",
+      "vs": "fixed",
+      "diff_unmet_pct_ci": [
+       -0.04217,
+       -0.0585,
+       -0.0276
+      ],
+      "p": 1.63e-09,
+      "seasons_better": 48,
+      "seasons_worse": 0,
+      "p_holm": 5.05e-08
+     },
+     "vs_even": {
+      "scenario": "drought",
+      "arm": "ml_hubs",
+      "vs": "even",
+      "diff_unmet_pct_ci": [
+       0.00027,
+       -7e-05,
+       0.00064
+      ],
+      "p": 0.323,
+      "seasons_better": 5,
+      "seasons_worse": 11,
+      "p_holm": 1.0
+     }
+    },
+    {
+     "arm": "adaptive",
+     "label": "Adaptive: cover raised with the observed procurement shortfall",
+     "mean_unmet_pct": 0.05977,
+     "mean_unmet_t": 24960,
+     "mean_stockout_hub_days": 0.4883,
+     "mean_recovery_days": 0.33,
+     "extra_hub_tonne_days": 116630463,
+     "haul_km": 1088.4,
+     "vs_fixed": {
+      "scenario": "drought",
+      "arm": "adaptive",
+      "vs": "fixed",
+      "diff_unmet_pct_ci": [
+       0.00118,
+       -0.01093,
+       0.01314
+      ],
+      "p": 0.323,
+      "seasons_better": 38,
+      "seasons_worse": 47,
+      "p_holm": 1.0
+     },
+     "vs_even": {
+      "scenario": "drought",
+      "arm": "adaptive",
+      "vs": "even",
+      "diff_unmet_pct_ci": [
+       0.04363,
+       0.03007,
+       0.05827
+      ],
+      "p": 1.48e-12,
+      "seasons_better": 3,
+      "seasons_worse": 70,
+      "p_holm": 4.73e-11
+     }
+    },
+    {
+     "arm": "adaptive_ml",
+     "label": "Adaptive + ML: observed shortfall plus the ML expected loss",
+     "mean_unmet_pct": 0.03411,
+     "mean_unmet_t": 14244,
+     "mean_stockout_hub_days": 0.3033,
+     "mean_recovery_days": 0.148,
+     "extra_hub_tonne_days": 114824019,
+     "haul_km": 1089.6,
+     "vs_fixed": {
+      "scenario": "drought",
+      "arm": "adaptive_ml",
+      "vs": "fixed",
+      "diff_unmet_pct_ci": [
+       -0.02448,
+       -0.03641,
+       -0.01309
+      ],
+      "p": 1.38e-05,
+      "seasons_better": 44,
+      "seasons_worse": 15,
+      "p_holm": 0.00033
+     },
+     "vs_even": {
+      "scenario": "drought",
+      "arm": "adaptive_ml",
+      "vs": "even",
+      "diff_unmet_pct_ci": [
+       0.01797,
+       0.00838,
+       0.0291
+      ],
+      "p": 2.5e-05,
+      "seasons_better": 6,
+      "seasons_worse": 33,
+      "p_holm": 0.000576
+     }
+    }
+   ]
+  },
+  {
+   "scenario": "flood",
+   "label": "Flood",
+   "seasons": 600,
+   "seasons_with_shortfall": 9,
+   "arms": [
+    {
+     "arm": "fixed",
+     "label": "Fixed rules (7 days of cover)",
+     "mean_unmet_pct": 0.00344,
+     "mean_unmet_t": 1435,
+     "mean_stockout_hub_days": 0.0683,
+     "mean_recovery_days": 0.018,
+     "extra_hub_tonne_days": 0,
+     "haul_km": 1076.7
+    },
+    {
+     "arm": "even",
+     "label": "+2 days of cover at every hub, all season",
+     "mean_unmet_pct": 8e-05,
+     "mean_unmet_t": 35,
+     "mean_stockout_hub_days": 0.0017,
+     "mean_recovery_days": 0.0,
+     "extra_hub_tonne_days": 113845139,
+     "haul_km": 1076.7,
+     "vs_fixed": {
+      "scenario": "flood",
+      "arm": "even",
+      "vs": "fixed",
+      "diff_unmet_pct_ci": [
+       -0.00335,
+       -0.00726,
+       -0.00083
+      ],
+      "p": 0.00391,
+      "seasons_better": 9,
+      "seasons_worse": 0,
+      "p_holm": 0.0547
+     }
+    },
+    {
+     "arm": "ml_hubs",
+     "label": "ML-aware hubs: the same extra cover-days shared by exposure",
+     "mean_unmet_pct": 0.00014,
+     "mean_unmet_t": 57,
+     "mean_stockout_hub_days": 0.0017,
+     "mean_recovery_days": 0.002,
+     "extra_hub_tonne_days": 113845821,
+     "haul_km": 1076.7,
+     "vs_fixed": {
+      "scenario": "flood",
+      "arm": "ml_hubs",
+      "vs": "fixed",
+      "diff_unmet_pct_ci": [
+       -0.0033,
+       -0.00708,
+       -0.00083
+      ],
+      "p": 0.00391,
+      "seasons_better": 9,
+      "seasons_worse": 0,
+      "p_holm": 0.0547
+     },
+     "vs_even": {
+      "scenario": "flood",
+      "arm": "ml_hubs",
+      "vs": "even",
+      "diff_unmet_pct_ci": [
+       5e-05,
+       0.0,
+       0.00016
+      ],
+      "p": 1.0,
+      "seasons_better": 0,
+      "seasons_worse": 1,
+      "p_holm": 1.0
+     }
+    },
+    {
+     "arm": "adaptive",
+     "label": "Adaptive: cover raised with the observed procurement shortfall",
+     "mean_unmet_pct": 0.00233,
+     "mean_unmet_t": 974,
+     "mean_stockout_hub_days": 0.0333,
+     "mean_recovery_days": 0.022,
+     "extra_hub_tonne_days": 57030077,
+     "haul_km": 1081.0,
+     "vs_fixed": {
+      "scenario": "flood",
+      "arm": "adaptive",
+      "vs": "fixed",
+      "diff_unmet_pct_ci": [
+       -0.0011,
+       -0.00331,
+       0.0005
+      ],
+      "p": 0.677,
+      "seasons_better": 6,
+      "seasons_worse": 6,
+      "p_holm": 1.0
+     },
+     "vs_even": {
+      "scenario": "flood",
+      "arm": "adaptive",
+      "vs": "even",
+      "diff_unmet_pct_ci": [
+       0.00225,
+       0.0007,
+       0.00426
+      ],
+      "p": 0.00195,
+      "seasons_better": 0,
+      "seasons_worse": 10,
+      "p_holm": 0.0332
+     }
+    },
+    {
+     "arm": "adaptive_ml",
+     "label": "Adaptive + ML: observed shortfall plus the ML expected loss",
+     "mean_unmet_pct": 0.0013,
+     "mean_unmet_t": 543,
+     "mean_stockout_hub_days": 0.02,
+     "mean_recovery_days": 0.012,
+     "extra_hub_tonne_days": 88536134,
+     "haul_km": 1083.5,
+     "vs_fixed": {
+      "scenario": "flood",
+      "arm": "adaptive_ml",
+      "vs": "fixed",
+      "diff_unmet_pct_ci": [
+       -0.00214,
+       -0.00463,
+       -0.00049
+      ],
+      "p": 0.00391,
+      "seasons_better": 9,
+      "seasons_worse": 0,
+      "p_holm": 0.0547
+     },
+     "vs_even": {
+      "scenario": "flood",
+      "arm": "adaptive_ml",
+      "vs": "even",
+      "diff_unmet_pct_ci": [
+       0.00122,
+       0.00021,
+       0.00264
+      ],
+      "p": 0.0625,
+      "seasons_better": 0,
+      "seasons_worse": 5,
+      "p_holm": 0.625
+     }
+    }
+   ]
+  },
+  {
+   "scenario": "transport",
+   "label": "Transport disruption",
+   "seasons": 600,
+   "seasons_with_shortfall": 14,
+   "arms": [
+    {
+     "arm": "fixed",
+     "label": "Fixed rules (7 days of cover)",
+     "mean_unmet_pct": 0.0252,
+     "mean_unmet_t": 10522,
+     "mean_stockout_hub_days": 0.3817,
+     "mean_recovery_days": 0.103,
+     "extra_hub_tonne_days": 0,
+     "haul_km": 1074.1
+    },
+    {
+     "arm": "even",
+     "label": "+2 days of cover at every hub, all season",
+     "mean_unmet_pct": 0.00955,
+     "mean_unmet_t": 3987,
+     "mean_stockout_hub_days": 0.1367,
+     "mean_recovery_days": 0.05,
+     "extra_hub_tonne_days": 113660971,
+     "haul_km": 1074.1,
+     "vs_fixed": {
+      "scenario": "transport",
+      "arm": "even",
+      "vs": "fixed",
+      "diff_unmet_pct_ci": [
+       -0.01565,
+       -0.02799,
+       -0.00586
+      ],
+      "p": 0.000122,
+      "seasons_better": 14,
+      "seasons_worse": 0,
+      "p_holm": 0.00256
+     }
+    },
+    {
+     "arm": "ml_hubs",
+     "label": "ML-aware hubs: the same extra cover-days shared by exposure",
+     "mean_unmet_pct": 0.00949,
+     "mean_unmet_t": 3961,
+     "mean_stockout_hub_days": 0.13,
+     "mean_recovery_days": 0.057,
+     "extra_hub_tonne_days": 113660501,
+     "haul_km": 1074.1,
+     "vs_fixed": {
+      "scenario": "transport",
+      "arm": "ml_hubs",
+      "vs": "fixed",
+      "diff_unmet_pct_ci": [
+       -0.01571,
+       -0.02817,
+       -0.00579
+      ],
+      "p": 0.000122,
+      "seasons_better": 14,
+      "seasons_worse": 0,
+      "p_holm": 0.00256
+     },
+     "vs_even": {
+      "scenario": "transport",
+      "arm": "ml_hubs",
+      "vs": "even",
+      "diff_unmet_pct_ci": [
+       -6e-05,
+       -0.00035,
+       0.00016
+      ],
+      "p": 0.547,
+      "seasons_better": 5,
+      "seasons_worse": 2,
+      "p_holm": 1.0
+     }
+    },
+    {
+     "arm": "adaptive",
+     "label": "Adaptive: cover raised with the observed procurement shortfall",
+     "mean_unmet_pct": 0.0252,
+     "mean_unmet_t": 10522,
+     "mean_stockout_hub_days": 0.3817,
+     "mean_recovery_days": 0.103,
+     "extra_hub_tonne_days": 0,
+     "haul_km": 1074.1,
+     "vs_fixed": {
+      "scenario": "transport",
+      "arm": "adaptive",
+      "vs": "fixed",
+      "diff_unmet_pct_ci": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "p": 1.0,
+      "seasons_better": 0,
+      "seasons_worse": 0,
+      "p_holm": 1.0
+     },
+     "vs_even": {
+      "scenario": "transport",
+      "arm": "adaptive",
+      "vs": "even",
+      "diff_unmet_pct_ci": [
+       0.01565,
+       0.00586,
+       0.02799
+      ],
+      "p": 0.000122,
+      "seasons_better": 0,
+      "seasons_worse": 14,
+      "p_holm": 0.00256
+     }
+    },
+    {
+     "arm": "adaptive_ml",
+     "label": "Adaptive + ML: observed shortfall plus the ML expected loss",
+     "mean_unmet_pct": 0.02132,
+     "mean_unmet_t": 8905,
+     "mean_stockout_hub_days": 0.2983,
+     "mean_recovery_days": 0.1,
+     "extra_hub_tonne_days": 64183507,
+     "haul_km": 1078.9,
+     "vs_fixed": {
+      "scenario": "transport",
+      "arm": "adaptive_ml",
+      "vs": "fixed",
+      "diff_unmet_pct_ci": [
+       -0.00387,
+       -0.00666,
+       -0.0016
+      ],
+      "p": 0.000122,
+      "seasons_better": 14,
+      "seasons_worse": 0,
+      "p_holm": 0.00256
+     },
+     "vs_even": {
+      "scenario": "transport",
+      "arm": "adaptive_ml",
+      "vs": "even",
+      "diff_unmet_pct_ci": [
+       0.01178,
+       0.00408,
+       0.02144
+      ],
+      "p": 0.00195,
+      "seasons_better": 0,
+      "seasons_worse": 10,
+      "p_holm": 0.0332
+     }
+    }
+   ]
+  },
+  {
+   "scenario": "warehouse",
+   "label": "Warehouse failure",
+   "seasons": 600,
+   "seasons_with_shortfall": 19,
+   "arms": [
+    {
+     "arm": "fixed",
+     "label": "Fixed rules (7 days of cover)",
+     "mean_unmet_pct": 0.04297,
+     "mean_unmet_t": 17946,
+     "mean_stockout_hub_days": 0.43,
+     "mean_recovery_days": 0.09,
+     "extra_hub_tonne_days": 0,
+     "haul_km": 1073.4
+    },
+    {
+     "arm": "even",
+     "label": "+2 days of cover at every hub, all season",
+     "mean_unmet_pct": 0.01808,
+     "mean_unmet_t": 7549,
+     "mean_stockout_hub_days": 0.16,
+     "mean_recovery_days": 0.033,
+     "extra_hub_tonne_days": 113543336,
+     "haul_km": 1073.4,
+     "vs_fixed": {
+      "scenario": "warehouse",
+      "arm": "even",
+      "vs": "fixed",
+      "diff_unmet_pct_ci": [
+       -0.0249,
+       -0.04182,
+       -0.01215
+      ],
+      "p": 3.81e-06,
+      "seasons_better": 19,
+      "seasons_worse": 0,
+      "p_holm": 0.000107
+     }
+    },
+    {
+     "arm": "ml_hubs",
+     "label": "ML-aware hubs: the same extra cover-days shared by exposure",
+     "mean_unmet_pct": 0.01824,
+     "mean_unmet_t": 7619,
+     "mean_stockout_hub_days": 0.1617,
+     "mean_recovery_days": 0.042,
+     "extra_hub_tonne_days": 113545620,
+     "haul_km": 1073.4,
+     "vs_fixed": {
+      "scenario": "warehouse",
+      "arm": "ml_hubs",
+      "vs": "fixed",
+      "diff_unmet_pct_ci": [
+       -0.02473,
+       -0.04151,
+       -0.012
+      ],
+      "p": 3.81e-06,
+      "seasons_better": 19,
+      "seasons_worse": 0,
+      "p_holm": 0.000107
+     },
+     "vs_even": {
+      "scenario": "warehouse",
+      "arm": "ml_hubs",
+      "vs": "even",
+      "diff_unmet_pct_ci": [
+       0.00017,
+       1e-05,
+       0.00038
+      ],
+      "p": 0.0391,
+      "seasons_better": 2,
+      "seasons_worse": 6,
+      "p_holm": 0.43
+     }
+    },
+    {
+     "arm": "adaptive",
+     "label": "Adaptive: cover raised with the observed procurement shortfall",
+     "mean_unmet_pct": 0.04297,
+     "mean_unmet_t": 17946,
+     "mean_stockout_hub_days": 0.43,
+     "mean_recovery_days": 0.09,
+     "extra_hub_tonne_days": 0,
+     "haul_km": 1073.4,
+     "vs_fixed": {
+      "scenario": "warehouse",
+      "arm": "adaptive",
+      "vs": "fixed",
+      "diff_unmet_pct_ci": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "p": 1.0,
+      "seasons_better": 0,
+      "seasons_worse": 0,
+      "p_holm": 1.0
+     },
+     "vs_even": {
+      "scenario": "warehouse",
+      "arm": "adaptive",
+      "vs": "even",
+      "diff_unmet_pct_ci": [
+       0.0249,
+       0.01215,
+       0.04182
+      ],
+      "p": 3.81e-06,
+      "seasons_better": 0,
+      "seasons_worse": 19,
+      "p_holm": 0.000107
+     }
+    },
+    {
+     "arm": "adaptive_ml",
+     "label": "Adaptive + ML: observed shortfall plus the ML expected loss",
+     "mean_unmet_pct": 0.03413,
+     "mean_unmet_t": 14252,
+     "mean_stockout_hub_days": 0.305,
+     "mean_recovery_days": 0.073,
+     "extra_hub_tonne_days": 62428693,
+     "haul_km": 1077.7,
+     "vs_fixed": {
+      "scenario": "warehouse",
+      "arm": "adaptive_ml",
+      "vs": "fixed",
+      "diff_unmet_pct_ci": [
+       -0.00884,
+       -0.01405,
+       -0.00479
+      ],
+      "p": 3.81e-06,
+      "seasons_better": 19,
+      "seasons_worse": 0,
+      "p_holm": 0.000107
+     },
+     "vs_even": {
+      "scenario": "warehouse",
+      "arm": "adaptive_ml",
+      "vs": "even",
+      "diff_unmet_pct_ci": [
+       0.01605,
+       0.00686,
+       0.02816
+      ],
+      "p": 3.05e-05,
+      "seasons_better": 0,
+      "seasons_worse": 16,
+      "p_holm": 0.000671
+     }
+    }
+   ]
+  },
+  {
+   "scenario": "demand",
+   "label": "Demand surge",
+   "seasons": 600,
+   "seasons_with_shortfall": 80,
+   "arms": [
+    {
+     "arm": "fixed",
+     "label": "Fixed rules (7 days of cover)",
+     "mean_unmet_pct": 0.05664,
+     "mean_unmet_t": 26348,
+     "mean_stockout_hub_days": 0.985,
+     "mean_recovery_days": 0.298,
+     "extra_hub_tonne_days": 0,
+     "haul_km": 1085.0
+    },
+    {
+     "arm": "even",
+     "label": "+2 days of cover at every hub, all season",
+     "mean_unmet_pct": 0.00693,
+     "mean_unmet_t": 3288,
+     "mean_stockout_hub_days": 0.1017,
+     "mean_recovery_days": 0.038,
+     "extra_hub_tonne_days": 113145136,
+     "haul_km": 1085.0,
+     "vs_fixed": {
+      "scenario": "demand",
+      "arm": "even",
+      "vs": "fixed",
+      "diff_unmet_pct_ci": [
+       -0.04971,
+       -0.06435,
+       -0.0359
+      ],
+      "p": 7.85e-15,
+      "seasons_better": 80,
+      "seasons_worse": 0,
+      "p_holm": 2.9e-13
+     }
+    },
+    {
+     "arm": "ml_hubs",
+     "label": "ML-aware hubs: the same extra cover-days shared by exposure",
+     "mean_unmet_pct": 0.00757,
+     "mean_unmet_t": 3583,
+     "mean_stockout_hub_days": 0.1117,
+     "mean_recovery_days": 0.05,
+     "extra_hub_tonne_days": 113154594,
+     "haul_km": 1085.0,
+     "vs_fixed": {
+      "scenario": "demand",
+      "arm": "ml_hubs",
+      "vs": "fixed",
+      "diff_unmet_pct_ci": [
+       -0.04907,
+       -0.06341,
+       -0.03543
+      ],
+      "p": 7.85e-15,
+      "seasons_better": 80,
+      "seasons_worse": 0,
+      "p_holm": 2.9e-13
+     },
+     "vs_even": {
+      "scenario": "demand",
+      "arm": "ml_hubs",
+      "vs": "even",
+      "diff_unmet_pct_ci": [
+       0.00064,
+       0.00028,
+       0.00102
+      ],
+      "p": 0.00197,
+      "seasons_better": 4,
+      "seasons_worse": 22,
+      "p_holm": 0.0332
+     }
+    },
+    {
+     "arm": "adaptive",
+     "label": "Adaptive: cover raised with the observed procurement shortfall",
+     "mean_unmet_pct": 0.05664,
+     "mean_unmet_t": 26348,
+     "mean_stockout_hub_days": 0.985,
+     "mean_recovery_days": 0.298,
+     "extra_hub_tonne_days": 0,
+     "haul_km": 1085.0,
+     "vs_fixed": {
+      "scenario": "demand",
+      "arm": "adaptive",
+      "vs": "fixed",
+      "diff_unmet_pct_ci": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "p": 1.0,
+      "seasons_better": 0,
+      "seasons_worse": 0,
+      "p_holm": 1.0
+     },
+     "vs_even": {
+      "scenario": "demand",
+      "arm": "adaptive",
+      "vs": "even",
+      "diff_unmet_pct_ci": [
+       0.04971,
+       0.0359,
+       0.06435
+      ],
+      "p": 7.85e-15,
+      "seasons_better": 0,
+      "seasons_worse": 80,
+      "p_holm": 2.9e-13
+     }
+    },
+    {
+     "arm": "adaptive_ml",
+     "label": "Adaptive + ML: observed shortfall plus the ML expected loss",
+     "mean_unmet_pct": 0.03654,
+     "mean_unmet_t": 17088,
+     "mean_stockout_hub_days": 0.5467,
+     "mean_recovery_days": 0.205,
+     "extra_hub_tonne_days": 60660175,
+     "haul_km": 1089.1,
+     "vs_fixed": {
+      "scenario": "demand",
+      "arm": "adaptive_ml",
+      "vs": "fixed",
+      "diff_unmet_pct_ci": [
+       -0.0201,
+       -0.02557,
+       -0.01537
+      ],
+      "p": 7.85e-15,
+      "seasons_better": 80,
+      "seasons_worse": 0,
+      "p_holm": 2.9e-13
+     },
+     "vs_even": {
+      "scenario": "demand",
+      "arm": "adaptive_ml",
+      "vs": "even",
+      "diff_unmet_pct_ci": [
+       0.02961,
+       0.02002,
+       0.04035
+      ],
+      "p": 1.12e-12,
+      "seasons_better": 0,
+      "seasons_worse": 67,
+      "p_holm": 3.7e-11
+     }
+    }
+   ]
+  }
+ ],
+ "n_tests": 42,
+ "runtime_s": 996
+}

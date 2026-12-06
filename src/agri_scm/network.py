@@ -14,13 +14,19 @@ Mitigation behaviours (all off by default; each is one agent's response to a dis
                  average send stock down to the average to hubs more than REB_GAP below it (lateral transfer).
   FARMER_ALT     farmer: while their state's roads are cut, FARM_SHARE of the day's harvest goes to collection centres
                  in the 3 nearest states whose dispatch is working, split by their dispatch capacity.
-REROUTE (already present) is alternative regional sourcing: hubs fill unmet orders from any state with spare stock."""
+REROUTE (already present) is alternative regional sourcing: hubs fill unmet orders from any state with spare stock.
+
+Post-submission experiment, off by default (docs/adaptive_procurement_plan.md; not one of the five frozen responses):
+  ADAPT          hub (procurement agency): every 7 days, compares paddy procured so far in the states it buys from with
+                 the expected arrival path; with shortfall s (0 to 1), its cover target becomes
+                 COVER + min(ADAPT_MAX, ADAPT_K x s x COVER) days. ADAPT_ML adds the ML expected loss to s."""
 import math
 import numpy as np
 
 DEFAULTS = dict(T=150, K=0.67, DRAW=0.95, COVER=7, THRU=1.25, D0=10, SPEED=400, CIRC=1.3, REROUTE=True, SOURCING="fixed", RISK_AVERSION=1.0,
                 ALT_ROUTE=False, DETOUR=1.5, ALT_CAP=0.5, WH_TRANSFER=False, TRANSFER_SHARE=0.5, TRANSFER_LEAD=3,
-                HUB_REBALANCE=False, REB_GAP=0.1, FARMER_ALT=False, FARM_SHARE=0.3)
+                HUB_REBALANCE=False, REB_GAP=0.1, FARMER_ALT=False, FARM_SHARE=0.3,
+                ADAPT=False, ADAPT_K=2.0, ADAPT_MAX=4.0, ADAPT_ML=False)
 MITIGATIONS = ("REROUTE", "ALT_ROUTE", "WH_TRANSFER", "HUB_REBALANCE", "FARMER_ALT")
 
 def _hav(a, b, c, d):
@@ -102,12 +108,19 @@ class Network:
         ecE = ec + p["ALT_CAP"] * (1 - ec) if alt else ec
         failing = {c["i"] for c in spoil}
         AB = self.boosted(boost["i"], boost["w"]) if boost else None
-        target = self.demand_day * np.asarray(p["COVER"], float)
+        cover0 = np.broadcast_to(np.asarray(p["COVER"], float), (H,)).copy(); target = self.demand_day * cover0
+        if p["ADAPT"]:
+            exp_cum = np.cumsum(self.arrive, 1)            # expected procurement to date, by state, with no shock
+            ml_s = self.exposure() if p["ADAPT_ML"] else np.zeros(H)
         stock = np.zeros(O); inv = target.copy()
         pipe = np.zeros((H, T + 80)); opipe = np.zeros((O, T + 80)); served = np.zeros((H, T))
         shipped = np.zeros(O); proc = np.zeros(O); dwell = np.zeros(O); lost = np.zeros(O); flow = np.zeros((O, H)); tkm = 0.0
-        moved = dict(alt_route_t=0.0, transferred_t=0.0, rebalanced_t=0.0, diverted_t=0.0)
+        moved = dict(alt_route_t=0.0, transferred_t=0.0, rebalanced_t=0.0, diverted_t=0.0); held = 0.0
         for t in range(T):
+            if p["ADAPT"] and t > 0 and t % 7 == 0 and t < 120:     # adaptive hub: weekly look at procurement so far
+                e = (self.A * exp_cum[:, t - 1][:, None]).sum(0); got_ = (self.A * proc[:, None]).sum(0)
+                sh = np.where(e > 0, np.maximum(0, 1 - got_ / np.maximum(e, 1e-9)), 0) + ml_s
+                target = self.demand_day * (cover0 + np.minimum(p["ADAPT_MAX"], p["ADAPT_K"] * sh * cover0))
             if p["WH_TRANSFER"]:     # warehouse agent: move stock out before a failure it has been warned of
                 for c in spoil:
                     if max(0, c["start"] - p["TRANSFER_LEAD"]) == t:
@@ -149,7 +162,7 @@ class Network:
             stock = stock - s; shipped += s; dwell += stock
             inv += pipe[:, t]
             dm = D[:, t] if (p["D0"] <= t < 120) else np.zeros(H)
-            sv = np.minimum(inv, dm); served[:, t] = sv; inv -= sv
+            sv = np.minimum(inv, dm); served[:, t] = sv; inv -= sv; held += float(inv.sum())
             if p["HUB_REBALANCE"] and t < 120:    # hub agents: lateral transfer from hubs with spare stock to hubs running short
                 r = (inv + pipe[:, t + 1:].sum(1)) / target; m = r.mean()
                 gap = np.where(r < m - p["REB_GAP"], (m - r) * target, 0)
@@ -173,7 +186,7 @@ class Network:
                     stockout_hub_days=int(((dd - ss) > 1e-6).sum()), hub_fill=fill_h, unmet_t=float(dd.sum() - ss.sum()),
                     offtake=np.where(proc > 0, shipped / np.maximum(proc, 1e-12), 1.0), dwell_days=np.where(proc > 0, dwell / np.maximum(proc, 1e-12), 0.0),
                     shipped_o=shipped, proc_o=proc, lost_o=lost, recovery_days=rec, flow_od=flow, haul_km=tkm / max(flow.sum(), 1e-9),
-                    recovered=bool(not len(below) or below[-1] < len(rolls) - 1), **{k: round(v, 1) for k, v in moved.items()})
+                    recovered=bool(not len(below) or below[-1] < len(rolls) - 1), hub_tonne_days=held, **{k: round(v, 1) for k, v in moved.items()})
 
     def monte_carlo(self, n=4000, seed=2026):
         g = np.random.default_rng(seed); res = []
