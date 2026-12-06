@@ -104,7 +104,7 @@ before building:
 Calibration (seed 7, 500 seasons): to hold the same extra stock as +2 days at every hub (113 million hub tonne-days a
 season), the adaptive arm needed `κ = 13.2`, `E_max = 26.4` days, and the adaptive + ML arm `κ = 5.9`, `E_max = 11.8` days.
 
-Mean unmet demand (% of demand); change against the static even arm with its 95% interval, Holm-adjusted over 36 tests:
+Mean unmet demand (% of demand); change against the static even arm with its 95% interval, Holm-adjusted over 42 tests (seven paired comparisons in each of the six season sets):
 
 | Seasons | Fixed rules | Static even (+2 days) | ML-aware hubs | Adaptive | Adaptive + ML |
 |---|---|---|---|---|---|
