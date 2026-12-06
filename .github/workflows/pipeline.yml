@@ -16,7 +16,7 @@ jobs:
         with: { lfs: true, ref: main }   # newest main, even if the run was queued earlier
       - uses: actions/setup-python@v6
         with: { python-version: "3.12", cache: pip }
-      - run: pip install -r requirements.txt
+      - run: pip install -r requirements.txt -c constraints.txt   # constraints.txt pins the versions
       - name: Tests (labels leak-free, Python simulation equals the JavaScript one, fetchers)
         run: python -m pytest -q tests
       - name: 1 Live APIs   2 ML retrain (needs data/raw)   3 Simulation + Monte Carlo
@@ -24,6 +24,8 @@ jobs:
         run: |
           export REFRESH_ROUTES=1
           python scripts/run_all.py --steps fetch,ml,abs --mc "${{ github.event.inputs.mc || '4000' }}"
+      - name: Source freshness (warns, never fails; stale PC sources keep their last good copy)
+        run: python scripts/check_freshness.py
       - run: python build_site.py
       - name: Phone-width check of the built page
         run: |
@@ -46,3 +48,7 @@ jobs:
         # also when only the Pages deploy failed (a GitHub-side glitch): the data steps above succeeded, so keep their output
         if: ${{ !cancelled() && (success() || steps.deploy2.outcome == 'failure') }}
         run: bash scripts/commit_data.sh "pipeline"
+      - name: Check that the live site serves this run's build
+        # last, so that a slow Pages switch-over never stops the data being kept
+        if: ${{ !cancelled() && (steps.deploy.outcome == 'success' || steps.deploy2.outcome == 'success') }}
+        run: python scripts/smoke_check.py "${{ steps.deploy.outputs.page_url || steps.deploy2.outputs.page_url }}"

@@ -204,3 +204,26 @@ def test_simulator_report_download_is_built_in_the_page():
     assert 'id="sim-csv"' in page and "function simCSV(L)" in page and "lastSim={S:" in page
     assert "['section','item','detail','no_shock','shock_no_mitigation','shock_with_your_responses']" in page
     assert "fetch(" not in page[page.index("function simCSV"):page.index("syncCtrls(); runSim();")]   # nothing is sent anywhere
+
+# --- workflow checks: source freshness (warning only) and the post-deploy live-site check --------------------------
+def test_freshness_warns_only_past_each_source_limit():
+    import datetime as dt, check_freshness as cf
+    now = dt.datetime(2026, 12, 6, 12, tzinfo=dt.timezone.utc)
+    src = dict(weather=dict(status="ok", last_ok="2026-12-06T06:00:00Z"),                  # 0.25 days, limit 1
+               mandi=dict(status="stale", last_ok="2026-12-04T12:00:00Z", error="refused"),  # 2 days, limit 3: stale is normal on the runner
+               routes=dict(status="ok", last_ok="2026-11-26T12:00:00Z"),                     # 10 days, limit 8
+               cwc=dict(status="error", last_ok=None))                                       # never fetched
+    w = dict(cf.check(src, now))
+    assert set(w) == {"routes", "cwc"} and "10.0 days" in w["routes"] and "no successful fetch" in w["cwc"]
+    assert cf.main() == 0                                                                    # never fails the run
+
+def test_smoke_check_compares_page_hash_and_results_time(monkeypatch):
+    import hashlib, smoke_check as sc
+    page, res = b"<html>built</html>", json.dumps(dict(generated_at="2026-12-06T13:28:11Z")).encode()
+    live = {"index.html": (200, page), "abs_results.json": (200, res)}
+    monkeypatch.setattr(sc, "get", lambda url: live[url.rsplit("/", 1)[1]])
+    h = hashlib.sha256(page).hexdigest()
+    assert sc.compare("https://x/", h, "2026-12-06T13:28:11Z") == []
+    live["index.html"] = (200, b"<html>old</html>"); live["abs_results.json"] = (404, b"")
+    p = sc.compare("https://x/", h, "2026-12-06T13:28:11Z")
+    assert len(p) == 2 and "differs" in p[0] and "HTTP 404" in p[1]

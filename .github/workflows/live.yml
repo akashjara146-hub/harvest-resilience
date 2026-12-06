@@ -19,13 +19,15 @@ jobs:
         with: { ref: main }
       - uses: actions/setup-python@v6
         with: { python-version: "3.12", cache: pip }
-      - run: pip install -r requirements.txt
+      - run: pip install -r requirements.txt -c constraints.txt   # constraints.txt pins the versions
       - run: python -m pytest -q tests
       - name: Live APIs, then the simulation with the live routes and alerts
         env: { DATA_GOV_IN_API_KEY: "${{ secrets.DATA_GOV_IN_API_KEY }}" }
         run: |
           if [ "$(date +%u)" = "1" ]; then export REFRESH_ROUTES=1; fi
           python scripts/run_all.py --steps fetch,abs --mc 500 --keep-experiments
+      - name: Source freshness (warns, never fails; stale PC sources keep their last good copy)
+        run: python scripts/check_freshness.py
       - run: python build_site.py
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5
@@ -44,3 +46,7 @@ jobs:
         # also when only the Pages deploy failed (a GitHub-side glitch): the data steps above succeeded, so keep their output
         if: ${{ !cancelled() && (success() || steps.deploy2.outcome == 'failure') }}
         run: bash scripts/commit_data.sh "live refresh"
+      - name: Check that the live site serves this run's build
+        # last, so that a slow Pages switch-over never stops the data being kept
+        if: ${{ !cancelled() && (steps.deploy.outcome == 'success' || steps.deploy2.outcome == 'success') }}
+        run: python scripts/smoke_check.py "${{ steps.deploy.outputs.page_url || steps.deploy2.outputs.page_url }}"
