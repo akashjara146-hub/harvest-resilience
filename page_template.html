@@ -504,6 +504,14 @@ tr[data-row]{cursor:pointer}tr.sel{background:var(--surface-2)}
       <div class="table-wrap"><table><thead id="nck-grid-head"></thead><tbody id="nck-grid"></tbody></table></div></div>
     <div class="callout" id="nck-read" style="margin-bottom:16px"></div>
   </details>
+  <details class="more" id="hck" hidden><summary>Does the network match past years? National historical check</summary>
+    <div class="panel-sub" id="hck-sub" style="margin:0 0 12px"></div>
+    <div class="panel mb"><h3>Each crop year replayed with the shortfalls that happened</h3><div class="panel-sub">Each supply state's rice yield against its previous three years; a fall becomes a whole-season harvest cut · unmet = share of hub demand</div>
+      <div class="table-wrap"><table><thead><tr><th>Crop year</th><th>Largest yield falls</th><th class="num">Network supply change</th><th class="num">Unmet, 7 days cover</th><th class="num">Unmet, 4 days cover</th></tr></thead><tbody id="hck-tab"></tbody></table></div></div>
+    <div class="panel mb"><h3>What was observed</h3><div class="panel-sub">The only national figures that are public and reachable · state-wise procurement and depot stocks were not</div>
+      <div class="table-wrap"><table><thead><tr><th>Observed</th><th>Value</th><th>Against</th><th>Simulated</th></tr></thead><tbody id="hck-obs"></tbody></table></div><div class="panel-sub" id="hck-notes" style="margin:10px 0 0"></div></div>
+    <div class="callout warn" id="hck-read" style="margin-bottom:16px"></div>
+  </details>
 </section>
 
 <div class="divider"><span>This week</span></div>
@@ -1008,6 +1016,21 @@ get('data/model/network_checks.json').then(NC=>{ if(!NC||!NC.baseline) return; $
     +`By risk ${esc(lead[0])} is the only steady leader; below it the order is close. `
     +(cityChange?`Weighting hub demand by city size (Census 2011) changes the risk-weighted top three to ${C.risk_top3.map(esc).join(', ')}. `:'')
     +`A planner reading only volume would watch ${esc(B.volume[0].state)}; reading both also points to the states where risk and reach coincide. The ML ranking is predicted probability alone, so it differs from both by design.`;
+});
+/* national historical check (scripts/historical_check.py, run on demand) */
+get('data/model/historical_check.json').then(HC=>{ if(!HC||!HC.years) return; $('hck').hidden=false;
+  const sg=v=>(v>0?'+':'')+v.toFixed(1)+'%', Y=Object.fromEntries(HC.years.map(r=>[r.year,r]));
+  $('hck-sub').innerHTML=`Rice network, crop years ${esc(HC.years[0].crop_year)} to ${esc(HC.years[HC.years.length-1].crop_year)}, UPAg yields · run ${esc(new Date(HC.generated_at).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'}))}, code ${esc((HC.code_commit||'').slice(0,7))} · a national consistency check, not a validation`;
+  const um=v=>v>0?`<b>${pct(v,2)}</b>`:'<span class="muted">0</span>';
+  $('hck-tab').innerHTML=HC.years.map(r=>`<tr><td>${esc(r.crop_year)}</td><td>${r.states_hit.filter(s=>s[1]>=0.05).slice(0,3).map(([s,c])=>`${esc(s)} −${Math.round(100*c)}%`).join(', ')||'<span class="muted">none above 5%</span>'}</td><td class="num">${sg(r.network_supply_change_pct)}</td><td class="num">${um(r.unmet_pct)}</td><td class="num">${um(r.unmet_pct_cover4)}</td></tr>`).join('');
+  const sim=y=>Y[y]?`${um(Y[y].unmet_pct)} unmet, ${esc(Y[y].crop_year)}`:'–';
+  $('hck-obs').innerHTML=HC.observed_stocks.map(o=>{ const y=+(o.item.match(/20\d\d/)||[0])[0]-1;   /* stock on a date in year y+1 reflects the crop year y-(y+1) */ return `<tr><td><a href="${esc(o.source)}" target="_blank" rel="noopener">${esc(o.item.replace('Central-pool rice stock','Rice stock'))}</a></td><td>${esc(o.value)}</td><td>${esc(o.vs.replace(/buffer norm \([^)]*\)/,'buffer'))}${o.below_norm?'':' · <span style="color:var(--good)">above</span>'}</td><td>${sim(y)}</td></tr>`; }).join('')
+    +HC.observed_procurement.map(p=>`<tr><td>Procurement, KMS ${esc(p.kms.replace('->','→'))}</td><td>${sg(p.change_pct)} <span class="muted">(${esc(p.unit)})</span></td><td>network supply</td><td>${Y[p.year]?sg(Y[p.year].network_supply_change_pct):'–'}</td></tr>`).join('');
+  $('hck-notes').innerHTML=HC.observed_procurement.filter(p=>p.note).map(p=>`KMS ${esc(p.kms)}: ${esc(p.note)}.`).join(' ');
+  const hit=HC.years.filter(r=>r.unmet_pct>0);
+  $('hck-read').innerHTML=`<b>Reading.</b> At 7 days of hub cover the network leaves demand unmet only in ${hit.length?hit.map(r=>`${esc(r.crop_year)} (${pct(r.unmet_pct,2)})`).join(', '):'no year'}, and central-pool rice stock stayed above the buffer norm in every year with stock data, so the two agree. `
+    +`The network's supply change matches national procurement in 2016–17 but not in 2023–24, where procurement fell while yields in the network's states rose on balance; procurement also follows policy. With 4 days of cover more years show a shortfall, so the result rests on the cover assumption. `
+    +`Odisha's fall in 2023 is probably UPAg relabelling its main season, not a real loss. This cannot show which states or hubs the network gets right: that needs state-wise procurement and depot stocks.`;
 });
 if(abs){ $('mit-old').hidden=!(abs.risk_vs_uniform||abs.risk_aware);
   /* Module 4: does Stage 1 change Stage 2? (risk-driven vs uniform shocks, same expected tonnage) */
