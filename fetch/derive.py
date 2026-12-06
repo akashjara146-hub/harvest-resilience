@@ -35,10 +35,12 @@ def state_live(net):
     return {"generated_at": now(), "thresholds": {"heavy_rain_mm_per_day": HEAVY_MM, "very_heavy_mm_per_day": VERY_HEAVY_MM, "river_surge_ratio": SURGE_RATIO,
             "note": "Rain categories follow IMD. The surge ratio and the way alerts map to scenarios are assumptions, not validated."}, "states": out}
 
-def network_live(net):
-    r = (read("live", "routes") or {}).get("data")
+def network_live(net, source="routes"):
+    r = (read("live", source) or {}).get("data")
     if not r:
         return None
+    if any(o["state"] not in r["origins"] for o in net["origins"]) or any(h["hub"] not in r["hubs"] for h in net["hubs"]):
+        return None                       # routes fetched for another set of states or hubs
     oi = {s: i for i, s in enumerate(r["origins"])}; hi = {h: j for j, h in enumerate(r["hubs"])}
     km, lag, miss = [], [], 0
     for o in net["origins"]:
@@ -56,3 +58,7 @@ def run(net):
         if obj is None: continue
         os.makedirs(os.path.join(OUT, "derived"), exist_ok=True)
         json.dump(obj, open(os.path.join(OUT, "derived", name + ".json"), "w"), indent=1)
+    wf = os.path.join(OUT, "static", "network_inputs_wheat.json")
+    if os.path.exists(wf):
+        w = network_live(json.load(open(wf)), "routes_wheat")
+        if w is not None: json.dump(w, open(os.path.join(OUT, "derived", "network_live_wheat.json"), "w"), indent=1)

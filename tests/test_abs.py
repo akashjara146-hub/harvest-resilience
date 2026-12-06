@@ -154,4 +154,8 @@ def test_wheat_is_a_second_configuration_of_the_same_engine():
     assert out["mitigation_analysis"]["n_tests"] == 5 * 6 * 5 and len(out["criticality"]) == len(W["origins"])
     f = {x["state"]: x for x in out["ml_to_farmer"]}["Punjab"]
     assert f["volume_t"] == round(124.56 * 1e5)                                # wheat is grain: no paddy-to-rice factor
+    names = [o["state"] for o in W["origins"]]; live = dict(origins=names, missing_pairs=0, km=[[500.0] * len(H)] * len(names), lag_days=[[2] * len(H)] * len(names))
+    r = abs_export.build_wheat(W, mc_seasons=10, experiments=False, live=live)
+    assert r["routes"] == "live road routes" and r["assumptions"]["longest_haul_days"] == 2 and r["assumptions"]["hub_cover_days"] == 7   # road routes used, cover follows them
+    assert abs_export.build_wheat(W, mc_seasons=10, experiments=False, live=dict(live, missing_pairs=1))["routes"].startswith("great-circle")   # any gap: fall back
     json.dumps(out, allow_nan=False)

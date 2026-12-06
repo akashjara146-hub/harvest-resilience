@@ -2,7 +2,7 @@
 
 **Project:** Integrated ML–ABS Framework for Agricultural Supply-Chain Resilience
 **Crop:** Wheat
-**Status:** implemented on 5 Dec 2026 as a first version (`abs_export.build_wheat`, inputs `site/data/static/network_inputs_wheat.json`, results in `abs_results.json` → `wheat`). It uses the procurement data (2.1) and the ML wheat probability and severity. Still assumed, not acquired: the rabi arrival curve (the rice 90-day curve is reused), hub demand (equal across hubs) and road routes (great-circle). The sections below remain the plan for replacing those assumptions.
+**Status:** implemented on 5 Dec 2026 as a first version (`abs_export.build_wheat`, inputs `site/data/static/network_inputs_wheat.json`, results in `abs_results.json` → `wheat`). It uses the procurement data (2.1) and the ML wheat probability and severity. Still assumed, not acquired: the rabi arrival curve (the rice 90-day curve is reused), and hub demand (equal across hubs). Road routes now come from OSRM (`routes_wheat`). The sections below remain the plan for replacing those assumptions.
 **Current simulation coverage:** paddy/rice, 15 states, 6 hubs
 **Written:** 4 Dec 2026, against commit 0218d7a; procurement section updated 4 Dec 2026 (data commit f90f6be)
 

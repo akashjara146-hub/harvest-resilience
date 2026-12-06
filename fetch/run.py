@@ -21,6 +21,14 @@ def main():
         if not r0 or "routes" in only or os.environ.get("REFRESH_ROUTES"):
             r = write_source("routes", "https://router.project-osrm.org/table/v1/driving", lambda: S.routes(pts, [{"hub": h["hub"], "lat": h["lat"], "lon": h["lon"]} for h in net["hubs"]]))
             print(f"{'routes':10s} {r['status']:15s} {r['error'] or ''}")
+    # wheat network: the same OSRM table for the wheat procuring states (written by the ML step)
+    wf = os.path.join(OUT, "static", "network_inputs_wheat.json")
+    if os.path.exists(wf) and (not only or "routes_wheat" in only):
+        wnet = json.load(open(wf))
+        if not os.path.exists(os.path.join(OUT, "live", "routes_wheat.json")) or "routes_wheat" in only or os.environ.get("REFRESH_ROUTES"):
+            wp = [{"state": o["state"], "lat": o["lat"], "lon": o["lon"]} for o in wnet["origins"]]
+            r = write_source("routes_wheat", "https://router.project-osrm.org/table/v1/driving", lambda: S.routes(wp, [{"hub": h["hub"], "lat": h["lat"], "lon": h["lon"]} for h in wnet["hubs"]]))
+            print(f"{'routes_wheat':10s} {r['status']:15s} {r['error'] or ''}")
     # wheat procurement: collected only, not used by the model (see docs/wheat_data_requirements.md)
     if not only or "wheat" in only:
         import wheat; wheat.run()

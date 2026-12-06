@@ -106,11 +106,12 @@ def step_abs(mc, keep_experiments=False):
         old = json.load(open(prev))
         for k in abs_export.EXPERIMENTS:
             if k in old: out[k] = old[k]
-    out["provenance"] = provenance([J("static", "network_inputs.json"), J("derived", "network_live.json"), J("static", "network_inputs_wheat.json")],
+    out["provenance"] = provenance([J("static", "network_inputs.json"), J("derived", "network_live.json"), J("static", "network_inputs_wheat.json"), J("derived", "network_live_wheat.json")],
                                    dict(montecarlo=2026, experiments=2026, bootstrap=1, mc_seasons=mc, experiments_from="previous file" if keep_experiments else "this run"))
     wf = J("static", "network_inputs_wheat.json")
     if os.path.exists(wf):          # wheat: the same engine, second crop configuration
-        out["wheat"] = abs_export.build_wheat(json.load(open(wf)), mc, experiments=not keep_experiments)
+        wl = J("derived", "network_live_wheat.json")
+        out["wheat"] = abs_export.build_wheat(json.load(open(wf)), mc, experiments=not keep_experiments, live=json.load(open(wl)) if os.path.exists(wl) else None)
         if keep_experiments and os.path.exists(prev):
             ow = json.load(open(prev)).get("wheat") or {}
             for k in abs_export.EXPERIMENTS:

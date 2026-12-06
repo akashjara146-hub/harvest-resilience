@@ -330,6 +330,15 @@ tr[data-row]{cursor:pointer}tr.sel{background:var(--surface-2)}
     <div class="panel"><h3>Are the probabilities honest?</h3><div class="panel-sub">Predicted risk vs how often it happened, out-of-time records in 10 equal groups</div>
       <div class="chart-box" id="ev-rel"></div><div class="kpi-row tight" id="ev-kpis" style="margin-top:10px"></div></div>
   </div>
+  <div class="grid-2b mb" id="cons" hidden>
+    <div class="panel"><h3>Does it hold for the network crops?</h3><div class="panel-sub" id="cons-sub"></div>
+      <div class="table-wrap"><table><thead><tr><th>Crop</th><th class="num">Records</th><th class="num">Final model</th><th class="num">Benchmark</th><th class="num">Best rule</th><th class="num">Final − benchmark, 95% CI</th><th class="num">Predicted / observed</th></tr></thead><tbody id="cons-tab"></tbody></table></div></div>
+    <div class="panel"><h3>If you act on the riskiest records</h3><div class="panel-sub">Flag the top share of records in each test year; out-of-time records only</div>
+      <div class="table-wrap"><table><thead><tr><th class="num">Flagged</th><th class="num">Precision</th><th class="num">Recall</th><th class="num">Lift</th><th class="num">Benchmark precision</th><th class="num">Same flags as benchmark</th></tr></thead><tbody id="cons-ops"></tbody></table></div>
+      <div class="callout" id="cons-read" style="margin-top:10px"></div></div>
+  </div>
+  <div class="panel mb" id="cons-cls-p" hidden><h3>Random Forest vs XGBoost, by crop</h3><div class="panel-sub" id="cons-cls-sub"></div>
+    <div class="table-wrap"><table><thead><tr><th>Crop</th><th>Model</th><th class="num">Accuracy</th><th class="num">Precision</th><th class="num">Recall</th><th class="num">F1</th><th class="num">PR-AUC</th><th class="num">ROC-AUC</th></tr></thead><tbody id="cons-cls"></tbody></table></div></div>
   <div id="sev" hidden>
   <h3 class="sub-h">Is the typical shortfall (severity) predictable?</h3>
   <p class="panel-sub" id="sev-sub"></p>
@@ -904,6 +913,21 @@ if(risk&&risk.states){ const sts=risk.states.filter(r=>r.n>=100).sort((a,b)=>b.m
   $('ml-table').innerHTML=sts.map(r=>`<tr><td>${esc(r.state)}</td><td class="num">${r.n.toLocaleString('en-IN')}</td><td class="num">${r.disruptions}</td><td class="num">${pct(100*r.disruptions/r.n)}</td><td class="num">${pct(100*r.mean_p)}</td></tr>`).join('');
   $('ml-note').innerHTML=`<b>Reading this.</b> The random-split score (${m.roc_auc_random_split?m.roc_auc_random_split.toFixed(2):'–'}) is optimistic. The year-by-year score (${m.backtest_mean?m.backtest_mean.toFixed(2):'–'}) trains only on earlier years and scores each later year in turn, the way the model would meet a new season.`+(m.uses_rain?` The model also sees the season's IMD rainfall in each district (total, wettest 3 days, longest dry spell). It changes the year-by-year score by ${m.backtest_mean_no_rain?(m.backtest_mean-m.backtest_mean_no_rain>=0?'+':'')+(m.backtest_mean-m.backtest_mean_no_rain).toFixed(3):'–'}: in this data, yield shortfalls are explained far more by place and crop history than by how much it rained.`:'')+' These are held-out probabilities, not forecasts for this season.';
   /* Module 1: model vs naive rules, and calibration (out-of-time, rolling origin) */
+  { const C=m.evaluation&&m.evaluation.consistency;
+    if(C&&C.by_crop){ $('cons').hidden=false; const S_=s=>`<span>${esc(s)}</span>`, f3=v=>v.toFixed(3), pc=v=>(100*v).toFixed(1)+'%';
+      $('cons-sub').innerHTML=S_('Out-of-time ROC-AUC by crop, with 95% intervals clustered by state-year')+' · '+S_('best rule')+`: ${esc((m.evaluation.labels||{})[C.best_rule]||C.best_rule)}`;
+      $('cons-tab').innerHTML=Object.entries(C.by_crop).map(([k,v])=>{ const g=v.gap_final_minus_benchmark, cl=g[0]>0?'var(--blue)':g[1]<0?'var(--crit)':'var(--text-2)';
+        return `<tr><td>${S_(k)}</td><td class="num">${v.n.toLocaleString('en-IN')}</td><td class="num"><b>${f3(v.roc_auc.model)}</b></td><td class="num">${f3(v.roc_auc[C.benchmark])}</td><td class="num">${f3(v.roc_auc[C.best_rule])}</td><td class="num" style="color:${cl}">${f3(g[0])} ${S_('to')} ${f3(g[1])}</td><td class="num">${pc(v.mean_pred)} / ${pc(v.observed_rate)}</td></tr>`; }).join('');
+      $('cons-ops').innerHTML=C.operating_points.map(o=>`<tr><td class="num">${Math.round(100*o.share_flagged)}%</td><td class="num">${pc(o.precision)}</td><td class="num">${pc(o.recall)}</td><td class="num">${o.lift.toFixed(2)}×</td><td class="num">${pc(o.benchmark_precision)}</td><td class="num">${pc(o.flags_shared_with_benchmark)}</td></tr>`).join('');
+      const MN={xgboost:'XGBoost',random_forest:'Random Forest'}, fm=m.final_model||'xgboost', p3=v=>v==null?'–':(100*v).toFixed(1)+'%';
+      if(Object.values(C.by_crop).some(v=>v.classification)){ $('cons-cls-p').hidden=false;
+        const pv=m.provenance&&m.provenance.generated_at;
+        $('cons-cls-sub').innerHTML=S_('Out-of-time: each test year is scored by models trained on earlier years only')+` (${S_('test years')} ${C.test_years[0]}–${C.test_years[C.test_years.length-1]}). `
+          +S_('Accuracy, precision, recall and F1 flag the riskiest')+` ${Math.round(100*C.decision_rule)}% `+S_('of records in each test year.')+' '+S_('Final model')+`: ${MN[fm]} · `+S_('Benchmark')+`: ${MN[C.benchmark]}`+(pv?' · '+S_('model run')+' '+pv.slice(0,16).replace('T',' ')+' UTC':'');
+        $('cons-cls').innerHTML=Object.entries(C.by_crop).filter(([k,v])=>v.classification).map(([k,v])=>[['model',MN[fm]+' ('+'final'+')'],[C.benchmark,MN[C.benchmark]+' (benchmark)']].map(([key,lab],i)=>{ const c=v.classification[key];
+          return `<tr><td>${i?'':S_(k)+(v.enough_data?'':' <span class="muted">('+S_('too few records')+')</span>')+`<div class="muted" style="font-size:11px">${v.n.toLocaleString('en-IN')} / ${v.n_disrupted.toLocaleString('en-IN')} `+S_('disrupted')+'</div>'}</td><td>${i?'':'<b>'}${esc(lab)}${i?'':'</b>'}</td><td class="num">${p3(c.accuracy)}</td><td class="num">${p3(c.precision)}</td><td class="num">${p3(c.recall)}</td><td class="num">${c.f1==null?'–':c.f1.toFixed(3)}</td><td class="num">${c.pr_auc.toFixed(3)}</td><td class="num">${c.roc_auc.toFixed(3)}</td></tr>`; }).join('')).join(''); }
+      const o2=C.operating_points.find(o=>Math.abs(o.share_flagged-0.2)<1e-9)||C.operating_points[0];
+      $('cons-read').innerHTML=S_('Flagging the riskiest')+` ${Math.round(100*o2.share_flagged)}% `+S_('of records catches')+` <b>${pc(o2.recall)}</b> `+S_('of disruptions, at')+` <b>${o2.lift.toFixed(1)}×</b> `+S_('the base rate.')+' '+S_('Year-by-year ROC-AUC ranges from')+` ${f3(C.year_spread.min)} ${S_('to')} ${f3(C.year_spread.max)}.`; } }
   { const E=m.evaluation;
     if(E){ $('ev').hidden=false; const yrs=Object.keys(E.per_year), y0=yrs[0], y1=yrs[yrs.length-1];
       $('ev-sub').innerHTML=`<span>Each year from ${y0} to ${y1} is scored by rules and a model built only from earlier years.</span> <span>Intervals resample whole state-years.</span>`;
@@ -981,7 +1005,7 @@ if(risk&&risk.states){ const sts=risk.states.filter(r=>r.n>=100).sort((a,b)=>b.m
 { const W=abs&&abs.wheat;
   if(W&&W.origins&&W.origins.length){ $('wheat').hidden=false; const S_=s=>`<span>${esc(s)}</span>`, pc=v=>(100*v).toFixed(1)+'%';
     const tot=W.origins.reduce((s,o)=>s+o.est_lmt,0), MC=W.montecarlo, RU=W.risk_vs_uniform, MA=W.mitigation_analysis;
-    $('wheat-sub').innerHTML=S_('Wheat uses the same network engine, agents and mitigation responses as rice, with the states that procure wheat, their procurement volumes and the ML wheat probability and severity.')+' '+S_('Routes are great-circle distances; the 90-day arrival curve is read as the rabi season; hub demand is equal across hubs.');
+    $('wheat-sub').innerHTML=S_('Wheat uses the same network engine, agents and mitigation responses as rice, with the states that procure wheat, their procurement volumes and the ML wheat probability and severity.')+' '+(W.routes==='live road routes'?S_('Routes are road distances (OSRM); the 90-day arrival curve is read as the rabi season; hub demand is equal across hubs.'):S_('Routes are great-circle distances; the 90-day arrival curve is read as the rabi season; hub demand is equal across hubs.'));
     const k=[[tot.toFixed(1)+' LMT',S_('wheat procured, ')+W.origins.length+' '+S_('states')+(W.note&&/RMS (\S+)/.test(W.note)?' (RMS '+W.note.match(/RMS (\S+)/)[1]+')':'')],
       MC?[MC.mean_unmet_pct.toFixed(3)+'%',S_('mean unmet hub demand')+` (${MC.n.toLocaleString('en-IN')} `+S_('seasons')+')']:null,
       RU?[RU.risk.mean_unmet_pct.toFixed(3)+'% / '+RU.uniform.mean_unmet_pct.toFixed(3)+'%',S_('ML-risk shocks / uniform shocks')+` (95% CI ${RU.diff_unmet_ci.slice(1).map(v=>v.toFixed(3)).join(' '+S_('to')+' ')})`]:null].filter(Boolean);
@@ -995,7 +1019,7 @@ if(risk&&risk.states){ const sts=risk.states.filter(r=>r.n>=100).sort((a,b)=>b.m
         return `<td class="num" style="color:${none?'var(--text-2)':v>0&&ok?'var(--blue)':v<0&&ok?'var(--crit)':'var(--text-2)'}">${none||v==null?'–':(v>0?'−':'+')+Math.abs(v).toFixed(0)+'%'+(ok?'':' ?')}</td>`; }).join('')+'</tr>').join('');
       const best=MA.scenarios.map(sc=>{ const c=sc.arms.filter(a=>a.arm!=='none'&&a.arm!=='all'&&a.kpis[1].improvement_pct>0).sort((x,y)=>x.kpis[1].mean-y.kpis[1].mean)[0];
         return S_(sc.label)+` (${sc.seasons_with_shortfall} / ${MA.seasons} `+S_('seasons with a shortfall')+'): '+(c?S_(c.label):S_('no single response helps')); }).join(' · ');
-      $('wheat-read').innerHTML='<b>'+S_('Best single response')+'</b>: '+best+'. '+S_('? = the 95% interval of the average change includes 0.')+' '+S_('Wheat results are illustrative: the arrival curve, equal hub demand and great-circle routes are assumptions, and no real wheat flow data exist to validate them.'); }
+      $('wheat-read').innerHTML='<b>'+S_('Best single response')+'</b>: '+best+'. '+S_('? = the 95% interval of the average change includes 0.')+' '+(W.routes==='live road routes'?S_('Wheat results are illustrative: the arrival curve and equal hub demand are assumptions, and no real wheat flow data exist to validate them.'):S_('Wheat results are illustrative: the arrival curve, equal hub demand and great-circle routes are assumptions, and no real wheat flow data exist to validate them.')); }
   } }
 { const MA=abs&&abs.mitigation_analysis;
   if(!MA){ $('mit-none').hidden=false; $('mit-none').innerHTML=abs?S_('The mitigation experiment has not run yet: it is added by the weekly full pipeline. Until then, try the responses in the simulator (Module 3).'):S_('Simulation results not generated yet.'); }
@@ -1395,6 +1419,6 @@ if(md.length){ const comms=[...new Set(md.map(r=>r.commodity))]; let cur=comms.f
   if(MC) st.push(step('Resilience measurement',pct(100-MC.mean_unmet_pct,2),S_('of rice demand met in an average season')+' · '+S_('also stockout days, recovery time, paddy lost'),'#mitigation'));
   st.push(step('Dashboard',S_('This page'),S_('live rain, rivers and prices')+(newest?' · '+S_('updated')+' '+S_(ago(newest)):''),'#now'));
   if(st.length>1){ $('s-flow').hidden=false; $('flow').innerHTML=st.join(''); } }
-$('static-note').innerHTML=`<b>Live</b>: rain, river, road routes (every 6 h / weekly in the cloud), mandi prices, IMD observed rainfall and CWC reservoirs (daily from a PC in India). <b>Weekly</b>: ML retrain, 4,000-season Monte Carlo and the mitigation experiment. <b>Static</b>: procurement volumes, ${net?esc(net.note):''}`;
+$('static-note').innerHTML=`<b>Risk scores are historical, not live</b>: the Random Forest is retrained weekly on historical UPAg yields and IMD season rainfall, and its risk does not change with live data. Live weather, river and road data change the scenarios and routes the simulation is tested on, not the risk. <b>Live</b>: rain, river, road routes (every 6 h / weekly in the cloud), mandi prices, IMD observed rainfall and CWC reservoirs (daily from a PC in India). <b>Weekly</b>: ML retrain, 4,000-season Monte Carlo and the mitigation experiment. <b>Static</b>: procurement volumes, ${net?esc(net.note):''}`;
 })();
 </script></body></html>

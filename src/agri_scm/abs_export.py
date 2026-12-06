@@ -324,19 +324,20 @@ def build(net_inputs, live=None, mc_seasons=1000, experiments=True):
 WHEAT_K = 1.0      # procured wheat is grain already (rice: K = 0.67 turns paddy into rice)
 WHEAT_COVER_MARGIN = 3   # days of hub cover beyond the longest wheat haul
 
-def build_wheat(net_inputs, mc_seasons=1000, experiments=True):
+def build_wheat(net_inputs, mc_seasons=1000, experiments=True, live=None):
     """Wheat network: the same agents, rules, scenarios and mitigation arms as rice, with wheat origins (RMS procurement
-    states), the wheat ML probability and severity, K = 1. Road distances are great-circle x 1.3 (the live routes cover the
+    states), the wheat ML probability and severity, K = 1. Road distances are OSRM driving routes (fetch: routes_wheat) when every pair is present, else great-circle x 1.3 (the rice routes cover the
     rice states only). The arrival curve keeps the 90-day shape of the rice engine, read as the rabi marketing season
     (April to June); hub demand is again equal across hubs."""
     O, H = net_inputs["origins"], net_inputs["hubs"]; idx = {o["state"]: i for i, o in enumerate(O)}
+    road = dict(DIST=live["km"], LAG=live["lag_days"]) if live and live.get("missing_pairs") == 0 and live.get("origins") == [o["state"] for o in O] else {}
     # hub cover: wheat comes from 5 northern and central states, so the southern hubs are up to a week away. The rice
     # cover (7 days) would leave them empty before the first delivery in every season, even with no disruption, so
     # wheat hubs hold the longest haul plus WHEAT_COVER_MARGIN days (central-pool stock is held all year).
-    lag = Network(O, H, K=WHEAT_K).lag; cover = max(7, int(lag.max()) + WHEAT_COVER_MARGIN)
-    kw = dict(K=WHEAT_K, COVER=cover)
+    lag = Network(O, H, K=WHEAT_K, **road).lag; cover = max(7, int(lag.max()) + WHEAT_COVER_MARGIN)
+    kw = dict(K=WHEAT_K, COVER=cover, **road)
     n = Network(O, H, **kw)
-    out = dict(generated_at=dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), crop="Wheat", routes="great-circle x 1.3 (assumption)",
+    out = dict(generated_at=dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), crop="Wheat", routes="live road routes" if road else "great-circle x 1.3 (assumption)",
                note=net_inputs.get("note"), origins=[dict(state=o["state"], est_lmt=o["est_lmt"], p_disrupt=o["p_disrupt"], sev=o["sev"]) for o in O],
                assumptions=dict(hub_cover_days=cover, longest_haul_days=int(lag.max()), demand_share_of_supply=0.95, dispatch_limit_x_peak=1.25, equal_hub_demand=True, K=WHEAT_K,
                                 arrival="90-day curve of the rice engine, read as the rabi season (April-June)",

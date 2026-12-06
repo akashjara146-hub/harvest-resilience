@@ -54,7 +54,35 @@ def add_labels(df, keys=("state", "district", "crop", "season"), thr=THR, min_hi
     df["prev_ratio"] = prev / df["baseline"]
     df["disrupted"] = ((df["yield"] < (1 - thr) * df["baseline"]) & (df["n_prev"] >= min_history)).astype(int)
     df["shortfall_pct"] = 100 * (df["baseline"] - df["yield"]) / df["baseline"]
+    df = add_history(df, keys)                      # on the full series, before short-history records are dropped
     return df[df["n_prev"] >= min_history].reset_index(drop=True)
+
+# Longer yield history (adopted 5 Dec 2026 after the out-of-time test in scripts/feature_test.py: ROC-AUC 0.715 -> 0.724,
+# +0.003 to +0.015). Every feature uses years before the record's own year only.
+HIST = ["r2", "r3", "cv_past", "trend_past", "yrs_since_short", "share_short"]
+HIST_FILL = dict(r2=1.0, r3=1.0, cv_past=0.0, trend_past=0.0, yrs_since_short=10.0, share_short=0.0)
+
+def _past_slope(v, window=5):
+    """Slope of up to `window` earlier yields, each scaled by their mean (relative trend per year); NaN with < 3 years."""
+    out = np.full(len(v), np.nan)
+    for i in range(len(v)):
+        past = v[max(0, i - window):i]
+        if len(past) >= 3 and np.nanmean(past) > 0: out[i] = np.polyfit(np.arange(len(past)), past / np.nanmean(past), 1)[0]
+    return out
+
+def add_history(df, keys=("state", "district", "crop", "season")):
+    """Yield 2 and 3 years back against the earlier-year median, variability (CV) and trend of earlier yields, share of
+    earlier seasons short and years since the last shortfall; df sorted by series and year (as add_labels leaves it)."""
+    g = df.groupby(list(keys), sort=False); y = g["yield"]
+    df["r2"] = y.shift(2) / df["baseline"]; df["r3"] = y.shift(3) / df["baseline"]
+    df["cv_past"] = y.transform(lambda s: (s.expanding().std() / s.expanding().mean()).shift(1))
+    df["trend_past"] = y.transform(lambda s: pd.Series(_past_slope(s.values), index=s.index))
+    d = g["disrupted"]
+    df["share_short"] = d.transform(lambda s: s.expanding().mean().shift(1))
+    last = df["year"].where(df["disrupted"] == 1)
+    prev_short = last.groupby([df[k] for k in keys], sort=False).transform(lambda s: s.ffill().shift(1))
+    df["yrs_since_short"] = df["year"] - prev_short
+    return df
 
 CATS = ["state", "district", "crop", "season"]
 RAIN = ["rain_dep_pct", "max3_dep_pct", "dry_spell_anom"]
@@ -70,9 +98,9 @@ def add_rain(df, path):
 # Feature groups for explanation. A group is read as one variable: its one-hot columns are summed (SHAP) or
 # shuffled together (permutation), so place, for example, is state and district at once.
 GROUPS = {"place": "Place (state, district)", "crop_season": "Crop and season", "year": "Year (trend)", "area": "Area sown",
-          "last_year": "Last year's yield", "rain": "Season rainfall (IMD)"}
+          "last_year": "Last year's yield", "history": "Earlier yield history", "rain": "Season rainfall (IMD)"}
 PERM_COLS = {"place": ["state", "district"], "crop_season": ["crop", "season"], "year": ["year"], "area": ["area"],
-             "last_year": ["prev_ratio"], "rain": RAIN}
+             "last_year": ["prev_ratio"], "history": HIST, "rain": RAIN}
 
 def design(df, enc=None, rain=True, impute=False):
     """Sparse feature matrix. impute=True (Random Forest, which cannot take NaN) sets missing rain to 0 (= a normal season)
@@ -80,6 +108,7 @@ def design(df, enc=None, rain=True, impute=False):
     if enc is None:
         enc = OneHotEncoder(handle_unknown="ignore", dtype=np.float32).fit(df[CATS])
     cols = [df["year"], np.log1p(df["area"]), df["prev_ratio"].fillna(1.0).clip(0, 5)]
+    if all(c in df for c in HIST): cols += [df[c].fillna(HIST_FILL[c]).clip(-5, 10) for c in HIST]
     if rain and all(c in df for c in RAIN):
         if impute: cols += [df[c].fillna(0.0) for c in RAIN] + [df[RAIN[0]].isna().astype(float)]
         else: cols += [df[c] for c in RAIN]
@@ -90,7 +119,7 @@ def column_groups(enc, n_cols):
     """Group name of every column design() makes: one-hot blocks first, then year, area, last year, rain columns."""
     g = []
     for name, cats in zip(CATS, enc.categories_): g += ["place" if name in ("state", "district") else "crop_season"] * len(cats)
-    g += ["year", "area", "last_year"]; g += ["rain"] * (n_cols - len(g))
+    g += ["year", "area", "last_year"] + ["history"] * len(HIST); g += ["rain"] * (n_cols - len(g))
     return np.array(g)
 
 def _perm_drop(scorers, b, seed):
@@ -198,6 +227,7 @@ def evaluate(df, from_year, seed=42, boot=400, compare=True):
     out["severity_check"] = severity_check(df, P)
     out["severity_check_wheat"] = severity_check(df, P, crop="Wheat")     # the wheat network's severity, checked the same way
     if compare:
+        out["consistency"] = consistency(P, bench, cal["brier_climatology"], boot=boot)
         mods = {}
         for k in ("xgboost", "random_forest"):
             p = P[k].values
@@ -215,6 +245,61 @@ def evaluate(df, from_year, seed=42, boot=400, compare=True):
                              settings=dict(model="XGBoost: 300 trees, depth 6, learning rate 0.1, row and column subsample 0.8",
                                            random_forest="Random Forest: 300 trees, min 5 records per leaf, sqrt(features) per split; missing rain set to 0 with a missing flag"))
     return out
+
+EVAL_CROPS = ("Rice", "Wheat")          # the crops the supply networks use
+FLAG_SHARES = (0.1, 0.2, 0.3)            # operating points: flag the riskiest 10%, 20%, 30% of records
+FLAG_RULE, MIN_POSITIVES = 0.2, 30     # per-crop classification: flag the riskiest 20%; fewer than 30 of a class = too little data
+
+def consistency(P, bench, brier_clim_all, boot=400):
+    """Does the out-of-time result hold where it is used? For the network crops and all other crops: ROC-AUC of the
+    final model, the benchmark and the best one-line rule with state-year cluster intervals, the final-minus-benchmark
+    gap, years won, calibration (mean prediction vs observed, Brier skill against the crop's earlier-year rate, ECE)
+    and year-by-year ROC-AUC. Operating points: flag the riskiest share of records (ranked within each test year) and
+    report precision, recall and lift, and how many flags the final model and the benchmark share."""
+    brier = lambda yy, pp: float(np.mean((pp - yy) ** 2))
+    best_rule = max(BASELINES, key=lambda k: roc_auc_score(P["y"], P[k]))
+    groups = {c: P[P["crop"].str.lower() == c.lower()] for c in EVAL_CROPS}
+    groups["Other crops"] = P[~P["crop"].str.lower().isin([c.lower() for c in EVAL_CROPS])]
+    by_crop = {}
+    for name, g in groups.items():
+        if len(g) < 200 or g["y"].nunique() < 2: continue
+        yv = g["y"].values; ks = ["model", bench, best_rule]
+        ci, gap = _cluster_boot(yv, {k: g[k].values for k in ks}, (g["state"] + "|" + g["year"].astype(str)).values, B=boot)
+        py = {int(yr): {k: round(float(roc_auc_score(h["y"], h[k])), 4) for k in ks} for yr, h in g.groupby("year") if h["y"].nunique() == 2 and len(h) >= 50}
+        clim = brier(yv, g["climatology"].values)
+        by_crop[name] = dict(n=int(len(g)), observed_rate=round(float(yv.mean()), 4), mean_pred=round(float(g["model"].mean()), 4),
+                             roc_auc={k: round(float(roc_auc_score(yv, g[k])), 4) for k in ks}, roc_auc_ci=ci,
+                             gap_final_minus_benchmark=gap[bench], gap_final_minus_rule=gap[best_rule],
+                             years_final_beats_benchmark=int(sum(v["model"] > v[bench] for v in py.values())), n_years=len(py), per_year=py,
+                             brier_skill=round(1 - brier(yv, g["model"].values) / clim, 4) if clim > 0 else None, ece=reliability(yv, g["model"].values)[1])
+    # classification metrics per crop and model, at one stated decision rule (flag the riskiest FLAG_RULE of each test
+    # year); a 0.5 cut-off would flag almost nothing at a 15% base rate
+    rk = {k: P.groupby("year")[k].rank(ascending=False, pct=True, method="first") for k in ("model", bench)}
+    def cls(g, k):
+        yv = g["y"].values.astype(bool); f = (rk[k].loc[g.index] <= FLAG_RULE).values; tp = int((f & yv).sum())
+        pr = tp / f.sum() if f.sum() else None; rc = tp / yv.sum() if yv.sum() else None
+        return dict(accuracy=round(float((f == yv).mean()), 4), precision=None if pr is None else round(pr, 4), recall=None if rc is None else round(rc, 4),
+                    f1=None if not pr or not rc else round(2 * pr * rc / (pr + rc), 4), pr_auc=round(float(average_precision_score(yv, g[k])), 4),
+                    roc_auc=round(float(roc_auc_score(yv, g[k])), 4), brier=round(brier(yv, g[k].values), 5))
+    for name, g in groups.items():
+        if name in by_crop:
+            by_crop[name]["n_disrupted"] = int(g["y"].sum())
+            by_crop[name]["classification"] = {"model": cls(g, "model"), bench: cls(g, bench)}
+            by_crop[name]["enough_data"] = bool(g["y"].sum() >= MIN_POSITIVES and (len(g) - g["y"].sum()) >= MIN_POSITIVES)
+    skipped = {name: dict(n=int(len(g)), n_disrupted=int(g["y"].sum())) for name, g in groups.items() if name not in by_crop}
+    ops = []
+    for s in FLAG_SHARES:
+        f, fb = (rk["model"] <= s).values, (rk[bench] <= s).values; yv = P["y"].values.astype(bool)
+        prec = float(yv[f].mean()); rec = float(yv[f].sum() / yv.sum())
+        ops.append(dict(share_flagged=s, precision=round(prec, 4), recall=round(rec, 4), lift=round(prec / yv.mean(), 2),
+                        benchmark_precision=round(float(yv[fb].mean()), 4), benchmark_recall=round(float(yv[fb].sum() / yv.sum()), 4),
+                        flags_shared_with_benchmark=round(float((f & fb).sum() / f.sum()), 4)))
+    yr = [v["model"] for v in {int(y): dict(model=roc_auc_score(g["y"], g["model"])) for y, g in P.groupby("year")}.values()]
+    return dict(benchmark=bench, best_rule=best_rule, by_crop=by_crop, skipped=skipped, operating_points=ops, decision_rule=FLAG_RULE,
+                test_years=sorted(int(y) for y in P["year"].unique()),
+                year_spread=dict(min=round(float(min(yr)), 4), max=round(float(max(yr)), 4), sd=round(float(np.std(yr)), 4)),
+                note="Out-of-time records only (each year scored by a model trained on earlier years). Flags are ranked within each test year; "
+                     "Brier skill per crop is against the earlier-year disruption rate of all crops (the climatology column).")
 
 SEV_CLIP, SEV_DEFAULT, SEV_MIN_N = (15, 60), 25.0, 5
 

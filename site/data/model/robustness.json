@@ -1,0 +1,4342 @@
+{
+ "generated_at": "2026-12-06T00:50:05Z",
+ "seasons": 600,
+ "mc_max": 4000,
+ "note": "Robustness checks of the integrated ML -> simulation result, run on demand only (not in the 6-hourly or weekly workflows).",
+ "levels_note": "The low and high levels are illustrative assumptions, not measured frequencies.",
+ "reporting": "Intervals and effect sizes only. A better simulated outcome under one risk input does not show that input is more accurate.",
+ "crops": {
+  "Rice": {
+   "states": [
+    {
+     "state": "Andhra Pradesh",
+     "p_model": 0.1403,
+     "p_historical": 0.0769,
+     "n_records": 234,
+     "sev": 0.2742
+    },
+    {
+     "state": "Assam",
+     "p_model": 0.1313,
+     "p_historical": 0.125,
+     "n_records": 688,
+     "sev": 0.234
+    },
+    {
+     "state": "Bihar",
+     "p_model": 0.1667,
+     "p_historical": 0.1709,
+     "n_records": 591,
+     "sev": 0.253
+    },
+    {
+     "state": "Chhattisgarh",
+     "p_model": 0.146,
+     "p_historical": 0.1561,
+     "n_records": 237,
+     "sev": 0.2458
+    },
+    {
+     "state": "Haryana",
+     "p_model": 0.0977,
+     "p_historical": 0.0919,
+     "n_records": 185,
+     "sev": 0.1826
+    },
+    {
+     "state": "Jharkhand",
+     "p_model": 0.1717,
+     "p_historical": 0.1328,
+     "n_records": 256,
+     "sev": 0.2893
+    },
+    {
+     "state": "Kerala",
+     "p_model": 0.1457,
+     "p_historical": 0.1572,
+     "n_records": 369,
+     "sev": 0.2971
+    },
+    {
+     "state": "Madhya Pradesh",
+     "p_model": 0.1797,
+     "p_historical": 0.1473,
+     "n_records": 421,
+     "sev": 0.2925
+    },
+    {
+     "state": "Maharashtra",
+     "p_model": 0.1517,
+     "p_historical": 0.1266,
+     "n_records": 308,
+     "sev": 0.2594
+    },
+    {
+     "state": "Odisha",
+     "p_model": 0.1531,
+     "p_historical": 0.1279,
+     "n_records": 649,
+     "sev": 0.292
+    },
+    {
+     "state": "Punjab",
+     "p_model": 0.0784,
+     "p_historical": 0.0251,
+     "n_records": 199,
+     "sev": 0.25
+    },
+    {
+     "state": "Tamil Nadu",
+     "p_model": 0.2201,
+     "p_historical": 0.2534,
+     "n_records": 592,
+     "sev": 0.2115
+    },
+    {
+     "state": "Telangana",
+     "p_model": 0.121,
+     "p_historical": 0.0721,
+     "n_records": 430,
+     "sev": 0.1799
+    },
+    {
+     "state": "Uttarakhand",
+     "p_model": 0.0715,
+     "p_historical": 0.0,
+     "n_records": 143,
+     "sev": 0.25
+    },
+    {
+     "state": "West Bengal",
+     "p_model": 0.0942,
+     "p_historical": 0.0538,
+     "n_records": 502,
+     "sev": 0.2618
+    }
+   ],
+   "model": {
+    "drought": {
+     "no_mitigation_unmet_t": 149358,
+     "order": [
+      "sourcing",
+      "rebalance",
+      "route",
+      "transfer",
+      "farmer"
+     ],
+     "arms": [
+      {
+       "arm": "sourcing",
+       "mean_unmet_t": 24466,
+       "improvement_pct": 83.62,
+       "diff_ci_t": [
+        -124892,
+        -138755,
+        -111680
+       ],
+       "effect_r": 1.0,
+       "p_holm": 3.94e-75
+      },
+      {
+       "arm": "rebalance",
+       "mean_unmet_t": 91580,
+       "improvement_pct": 38.68,
+       "diff_ci_t": [
+        -57778,
+        -63896,
+        -52002
+       ],
+       "effect_r": 0.862,
+       "p_holm": 2.88e-56
+      },
+      {
+       "arm": "route",
+       "mean_unmet_t": 149358,
+       "improvement_pct": -0.0,
+       "diff_ci_t": [
+        0,
+        0,
+        0
+       ],
+       "effect_r": 0.0,
+       "p_holm": 1.0
+      },
+      {
+       "arm": "transfer",
+       "mean_unmet_t": 149358,
+       "improvement_pct": -0.0,
+       "diff_ci_t": [
+        0,
+        0,
+        0
+       ],
+       "effect_r": 0.0,
+       "p_holm": 1.0
+      },
+      {
+       "arm": "farmer",
+       "mean_unmet_t": 149358,
+       "improvement_pct": -0.0,
+       "diff_ci_t": [
+        0,
+        0,
+        0
+       ],
+       "effect_r": 0.0,
+       "p_holm": 1.0
+      }
+     ]
+    },
+    "flood": {
+     "no_mitigation_unmet_t": 33999,
+     "order": [
+      "sourcing",
+      "rebalance",
+      "farmer",
+      "transfer",
+      "route"
+     ],
+     "arms": [
+      {
+       "arm": "sourcing",
+       "mean_unmet_t": 1435,
+       "improvement_pct": 95.78,
+       "diff_ci_t": [
+        -32565,
+        -38620,
+        -27202
+       ],
+       "effect_r": 1.0,
+       "p_holm": 3.59e-57
+      },
+      {
+       "arm": "rebalance",
+       "mean_unmet_t": 19574,
+       "improvement_pct": 42.43,
+       "diff_ci_t": [
+        -14426,
+        -16821,
+        -12326
+       ],
+       "effect_r": 0.72,
+       "p_holm": 1.44e-30
+      },
+      {
+       "arm": "farmer",
+       "mean_unmet_t": 24742,
+       "improvement_pct": 27.23,
+       "diff_ci_t": [
+        -9257,
+        -13144,
+        -5826
+       ],
+       "effect_r": 0.256,
+       "p_holm": 0.0007
+      },
+      {
+       "arm": "transfer",
+       "mean_unmet_t": 33999,
+       "improvement_pct": -0.0,
+       "diff_ci_t": [
+        0,
+        0,
+        0
+       ],
+       "effect_r": 0.0,
+       "p_holm": 1.0
+      },
+      {
+       "arm": "route",
+       "mean_unmet_t": 44584,
+       "improvement_pct": -31.13,
+       "diff_ci_t": [
+        10585,
+        2643,
+        17617
+       ],
+       "effect_r": -0.51,
+       "p_holm": 1.7e-16
+      }
+     ]
+    },
+    "transport": {
+     "no_mitigation_unmet_t": 43559,
+     "order": [
+      "route",
+      "sourcing",
+      "farmer",
+      "rebalance",
+      "transfer"
+     ],
+     "arms": [
+      {
+       "arm": "route",
+       "mean_unmet_t": 252,
+       "improvement_pct": 99.42,
+       "diff_ci_t": [
+        -43307,
+        -56448,
+        -32164
+       ],
+       "effect_r": 1.0,
+       "p_holm": 1.95e-38
+      },
+      {
+       "arm": "sourcing",
+       "mean_unmet_t": 10522,
+       "improvement_pct": 75.85,
+       "diff_ci_t": [
+        -33038,
+        -39737,
+        -26808
+       ],
+       "effect_r": 1.0,
+       "p_holm": 2.73e-38
+      },
+      {
+       "arm": "farmer",
+       "mean_unmet_t": 22203,
+       "improvement_pct": 49.03,
+       "diff_ci_t": [
+        -21357,
+        -26434,
+        -16854
+       ],
+       "effect_r": 0.97,
+       "p_holm": 2.25e-36
+      },
+      {
+       "arm": "rebalance",
+       "mean_unmet_t": 27106,
+       "improvement_pct": 37.77,
+       "diff_ci_t": [
+        -16453,
+        -19445,
+        -13597
+       ],
+       "effect_r": 0.896,
+       "p_holm": 7.72e-31
+      },
+      {
+       "arm": "transfer",
+       "mean_unmet_t": 43559,
+       "improvement_pct": -0.0,
+       "diff_ci_t": [
+        0,
+        0,
+        0
+       ],
+       "effect_r": 0.0,
+       "p_holm": 1.0
+      }
+     ]
+    },
+    "warehouse": {
+     "no_mitigation_unmet_t": 85904,
+     "order": [
+      "sourcing",
+      "rebalance",
+      "transfer",
+      "route",
+      "farmer"
+     ],
+     "arms": [
+      {
+       "arm": "sourcing",
+       "mean_unmet_t": 17946,
+       "improvement_pct": 79.11,
+       "diff_ci_t": [
+        -67958,
+        -77020,
+        -59571
+       ],
+       "effect_r": 1.0,
+       "p_holm": 8.98e-54
+      },
+      {
+       "arm": "rebalance",
+       "mean_unmet_t": 52926,
+       "improvement_pct": 38.39,
+       "diff_ci_t": [
+        -32978,
+        -36847,
+        -29159
+       ],
+       "effect_r": 0.914,
+       "p_holm": 6.62e-45
+      },
+      {
+       "arm": "transfer",
+       "mean_unmet_t": 59404,
+       "improvement_pct": 30.85,
+       "diff_ci_t": [
+        -26500,
+        -33766,
+        -19603
+       ],
+       "effect_r": 0.606,
+       "p_holm": 4.38e-21
+      },
+      {
+       "arm": "route",
+       "mean_unmet_t": 85904,
+       "improvement_pct": -0.0,
+       "diff_ci_t": [
+        0,
+        0,
+        0
+       ],
+       "effect_r": 0.0,
+       "p_holm": 1.0
+      },
+      {
+       "arm": "farmer",
+       "mean_unmet_t": 85904,
+       "improvement_pct": -0.0,
+       "diff_ci_t": [
+        0,
+        0,
+        0
+       ],
+       "effect_r": 0.0,
+       "p_holm": 1.0
+      }
+     ]
+    },
+    "demand": {
+     "no_mitigation_unmet_t": 240837,
+     "order": [
+      "sourcing",
+      "rebalance",
+      "route",
+      "transfer",
+      "farmer"
+     ],
+     "arms": [
+      {
+       "arm": "sourcing",
+       "mean_unmet_t": 26348,
+       "improvement_pct": 89.06,
+       "diff_ci_t": [
+        -214489,
+        -231044,
+        -199018
+       ],
+       "effect_r": 1.0,
+       "p_holm": 5.26e-87
+      },
+      {
+       "arm": "rebalance",
+       "mean_unmet_t": 169195,
+       "improvement_pct": 29.75,
+       "diff_ci_t": [
+        -71642,
+        -76168,
+        -67322
+       ],
+       "effect_r": 0.994,
+       "p_holm": 6.68e-86
+      },
+      {
+       "arm": "route",
+       "mean_unmet_t": 240837,
+       "improvement_pct": -0.0,
+       "diff_ci_t": [
+        0,
+        0,
+        0
+       ],
+       "effect_r": 0.0,
+       "p_holm": 1.0
+      },
+      {
+       "arm": "transfer",
+       "mean_unmet_t": 240837,
+       "improvement_pct": -0.0,
+       "diff_ci_t": [
+        0,
+        0,
+        0
+       ],
+       "effect_r": 0.0,
+       "p_holm": 1.0
+      },
+      {
+       "arm": "farmer",
+       "mean_unmet_t": 240837,
+       "improvement_pct": -0.0,
+       "diff_ci_t": [
+        0,
+        0,
+        0
+       ],
+       "effect_r": 0.0,
+       "p_holm": 1.0
+      }
+     ]
+    }
+   },
+   "historical": {
+    "ranking": {
+     "drought": {
+      "no_mitigation_unmet_t": 131426,
+      "order": [
+       "sourcing",
+       "rebalance",
+       "route",
+       "transfer",
+       "farmer"
+      ],
+      "arms": [
+       {
+        "arm": "sourcing",
+        "mean_unmet_t": 20319,
+        "improvement_pct": 84.54,
+        "diff_ci_t": [
+         -111107,
+         -124094,
+         -98218
+        ],
+        "effect_r": 1.0,
+        "p_holm": 1.86e-67
+       },
+       {
+        "arm": "rebalance",
+        "mean_unmet_t": 77028,
+        "improvement_pct": 41.39,
+        "diff_ci_t": [
+         -54397,
+         -60767,
+         -48361
+        ],
+        "effect_r": 0.847,
+        "p_holm": 4.03e-49
+       },
+       {
+        "arm": "route",
+        "mean_unmet_t": 131426,
+        "improvement_pct": -0.0,
+        "diff_ci_t": [
+         0,
+         0,
+         0
+        ],
+        "effect_r": 0.0,
+        "p_holm": 1.0
+       },
+       {
+        "arm": "transfer",
+        "mean_unmet_t": 131426,
+        "improvement_pct": -0.0,
+        "diff_ci_t": [
+         0,
+         0,
+         0
+        ],
+        "effect_r": 0.0,
+        "p_holm": 1.0
+       },
+       {
+        "arm": "farmer",
+        "mean_unmet_t": 131426,
+        "improvement_pct": -0.0,
+        "diff_ci_t": [
+         0,
+         0,
+         0
+        ],
+        "effect_r": 0.0,
+        "p_holm": 1.0
+       }
+      ]
+     },
+     "flood": {
+      "no_mitigation_unmet_t": 18765,
+      "order": [
+       "sourcing",
+       "rebalance",
+       "farmer",
+       "transfer",
+       "route"
+      ],
+      "arms": [
+       {
+        "arm": "sourcing",
+        "mean_unmet_t": 0,
+        "improvement_pct": 100.0,
+        "diff_ci_t": [
+         -18765,
+         -22360,
+         -15470
+        ],
+        "effect_r": 1.0,
+        "p_holm": 4.56e-47
+       },
+       {
+        "arm": "rebalance",
+        "mean_unmet_t": 10367,
+        "improvement_pct": 44.76,
+        "diff_ci_t": [
+         -8398,
+         -10088,
+         -6854
+        ],
+        "effect_r": 0.591,
+        "p_holm": 7.3e-17
+       },
+       {
+        "arm": "farmer",
+        "mean_unmet_t": 17047,
+        "improvement_pct": 9.15,
+        "diff_ci_t": [
+         -1718,
+         -3663,
+         154
+        ],
+        "effect_r": 0.036,
+        "p_holm": 1.0
+       },
+       {
+        "arm": "transfer",
+        "mean_unmet_t": 18765,
+        "improvement_pct": -0.0,
+        "diff_ci_t": [
+         0,
+         0,
+         0
+        ],
+        "effect_r": 0.0,
+        "p_holm": 1.0
+       },
+       {
+        "arm": "route",
+        "mean_unmet_t": 39441,
+        "improvement_pct": -110.18,
+        "diff_ci_t": [
+         20676,
+         15242,
+         26219
+        ],
+        "effect_r": -0.692,
+        "p_holm": 5.57e-26
+       }
+      ]
+     },
+     "transport": {
+      "no_mitigation_unmet_t": 24478,
+      "order": [
+       "route",
+       "sourcing",
+       "farmer",
+       "rebalance",
+       "transfer"
+      ],
+      "arms": [
+       {
+        "arm": "route",
+        "mean_unmet_t": 253,
+        "improvement_pct": 98.97,
+        "diff_ci_t": [
+         -24225,
+         -34391,
+         -16556
+        ],
+        "effect_r": 1.0,
+        "p_holm": 5.08e-33
+       },
+       {
+        "arm": "sourcing",
+        "mean_unmet_t": 5422,
+        "improvement_pct": 77.85,
+        "diff_ci_t": [
+         -19056,
+         -23637,
+         -14790
+        ],
+        "effect_r": 1.0,
+        "p_holm": 6.95e-33
+       },
+       {
+        "arm": "farmer",
+        "mean_unmet_t": 13298,
+        "improvement_pct": 45.67,
+        "diff_ci_t": [
+         -11180,
+         -14068,
+         -8565
+        ],
+        "effect_r": 0.97,
+        "p_holm": 4.04e-31
+       },
+       {
+        "arm": "rebalance",
+        "mean_unmet_t": 14002,
+        "improvement_pct": 42.8,
+        "diff_ci_t": [
+         -10476,
+         -12733,
+         -8202
+        ],
+        "effect_r": 0.822,
+        "p_holm": 2.61e-22
+       },
+       {
+        "arm": "transfer",
+        "mean_unmet_t": 24478,
+        "improvement_pct": -0.0,
+        "diff_ci_t": [
+         0,
+         0,
+         0
+        ],
+        "effect_r": 0.0,
+        "p_holm": 1.0
+       }
+      ]
+     },
+     "warehouse": {
+      "no_mitigation_unmet_t": 77039,
+      "order": [
+       "sourcing",
+       "rebalance",
+       "transfer",
+       "route",
+       "farmer"
+      ],
+      "arms": [
+       {
+        "arm": "sourcing",
+        "mean_unmet_t": 13783,
+        "improvement_pct": 82.11,
+        "diff_ci_t": [
+         -63257,
+         -72352,
+         -54693
+        ],
+        "effect_r": 1.0,
+        "p_holm": 2.54e-49
+       },
+       {
+        "arm": "rebalance",
+        "mean_unmet_t": 44834,
+        "improvement_pct": 41.8,
+        "diff_ci_t": [
+         -32205,
+         -36344,
+         -28228
+        ],
+        "effect_r": 0.901,
+        "p_holm": 4.69e-40
+       },
+       {
+        "arm": "transfer",
+        "mean_unmet_t": 55507,
+        "improvement_pct": 27.95,
+        "diff_ci_t": [
+         -21533,
+         -27673,
+         -15589
+        ],
+        "effect_r": 0.559,
+        "p_holm": 1.75e-16
+       },
+       {
+        "arm": "route",
+        "mean_unmet_t": 77039,
+        "improvement_pct": -0.0,
+        "diff_ci_t": [
+         0,
+         0,
+         0
+        ],
+        "effect_r": 0.0,
+        "p_holm": 1.0
+       },
+       {
+        "arm": "farmer",
+        "mean_unmet_t": 77039,
+        "improvement_pct": -0.0,
+        "diff_ci_t": [
+         0,
+         0,
+         0
+        ],
+        "effect_r": 0.0,
+        "p_holm": 1.0
+       }
+      ]
+     },
+     "demand": {
+      "no_mitigation_unmet_t": 240837,
+      "order": [
+       "sourcing",
+       "rebalance",
+       "route",
+       "transfer",
+       "farmer"
+      ],
+      "arms": [
+       {
+        "arm": "sourcing",
+        "mean_unmet_t": 26348,
+        "improvement_pct": 89.06,
+        "diff_ci_t": [
+         -214489,
+         -231044,
+         -199018
+        ],
+        "effect_r": 1.0,
+        "p_holm": 5.26e-87
+       },
+       {
+        "arm": "rebalance",
+        "mean_unmet_t": 169195,
+        "improvement_pct": 29.75,
+        "diff_ci_t": [
+         -71642,
+         -76168,
+         -67322
+        ],
+        "effect_r": 0.994,
+        "p_holm": 6.68e-86
+       },
+       {
+        "arm": "route",
+        "mean_unmet_t": 240837,
+        "improvement_pct": -0.0,
+        "diff_ci_t": [
+         0,
+         0,
+         0
+        ],
+        "effect_r": 0.0,
+        "p_holm": 1.0
+       },
+       {
+        "arm": "transfer",
+        "mean_unmet_t": 240837,
+        "improvement_pct": -0.0,
+        "diff_ci_t": [
+         0,
+         0,
+         0
+        ],
+        "effect_r": 0.0,
+        "p_holm": 1.0
+       },
+       {
+        "arm": "farmer",
+        "mean_unmet_t": 240837,
+        "improvement_pct": -0.0,
+        "diff_ci_t": [
+         0,
+         0,
+         0
+        ],
+        "effect_r": 0.0,
+        "p_holm": 1.0
+       }
+      ]
+     }
+    },
+    "vs_model": {
+     "drought": {
+      "same_best": true,
+      "same_order": true,
+      "spearman": 1.0
+     },
+     "flood": {
+      "same_best": true,
+      "same_order": true,
+      "spearman": 1.0
+     },
+     "transport": {
+      "same_best": true,
+      "same_order": true,
+      "spearman": 1.0
+     },
+     "warehouse": {
+      "same_best": true,
+      "same_order": true,
+      "spearman": 1.0
+     },
+     "demand": {
+      "same_best": true,
+      "same_order": true,
+      "spearman": 1.0
+     }
+    }
+   },
+   "levels": {
+    "low": {
+     "label": "Low (illustrative): probability x 0.5, severity x 0.75",
+     "prob_x": 0.5,
+     "sev_x": 0.75,
+     "ranking": {
+      "drought": {
+       "no_mitigation_unmet_t": 31786,
+       "order": [
+        "sourcing",
+        "rebalance",
+        "route",
+        "transfer",
+        "farmer"
+       ],
+       "arms": [
+        {
+         "arm": "sourcing",
+         "mean_unmet_t": 1122,
+         "improvement_pct": 96.47,
+         "diff_ci_t": [
+          -30664,
+          -36479,
+          -25060
+         ],
+         "effect_r": 1.0,
+         "p_holm": 2.63e-42
+        },
+        {
+         "arm": "rebalance",
+         "mean_unmet_t": 14771,
+         "improvement_pct": 53.53,
+         "diff_ci_t": [
+          -17015,
+          -20228,
+          -14009
+         ],
+         "effect_r": 0.572,
+         "p_holm": 1.08e-13
+        },
+        {
+         "arm": "route",
+         "mean_unmet_t": 31786,
+         "improvement_pct": -0.0,
+         "diff_ci_t": [
+          0,
+          0,
+          0
+         ],
+         "effect_r": 0.0,
+         "p_holm": 1.0
+        },
+        {
+         "arm": "transfer",
+         "mean_unmet_t": 31786,
+         "improvement_pct": -0.0,
+         "diff_ci_t": [
+          0,
+          0,
+          0
+         ],
+         "effect_r": 0.0,
+         "p_holm": 1.0
+        },
+        {
+         "arm": "farmer",
+         "mean_unmet_t": 31786,
+         "improvement_pct": -0.0,
+         "diff_ci_t": [
+          0,
+          0,
+          0
+         ],
+         "effect_r": 0.0,
+         "p_holm": 1.0
+        }
+       ]
+      },
+      "flood": {
+       "no_mitigation_unmet_t": 9286,
+       "order": [
+        "sourcing",
+        "farmer",
+        "rebalance",
+        "transfer",
+        "route"
+       ],
+       "arms": [
+        {
+         "arm": "sourcing",
+         "mean_unmet_t": 48,
+         "improvement_pct": 99.48,
+         "diff_ci_t": [
+          -9238,
+          -12490,
+          -6378
+         ],
+         "effect_r": 1.0,
+         "p_holm": 6.18e-25
+        },
+        {
+         "arm": "farmer",
+         "mean_unmet_t": 4696,
+         "improvement_pct": 49.43,
+         "diff_ci_t": [
+          -4590,
+          -6705,
+          -2755
+         ],
+         "effect_r": 0.406,
+         "p_holm": 6.16e-05
+        },
+        {
+         "arm": "rebalance",
+         "mean_unmet_t": 6156,
+         "improvement_pct": 33.7,
+         "diff_ci_t": [
+          -3130,
+          -4391,
+          -1978
+         ],
+         "effect_r": 0.29,
+         "p_holm": 0.0836
+        },
+        {
+         "arm": "transfer",
+         "mean_unmet_t": 9286,
+         "improvement_pct": -0.0,
+         "diff_ci_t": [
+          0,
+          0,
+          0
+         ],
+         "effect_r": 0.0,
+         "p_holm": 1.0
+        },
+        {
+         "arm": "route",
+         "mean_unmet_t": 13029,
+         "improvement_pct": -40.3,
+         "diff_ci_t": [
+          3743,
+          -118,
+          7197
+         ],
+         "effect_r": -0.582,
+         "p_holm": 4.19e-11
+        }
+       ]
+      },
+      "transport": {
+       "no_mitigation_unmet_t": 27035,
+       "order": [
+        "route",
+        "sourcing",
+        "farmer",
+        "rebalance",
+        "transfer"
+       ],
+       "arms": [
+        {
+         "arm": "route",
+         "mean_unmet_t": 197,
+         "improvement_pct": 99.27,
+         "diff_ci_t": [
+          -26838,
+          -38245,
+          -17717
+         ],
+         "effect_r": 0.991,
+         "p_holm": 6.29e-23
+        },
+        {
+         "arm": "sourcing",
+         "mean_unmet_t": 7906,
+         "improvement_pct": 70.76,
+         "diff_ci_t": [
+          -19129,
+          -24585,
+          -14320
+         ],
+         "effect_r": 1.0,
+         "p_holm": 3.61e-23
+        },
+        {
+         "arm": "farmer",
+         "mean_unmet_t": 15193,
+         "improvement_pct": 43.8,
+         "diff_ci_t": [
+          -11842,
+          -15735,
+          -8496
+         ],
+         "effect_r": 0.973,
+         "p_holm": 2.96e-22
+        },
+        {
+         "arm": "rebalance",
+         "mean_unmet_t": 18214,
+         "improvement_pct": 32.63,
+         "diff_ci_t": [
+          -8821,
+          -11025,
+          -6744
+         ],
+         "effect_r": 0.841,
+         "p_holm": 2.45e-16
+        },
+        {
+         "arm": "transfer",
+         "mean_unmet_t": 27035,
+         "improvement_pct": -0.0,
+         "diff_ci_t": [
+          0,
+          0,
+          0
+         ],
+         "effect_r": 0.0,
+         "p_holm": 1.0
+        }
+       ]
+      },
+      "warehouse": {
+       "no_mitigation_unmet_t": 39588,
+       "order": [
+        "sourcing",
+        "rebalance",
+        "transfer",
+        "route",
+        "farmer"
+       ],
+       "arms": [
+        {
+         "arm": "sourcing",
+         "mean_unmet_t": 10357,
+         "improvement_pct": 73.84,
+         "diff_ci_t": [
+          -29232,
+          -35204,
+          -23948
+         ],
+         "effect_r": 1.0,
+         "p_holm": 3.97e-32
+        },
+        {
+         "arm": "rebalance",
+         "mean_unmet_t": 24139,
+         "improvement_pct": 39.03,
+         "diff_ci_t": [
+          -15449,
+          -18416,
+          -12752
+         ],
+         "effect_r": 0.864,
+         "p_holm": 8.19e-24
+        },
+        {
+         "arm": "transfer",
+         "mean_unmet_t": 26231,
+         "improvement_pct": 33.74,
+         "diff_ci_t": [
+          -13357,
+          -19238,
+          -8225
+         ],
+         "effect_r": 0.508,
+         "p_holm": 7.01e-09
+        },
+        {
+         "arm": "route",
+         "mean_unmet_t": 39588,
+         "improvement_pct": -0.0,
+         "diff_ci_t": [
+          0,
+          0,
+          0
+         ],
+         "effect_r": 0.0,
+         "p_holm": 1.0
+        },
+        {
+         "arm": "farmer",
+         "mean_unmet_t": 39588,
+         "improvement_pct": -0.0,
+         "diff_ci_t": [
+          0,
+          0,
+          0
+         ],
+         "effect_r": 0.0,
+         "p_holm": 1.0
+        }
+       ]
+      },
+      "demand": {
+       "no_mitigation_unmet_t": 240837,
+       "order": [
+        "sourcing",
+        "rebalance",
+        "route",
+        "transfer",
+        "farmer"
+       ],
+       "arms": [
+        {
+         "arm": "sourcing",
+         "mean_unmet_t": 26348,
+         "improvement_pct": 89.06,
+         "diff_ci_t": [
+          -214489,
+          -231044,
+          -199018
+         ],
+         "effect_r": 1.0,
+         "p_holm": 5.26e-87
+        },
+        {
+         "arm": "rebalance",
+         "mean_unmet_t": 169195,
+         "improvement_pct": 29.75,
+         "diff_ci_t": [
+          -71642,
+          -76168,
+          -67322
+         ],
+         "effect_r": 0.994,
+         "p_holm": 6.68e-86
+        },
+        {
+         "arm": "route",
+         "mean_unmet_t": 240837,
+         "improvement_pct": -0.0,
+         "diff_ci_t": [
+          0,
+          0,
+          0
+         ],
+         "effect_r": 0.0,
+         "p_holm": 1.0
+        },
+        {
+         "arm": "transfer",
+         "mean_unmet_t": 240837,
+         "improvement_pct": -0.0,
+         "diff_ci_t": [
+          0,
+          0,
+          0
+         ],
+         "effect_r": 0.0,
+         "p_holm": 1.0
+        },
+        {
+         "arm": "farmer",
+         "mean_unmet_t": 240837,
+         "improvement_pct": -0.0,
+         "diff_ci_t": [
+          0,
+          0,
+          0
+         ],
+         "effect_r": 0.0,
+         "p_holm": 1.0
+        }
+       ]
+      }
+     },
+     "vs_model": {
+      "drought": {
+       "same_best": true,
+       "same_order": true,
+       "spearman": 1.0
+      },
+      "flood": {
+       "same_best": true,
+       "same_order": false,
+       "spearman": 0.9
+      },
+      "transport": {
+       "same_best": true,
+       "same_order": true,
+       "spearman": 1.0
+      },
+      "warehouse": {
+       "same_best": true,
+       "same_order": true,
+       "spearman": 1.0
+      },
+      "demand": {
+       "same_best": true,
+       "same_order": true,
+       "spearman": 1.0
+      }
+     }
+    },
+    "medium": {
+     "label": "Medium: the model's probability and severity as they are",
+     "ranking": {
+      "drought": {
+       "no_mitigation_unmet_t": 149358,
+       "order": [
+        "sourcing",
+        "rebalance",
+        "route",
+        "transfer",
+        "farmer"
+       ],
+       "arms": [
+        {
+         "arm": "sourcing",
+         "mean_unmet_t": 24466,
+         "improvement_pct": 83.62,
+         "diff_ci_t": [
+          -124892,
+          -138755,
+          -111680
+         ],
+         "effect_r": 1.0,
+         "p_holm": 3.94e-75
+        },
+        {
+         "arm": "rebalance",
+         "mean_unmet_t": 91580,
+         "improvement_pct": 38.68,
+         "diff_ci_t": [
+          -57778,
+          -63896,
+          -52002
+         ],
+         "effect_r": 0.862,
+         "p_holm": 2.88e-56
+        },
+        {
+         "arm": "route",
+         "mean_unmet_t": 149358,
+         "improvement_pct": -0.0,
+         "diff_ci_t": [
+          0,
+          0,
+          0
+         ],
+         "effect_r": 0.0,
+         "p_holm": 1.0
+        },
+        {
+         "arm": "transfer",
+         "mean_unmet_t": 149358,
+         "improvement_pct": -0.0,
+         "diff_ci_t": [
+          0,
+          0,
+          0
+         ],
+         "effect_r": 0.0,
+         "p_holm": 1.0
+        },
+        {
+         "arm": "farmer",
+         "mean_unmet_t": 149358,
+         "improvement_pct": -0.0,
+         "diff_ci_t": [
+          0,
+          0,
+          0
+         ],
+         "effect_r": 0.0,
+         "p_holm": 1.0
+        }
+       ]
+      },
+      "flood": {
+       "no_mitigation_unmet_t": 33999,
+       "order": [
+        "sourcing",
+        "rebalance",
+        "farmer",
+        "transfer",
+        "route"
+       ],
+       "arms": [
+        {
+         "arm": "sourcing",
+         "mean_unmet_t": 1435,
+         "improvement_pct": 95.78,
+         "diff_ci_t": [
+          -32565,
+          -38620,
+          -27202
+         ],
+         "effect_r": 1.0,
+         "p_holm": 3.59e-57
+        },
+        {
+         "arm": "rebalance",
+         "mean_unmet_t": 19574,
+         "improvement_pct": 42.43,
+         "diff_ci_t": [
+          -14426,
+          -16821,
+          -12326
+         ],
+         "effect_r": 0.72,
+         "p_holm": 1.44e-30
+        },
+        {
+         "arm": "farmer",
+         "mean_unmet_t": 24742,
+         "improvement_pct": 27.23,
+         "diff_ci_t": [
+          -9257,
+          -13144,
+          -5826
+         ],
+         "effect_r": 0.256,
+         "p_holm": 0.0007
+        },
+        {
+         "arm": "transfer",
+         "mean_unmet_t": 33999,
+         "improvement_pct": -0.0,
+         "diff_ci_t": [
+          0,
+          0,
+          0
+         ],
+         "effect_r": 0.0,
+         "p_holm": 1.0
+        },
+        {
+         "arm": "route",
+         "mean_unmet_t": 44584,
+         "improvement_pct": -31.13,
+         "diff_ci_t": [
+          10585,
+          2643,
+          17617
+         ],
+         "effect_r": -0.51,
+         "p_holm": 1.7e-16
+        }
+       ]
+      },
+      "transport": {
+       "no_mitigation_unmet_t": 43559,
+       "order": [
+        "route",
+        "sourcing",
+        "farmer",
+        "rebalance",
+        "transfer"
+       ],
+       "arms": [
+        {
+         "arm": "route",
+         "mean_unmet_t": 252,
+         "improvement_pct": 99.42,
+         "diff_ci_t": [
+          -43307,
+          -56448,
+          -32164
+         ],
+         "effect_r": 1.0,
+         "p_holm": 1.95e-38
+        },
+        {
+         "arm": "sourcing",
+         "mean_unmet_t": 10522,
+         "improvement_pct": 75.85,
+         "diff_ci_t": [
+          -33038,
+          -39737,
+          -26808
+         ],
+         "effect_r": 1.0,
+         "p_holm": 2.73e-38
+        },
+        {
+         "arm": "farmer",
+         "mean_unmet_t": 22203,
+         "improvement_pct": 49.03,
+         "diff_ci_t": [
+          -21357,
+          -26434,
+          -16854
+         ],
+         "effect_r": 0.97,
+         "p_holm": 2.25e-36
+        },
+        {
+         "arm": "rebalance",
+         "mean_unmet_t": 27106,
+         "improvement_pct": 37.77,
+         "diff_ci_t": [
+          -16453,
+          -19445,
+          -13597
+         ],
+         "effect_r": 0.896,
+         "p_holm": 7.72e-31
+        },
+        {
+         "arm": "transfer",
+         "mean_unmet_t": 43559,
+         "improvement_pct": -0.0,
+         "diff_ci_t": [
+          0,
+          0,
+          0
+         ],
+         "effect_r": 0.0,
+         "p_holm": 1.0
+        }
+       ]
+      },
+      "warehouse": {
+       "no_mitigation_unmet_t": 85904,
+       "order": [
+        "sourcing",
+        "rebalance",
+        "transfer",
+        "route",
+        "farmer"
+       ],
+       "arms": [
+        {
+         "arm": "sourcing",
+         "mean_unmet_t": 17946,
+         "improvement_pct": 79.11,
+         "diff_ci_t": [
+          -67958,
+          -77020,
+          -59571
+         ],
+         "effect_r": 1.0,
+         "p_holm": 8.98e-54
+        },
+        {
+         "arm": "rebalance",
+         "mean_unmet_t": 52926,
+         "improvement_pct": 38.39,
+         "diff_ci_t": [
+          -32978,
+          -36847,
+          -29159
+         ],
+         "effect_r": 0.914,
+         "p_holm": 6.62e-45
+        },
+        {
+         "arm": "transfer",
+         "mean_unmet_t": 59404,
+         "improvement_pct": 30.85,
+         "diff_ci_t": [
+          -26500,
+          -33766,
+          -19603
+         ],
+         "effect_r": 0.606,
+         "p_holm": 4.38e-21
+        },
+        {
+         "arm": "route",
+         "mean_unmet_t": 85904,
+         "improvement_pct": -0.0,
+         "diff_ci_t": [
+          0,
+          0,
+          0
+         ],
+         "effect_r": 0.0,
+         "p_holm": 1.0
+        },
+        {
+         "arm": "farmer",
+         "mean_unmet_t": 85904,
+         "improvement_pct": -0.0,
+         "diff_ci_t": [
+          0,
+          0,
+          0
+         ],
+         "effect_r": 0.0,
+         "p_holm": 1.0
+        }
+       ]
+      },
+      "demand": {
+       "no_mitigation_unmet_t": 240837,
+       "order": [
+        "sourcing",
+        "rebalance",
+        "route",
+        "transfer",
+        "farmer"
+       ],
+       "arms": [
+        {
+         "arm": "sourcing",
+         "mean_unmet_t": 26348,
+         "improvement_pct": 89.06,
+         "diff_ci_t": [
+          -214489,
+          -231044,
+          -199018
+         ],
+         "effect_r": 1.0,
+         "p_holm": 5.26e-87
+        },
+        {
+         "arm": "rebalance",
+         "mean_unmet_t": 169195,
+         "improvement_pct": 29.75,
+         "diff_ci_t": [
+          -71642,
+          -76168,
+          -67322
+         ],
+         "effect_r": 0.994,
+         "p_holm": 6.68e-86
+        },
+        {
+         "arm": "route",
+         "mean_unmet_t": 240837,
+         "improvement_pct": -0.0,
+         "diff_ci_t": [
+          0,
+          0,
+          0
+         ],
+         "effect_r": 0.0,
+         "p_holm": 1.0
+        },
+        {
+         "arm": "transfer",
+         "mean_unmet_t": 240837,
+         "improvement_pct": -0.0,
+         "diff_ci_t": [
+          0,
+          0,
+          0
+         ],
+         "effect_r": 0.0,
+         "p_holm": 1.0
+        },
+        {
+         "arm": "farmer",
+         "mean_unmet_t": 240837,
+         "improvement_pct": -0.0,
+         "diff_ci_t": [
+          0,
+          0,
+          0
+         ],
+         "effect_r": 0.0,
+         "p_holm": 1.0
+        }
+       ]
+      }
+     },
+     "vs_model": {
+      "drought": {
+       "same_best": true,
+       "same_order": true,
+       "spearman": 1.0
+      },
+      "flood": {
+       "same_best": true,
+       "same_order": true,
+       "spearman": 1.0
+      },
+      "transport": {
+       "same_best": true,
+       "same_order": true,
+       "spearman": 1.0
+      },
+      "warehouse": {
+       "same_best": true,
+       "same_order": true,
+       "spearman": 1.0
+      },
+      "demand": {
+       "same_best": true,
+       "same_order": true,
+       "spearman": 1.0
+      }
+     }
+    },
+    "high": {
+     "label": "High (illustrative): probability x 2 (at most 0.9), severity x 1.25 (at most 0.6)",
+     "prob_x": 2.0,
+     "sev_x": 1.25,
+     "ranking": {
+      "drought": {
+       "no_mitigation_unmet_t": 800897,
+       "order": [
+        "sourcing",
+        "rebalance",
+        "route",
+        "transfer",
+        "farmer"
+       ],
+       "arms": [
+        {
+         "arm": "sourcing",
+         "mean_unmet_t": 490827,
+         "improvement_pct": 38.72,
+         "diff_ci_t": [
+          -310070,
+          -328902,
+          -291374
+         ],
+         "effect_r": 1.0,
+         "p_holm": 1.64e-94
+        },
+        {
+         "arm": "rebalance",
+         "mean_unmet_t": 692462,
+         "improvement_pct": 13.54,
+         "diff_ci_t": [
+          -108435,
+          -115035,
+          -102011
+         ],
+         "effect_r": 0.982,
+         "p_holm": 6.5e-91
+        },
+        {
+         "arm": "route",
+         "mean_unmet_t": 800897,
+         "improvement_pct": -0.0,
+         "diff_ci_t": [
+          0,
+          0,
+          0
+         ],
+         "effect_r": 0.0,
+         "p_holm": 1.0
+        },
+        {
+         "arm": "transfer",
+         "mean_unmet_t": 800897,
+         "improvement_pct": -0.0,
+         "diff_ci_t": [
+          0,
+          0,
+          0
+         ],
+         "effect_r": 0.0,
+         "p_holm": 1.0
+        },
+        {
+         "arm": "farmer",
+         "mean_unmet_t": 800897,
+         "improvement_pct": -0.0,
+         "diff_ci_t": [
+          0,
+          0,
+          0
+         ],
+         "effect_r": 0.0,
+         "p_holm": 1.0
+        }
+       ]
+      },
+      "flood": {
+       "no_mitigation_unmet_t": 146896,
+       "order": [
+        "sourcing",
+        "rebalance",
+        "farmer",
+        "transfer",
+        "route"
+       ],
+       "arms": [
+        {
+         "arm": "sourcing",
+         "mean_unmet_t": 16102,
+         "improvement_pct": 89.04,
+         "diff_ci_t": [
+          -130794,
+          -141144,
+          -120179
+         ],
+         "effect_r": 1.0,
+         "p_holm": 4.35e-92
+        },
+        {
+         "arm": "rebalance",
+         "mean_unmet_t": 91334,
+         "improvement_pct": 37.82,
+         "diff_ci_t": [
+          -55562,
+          -59009,
+          -52007
+         ],
+         "effect_r": 0.972,
+         "p_holm": 1.22e-87
+        },
+        {
+         "arm": "farmer",
+         "mean_unmet_t": 121601,
+         "improvement_pct": 17.22,
+         "diff_ci_t": [
+          -25295,
+          -33700,
+          -17518
+         ],
+         "effect_r": 0.251,
+         "p_holm": 1.36e-05
+        },
+        {
+         "arm": "transfer",
+         "mean_unmet_t": 146896,
+         "improvement_pct": -0.0,
+         "diff_ci_t": [
+          0,
+          0,
+          0
+         ],
+         "effect_r": 0.0,
+         "p_holm": 1.0
+        },
+        {
+         "arm": "route",
+         "mean_unmet_t": 182123,
+         "improvement_pct": -23.98,
+         "diff_ci_t": [
+          35227,
+          16658,
+          53123
+         ],
+         "effect_r": -0.395,
+         "p_holm": 2.26e-14
+        }
+       ]
+      },
+      "transport": {
+       "no_mitigation_unmet_t": 93186,
+       "order": [
+        "route",
+        "sourcing",
+        "farmer",
+        "rebalance",
+        "transfer"
+       ],
+       "arms": [
+        {
+         "arm": "route",
+         "mean_unmet_t": 383,
+         "improvement_pct": 99.59,
+         "diff_ci_t": [
+          -92803,
+          -116701,
+          -70541
+         ],
+         "effect_r": 1.0,
+         "p_holm": 5.27e-54
+        },
+        {
+         "arm": "sourcing",
+         "mean_unmet_t": 34852,
+         "improvement_pct": 62.6,
+         "diff_ci_t": [
+          -58334,
+          -67160,
+          -49634
+         ],
+         "effect_r": 1.0,
+         "p_holm": 7.4e-54
+        },
+        {
+         "arm": "farmer",
+         "mean_unmet_t": 51707,
+         "improvement_pct": 44.51,
+         "diff_ci_t": [
+          -41479,
+          -50170,
+          -33381
+         ],
+         "effect_r": 0.954,
+         "p_holm": 4.71e-50
+        },
+        {
+         "arm": "rebalance",
+         "mean_unmet_t": 63975,
+         "improvement_pct": 31.35,
+         "diff_ci_t": [
+          -29211,
+          -33117,
+          -25355
+         ],
+         "effect_r": 0.962,
+         "p_holm": 5.7e-50
+        },
+        {
+         "arm": "transfer",
+         "mean_unmet_t": 93186,
+         "improvement_pct": -0.0,
+         "diff_ci_t": [
+          0,
+          0,
+          0
+         ],
+         "effect_r": 0.0,
+         "p_holm": 1.0
+        }
+       ]
+      },
+      "warehouse": {
+       "no_mitigation_unmet_t": 251766,
+       "order": [
+        "sourcing",
+        "transfer",
+        "rebalance",
+        "route",
+        "farmer"
+       ],
+       "arms": [
+        {
+         "arm": "sourcing",
+         "mean_unmet_t": 83072,
+         "improvement_pct": 67.0,
+         "diff_ci_t": [
+          -168694,
+          -183031,
+          -154787
+         ],
+         "effect_r": 0.998,
+         "p_holm": 1.36e-82
+        },
+        {
+         "arm": "transfer",
+         "mean_unmet_t": 185651,
+         "improvement_pct": 26.26,
+         "diff_ci_t": [
+          -66115,
+          -80593,
+          -52041
+         ],
+         "effect_r": 0.648,
+         "p_holm": 1.91e-35
+        },
+        {
+         "arm": "rebalance",
+         "mean_unmet_t": 189583,
+         "improvement_pct": 24.7,
+         "diff_ci_t": [
+          -62182,
+          -66883,
+          -57230
+         ],
+         "effect_r": 0.965,
+         "p_holm": 4.17e-77
+        },
+        {
+         "arm": "route",
+         "mean_unmet_t": 251766,
+         "improvement_pct": -0.0,
+         "diff_ci_t": [
+          0,
+          0,
+          0
+         ],
+         "effect_r": 0.0,
+         "p_holm": 1.0
+        },
+        {
+         "arm": "farmer",
+         "mean_unmet_t": 251766,
+         "improvement_pct": -0.0,
+         "diff_ci_t": [
+          0,
+          0,
+          0
+         ],
+         "effect_r": 0.0,
+         "p_holm": 1.0
+        }
+       ]
+      },
+      "demand": {
+       "no_mitigation_unmet_t": 240837,
+       "order": [
+        "sourcing",
+        "rebalance",
+        "route",
+        "transfer",
+        "farmer"
+       ],
+       "arms": [
+        {
+         "arm": "sourcing",
+         "mean_unmet_t": 26348,
+         "improvement_pct": 89.06,
+         "diff_ci_t": [
+          -214489,
+          -231044,
+          -199018
+         ],
+         "effect_r": 1.0,
+         "p_holm": 4.65e-87
+        },
+        {
+         "arm": "rebalance",
+         "mean_unmet_t": 169195,
+         "improvement_pct": 29.75,
+         "diff_ci_t": [
+          -71642,
+          -76168,
+          -67322
+         ],
+         "effect_r": 0.994,
+         "p_holm": 5.89e-86
+        },
+        {
+         "arm": "route",
+         "mean_unmet_t": 240837,
+         "improvement_pct": -0.0,
+         "diff_ci_t": [
+          0,
+          0,
+          0
+         ],
+         "effect_r": 0.0,
+         "p_holm": 1.0
+        },
+        {
+         "arm": "transfer",
+         "mean_unmet_t": 240837,
+         "improvement_pct": -0.0,
+         "diff_ci_t": [
+          0,
+          0,
+          0
+         ],
+         "effect_r": 0.0,
+         "p_holm": 1.0
+        },
+        {
+         "arm": "farmer",
+         "mean_unmet_t": 240837,
+         "improvement_pct": -0.0,
+         "diff_ci_t": [
+          0,
+          0,
+          0
+         ],
+         "effect_r": 0.0,
+         "p_holm": 1.0
+        }
+       ]
+      }
+     },
+     "vs_model": {
+      "drought": {
+       "same_best": true,
+       "same_order": true,
+       "spearman": 1.0
+      },
+      "flood": {
+       "same_best": true,
+       "same_order": true,
+       "spearman": 1.0
+      },
+      "transport": {
+       "same_best": true,
+       "same_order": true,
+       "spearman": 1.0
+      },
+      "warehouse": {
+       "same_best": true,
+       "same_order": false,
+       "spearman": 0.9
+      },
+      "demand": {
+       "same_best": true,
+       "same_order": true,
+       "spearman": 1.0
+      }
+     }
+    }
+   },
+   "convergence": {
+    "mean_unmet_pct": {
+     "500": [
+      0.0439,
+      0.0253,
+      0.067
+     ],
+     "1000": [
+      0.0411,
+      0.0277,
+      0.0567
+     ],
+     "2000": [
+      0.0683,
+      0.0513,
+      0.0861
+     ],
+     "4000": [
+      0.0673,
+      0.0558,
+      0.0796
+     ]
+    },
+    "p_over_1pct": {
+     "500": 0.014,
+     "1000": 0.014,
+     "2000": 0.023,
+     "4000": 0.0222
+    },
+    "best_arm_gap": {
+     "drought": {
+      "arm": "sourcing",
+      "unmet_diff_t": {
+       "500": [
+        -124138,
+        -138614,
+        -110166
+       ],
+       "1000": [
+        -118184,
+        -128730,
+        -108235
+       ],
+       "2000": [
+        -124415,
+        -131219,
+        -117128
+       ],
+       "4000": [
+        -119451,
+        -124487,
+        -114883
+       ]
+      }
+     },
+     "flood": {
+      "arm": "sourcing",
+      "unmet_diff_t": {
+       "500": [
+        -32166,
+        -38328,
+        -26401
+       ],
+       "1000": [
+        -31135,
+        -35304,
+        -27195
+       ],
+       "2000": [
+        -35617,
+        -38675,
+        -32489
+       ],
+       "4000": [
+        -36269,
+        -38608,
+        -33954
+       ]
+      }
+     },
+     "transport": {
+      "arm": "route",
+      "unmet_diff_t": {
+       "500": [
+        -45269,
+        -60224,
+        -32676
+       ],
+       "1000": [
+        -45939,
+        -56812,
+        -36682
+       ],
+       "2000": [
+        -48591,
+        -56245,
+        -41557
+       ],
+       "4000": [
+        -43860,
+        -48689,
+        -39319
+       ]
+      }
+     },
+     "warehouse": {
+      "arm": "sourcing",
+      "unmet_diff_t": {
+       "500": [
+        -70137,
+        -79698,
+        -60599
+       ],
+       "1000": [
+        -69254,
+        -76552,
+        -62487
+       ],
+       "2000": [
+        -69984,
+        -74896,
+        -65247
+       ],
+       "4000": [
+        -70641,
+        -73928,
+        -67184
+       ]
+      }
+     },
+     "demand": {
+      "arm": "sourcing",
+      "unmet_diff_t": {
+       "500": [
+        -218719,
+        -237458,
+        -200584
+       ],
+       "1000": [
+        -211490,
+        -223647,
+        -199418
+       ],
+       "2000": [
+        -208800,
+        -216852,
+        -200092
+       ],
+       "4000": [
+        -205791,
+        -211865,
+        -199915
+       ]
+      }
+     }
+    }
+   }
+  },
+  "Wheat": {
+   "states": [
+    {
+     "state": "Punjab",
+     "p_model": 0.081,
+     "p_historical": 0.0503,
+     "n_records": 199,
+     "sev": 0.2186
+    },
+    {
+     "state": "Haryana",
+     "p_model": 0.0507,
+     "p_historical": 0.0103,
+     "n_records": 194,
+     "sev": 0.199
+    },
+    {
+     "state": "Madhya Pradesh",
+     "p_model": 0.089,
+     "p_historical": 0.0844,
+     "n_records": 462,
+     "sev": 0.2251
+    },
+    {
+     "state": "Rajasthan",
+     "p_model": 0.0579,
+     "p_historical": 0.0337,
+     "n_records": 297,
+     "sev": 0.2233
+    },
+    {
+     "state": "Uttar Pradesh",
+     "p_model": 0.0397,
+     "p_historical": 0.0074,
+     "n_records": 675,
+     "sev": 0.25
+    }
+   ],
+   "model": {
+    "drought": {
+     "no_mitigation_unmet_t": 14710,
+     "order": [
+      "sourcing",
+      "route",
+      "transfer",
+      "rebalance",
+      "farmer"
+     ],
+     "arms": [
+      {
+       "arm": "sourcing",
+       "mean_unmet_t": 14699,
+       "improvement_pct": 0.08,
+       "diff_ci_t": [
+        -11,
+        -28,
+        0
+       ],
+       "effect_r": 1.0,
+       "p_holm": 1.0
+      },
+      {
+       "arm": "route",
+       "mean_unmet_t": 14710,
+       "improvement_pct": -0.0,
+       "diff_ci_t": [
+        0,
+        0,
+        0
+       ],
+       "effect_r": 0.0,
+       "p_holm": 1.0
+      },
+      {
+       "arm": "transfer",
+       "mean_unmet_t": 14710,
+       "improvement_pct": -0.0,
+       "diff_ci_t": [
+        0,
+        0,
+        0
+       ],
+       "effect_r": 0.0,
+       "p_holm": 1.0
+      },
+      {
+       "arm": "rebalance",
+       "mean_unmet_t": 14710,
+       "improvement_pct": -0.0,
+       "diff_ci_t": [
+        0,
+        0,
+        0
+       ],
+       "effect_r": 0.0,
+       "p_holm": 1.0
+      },
+      {
+       "arm": "farmer",
+       "mean_unmet_t": 14710,
+       "improvement_pct": -0.0,
+       "diff_ci_t": [
+        0,
+        0,
+        0
+       ],
+       "effect_r": 0.0,
+       "p_holm": 1.0
+      }
+     ]
+    },
+    "flood": {
+     "no_mitigation_unmet_t": 940,
+     "order": [
+      "route",
+      "sourcing",
+      "farmer",
+      "transfer",
+      "rebalance"
+     ],
+     "arms": [
+      {
+       "arm": "route",
+       "mean_unmet_t": 0,
+       "improvement_pct": 100.0,
+       "diff_ci_t": [
+        -940,
+        -1856,
+        -217
+       ],
+       "effect_r": 1.0,
+       "p_holm": 0.12
+      },
+      {
+       "arm": "sourcing",
+       "mean_unmet_t": 273,
+       "improvement_pct": 70.95,
+       "diff_ci_t": [
+        -667,
+        -1295,
+        -154
+       ],
+       "effect_r": 1.0,
+       "p_holm": 0.12
+      },
+      {
+       "arm": "farmer",
+       "mean_unmet_t": 914,
+       "improvement_pct": 2.7,
+       "diff_ci_t": [
+        -25,
+        -51,
+        -6
+       ],
+       "effect_r": 1.0,
+       "p_holm": 1.0
+      },
+      {
+       "arm": "transfer",
+       "mean_unmet_t": 940,
+       "improvement_pct": -0.0,
+       "diff_ci_t": [
+        0,
+        0,
+        0
+       ],
+       "effect_r": 0.0,
+       "p_holm": 1.0
+      },
+      {
+       "arm": "rebalance",
+       "mean_unmet_t": 940,
+       "improvement_pct": -0.0,
+       "diff_ci_t": [
+        0,
+        0,
+        0
+       ],
+       "effect_r": 0.0,
+       "p_holm": 1.0
+      }
+     ]
+    },
+    "transport": {
+     "no_mitigation_unmet_t": 34052,
+     "order": [
+      "route",
+      "farmer",
+      "sourcing",
+      "transfer",
+      "rebalance"
+     ],
+     "arms": [
+      {
+       "arm": "route",
+       "mean_unmet_t": 184,
+       "improvement_pct": 99.46,
+       "diff_ci_t": [
+        -33868,
+        -56442,
+        -15556
+       ],
+       "effect_r": 1.0,
+       "p_holm": 0.00116
+      },
+      {
+       "arm": "farmer",
+       "mean_unmet_t": 25868,
+       "improvement_pct": 24.04,
+       "diff_ci_t": [
+        -8185,
+        -13291,
+        -3886
+       ],
+       "effect_r": 1.0,
+       "p_holm": 0.00116
+      },
+      {
+       "arm": "sourcing",
+       "mean_unmet_t": 33743,
+       "improvement_pct": 0.91,
+       "diff_ci_t": [
+        -309,
+        -626,
+        -102
+       ],
+       "effect_r": 0.948,
+       "p_holm": 0.0184
+      },
+      {
+       "arm": "transfer",
+       "mean_unmet_t": 34052,
+       "improvement_pct": -0.0,
+       "diff_ci_t": [
+        0,
+        0,
+        0
+       ],
+       "effect_r": 0.0,
+       "p_holm": 1.0
+      },
+      {
+       "arm": "rebalance",
+       "mean_unmet_t": 34053,
+       "improvement_pct": -0.0,
+       "diff_ci_t": [
+        1,
+        0,
+        1
+       ],
+       "effect_r": -1.0,
+       "p_holm": 1.0
+      }
+     ]
+    },
+    "warehouse": {
+     "no_mitigation_unmet_t": 30944,
+     "order": [
+      "transfer",
+      "sourcing",
+      "route",
+      "rebalance",
+      "farmer"
+     ],
+     "arms": [
+      {
+       "arm": "transfer",
+       "mean_unmet_t": 13904,
+       "improvement_pct": 55.07,
+       "diff_ci_t": [
+        -17040,
+        -30026,
+        -5818
+       ],
+       "effect_r": 0.483,
+       "p_holm": 1.0
+      },
+      {
+       "arm": "sourcing",
+       "mean_unmet_t": 30709,
+       "improvement_pct": 0.76,
+       "diff_ci_t": [
+        -234,
+        -456,
+        -71
+       ],
+       "effect_r": 0.949,
+       "p_holm": 0.101
+      },
+      {
+       "arm": "route",
+       "mean_unmet_t": 30944,
+       "improvement_pct": -0.0,
+       "diff_ci_t": [
+        0,
+        0,
+        0
+       ],
+       "effect_r": 0.0,
+       "p_holm": 1.0
+      },
+      {
+       "arm": "rebalance",
+       "mean_unmet_t": 30944,
+       "improvement_pct": -0.0,
+       "diff_ci_t": [
+        0,
+        0,
+        0
+       ],
+       "effect_r": 0.0,
+       "p_holm": 1.0
+      },
+      {
+       "arm": "farmer",
+       "mean_unmet_t": 30944,
+       "improvement_pct": -0.0,
+       "diff_ci_t": [
+        0,
+        0,
+        0
+       ],
+       "effect_r": 0.0,
+       "p_holm": 1.0
+      }
+     ]
+    },
+    "demand": {
+     "no_mitigation_unmet_t": 12584,
+     "order": [
+      "sourcing",
+      "route",
+      "transfer",
+      "rebalance",
+      "farmer"
+     ],
+     "arms": [
+      {
+       "arm": "sourcing",
+       "mean_unmet_t": 11091,
+       "improvement_pct": 11.86,
+       "diff_ci_t": [
+        -1493,
+        -2134,
+        -929
+       ],
+       "effect_r": 0.957,
+       "p_holm": 3.29e-06
+      },
+      {
+       "arm": "route",
+       "mean_unmet_t": 12584,
+       "improvement_pct": -0.0,
+       "diff_ci_t": [
+        0,
+        0,
+        0
+       ],
+       "effect_r": 0.0,
+       "p_holm": 1.0
+      },
+      {
+       "arm": "transfer",
+       "mean_unmet_t": 12584,
+       "improvement_pct": -0.0,
+       "diff_ci_t": [
+        0,
+        0,
+        0
+       ],
+       "effect_r": 0.0,
+       "p_holm": 1.0
+      },
+      {
+       "arm": "rebalance",
+       "mean_unmet_t": 12584,
+       "improvement_pct": -0.0,
+       "diff_ci_t": [
+        0,
+        0,
+        0
+       ],
+       "effect_r": 0.0,
+       "p_holm": 1.0
+      },
+      {
+       "arm": "farmer",
+       "mean_unmet_t": 12584,
+       "improvement_pct": -0.0,
+       "diff_ci_t": [
+        0,
+        0,
+        0
+       ],
+       "effect_r": 0.0,
+       "p_holm": 1.0
+      }
+     ]
+    }
+   },
+   "historical": {
+    "ranking": {
+     "drought": {
+      "no_mitigation_unmet_t": 4380,
+      "order": [
+       "sourcing",
+       "route",
+       "transfer",
+       "rebalance",
+       "farmer"
+      ],
+      "arms": [
+       {
+        "arm": "sourcing",
+        "mean_unmet_t": 4380,
+        "improvement_pct": -0.0,
+        "diff_ci_t": [
+         0,
+         0,
+         0
+        ],
+        "effect_r": 0.0,
+        "p_holm": 1.0
+       },
+       {
+        "arm": "route",
+        "mean_unmet_t": 4380,
+        "improvement_pct": -0.0,
+        "diff_ci_t": [
+         0,
+         0,
+         0
+        ],
+        "effect_r": 0.0,
+        "p_holm": 1.0
+       },
+       {
+        "arm": "transfer",
+        "mean_unmet_t": 4380,
+        "improvement_pct": -0.0,
+        "diff_ci_t": [
+         0,
+         0,
+         0
+        ],
+        "effect_r": 0.0,
+        "p_holm": 1.0
+       },
+       {
+        "arm": "rebalance",
+        "mean_unmet_t": 4380,
+        "improvement_pct": -0.0,
+        "diff_ci_t": [
+         0,
+         0,
+         0
+        ],
+        "effect_r": 0.0,
+        "p_holm": 1.0
+       },
+       {
+        "arm": "farmer",
+        "mean_unmet_t": 4380,
+        "improvement_pct": -0.0,
+        "diff_ci_t": [
+         0,
+         0,
+         0
+        ],
+        "effect_r": 0.0,
+        "p_holm": 1.0
+       }
+      ]
+     },
+     "flood": {
+      "no_mitigation_unmet_t": 747,
+      "order": [
+       "route",
+       "sourcing",
+       "farmer",
+       "transfer",
+       "rebalance"
+      ],
+      "arms": [
+       {
+        "arm": "route",
+        "mean_unmet_t": 0,
+        "improvement_pct": 100.0,
+        "diff_ci_t": [
+         -747,
+         -1615,
+         -94
+        ],
+        "effect_r": 1.0,
+        "p_holm": 1.0
+       },
+       {
+        "arm": "sourcing",
+        "mean_unmet_t": 232,
+        "improvement_pct": 68.97,
+        "diff_ci_t": [
+         -515,
+         -1081,
+         -94
+        ],
+        "effect_r": 1.0,
+        "p_holm": 1.0
+       },
+       {
+        "arm": "farmer",
+        "mean_unmet_t": 727,
+        "improvement_pct": 2.59,
+        "diff_ci_t": [
+         -19,
+         -44,
+         -1
+        ],
+        "effect_r": 1.0,
+        "p_holm": 1.0
+       },
+       {
+        "arm": "transfer",
+        "mean_unmet_t": 747,
+        "improvement_pct": -0.0,
+        "diff_ci_t": [
+         0,
+         0,
+         0
+        ],
+        "effect_r": 0.0,
+        "p_holm": 1.0
+       },
+       {
+        "arm": "rebalance",
+        "mean_unmet_t": 747,
+        "improvement_pct": -0.0,
+        "diff_ci_t": [
+         0,
+         0,
+         0
+        ],
+        "effect_r": 0.0,
+        "p_holm": 1.0
+       }
+      ]
+     },
+     "transport": {
+      "no_mitigation_unmet_t": 11907,
+      "order": [
+       "route",
+       "farmer",
+       "sourcing",
+       "transfer",
+       "rebalance"
+      ],
+      "arms": [
+       {
+        "arm": "route",
+        "mean_unmet_t": 0,
+        "improvement_pct": 100.0,
+        "diff_ci_t": [
+         -11907,
+         -23881,
+         -3183
+        ],
+        "effect_r": 1.0,
+        "p_holm": 0.0897
+       },
+       {
+        "arm": "farmer",
+        "mean_unmet_t": 7831,
+        "improvement_pct": 34.23,
+        "diff_ci_t": [
+         -4075,
+         -7844,
+         -1111
+        ],
+        "effect_r": 1.0,
+        "p_holm": 0.0897
+       },
+       {
+        "arm": "sourcing",
+        "mean_unmet_t": 11653,
+        "improvement_pct": 2.13,
+        "diff_ci_t": [
+         -254,
+         -567,
+         -53
+        ],
+        "effect_r": 0.978,
+        "p_holm": 0.0684
+       },
+       {
+        "arm": "transfer",
+        "mean_unmet_t": 11907,
+        "improvement_pct": -0.0,
+        "diff_ci_t": [
+         0,
+         0,
+         0
+        ],
+        "effect_r": 0.0,
+        "p_holm": 1.0
+       },
+       {
+        "arm": "rebalance",
+        "mean_unmet_t": 11907,
+        "improvement_pct": -0.0,
+        "diff_ci_t": [
+         0,
+         0,
+         1
+        ],
+        "effect_r": -1.0,
+        "p_holm": 1.0
+       }
+      ]
+     },
+     "warehouse": {
+      "no_mitigation_unmet_t": 13834,
+      "order": [
+       "transfer",
+       "sourcing",
+       "route",
+       "rebalance",
+       "farmer"
+      ],
+      "arms": [
+       {
+        "arm": "transfer",
+        "mean_unmet_t": 4596,
+        "improvement_pct": 66.78,
+        "diff_ci_t": [
+         -9239,
+         -17458,
+         -2149
+        ],
+        "effect_r": 0.413,
+        "p_holm": 1.0
+       },
+       {
+        "arm": "sourcing",
+        "mean_unmet_t": 13756,
+        "improvement_pct": 0.57,
+        "diff_ci_t": [
+         -79,
+         -177,
+         -8
+        ],
+        "effect_r": 0.889,
+        "p_holm": 1.0
+       },
+       {
+        "arm": "route",
+        "mean_unmet_t": 13834,
+        "improvement_pct": -0.0,
+        "diff_ci_t": [
+         0,
+         0,
+         0
+        ],
+        "effect_r": 0.0,
+        "p_holm": 1.0
+       },
+       {
+        "arm": "rebalance",
+        "mean_unmet_t": 13834,
+        "improvement_pct": -0.0,
+        "diff_ci_t": [
+         0,
+         0,
+         0
+        ],
+        "effect_r": 0.0,
+        "p_holm": 1.0
+       },
+       {
+        "arm": "farmer",
+        "mean_unmet_t": 13834,
+        "improvement_pct": -0.0,
+        "diff_ci_t": [
+         0,
+         0,
+         0
+        ],
+        "effect_r": 0.0,
+        "p_holm": 1.0
+       }
+      ]
+     },
+     "demand": {
+      "no_mitigation_unmet_t": 12584,
+      "order": [
+       "sourcing",
+       "route",
+       "transfer",
+       "rebalance",
+       "farmer"
+      ],
+      "arms": [
+       {
+        "arm": "sourcing",
+        "mean_unmet_t": 11091,
+        "improvement_pct": 11.86,
+        "diff_ci_t": [
+         -1493,
+         -2134,
+         -929
+        ],
+        "effect_r": 0.957,
+        "p_holm": 3.29e-06
+       },
+       {
+        "arm": "route",
+        "mean_unmet_t": 12584,
+        "improvement_pct": -0.0,
+        "diff_ci_t": [
+         0,
+         0,
+         0
+        ],
+        "effect_r": 0.0,
+        "p_holm": 1.0
+       },
+       {
+        "arm": "transfer",
+        "mean_unmet_t": 12584,
+        "improvement_pct": -0.0,
+        "diff_ci_t": [
+         0,
+         0,
+         0
+        ],
+        "effect_r": 0.0,
+        "p_holm": 1.0
+       },
+       {
+        "arm": "rebalance",
+        "mean_unmet_t": 12584,
+        "improvement_pct": -0.0,
+        "diff_ci_t": [
+         0,
+         0,
+         0
+        ],
+        "effect_r": 0.0,
+        "p_holm": 1.0
+       },
+       {
+        "arm": "farmer",
+        "mean_unmet_t": 12584,
+        "improvement_pct": -0.0,
+        "diff_ci_t": [
+         0,
+         0,
+         0
+        ],
+        "effect_r": 0.0,
+        "p_holm": 1.0
+       }
+      ]
+     }
+    },
+    "vs_model": {
+     "drought": {
+      "same_best": true,
+      "same_order": true,
+      "spearman": 1.0
+     },
+     "flood": {
+      "same_best": true,
+      "same_order": true,
+      "spearman": 1.0
+     },
+     "transport": {
+      "same_best": true,
+      "same_order": true,
+      "spearman": 1.0
+     },
+     "warehouse": {
+      "same_best": true,
+      "same_order": true,
+      "spearman": 1.0
+     },
+     "demand": {
+      "same_best": true,
+      "same_order": true,
+      "spearman": 1.0
+     }
+    }
+   },
+   "levels": {
+    "low": {
+     "label": "Low (illustrative): probability x 0.5, severity x 0.75",
+     "prob_x": 0.5,
+     "sev_x": 0.75,
+     "ranking": {
+      "drought": {
+       "no_mitigation_unmet_t": 287,
+       "order": [
+        "sourcing",
+        "route",
+        "transfer",
+        "rebalance",
+        "farmer"
+       ],
+       "arms": [
+        {
+         "arm": "sourcing",
+         "mean_unmet_t": 287,
+         "improvement_pct": -0.0,
+         "diff_ci_t": [
+          0,
+          0,
+          0
+         ],
+         "effect_r": 0.0,
+         "p_holm": 1.0
+        },
+        {
+         "arm": "route",
+         "mean_unmet_t": 287,
+         "improvement_pct": -0.0,
+         "diff_ci_t": [
+          0,
+          0,
+          0
+         ],
+         "effect_r": 0.0,
+         "p_holm": 1.0
+        },
+        {
+         "arm": "transfer",
+         "mean_unmet_t": 287,
+         "improvement_pct": -0.0,
+         "diff_ci_t": [
+          0,
+          0,
+          0
+         ],
+         "effect_r": 0.0,
+         "p_holm": 1.0
+        },
+        {
+         "arm": "rebalance",
+         "mean_unmet_t": 287,
+         "improvement_pct": -0.0,
+         "diff_ci_t": [
+          0,
+          0,
+          0
+         ],
+         "effect_r": 0.0,
+         "p_holm": 1.0
+        },
+        {
+         "arm": "farmer",
+         "mean_unmet_t": 287,
+         "improvement_pct": -0.0,
+         "diff_ci_t": [
+          0,
+          0,
+          0
+         ],
+         "effect_r": 0.0,
+         "p_holm": 1.0
+        }
+       ]
+      },
+      "flood": {
+       "no_mitigation_unmet_t": 453,
+       "order": [
+        "route",
+        "sourcing",
+        "farmer",
+        "transfer",
+        "rebalance"
+       ],
+       "arms": [
+        {
+         "arm": "route",
+         "mean_unmet_t": 0,
+         "improvement_pct": 100.0,
+         "diff_ci_t": [
+          -453,
+          -1118,
+          -7
+         ],
+         "effect_r": 1.0,
+         "p_holm": 1.0
+        },
+        {
+         "arm": "sourcing",
+         "mean_unmet_t": 157,
+         "improvement_pct": 65.43,
+         "diff_ci_t": [
+          -296,
+          -767,
+          -7
+         ],
+         "effect_r": 1.0,
+         "p_holm": 1.0
+        },
+        {
+         "arm": "farmer",
+         "mean_unmet_t": 439,
+         "improvement_pct": 3.2,
+         "diff_ci_t": [
+          -15,
+          -36,
+          0
+         ],
+         "effect_r": 1.0,
+         "p_holm": 1.0
+        },
+        {
+         "arm": "transfer",
+         "mean_unmet_t": 453,
+         "improvement_pct": -0.0,
+         "diff_ci_t": [
+          0,
+          0,
+          0
+         ],
+         "effect_r": 0.0,
+         "p_holm": 1.0
+        },
+        {
+         "arm": "rebalance",
+         "mean_unmet_t": 453,
+         "improvement_pct": -0.0,
+         "diff_ci_t": [
+          0,
+          0,
+          0
+         ],
+         "effect_r": 0.0,
+         "p_holm": 1.0
+        }
+       ]
+      },
+      "transport": {
+       "no_mitigation_unmet_t": 5647,
+       "order": [
+        "route",
+        "farmer",
+        "sourcing",
+        "transfer",
+        "rebalance"
+       ],
+       "arms": [
+        {
+         "arm": "route",
+         "mean_unmet_t": 0,
+         "improvement_pct": 100.0,
+         "diff_ci_t": [
+          -5647,
+          -11933,
+          -786
+         ],
+         "effect_r": 1.0,
+         "p_holm": 0.273
+        },
+        {
+         "arm": "farmer",
+         "mean_unmet_t": 2533,
+         "improvement_pct": 55.15,
+         "diff_ci_t": [
+          -3115,
+          -6539,
+          -408
+         ],
+         "effect_r": 1.0,
+         "p_holm": 0.273
+        },
+        {
+         "arm": "sourcing",
+         "mean_unmet_t": 5429,
+         "improvement_pct": 3.87,
+         "diff_ci_t": [
+          -219,
+          -530,
+          -30
+         ],
+         "effect_r": 1.0,
+         "p_holm": 0.512
+        },
+        {
+         "arm": "transfer",
+         "mean_unmet_t": 5647,
+         "improvement_pct": -0.0,
+         "diff_ci_t": [
+          0,
+          0,
+          0
+         ],
+         "effect_r": 0.0,
+         "p_holm": 1.0
+        },
+        {
+         "arm": "rebalance",
+         "mean_unmet_t": 5648,
+         "improvement_pct": -0.01,
+         "diff_ci_t": [
+          0,
+          0,
+          1
+         ],
+         "effect_r": -1.0,
+         "p_holm": 1.0
+        }
+       ]
+      },
+      "warehouse": {
+       "no_mitigation_unmet_t": 7766,
+       "order": [
+        "transfer",
+        "sourcing",
+        "route",
+        "rebalance",
+        "farmer"
+       ],
+       "arms": [
+        {
+         "arm": "transfer",
+         "mean_unmet_t": 2815,
+         "improvement_pct": 63.75,
+         "diff_ci_t": [
+          -4951,
+          -11782,
+          289
+         ],
+         "effect_r": 0.123,
+         "p_holm": 1.0
+        },
+        {
+         "arm": "sourcing",
+         "mean_unmet_t": 7733,
+         "improvement_pct": 0.43,
+         "diff_ci_t": [
+          -33,
+          -87,
+          0
+         ],
+         "effect_r": 0.8,
+         "p_holm": 1.0
+        },
+        {
+         "arm": "route",
+         "mean_unmet_t": 7766,
+         "improvement_pct": -0.0,
+         "diff_ci_t": [
+          0,
+          0,
+          0
+         ],
+         "effect_r": 0.0,
+         "p_holm": 1.0
+        },
+        {
+         "arm": "rebalance",
+         "mean_unmet_t": 7766,
+         "improvement_pct": -0.0,
+         "diff_ci_t": [
+          0,
+          0,
+          0
+         ],
+         "effect_r": 0.0,
+         "p_holm": 1.0
+        },
+        {
+         "arm": "farmer",
+         "mean_unmet_t": 7766,
+         "improvement_pct": -0.0,
+         "diff_ci_t": [
+          0,
+          0,
+          0
+         ],
+         "effect_r": 0.0,
+         "p_holm": 1.0
+        }
+       ]
+      },
+      "demand": {
+       "no_mitigation_unmet_t": 12584,
+       "order": [
+        "sourcing",
+        "route",
+        "transfer",
+        "rebalance",
+        "farmer"
+       ],
+       "arms": [
+        {
+         "arm": "sourcing",
+         "mean_unmet_t": 11091,
+         "improvement_pct": 11.86,
+         "diff_ci_t": [
+          -1493,
+          -2134,
+          -929
+         ],
+         "effect_r": 0.957,
+         "p_holm": 3.29e-06
+        },
+        {
+         "arm": "route",
+         "mean_unmet_t": 12584,
+         "improvement_pct": -0.0,
+         "diff_ci_t": [
+          0,
+          0,
+          0
+         ],
+         "effect_r": 0.0,
+         "p_holm": 1.0
+        },
+        {
+         "arm": "transfer",
+         "mean_unmet_t": 12584,
+         "improvement_pct": -0.0,
+         "diff_ci_t": [
+          0,
+          0,
+          0
+         ],
+         "effect_r": 0.0,
+         "p_holm": 1.0
+        },
+        {
+         "arm": "rebalance",
+         "mean_unmet_t": 12584,
+         "improvement_pct": -0.0,
+         "diff_ci_t": [
+          0,
+          0,
+          0
+         ],
+         "effect_r": 0.0,
+         "p_holm": 1.0
+        },
+        {
+         "arm": "farmer",
+         "mean_unmet_t": 12584,
+         "improvement_pct": -0.0,
+         "diff_ci_t": [
+          0,
+          0,
+          0
+         ],
+         "effect_r": 0.0,
+         "p_holm": 1.0
+        }
+       ]
+      }
+     },
+     "vs_model": {
+      "drought": {
+       "same_best": true,
+       "same_order": true,
+       "spearman": 1.0
+      },
+      "flood": {
+       "same_best": true,
+       "same_order": true,
+       "spearman": 1.0
+      },
+      "transport": {
+       "same_best": true,
+       "same_order": true,
+       "spearman": 1.0
+      },
+      "warehouse": {
+       "same_best": true,
+       "same_order": true,
+       "spearman": 1.0
+      },
+      "demand": {
+       "same_best": true,
+       "same_order": true,
+       "spearman": 1.0
+      }
+     }
+    },
+    "medium": {
+     "label": "Medium: the model's probability and severity as they are",
+     "ranking": {
+      "drought": {
+       "no_mitigation_unmet_t": 14710,
+       "order": [
+        "sourcing",
+        "route",
+        "transfer",
+        "rebalance",
+        "farmer"
+       ],
+       "arms": [
+        {
+         "arm": "sourcing",
+         "mean_unmet_t": 14699,
+         "improvement_pct": 0.08,
+         "diff_ci_t": [
+          -11,
+          -28,
+          0
+         ],
+         "effect_r": 1.0,
+         "p_holm": 1.0
+        },
+        {
+         "arm": "route",
+         "mean_unmet_t": 14710,
+         "improvement_pct": -0.0,
+         "diff_ci_t": [
+          0,
+          0,
+          0
+         ],
+         "effect_r": 0.0,
+         "p_holm": 1.0
+        },
+        {
+         "arm": "transfer",
+         "mean_unmet_t": 14710,
+         "improvement_pct": -0.0,
+         "diff_ci_t": [
+          0,
+          0,
+          0
+         ],
+         "effect_r": 0.0,
+         "p_holm": 1.0
+        },
+        {
+         "arm": "rebalance",
+         "mean_unmet_t": 14710,
+         "improvement_pct": -0.0,
+         "diff_ci_t": [
+          0,
+          0,
+          0
+         ],
+         "effect_r": 0.0,
+         "p_holm": 1.0
+        },
+        {
+         "arm": "farmer",
+         "mean_unmet_t": 14710,
+         "improvement_pct": -0.0,
+         "diff_ci_t": [
+          0,
+          0,
+          0
+         ],
+         "effect_r": 0.0,
+         "p_holm": 1.0
+        }
+       ]
+      },
+      "flood": {
+       "no_mitigation_unmet_t": 940,
+       "order": [
+        "route",
+        "sourcing",
+        "farmer",
+        "transfer",
+        "rebalance"
+       ],
+       "arms": [
+        {
+         "arm": "route",
+         "mean_unmet_t": 0,
+         "improvement_pct": 100.0,
+         "diff_ci_t": [
+          -940,
+          -1856,
+          -217
+         ],
+         "effect_r": 1.0,
+         "p_holm": 0.12
+        },
+        {
+         "arm": "sourcing",
+         "mean_unmet_t": 273,
+         "improvement_pct": 70.95,
+         "diff_ci_t": [
+          -667,
+          -1295,
+          -154
+         ],
+         "effect_r": 1.0,
+         "p_holm": 0.12
+        },
+        {
+         "arm": "farmer",
+         "mean_unmet_t": 914,
+         "improvement_pct": 2.7,
+         "diff_ci_t": [
+          -25,
+          -51,
+          -6
+         ],
+         "effect_r": 1.0,
+         "p_holm": 1.0
+        },
+        {
+         "arm": "transfer",
+         "mean_unmet_t": 940,
+         "improvement_pct": -0.0,
+         "diff_ci_t": [
+          0,
+          0,
+          0
+         ],
+         "effect_r": 0.0,
+         "p_holm": 1.0
+        },
+        {
+         "arm": "rebalance",
+         "mean_unmet_t": 940,
+         "improvement_pct": -0.0,
+         "diff_ci_t": [
+          0,
+          0,
+          0
+         ],
+         "effect_r": 0.0,
+         "p_holm": 1.0
+        }
+       ]
+      },
+      "transport": {
+       "no_mitigation_unmet_t": 34052,
+       "order": [
+        "route",
+        "farmer",
+        "sourcing",
+        "transfer",
+        "rebalance"
+       ],
+       "arms": [
+        {
+         "arm": "route",
+         "mean_unmet_t": 184,
+         "improvement_pct": 99.46,
+         "diff_ci_t": [
+          -33868,
+          -56442,
+          -15556
+         ],
+         "effect_r": 1.0,
+         "p_holm": 0.00116
+        },
+        {
+         "arm": "farmer",
+         "mean_unmet_t": 25868,
+         "improvement_pct": 24.04,
+         "diff_ci_t": [
+          -8185,
+          -13291,
+          -3886
+         ],
+         "effect_r": 1.0,
+         "p_holm": 0.00116
+        },
+        {
+         "arm": "sourcing",
+         "mean_unmet_t": 33743,
+         "improvement_pct": 0.91,
+         "diff_ci_t": [
+          -309,
+          -626,
+          -102
+         ],
+         "effect_r": 0.948,
+         "p_holm": 0.0184
+        },
+        {
+         "arm": "transfer",
+         "mean_unmet_t": 34052,
+         "improvement_pct": -0.0,
+         "diff_ci_t": [
+          0,
+          0,
+          0
+         ],
+         "effect_r": 0.0,
+         "p_holm": 1.0
+        },
+        {
+         "arm": "rebalance",
+         "mean_unmet_t": 34053,
+         "improvement_pct": -0.0,
+         "diff_ci_t": [
+          1,
+          0,
+          1
+         ],
+         "effect_r": -1.0,
+         "p_holm": 1.0
+        }
+       ]
+      },
+      "warehouse": {
+       "no_mitigation_unmet_t": 30944,
+       "order": [
+        "transfer",
+        "sourcing",
+        "route",
+        "rebalance",
+        "farmer"
+       ],
+       "arms": [
+        {
+         "arm": "transfer",
+         "mean_unmet_t": 13904,
+         "improvement_pct": 55.07,
+         "diff_ci_t": [
+          -17040,
+          -30026,
+          -5818
+         ],
+         "effect_r": 0.483,
+         "p_holm": 1.0
+        },
+        {
+         "arm": "sourcing",
+         "mean_unmet_t": 30709,
+         "improvement_pct": 0.76,
+         "diff_ci_t": [
+          -234,
+          -456,
+          -71
+         ],
+         "effect_r": 0.949,
+         "p_holm": 0.101
+        },
+        {
+         "arm": "route",
+         "mean_unmet_t": 30944,
+         "improvement_pct": -0.0,
+         "diff_ci_t": [
+          0,
+          0,
+          0
+         ],
+         "effect_r": 0.0,
+         "p_holm": 1.0
+        },
+        {
+         "arm": "rebalance",
+         "mean_unmet_t": 30944,
+         "improvement_pct": -0.0,
+         "diff_ci_t": [
+          0,
+          0,
+          0
+         ],
+         "effect_r": 0.0,
+         "p_holm": 1.0
+        },
+        {
+         "arm": "farmer",
+         "mean_unmet_t": 30944,
+         "improvement_pct": -0.0,
+         "diff_ci_t": [
+          0,
+          0,
+          0
+         ],
+         "effect_r": 0.0,
+         "p_holm": 1.0
+        }
+       ]
+      },
+      "demand": {
+       "no_mitigation_unmet_t": 12584,
+       "order": [
+        "sourcing",
+        "route",
+        "transfer",
+        "rebalance",
+        "farmer"
+       ],
+       "arms": [
+        {
+         "arm": "sourcing",
+         "mean_unmet_t": 11091,
+         "improvement_pct": 11.86,
+         "diff_ci_t": [
+          -1493,
+          -2134,
+          -929
+         ],
+         "effect_r": 0.957,
+         "p_holm": 3.29e-06
+        },
+        {
+         "arm": "route",
+         "mean_unmet_t": 12584,
+         "improvement_pct": -0.0,
+         "diff_ci_t": [
+          0,
+          0,
+          0
+         ],
+         "effect_r": 0.0,
+         "p_holm": 1.0
+        },
+        {
+         "arm": "transfer",
+         "mean_unmet_t": 12584,
+         "improvement_pct": -0.0,
+         "diff_ci_t": [
+          0,
+          0,
+          0
+         ],
+         "effect_r": 0.0,
+         "p_holm": 1.0
+        },
+        {
+         "arm": "rebalance",
+         "mean_unmet_t": 12584,
+         "improvement_pct": -0.0,
+         "diff_ci_t": [
+          0,
+          0,
+          0
+         ],
+         "effect_r": 0.0,
+         "p_holm": 1.0
+        },
+        {
+         "arm": "farmer",
+         "mean_unmet_t": 12584,
+         "improvement_pct": -0.0,
+         "diff_ci_t": [
+          0,
+          0,
+          0
+         ],
+         "effect_r": 0.0,
+         "p_holm": 1.0
+        }
+       ]
+      }
+     },
+     "vs_model": {
+      "drought": {
+       "same_best": true,
+       "same_order": true,
+       "spearman": 1.0
+      },
+      "flood": {
+       "same_best": true,
+       "same_order": true,
+       "spearman": 1.0
+      },
+      "transport": {
+       "same_best": true,
+       "same_order": true,
+       "spearman": 1.0
+      },
+      "warehouse": {
+       "same_best": true,
+       "same_order": true,
+       "spearman": 1.0
+      },
+      "demand": {
+       "same_best": true,
+       "same_order": true,
+       "spearman": 1.0
+      }
+     }
+    },
+    "high": {
+     "label": "High (illustrative): probability x 2 (at most 0.9), severity x 1.25 (at most 0.6)",
+     "prob_x": 2.0,
+     "sev_x": 1.25,
+     "ranking": {
+      "drought": {
+       "no_mitigation_unmet_t": 142256,
+       "order": [
+        "sourcing",
+        "route",
+        "transfer",
+        "rebalance",
+        "farmer"
+       ],
+       "arms": [
+        {
+         "arm": "sourcing",
+         "mean_unmet_t": 142256,
+         "improvement_pct": 0.0,
+         "diff_ci_t": [
+          0,
+          0,
+          0
+         ],
+         "effect_r": 1.0,
+         "p_holm": 0.0069
+        },
+        {
+         "arm": "route",
+         "mean_unmet_t": 142256,
+         "improvement_pct": -0.0,
+         "diff_ci_t": [
+          0,
+          0,
+          0
+         ],
+         "effect_r": 0.0,
+         "p_holm": 1.0
+        },
+        {
+         "arm": "transfer",
+         "mean_unmet_t": 142256,
+         "improvement_pct": -0.0,
+         "diff_ci_t": [
+          0,
+          0,
+          0
+         ],
+         "effect_r": 0.0,
+         "p_holm": 1.0
+        },
+        {
+         "arm": "rebalance",
+         "mean_unmet_t": 142256,
+         "improvement_pct": -0.0,
+         "diff_ci_t": [
+          0,
+          0,
+          0
+         ],
+         "effect_r": 0.0,
+         "p_holm": 1.0
+        },
+        {
+         "arm": "farmer",
+         "mean_unmet_t": 142256,
+         "improvement_pct": -0.0,
+         "diff_ci_t": [
+          0,
+          0,
+          0
+         ],
+         "effect_r": 0.0,
+         "p_holm": 1.0
+        }
+       ]
+      },
+      "flood": {
+       "no_mitigation_unmet_t": 12250,
+       "order": [
+        "route",
+        "sourcing",
+        "farmer",
+        "transfer",
+        "rebalance"
+       ],
+       "arms": [
+        {
+         "arm": "route",
+         "mean_unmet_t": 1119,
+         "improvement_pct": 90.87,
+         "diff_ci_t": [
+          -11132,
+          -19852,
+          -4364
+         ],
+         "effect_r": 1.0,
+         "p_holm": 0.000208
+        },
+        {
+         "arm": "sourcing",
+         "mean_unmet_t": 9832,
+         "improvement_pct": 19.74,
+         "diff_ci_t": [
+          -2419,
+          -3753,
+          -1220
+         ],
+         "effect_r": 1.0,
+         "p_holm": 0.000208
+        },
+        {
+         "arm": "farmer",
+         "mean_unmet_t": 11745,
+         "improvement_pct": 4.13,
+         "diff_ci_t": [
+          -505,
+          -1390,
+          -47
+         ],
+         "effect_r": 1.0,
+         "p_holm": 0.0278
+        },
+        {
+         "arm": "transfer",
+         "mean_unmet_t": 12250,
+         "improvement_pct": -0.0,
+         "diff_ci_t": [
+          0,
+          0,
+          0
+         ],
+         "effect_r": 0.0,
+         "p_holm": 1.0
+        },
+        {
+         "arm": "rebalance",
+         "mean_unmet_t": 12250,
+         "improvement_pct": -0.0,
+         "diff_ci_t": [
+          0,
+          0,
+          0
+         ],
+         "effect_r": 0.0,
+         "p_holm": 1.0
+        }
+       ]
+      },
+      "transport": {
+       "no_mitigation_unmet_t": 90249,
+       "order": [
+        "route",
+        "farmer",
+        "sourcing",
+        "transfer",
+        "rebalance"
+       ],
+       "arms": [
+        {
+         "arm": "route",
+         "mean_unmet_t": 355,
+         "improvement_pct": 99.61,
+         "diff_ci_t": [
+          -89894,
+          -128600,
+          -56724
+         ],
+         "effect_r": 1.0,
+         "p_holm": 1.6e-08
+        },
+        {
+         "arm": "farmer",
+         "mean_unmet_t": 70658,
+         "improvement_pct": 21.71,
+         "diff_ci_t": [
+          -19591,
+          -28022,
+          -11630
+         ],
+         "effect_r": 1.0,
+         "p_holm": 3.28e-07
+        },
+        {
+         "arm": "sourcing",
+         "mean_unmet_t": 85837,
+         "improvement_pct": 4.89,
+         "diff_ci_t": [
+          -4412,
+          -6165,
+          -2717
+         ],
+         "effect_r": 0.991,
+         "p_holm": 6.95e-08
+        },
+        {
+         "arm": "transfer",
+         "mean_unmet_t": 90249,
+         "improvement_pct": -0.0,
+         "diff_ci_t": [
+          0,
+          0,
+          0
+         ],
+         "effect_r": 0.0,
+         "p_holm": 1.0
+        },
+        {
+         "arm": "rebalance",
+         "mean_unmet_t": 90261,
+         "improvement_pct": -0.01,
+         "diff_ci_t": [
+          12,
+          0,
+          35
+         ],
+         "effect_r": -1.0,
+         "p_holm": 1.0
+        }
+       ]
+      },
+      "warehouse": {
+       "no_mitigation_unmet_t": 84862,
+       "order": [
+        "transfer",
+        "sourcing",
+        "route",
+        "rebalance",
+        "farmer"
+       ],
+       "arms": [
+        {
+         "arm": "transfer",
+         "mean_unmet_t": 44031,
+         "improvement_pct": 48.11,
+         "diff_ci_t": [
+          -40831,
+          -60614,
+          -22008
+         ],
+         "effect_r": 0.619,
+         "p_holm": 0.000665
+        },
+        {
+         "arm": "sourcing",
+         "mean_unmet_t": 84168,
+         "improvement_pct": 0.82,
+         "diff_ci_t": [
+          -694,
+          -1091,
+          -371
+         ],
+         "effect_r": 0.861,
+         "p_holm": 0.000185
+        },
+        {
+         "arm": "route",
+         "mean_unmet_t": 84862,
+         "improvement_pct": -0.0,
+         "diff_ci_t": [
+          0,
+          0,
+          0
+         ],
+         "effect_r": 0.0,
+         "p_holm": 1.0
+        },
+        {
+         "arm": "rebalance",
+         "mean_unmet_t": 84862,
+         "improvement_pct": -0.0,
+         "diff_ci_t": [
+          0,
+          0,
+          0
+         ],
+         "effect_r": 0.0,
+         "p_holm": 1.0
+        },
+        {
+         "arm": "farmer",
+         "mean_unmet_t": 84862,
+         "improvement_pct": -0.0,
+         "diff_ci_t": [
+          0,
+          0,
+          0
+         ],
+         "effect_r": 0.0,
+         "p_holm": 1.0
+        }
+       ]
+      },
+      "demand": {
+       "no_mitigation_unmet_t": 12584,
+       "order": [
+        "sourcing",
+        "route",
+        "transfer",
+        "rebalance",
+        "farmer"
+       ],
+       "arms": [
+        {
+         "arm": "sourcing",
+         "mean_unmet_t": 11091,
+         "improvement_pct": 11.86,
+         "diff_ci_t": [
+          -1493,
+          -2134,
+          -929
+         ],
+         "effect_r": 0.957,
+         "p_holm": 3.05e-06
+        },
+        {
+         "arm": "route",
+         "mean_unmet_t": 12584,
+         "improvement_pct": -0.0,
+         "diff_ci_t": [
+          0,
+          0,
+          0
+         ],
+         "effect_r": 0.0,
+         "p_holm": 1.0
+        },
+        {
+         "arm": "transfer",
+         "mean_unmet_t": 12584,
+         "improvement_pct": -0.0,
+         "diff_ci_t": [
+          0,
+          0,
+          0
+         ],
+         "effect_r": 0.0,
+         "p_holm": 1.0
+        },
+        {
+         "arm": "rebalance",
+         "mean_unmet_t": 12584,
+         "improvement_pct": -0.0,
+         "diff_ci_t": [
+          0,
+          0,
+          0
+         ],
+         "effect_r": 0.0,
+         "p_holm": 1.0
+        },
+        {
+         "arm": "farmer",
+         "mean_unmet_t": 12584,
+         "improvement_pct": -0.0,
+         "diff_ci_t": [
+          0,
+          0,
+          0
+         ],
+         "effect_r": 0.0,
+         "p_holm": 1.0
+        }
+       ]
+      }
+     },
+     "vs_model": {
+      "drought": {
+       "same_best": true,
+       "same_order": true,
+       "spearman": 1.0
+      },
+      "flood": {
+       "same_best": true,
+       "same_order": true,
+       "spearman": 1.0
+      },
+      "transport": {
+       "same_best": true,
+       "same_order": true,
+       "spearman": 1.0
+      },
+      "warehouse": {
+       "same_best": true,
+       "same_order": true,
+       "spearman": 1.0
+      },
+      "demand": {
+       "same_best": true,
+       "same_order": true,
+       "spearman": 1.0
+      }
+     }
+    }
+   },
+   "convergence": {
+    "mean_unmet_pct": {
+     "500": [
+      0.0539,
+      0.0189,
+      0.0945
+     ],
+     "1000": [
+      0.0632,
+      0.0328,
+      0.0984
+     ],
+     "2000": [
+      0.0514,
+      0.0326,
+      0.0735
+     ],
+     "4000": [
+      0.0531,
+      0.0393,
+      0.0692
+     ]
+    },
+    "p_over_1pct": {
+     "500": 0.014,
+     "1000": 0.015,
+     "2000": 0.0125,
+     "4000": 0.0127
+    },
+    "best_arm_gap": {
+     "drought": {
+      "arm": "sourcing",
+      "unmet_diff_t": {
+       "500": [
+        -13,
+        -33,
+        0
+       ],
+       "1000": [
+        -7,
+        -17,
+        0
+       ],
+       "2000": [
+        -7,
+        -13,
+        -2
+       ],
+       "4000": [
+        -7,
+        -12,
+        -2
+       ]
+      }
+     },
+     "flood": {
+      "arm": "route",
+      "unmet_diff_t": {
+       "500": [
+        -860,
+        -1768,
+        -126
+       ],
+       "1000": [
+        -1386,
+        -2695,
+        -385
+       ],
+       "2000": [
+        -3332,
+        -5606,
+        -1441
+       ],
+       "4000": [
+        -3658,
+        -5411,
+        -2253
+       ]
+      }
+     },
+     "transport": {
+      "arm": "route",
+      "unmet_diff_t": {
+       "500": [
+        -27612,
+        -50699,
+        -9725
+       ],
+       "1000": [
+        -36182,
+        -53618,
+        -20933
+       ],
+       "2000": [
+        -28103,
+        -38787,
+        -18615
+       ],
+       "4000": [
+        -26285,
+        -33301,
+        -19451
+       ]
+      }
+     },
+     "warehouse": {
+      "arm": "transfer",
+      "unmet_diff_t": {
+       "500": [
+        -15907,
+        -29736,
+        -3782
+       ],
+       "1000": [
+        -22895,
+        -33795,
+        -12881
+       ],
+       "2000": [
+        -21806,
+        -29160,
+        -14975
+       ],
+       "4000": [
+        -20102,
+        -24792,
+        -15752
+       ]
+      }
+     },
+     "demand": {
+      "arm": "sourcing",
+      "unmet_diff_t": {
+       "500": [
+        -1676,
+        -2403,
+        -1036
+       ],
+       "1000": [
+        -1878,
+        -2431,
+        -1377
+       ],
+       "2000": [
+        -1942,
+        -2339,
+        -1562
+       ],
+       "4000": [
+        -2024,
+        -2337,
+        -1745
+       ]
+      }
+     }
+    }
+   }
+  }
+ }
+}

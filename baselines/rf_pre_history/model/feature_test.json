@@ -1,0 +1,279 @@
+{
+ "test_years": [
+  2020,
+  2021,
+  2022,
+  2023,
+  2024
+ ],
+ "features": [
+  "r2",
+  "r3",
+  "cv_past",
+  "trend_past",
+  "yrs_since_short",
+  "share_short"
+ ],
+ "labels": {
+  "current": "Current Random Forest (all crops)",
+  "history": "+ longer yield history (all crops)",
+  "crop_only": "Crop-only Random Forest",
+  "crop_only_history": "Crop-only + longer history",
+  "last_year_rule": "Rule: last year's yield vs normal"
+ },
+ "groups": {
+  "All records": {
+   "n": 59393,
+   "n_disrupted": 8965,
+   "roc_auc": {
+    "current": 0.7148,
+    "history": 0.7237,
+    "last_year_rule": 0.6677
+   },
+   "ci": {
+    "current": [
+     0.69,
+     0.7377
+    ],
+    "history": [
+     0.6984,
+     0.7461
+    ],
+    "last_year_rule": [
+     0.6427,
+     0.6871
+    ]
+   },
+   "gap_vs_current": {
+    "history": [
+     0.0031,
+     0.0151
+    ],
+    "last_year_rule": [
+     -0.0673,
+     -0.0283
+    ]
+   },
+   "years_beating_current": {
+    "history": 3,
+    "last_year_rule": 0
+   },
+   "per_year": {
+    "2020": {
+     "current": 0.7214,
+     "history": 0.7348,
+     "last_year_rule": 0.6417
+    },
+    "2021": {
+     "current": 0.7004,
+     "history": 0.7158,
+     "last_year_rule": 0.6735
+    },
+    "2022": {
+     "current": 0.7151,
+     "history": 0.7361,
+     "last_year_rule": 0.6676
+    },
+    "2023": {
+     "current": 0.7095,
+     "history": 0.7075,
+     "last_year_rule": 0.6706
+    },
+    "2024": {
+     "current": 0.7418,
+     "history": 0.7408,
+     "last_year_rule": 0.6939
+    }
+   }
+  },
+  "Rice": {
+   "n": 5144,
+   "n_disrupted": 556,
+   "roc_auc": {
+    "current": 0.6657,
+    "history": 0.6779,
+    "crop_only": 0.6596,
+    "crop_only_history": 0.6721,
+    "last_year_rule": 0.6734
+   },
+   "ci": {
+    "current": [
+     0.6148,
+     0.719
+    ],
+    "history": [
+     0.6302,
+     0.7293
+    ],
+    "crop_only": [
+     0.6058,
+     0.7093
+    ],
+    "crop_only_history": [
+     0.6224,
+     0.7224
+    ],
+    "last_year_rule": [
+     0.6283,
+     0.7164
+    ]
+   },
+   "gap_vs_current": {
+    "history": [
+     -0.0031,
+     0.03
+    ],
+    "crop_only": [
+     -0.0257,
+     0.0163
+    ],
+    "crop_only_history": [
+     -0.0146,
+     0.0309
+    ],
+    "last_year_rule": [
+     -0.0337,
+     0.0503
+    ]
+   },
+   "years_beating_current": {
+    "history": 4,
+    "crop_only": 3,
+    "crop_only_history": 3,
+    "last_year_rule": 3
+   },
+   "per_year": {
+    "2020": {
+     "current": 0.6317,
+     "history": 0.6831,
+     "crop_only": 0.6085,
+     "crop_only_history": 0.6612,
+     "last_year_rule": 0.6354
+    },
+    "2021": {
+     "current": 0.6103,
+     "history": 0.6212,
+     "crop_only": 0.6119,
+     "crop_only_history": 0.6187,
+     "last_year_rule": 0.6407
+    },
+    "2022": {
+     "current": 0.6047,
+     "history": 0.6109,
+     "crop_only": 0.6249,
+     "crop_only_history": 0.6339,
+     "last_year_rule": 0.6787
+    },
+    "2023": {
+     "current": 0.6776,
+     "history": 0.6867,
+     "crop_only": 0.6679,
+     "crop_only_history": 0.6725,
+     "last_year_rule": 0.643
+    },
+    "2024": {
+     "current": 0.8319,
+     "history": 0.823,
+     "crop_only": 0.8385,
+     "crop_only_history": 0.8233,
+     "last_year_rule": 0.7972
+    }
+   }
+  },
+  "Wheat": {
+   "n": 2548,
+   "n_disrupted": 166,
+   "roc_auc": {
+    "current": 0.6595,
+    "history": 0.6671,
+    "crop_only": 0.6396,
+    "crop_only_history": 0.6423,
+    "last_year_rule": 0.5982
+   },
+   "ci": {
+    "current": [
+     0.5928,
+     0.7284
+    ],
+    "history": [
+     0.6059,
+     0.7317
+    ],
+    "crop_only": [
+     0.565,
+     0.7185
+    ],
+    "crop_only_history": [
+     0.5693,
+     0.7115
+    ],
+    "last_year_rule": [
+     0.5435,
+     0.6584
+    ]
+   },
+   "gap_vs_current": {
+    "history": [
+     -0.0121,
+     0.0298
+    ],
+    "crop_only": [
+     -0.0551,
+     0.0187
+    ],
+    "crop_only_history": [
+     -0.0481,
+     0.0107
+    ],
+    "last_year_rule": [
+     -0.141,
+     0.0222
+    ]
+   },
+   "years_beating_current": {
+    "history": 3,
+    "crop_only": 1,
+    "crop_only_history": 2,
+    "last_year_rule": 1
+   },
+   "per_year": {
+    "2020": {
+     "current": 0.7182,
+     "history": 0.7338,
+     "crop_only": 0.7062,
+     "crop_only_history": 0.7443,
+     "last_year_rule": 0.536
+    },
+    "2021": {
+     "current": 0.6692,
+     "history": 0.6493,
+     "crop_only": 0.6688,
+     "crop_only_history": 0.6327,
+     "last_year_rule": 0.7111
+    },
+    "2022": {
+     "current": 0.6028,
+     "history": 0.6441,
+     "crop_only": 0.6469,
+     "crop_only_history": 0.643,
+     "last_year_rule": 0.5827
+    },
+    "2023": {
+     "current": 0.6452,
+     "history": 0.6488,
+     "crop_only": 0.588,
+     "crop_only_history": 0.5961,
+     "last_year_rule": 0.5792
+    },
+    "2024": {
+     "current": 0.7104,
+     "history": 0.7028,
+     "crop_only": 0.7104,
+     "crop_only_history": 0.7039,
+     "last_year_rule": 0.5712
+    }
+   }
+  }
+ },
+ "note": "Rolling origin, train on years before each test year; every history feature uses earlier years only. Gap = variant minus current, 95% interval clustered by state-year. Production model unchanged."
+}
