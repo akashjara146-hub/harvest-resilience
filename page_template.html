@@ -469,6 +469,8 @@ tr[data-row]{cursor:pointer}tr.sel{background:var(--surface-2)}
       </div>
       <div>
         <div class="kpi-row tight mb" id="sim-kpis"></div>
+        <div class="row-ctrls mb" style="align-items:center;gap:12px"><button type="button" class="btn" id="sim-csv">Download this run (CSV)</button>
+          <span class="muted" style="font-size:12.5px">Your settings, the results with no shock, with the shock and with your responses, fill by hub, each state's paddy and flows, and daily fill. Made in your browser; nothing is sent anywhere.</span></div>
         <div class="grid-2b mb">
           <div class="panel"><h3>Share of hub demand met</h3><div class="panel-sub">7-day average, demand window days 10–119</div><div class="chart-box" id="sim-line"></div>
             <div class="legend"><span class="sw"><i style="background:var(--text-mute)"></i>No shock</span><span class="sw"><i style="background:var(--crit)"></i>Shock, no mitigation</span><span class="sw" id="lg-mit"><i style="background:var(--accent)"></i>Shock, your mitigation</span></div></div>
@@ -799,7 +801,37 @@ function runSim(){ if(!net) return; const sm=mkSim(), sm0=mkSim(NOMIT), on=S.mit
   $('lg-mit').hidden=!on;
   $('sim-line').innerHTML=lineSVG(on?[roll7(base.fill_series),roll7(r0.fill_series),roll7(r.fill_series)]:[roll7(base.fill_series),roll7(r.fill_series)],on?['var(--text-mute)','var(--crit)','var(--accent)']:['var(--text-mute)','var(--crit)']);
   $('sim-hubs').innerHTML=bars(H.map((h,j)=>({l:h.hub,v:100*r.hub_fill[j],c:r.hub_fill[j]<.97?'var(--crit)':r.hub_fill[j]<.995?'var(--accent-2)':'var(--accent)'})),{max:100,fmt:v=>v.toFixed(1)+'%'});
-  $('sim-flow').innerHTML=shock?flowSVG(r.flow_od,base.flow_od,'Rice flows with your shock compared with no shock'):flowSVG(base.flow_od,null)+'<div class="panel-sub" style="margin:6px 0 0">No shock selected: showing normal flows.</div>'; }
+  $('sim-flow').innerHTML=shock?flowSVG(r.flow_od,base.flow_od,'Rice flows with your shock compared with no shock'):flowSVG(base.flow_od,null)+'<div class="panel-sub" style="margin:6px 0 0">No shock selected: showing normal flows.</div>';
+  lastSim={S:{sel:[...S.sel],kind:S.kind,cut:S.cut,start:S.start,dur:S.dur,cover:S.cover,draw:S.draw,mit:[...S.mit]},routes:$('sim-routes').value==='live'&&liveOK?'live road routes (OSRM)':'straight line x 1.3',
+    D0:sm.params.D0,runs:[base,r0,r],lost:[lostOf(base),lostOf(r0),lost]}; }
+/* downloadable report of the current what-if run: one CSV, one row per value, three result columns */
+let lastSim=null;
+function simCSV(L){ const q=v=>{ const t=v==null?'':String(v); return /[",\n]/.test(t)?'"'+t.replace(/"/g,'""')+'"':t; }, n=(v,d)=>v==null||!isFinite(v)?'':(+v).toFixed(d);
+  const rows=[['section','item','detail','no_shock','shock_no_mitigation','shock_with_your_responses']], add=(...x)=>rows.push(x), [b,r0,r]=L.runs, S=L.S, arms=f=>L.runs.map(f);
+  const kinds={harvest:'Harvest shortfall',transport:'Transport disruption',storage:'Warehouse failure',demand:'Demand surge at every hub'};
+  add('about','report','Harvest Resilience what-if simulator (rice network). Illustrative and not validated against real flows: read rankings, not exact values.','','','');
+  add('about','made',new Date().toISOString().slice(0,19)+'Z','','','');
+  add('about','page',location.href.split('#')[0],'','','');
+  if(abs&&abs.provenance) add('about','engine code commit',abs.provenance.code_commit||'','','','');
+  add('settings','states hit',S.kind==='demand'?'every hub (demand shock)':S.sel.join('; ')||'none','','','');
+  add('settings','what breaks',kinds[S.kind]||S.kind,'','',''); add('settings','size of the cut, %',S.cut,'','',''); add('settings','starts on day',S.start,'','',''); add('settings','lasts, days',S.dur,'','','');
+  add('settings','responses switched on',S.mit.map(k=>(MITS.find(m=>m[0]===k)||[,,k])[2]).join('; ')||'none','','','');
+  add('settings','hub buffer cover, days',S.cover,'','',''); add('settings','hub demand, % of season supply',S.draw,'','',''); add('settings','distances',L.routes,'','','');
+  const sum=a=>a.reduce((x,y)=>x+y,0);
+  add('result','fill rate, %','share of hub demand met, days '+L.D0+'-119',...arms(x=>n(100-x.unmet_pct,4)));
+  add('result','unmet hub demand, t','',...arms(x=>n(x.unmet_t,0)));
+  add('result','stockout hub-days','of '+(H.length*b.days),...arms(x=>x.stockout_hub_days));
+  add('result','recovery time, days','first to last day the 7-day fill is under 99%',...arms(x=>x.recovery_days));
+  add('result','paddy lost, t','procurement shortfall plus stock spoiled',...L.lost.map(v=>n(v,0)));
+  add('result','moved by agents, t','detours, transfers, hub to hub, farmers next door',...arms(x=>n(x.alt_route_t+x.transferred_t+x.rebalanced_t+x.diverted_t,0)));
+  H.forEach((h,j)=>add('hub fill, %',h.hub,'share of the hub\'s demand met',...arms(x=>n(100*x.hub_fill[j],3))));
+  O.forEach((o,i)=>{ add('state paddy procured, t',o.state,'',...arms(x=>n(x.proc_o[i],0))); add('state paddy dispatched, t',o.state,'',...arms(x=>n(x.shipped_o[i],0)));
+    add('state offtake, %',o.state,'dispatched / procured',...arms(x=>n(100*x.offtake[i],3))); add('state stock spoiled, t',o.state,'',...arms(x=>n(x.lost_o[i],0))); });
+  O.forEach((o,i)=>H.forEach((h,j)=>{ if(Math.max(...arms(x=>x.flow_od[i][j]))>0.5) add('flow, t',o.state+' -> '+h.hub,'season tonnes',...arms(x=>n(x.flow_od[i][j],0))); }));
+  b.fill_series.forEach((_,k)=>add('daily fill, %','day '+(L.D0+k),'share of all hubs\' demand met that day',...arms(x=>n(100*x.fill_series[k],3))));
+  return rows.map(x=>x.map(q).join(',')).join('\r\n')+'\r\n'; }
+$('sim-csv').onclick=()=>{ if(!lastSim) return; const S=lastSim.S, name='harvest-resilience-whatif_'+(S.kind!=='demand'&&!S.sel.length?'no-shock':(S.kind==='demand'?'all-hubs':S.sel.map(s=>s.replace(/\s+/g,'-')).join('+'))+'_'+S.kind+'-'+S.cut+'pct')+'.csv';
+  const url=URL.createObjectURL(new Blob(['\ufeff'+simCSV(lastSim)],{type:'text/csv;charset=utf-8'})), a=document.createElement('a'); a.href=url; a.download=name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(url),1000); };
 syncCtrls(); runSim();
 
 /* Monte Carlo in the browser */

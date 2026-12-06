@@ -102,7 +102,7 @@ the thesis. Field validation with farmers is needed before any benefit is claime
 
 ## Smaller items
 
-- **Downloadable simulation report** (PDF or CSV of a what-if run) from the dashboard.
+- **Downloadable simulation report** (PDF or CSV of a what-if run) from the dashboard. *Done 2026-12-06 as a CSV of the run on screen (settings, three result columns, hubs, states, corridors, daily fill); a PDF version is not built.*
 - **Yearly model recheck:** when UPAg adds 2025, rerun the backtest and the Random Forest versus XGBoost comparison
   (the margin is 0.008).
 - **Wheat:** replace the assumed arrival curve with CFPP D1 data, and equal hub demand with FCI allocation data.

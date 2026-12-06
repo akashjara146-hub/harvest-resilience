@@ -197,3 +197,10 @@ def test_adaptive_procurement_is_budget_matched_and_adjusted():
                     t = r[ref]; n += 1; lo, hi = t["diff_unmet_pct_ci"][1:]
                     assert lo <= t["diff_unmet_pct_ci"][0] <= hi and t["p_holm"] >= t["p"]
     assert n == d["n_tests"] and set(d["verdict"]) == {"adaptive", "adaptive_ml"}
+
+def test_simulator_report_download_is_built_in_the_page():
+    """The what-if CSV is made in the browser from the run on screen: the button, its builder and the column header are in the page."""
+    page = open(os.path.join(ROOT, "page_template.html"), encoding="utf-8").read()
+    assert 'id="sim-csv"' in page and "function simCSV(L)" in page and "lastSim={S:" in page
+    assert "['section','item','detail','no_shock','shock_no_mitigation','shock_with_your_responses']" in page
+    assert "fetch(" not in page[page.index("function simCSV"):page.index("syncCtrls(); runSim();")]   # nothing is sent anywhere
