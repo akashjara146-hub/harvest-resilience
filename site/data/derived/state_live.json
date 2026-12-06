@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-06T13:00:11Z",
+ "generated_at": "2026-12-06T13:22:40Z",
  "thresholds": {
   "heavy_rain_mm_per_day": 64.5,
   "very_heavy_mm_per_day": 115.6,
@@ -22,19 +22,12 @@
    "state": "Assam",
    "p_disrupt": 0.1313,
    "sev": 0.234,
-   "alerts": [
-    {
-     "type": "river_surge",
-     "level": "watch",
-     "days_ahead": null,
-     "detail": "forecast river discharge 10.1x the past-week mean"
-    }
-   ],
+   "alerts": [],
    "rain_past7_mm": 0.0,
    "rain_next7_mm": 5.4,
    "max_day_next7_mm": 2.4,
    "tmax_next7_c": 24.3,
-   "river_surge_ratio": 10.06
+   "river_surge_ratio": 1.56
   },
   {
    "state": "Bihar",
@@ -204,14 +197,14 @@
      "type": "river_surge",
      "level": "watch",
      "days_ahead": null,
-     "detail": "forecast river discharge 8.0x the past-week mean"
+     "detail": "forecast river discharge 6.6x the past-week mean"
     }
    ],
    "rain_past7_mm": 0.0,
    "rain_next7_mm": 0.0,
    "max_day_next7_mm": 0.0,
    "tmax_next7_c": 27.9,
-   "river_surge_ratio": 7.98
+   "river_surge_ratio": 6.61
   }
  ]
 }
