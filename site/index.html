@@ -493,6 +493,17 @@ tr[data-row]{cursor:pointer}tr.sel{background:var(--surface-2)}
     </div>
     <div class="callout" id="reco" style="margin-top:16px"></div>
   </div>
+
+  <details class="more" id="nck" hidden><summary>Which states does the network depend on? Network checks</summary>
+    <div class="panel-sub" id="nck-sub" style="margin:0 0 12px"></div>
+    <div class="kpi-row mb" id="nck-kpis"></div>
+    <div class="panel mb"><h3>Two rankings of the 15 supply states</h3><div class="panel-sub">Volume: hub demand left unmet when one state's harvest is halved. Risk: probability × severity × the hub orders the state receives each day.</div>
+        <div class="table-wrap"><table><thead><tr><th>State</th><th class="num">Unmet if halved</th><th class="num">… city weights</th><th class="num">Risk-weighted, t/day</th><th class="num">… city weights</th></tr></thead><tbody id="nck-rank"></tbody></table></div></div>
+    <div class="panel mb"><h3>Risk values changed by up to ±30%</h3><div class="panel-sub" id="nck-pm-sub"></div><div id="nck-pm"></div></div>
+    <div class="panel mb"><h3>18 settings of hub cover, draw and dispatch</h3><div class="panel-sub">Each state's harvest halved in turn · cell: the state that leaves the most unmet demand, its share, and how many states leave any · bold = the default setting</div>
+      <div class="table-wrap"><table><thead id="nck-grid-head"></thead><tbody id="nck-grid"></tbody></table></div></div>
+    <div class="callout" id="nck-read" style="margin-bottom:16px"></div>
+  </details>
 </section>
 
 <div class="divider"><span>This week</span></div>
@@ -1093,6 +1104,34 @@ if(risk&&risk.states){ const sts=risk.states.filter(r=>r.n>=100).sort((a,b)=>b.m
           +(P.best_arm_changes.length?P.best_arm_changes.map(c=>S_('Best response in')+' '+S_(SL(c.scenario))+': '+Object.entries(c.best).map(([v,a])=>esc(fu(+v))+' '+S_(SH[a]||AL(a))).join(', ')).join('; ')+'. ':(P.arms==='*'?S_('The best single response does not change.')+' ':''))
           +(gone?S_('With more stock the network has no shortfall left, so there is nothing for a response to fix.'):''); }
       $('sens-p').onchange=()=>{ pk=$('sens-p').value; showSens(); }; showSens(); } } }
+/* network dependence checks (scripts/network_checks.py, run on demand) */
+get('data/model/network_checks.json').then(NC=>{ if(!NC||!NC.baseline) return; $('nck').hidden=false;
+  const B=NC.baseline, C=NC.city_weights, G=NC.settings_18, PM=NC.risk_pm30, by=(rows,k)=>Object.fromEntries(rows.map(r=>[r.state,r[k]]));
+  $('nck-sub').innerHTML=`Rice network, frozen Random Forest risk · run ${esc(new Date(NC.generated_at).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'}))}, code ${esc((NC.code_commit||'').slice(0,7))} · internal checks of an illustrative network, not validation against real flows`;
+  const nAny=G.n_any_unmet, firsts=Object.entries(G.first_counts).sort((a,b)=>b[1]-a[1]), lead=Object.entries(PM.in_top3_share)[0];
+  $('nck-kpis').innerHTML=[
+    kpi('First by volume',esc(B.volume[0].state),`${pct(B.volume[0].unmet_pct,2)} of hub demand unmet if its harvest is halved`),
+    kpi('First by risk',esc(B.risk_top3[0]),`top three: ${B.risk_top3.map(esc).join(', ')}`),
+    kpi('Settings with any unmet demand',`${nAny} / ${G.rows.length}`,firsts.map(([s,n])=>`${esc(s)} first in ${n}`).join(', ')),
+    kpi('Risk leader under ±30%',esc(lead[0]),`in the top three in ${Math.round(100*lead[1])}% of ${PM.draws} draws`)].join('');
+  const vb=by(B.volume,'unmet_pct'), vc=by(C.volume,'unmet_pct'), rb=by(B.risk,'exposure_t_day'), rc=by(C.risk,'exposure_t_day');
+  const rkB=Object.fromEntries(B.risk.map((r,i)=>[r.state,i+1])), rkC=Object.fromEntries(C.risk.map((r,i)=>[r.state,i+1]));
+  const u=v=>v>0?pct(v,2):'<span class="muted">none</span>', rk=(v,i)=>`${Math.round(v).toLocaleString('en-IN')} <span class="muted">#${i}</span>`;
+  $('nck-rank').innerHTML=B.risk.map(r=>r.state).sort((a,b)=>(vb[b]-vb[a])||(rb[b]-rb[a])).map(s=>`<tr><td>${esc(s)}</td><td class="num">${u(vb[s])}</td><td class="num">${u(vc[s])}</td><td class="num"${rkB[s]<=3?' style="font-weight:700"':''}>${rk(rb[s],rkB[s])}</td><td class="num"${rkC[s]<=3?' style="font-weight:700"':''}>${rk(rc[s],rkC[s])}</td></tr>`).join('');
+  $('nck-pm-sub').innerHTML=`Probability and severity each scaled by a random factor between 0.7 and 1.3 · ${PM.draws} draws · share of draws in the risk-weighted top three · the baseline top three recurs in ${Math.round(100*PM.same_top3_as_baseline)}%`;
+  $('nck-pm').innerHTML=bars(Object.entries(PM.in_top3_share).map(([s,v])=>({l:s,v:100*v,c:B.risk_top3.includes(s)?'var(--accent)':'var(--text-mute)'})),{max:100,fmt:v=>Math.round(v)+'%'})
+    +`<div class="legend"><span class="sw"><i style="background:var(--accent)"></i>In the baseline top three</span><span class="sw"><i style="background:var(--text-mute)"></i>Not in it</span></div>`;
+  const TH=[...new Set(G.rows.map(r=>r.thru))];
+  $('nck-grid-head').innerHTML=`<tr><th>Hub cover</th><th>Draw</th>${TH.map(t=>`<th>Dispatch ${t}× peak</th>`).join('')}</tr>`;
+  const keys=[...new Set(G.rows.map(r=>r.cover+'|'+r.draw))];
+  $('nck-grid').innerHTML=keys.map(k=>{ const [c,d]=k.split('|'); return `<tr><td>${c} days</td><td>${Math.round(100*d)}%</td>${TH.map(t=>{ const r=G.rows.find(x=>x.cover==c&&x.draw==d&&x.thru===t), n=r.states_with_unmet.length, def=c=='7'&&d=='0.95'&&t===1.25;
+    return `<td${def?' style="font-weight:700"':''}>${r.first?`${esc(r.first)} ${pct(r.unmet_pct[r.first],2)} <span class="muted">· ${n} state${n>1?'s':''}</span>`:'<span class="muted">no unmet demand</span>'}</td>`; }).join('')}</tr>`; }).join('');
+  const cityChange=C.risk_top3.join()!==B.risk_top3.join();
+  $('nck-read').innerHTML=`<b>Reading.</b> By volume ${esc(B.volume[0].state)} matters most: it is first in every setting that leaves any unmet demand (${nAny} of ${G.rows.length}); whether anything goes unmet at all depends on hub cover and draw. `
+    +`By risk ${esc(lead[0])} is the only steady leader; below it the order is close. `
+    +(cityChange?`Weighting hub demand by city size (Census 2011) changes the risk-weighted top three to ${C.risk_top3.map(esc).join(', ')}. `:'')
+    +`A planner reading only volume would watch ${esc(B.volume[0].state)}; reading both also points to the states where risk and reach coincide. The ML ranking is predicted probability alone, so it differs from both by design.`;
+});
 if(abs){ $('mit-old').hidden=!(abs.risk_vs_uniform||abs.risk_aware);
   /* Module 4: does Stage 1 change Stage 2? (risk-driven vs uniform shocks, same expected tonnage) */
   { const R=abs.risk_vs_uniform;
