@@ -726,6 +726,8 @@ const kpi=(label,value,note,color)=>`<div class="kpi"${color?` style="--kc:${col
 function bars(rows,o){ o=o||{}; if(!rows.length) return '<div class="empty">No data.</div>'; const max=o.max||Math.max(...rows.map(r=>r.v),1e-9);
   return rows.map(r=>`<div class="bar-row"><div class="bar-label" title="${esc(r.l)}">${esc(r.l)}</div><div class="bar-track"><div class="bar-fill" style="width:${Math.max(0,Math.min(100,100*r.v/max)).toFixed(1)}%;background:${r.c||o.color||'var(--accent)'}"></div></div><div class="bar-val">${o.fmt?o.fmt(r.v):r.v}</div>${r.extra||''}</div>`).join(''); }
 const S_=s=>`<span>${esc(s)}</span>`;
+/* headline Monte Carlo: the weekly full-pipeline run (4,000 seasons); the 6-hourly refresh's smaller run is only a quick check */
+const MCW=X=>X&&(X.montecarlo_weekly||X.montecarlo);
 const ramp=(p,lo,hi)=>p>=hi?'var(--crit)':p>=lo?'var(--accent-2)':'var(--accent)';
 
 /* hero + freshness */
@@ -737,7 +739,7 @@ const SHU=m.shap&&m.shap.units==='probability', shF=v=>SHU?(v>0?'+':'')+(100*v).
   shBase=Sp=>Sp.base_value!=null?Sp.base_value:Sp.base_logit, shOut=r=>r.mean_output!=null?r.mean_output:r.mean_logit;
 $('hero-meta').innerHTML=[ m.n?`<div><b>${m.n.toLocaleString('en-IN')}</b> labelled district-crop-season records (UPAg)</div>`:'',
   net?`<div><b>${net.origins.length}</b> paddy states → <b>${net.hubs.length}</b> consumption hubs</div>`:'',
-  abs?`<div>Monte Carlo: <b>${abs.montecarlo.n.toLocaleString('en-IN')}</b> seasons · simulation ${when(abs.generated_at)}</div>`:'',
+  abs?`<div>Monte Carlo: <b>${MCW(abs).n.toLocaleString('en-IN')}</b> ${S_('seasons, weekly run')} ${when(MCW(abs).generated_at||abs.generated_at)}`+(abs.montecarlo_weekly?` · ${S_('6-hourly check')}: ${pct(abs.montecarlo.mean_unmet_pct,2)} (${abs.montecarlo.n.toLocaleString('en-IN')} ${S_('seasons')}, ${when(abs.generated_at)})`:'')+`</div>`:'',
   (()=>{ const P=m.provenance; if(!P||!P.generated_at) return ''; const repo=(P.run||'').split('/actions/')[0], c=P.code_commit||'';
     return `<div>ML model and experiments: full pipeline ${when(P.generated_at)}`+(c?` · code ${repo?`<a href="${esc(repo)}/commit/${esc(c)}">${esc(c.slice(0,7))}</a>`:esc(c.slice(0,7))}`:'')+(P.run?` · <a href="${esc(P.run)}">run log</a>`:'')+`</div>`; })() ].join('');
 const NAMES={weather:'Rain forecast (next 7 d)',imd:'IMD rain (observed)',cwc:'Reservoirs (CWC)',flood:'River flow',routes:'Road routes',mandi:'Mandi prices',reports:'Crop reports',worldbank:'World Bank'};
@@ -759,7 +761,7 @@ $('overview-kpis').innerHTML=[
   kpi('States with alerts',alerted.length+' / '+rows.length,alerted.length?alerted.map(r=>r.state).slice(0,3).join(', ')+(alerted.length>3?'…':''):'no heavy rain or surge',alerted.length?'var(--warn)':null),
   kpi('ML ROC-AUC',m.roc_auc_random_split?m.roc_auc_random_split.toFixed(3):'–',m.backtest_mean?'year by year: '+m.backtest_mean.toFixed(3):m.roc_auc_temporal?'future years: '+m.roc_auc_temporal.toFixed(3):'held-out split'),
   kpi('Disruption rate',m.disruption_rate!=null?pct(100*m.disruption_rate):'–','records >15% below baseline'),
-  kpi('Avg unmet demand',abs?pct(abs.montecarlo.mean_unmet_pct,2):'–',abs?pct(100*abs.montecarlo.p_over_1pct)+' of seasons above 1%':''),
+  kpi('Avg unmet demand',abs?pct(MCW(abs).mean_unmet_pct,3):'–',abs?pct(100*MCW(abs).p_over_1pct)+' '+S_('of seasons above 1%')+' · '+MCW(abs).n.toLocaleString('en-IN')+' '+S_('seasons, weekly run'):''),
   kpi('Median paddy price',medPaddy?'₹'+Math.round(medPaddy).toLocaleString('en-IN'):'–',medPaddy?'per quintal, '+paddy.length+' states':'mandi feed not loaded')
 ].join('');
 const byRain=rows.slice().filter(r=>r.rain_next7_mm!=null).sort((a,b)=>b.rain_next7_mm-a.rain_next7_mm);
@@ -878,7 +880,7 @@ function hist(samples){ const W=320,Hh=170,L=8,B=24,bins=[0,0.01,0.5,1,2,5,1e9],
   samples.forEach(u=>{ for(let k=0;k<lab.length;k++) if(u<bins[k+1]){ c[k]++; break; } }); const mx=Math.max(...c,1), bw=(W-2*L)/lab.length;
   return `<svg viewBox="0 0 ${W} ${Hh}" role="img" aria-label="Distribution of unmet demand across seasons">${c.map((v,k)=>{ const h=(Hh-B-16)*v/mx; return `<rect x="${L+k*bw+3}" y="${Hh-B-h}" width="${bw-6}" height="${h}" rx="3" style="fill:${k>=3?'var(--crit)':k>=2?'var(--accent-2)':'var(--accent)'}"/><text x="${L+k*bw+bw/2}" y="${Hh-B-h-4}" text-anchor="middle">${(100*v/samples.length).toFixed(0)}%</text><text x="${L+k*bw+bw/2}" y="${Hh-8}" text-anchor="middle">${lab[k]}</text>`; }).join('')}</svg><div class="panel-sub" style="text-align:center;margin:2px 0 0">Unmet demand per season, %</div>`; }
 function showMC(mc,label){ $('mc-kpis').innerHTML=[kpi('Average unmet',pct(mc.mean_unmet_pct,2)),kpi('Bad season (P90)',pct(mc.p90,2)),kpi('Seasons > 1%',pct(100*mc.p_over_1pct)),kpi('States hit',mc.mean_states.toFixed(1),'on average')].join(''); $('mc-hist').innerHTML=mc.samples?hist(mc.samples):''; $('mc-status').textContent=label; }
-if(abs){ const a=abs.montecarlo; showMC({mean_unmet_pct:a.mean_unmet_pct,p90:a.p90_unmet_pct,p_over_1pct:a.p_over_1pct,mean_states:a.mean_states_disrupted},'Pipeline result, '+a.n.toLocaleString('en-IN')+' seasons. Press Run to redo it with your settings.'); }
+if(abs){ const a=MCW(abs); showMC({mean_unmet_pct:a.mean_unmet_pct,p90:a.p90_unmet_pct,p_over_1pct:a.p_over_1pct,mean_states:a.mean_states_disrupted},'Pipeline result, '+a.n.toLocaleString('en-IN')+' seasons. Press Run to redo it with your settings.'); }
 $('mc-run').onclick=()=>{ const btn=$('mc-run'); btn.disabled=true; const mult=+$('mc-mult').value; const O2=O.map(o=>Object.assign({},o,{p_disrupt:Math.min(1,o.p_disrupt*mult)}));
   const P=Object.assign({COVER:S.cover,DRAW:S.draw/100},mitP(S.mit)); if($('sim-routes').value==='live'&&liveOK){ P.DIST=netLive.km; P.LAG=netLive.lag_days; } const sm=AgriSim(O2,H,P);
   const g=sm.rng(2026), N=1000, u=[]; let nd=0, k=0;
@@ -1004,7 +1006,7 @@ if(risk&&risk.states){ const sts=risk.states.filter(r=>r.n>=100).sort((a,b)=>b.m
 /* Module 2: risk mitigation analysis (pipeline: every response on the same seasons, Wilcoxon + Holm) */
 { const W=abs&&abs.wheat;
   if(W&&W.origins&&W.origins.length){ $('wheat').hidden=false; const S_=s=>`<span>${esc(s)}</span>`, pc=v=>(100*v).toFixed(1)+'%';
-    const tot=W.origins.reduce((s,o)=>s+o.est_lmt,0), MC=W.montecarlo, RU=W.risk_vs_uniform, MA=W.mitigation_analysis;
+    const tot=W.origins.reduce((s,o)=>s+o.est_lmt,0), MC=MCW(W), RU=W.risk_vs_uniform, MA=W.mitigation_analysis;
     $('wheat-sub').innerHTML=S_('Wheat uses the same network engine, agents and mitigation responses as rice, with the states that procure wheat, their procurement volumes and the ML wheat probability and severity.')+' '+(W.routes==='live road routes'?S_('Routes are road distances (OSRM); the 90-day arrival curve is read as the rabi season; hub demand is equal across hubs.'):S_('Routes are great-circle distances; the 90-day arrival curve is read as the rabi season; hub demand is equal across hubs.'));
     const k=[[tot.toFixed(1)+' LMT',S_('wheat procured, ')+W.origins.length+' '+S_('states')+(W.note&&/RMS (\S+)/.test(W.note)?' (RMS '+W.note.match(/RMS (\S+)/)[1]+')':'')],
       MC?[MC.mean_unmet_pct.toFixed(3)+'%',S_('mean unmet hub demand')+` (${MC.n.toLocaleString('en-IN')} `+S_('seasons')+')']:null,
@@ -1250,7 +1252,7 @@ if(md.length){ const comms=[...new Set(md.map(r=>r.commodity))]; let cur=comms.f
         c.push(sCard('Crop risk',top.map(x=>S_(x.state)).join(', '),'var(--crit)',S_('Highest model risk'),'#ml',true));
         c.push(sCard('Rain',alerted.length+' / '+rows.length,alerted.length?'var(--warn)':'var(--good)',S_('States with alerts')+(alerted.length?': '+alerted.slice(0,4).map(r=>S_(r.state)).join(', '):''),'#now'));
         c.push(sCard('Paddy price',medPaddy?'₹'+Math.round(medPaddy).toLocaleString('en-IN'):'–','var(--accent-2)',S_('per quintal')+' · '+S_('India median'),'#mandi'));
-        if(abs&&abs.montecarlo) c.push(sCard('Rice supply',pct(100-abs.montecarlo.mean_unmet_pct,1),'var(--good)',S_('of rice demand met in an average season'),'#mitigation'));
+        if(abs&&abs.montecarlo) c.push(sCard('Rice supply',pct(100-MCW(abs).mean_unmet_pct,1),'var(--good)',S_('of rice demand met in an average season'),'#mitigation'));
         c.push(sCard('Choose your state','↑','var(--accent)',S_('Pick a state above to see your risk, rain, price and advice'),null));
       } else {
         const i=O.findIndex(o=>o.state===s), lp=F.district?(doc.districts.find(d=>d.district===F.district)||doc):doc, [lv,lc]=level(lp.mean_p);
@@ -1409,7 +1411,7 @@ if(md.length){ const comms=[...new Set(md.map(r=>r.commodity))]; let cur=comms.f
   $('flow').addEventListener('click',e=>{ const a=e.target.closest('a[href^="#"]'); if(!a) return; e.preventDefault(); setView('full'); const el=document.querySelector(a.getAttribute('href')); if(el){ if(el.closest('details')) el.closest('details').open=true; el.scrollIntoView(); } });
   $('s-cards').addEventListener('click',e=>{ const a=e.target.closest('a[href^="#"]'); if(!a) return; e.preventDefault(); setView('full'); const el=document.querySelector(a.getAttribute('href')); if(el) el.scrollIntoView(); }); }
 /* Simple view: the framework, step by step, with one number per step */
-{ const MA=abs&&abs.mitigation_analysis, Sp=m.shap, MC=abs&&abs.montecarlo, st=[];
+{ const MA=abs&&abs.mitigation_analysis, Sp=m.shap, MC=MCW(abs), st=[];
   const step=(t,v,d,h)=>`<a href="${h}"><span class="n">${S_(t)}</span><span class="v">${v}</span><span class="d">${d}</span></a>`;
   if(m.backtest_mean) st.push(step('ML risk estimation','ROC-AUC '+m.backtest_mean.toFixed(2),S_('year by year, trained on earlier years only')+(m.evaluation?' · '+S_('simple rules')+' '+Math.min(...Object.keys(m.evaluation.labels).map(k=>m.evaluation.pooled[k])).toFixed(2)+'–'+Math.max(...Object.keys(m.evaluation.labels).map(k=>m.evaluation.pooled[k])).toFixed(2):''),'#ml'));
   if(Sp){ const k=Object.keys(Sp.share).sort((a,b)=>Sp.share[b]-Sp.share[a]), k2=k[1]; st.push(step('SHAP explainability',S_(Sp.groups[k[0]])+' '+pct(100*Sp.share[k[0]],0),S_('biggest driver of the risk')+' · '+S_('next')+': '+S_(Sp.groups[k2])+' '+pct(100*Sp.share[k2],0),'#shap')); }

@@ -9481,6 +9481,22 @@
     "rebalance_gap": 0.1,
     "farmer_share": 0.3
    }
+  },
+  "montecarlo_weekly": {
+   "n": 4000,
+   "mean_unmet_pct": 0.0531131650856303,
+   "p90_unmet_pct": 0.0,
+   "p_over_1pct": 0.01275,
+   "mean_states_disrupted": 0.30175,
+   "generated_at": "2026-12-05T09:17:29Z"
   }
+ },
+ "montecarlo_weekly": {
+  "n": 4000,
+  "mean_unmet_pct": 0.06726258277374339,
+  "p90_unmet_pct": 0.0,
+  "p_over_1pct": 0.02225,
+  "mean_states_disrupted": 2.07575,
+  "generated_at": "2026-12-05T06:59:28Z"
  }
 }

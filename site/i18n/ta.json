@@ -575,5 +575,8 @@
 "the base rate.": "மடங்கு.",
 "too few records": "மிகக் குறைந்த பதிவுகள்",
 "Routes are road distances (OSRM); the 90-day arrival curve is read as the rabi season; hub demand is equal across hubs.": "வழிகள் சாலை தூரங்கள் (OSRM); 90-நாள் வரவு வளைவு ரபி பருவமாக எடுக்கப்பட்டது; எல்லா மையங்களின் தேவையும் சமம்.",
-"Wheat results are illustrative: the arrival curve and equal hub demand are assumptions, and no real wheat flow data exist to validate them.": "கோதுமை முடிவுகள் விளக்கத்திற்கானவை: வரவு வளைவு, சமமான மைய தேவை அனுமானங்கள்; இவற்றைச் சரிபார்க்க உண்மையான கோதுமை ஓட்டத் தரவு இல்லை."
+"Wheat results are illustrative: the arrival curve and equal hub demand are assumptions, and no real wheat flow data exist to validate them.": "கோதுமை முடிவுகள் விளக்கத்திற்கானவை: வரவு வளைவு, சமமான மைய தேவை அனுமானங்கள்; இவற்றைச் சரிபார்க்க உண்மையான கோதுமை ஓட்டத் தரவு இல்லை.",
+"of seasons above 1%": "பருவங்களில் 1%-க்கு மேல்",
+"seasons, weekly run": "பருவங்கள், வாராந்திர ஓட்டம்",
+"6-hourly check": "6-மணிநேர சரிபார்ப்பு"
 }

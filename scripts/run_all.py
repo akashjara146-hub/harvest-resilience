@@ -104,8 +104,10 @@ def step_abs(mc, keep_experiments=False):
     prev = J("model", "abs_results.json")
     if keep_experiments and os.path.exists(prev):          # carry the weekly 4000-season experiments over unchanged
         old = json.load(open(prev))
-        for k in abs_export.EXPERIMENTS:
+        for k in abs_export.EXPERIMENTS + ("montecarlo_weekly",):
             if k in old: out[k] = old[k]
+    else:   # weekly run: its Monte Carlo is the headline (the 6-hourly run's smaller one is only a quick check)
+        out["montecarlo_weekly"] = dict(out["montecarlo"], generated_at=out["generated_at"])
     out["provenance"] = provenance([J("static", "network_inputs.json"), J("derived", "network_live.json"), J("static", "network_inputs_wheat.json"), J("derived", "network_live_wheat.json")],
                                    dict(montecarlo=2026, experiments=2026, bootstrap=1, mc_seasons=mc, experiments_from="previous file" if keep_experiments else "this run"))
     wf = J("static", "network_inputs_wheat.json")
@@ -114,8 +116,9 @@ def step_abs(mc, keep_experiments=False):
         out["wheat"] = abs_export.build_wheat(json.load(open(wf)), mc, experiments=not keep_experiments, live=json.load(open(wl)) if os.path.exists(wl) else None)
         if keep_experiments and os.path.exists(prev):
             ow = json.load(open(prev)).get("wheat") or {}
-            for k in abs_export.EXPERIMENTS:
+            for k in abs_export.EXPERIMENTS + ("montecarlo_weekly",):
                 if k in ow: out["wheat"][k] = ow[k]
+        if not keep_experiments: out["wheat"]["montecarlo_weekly"] = dict(out["wheat"]["montecarlo"], generated_at=out["wheat"]["generated_at"])
     os.makedirs(J("model"), exist_ok=True); json.dump(out, open(J("model", "abs_results.json"), "w"), indent=1)
     print("abs: routes =", out["routes"], "| Monte Carlo mean unmet", round(out["montecarlo"]["mean_unmet_pct"], 3), "%")
 

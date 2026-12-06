@@ -575,5 +575,8 @@
 "the base rate.": "ਗੁਣਾ 'ਤੇ।",
 "too few records": "ਬਹੁਤ ਘੱਟ ਰਿਕਾਰਡ",
 "Routes are road distances (OSRM); the 90-day arrival curve is read as the rabi season; hub demand is equal across hubs.": "ਰਸਤੇ ਸੜਕੀ ਦੂਰੀਆਂ (OSRM) ਹਨ; 90-ਦਿਨ ਦੀ ਆਮਦ ਵਕਰ ਨੂੰ ਹਾੜ੍ਹੀ ਮੌਸਮ ਮੰਨਿਆ ਗਿਆ ਹੈ; ਸਾਰੇ ਹੱਬਾਂ ਦੀ ਮੰਗ ਬਰਾਬਰ ਹੈ।",
-"Wheat results are illustrative: the arrival curve and equal hub demand are assumptions, and no real wheat flow data exist to validate them.": "ਕਣਕ ਦੇ ਨਤੀਜੇ ਉਦਾਹਰਣੀ ਹਨ: ਆਮਦ ਵਕਰ ਅਤੇ ਬਰਾਬਰ ਹੱਬ ਮੰਗ ਧਾਰਨਾਵਾਂ ਹਨ, ਅਤੇ ਇਹਨਾਂ ਨੂੰ ਜਾਂਚਣ ਲਈ ਕਣਕ ਦੇ ਵਹਾਅ ਦਾ ਕੋਈ ਅਸਲ ਡੇਟਾ ਨਹੀਂ ਹੈ।"
+"Wheat results are illustrative: the arrival curve and equal hub demand are assumptions, and no real wheat flow data exist to validate them.": "ਕਣਕ ਦੇ ਨਤੀਜੇ ਉਦਾਹਰਣੀ ਹਨ: ਆਮਦ ਵਕਰ ਅਤੇ ਬਰਾਬਰ ਹੱਬ ਮੰਗ ਧਾਰਨਾਵਾਂ ਹਨ, ਅਤੇ ਇਹਨਾਂ ਨੂੰ ਜਾਂਚਣ ਲਈ ਕਣਕ ਦੇ ਵਹਾਅ ਦਾ ਕੋਈ ਅਸਲ ਡੇਟਾ ਨਹੀਂ ਹੈ।",
+"of seasons above 1%": "ਮੌਸਮਾਂ ਵਿੱਚ 1% ਤੋਂ ਵੱਧ",
+"seasons, weekly run": "ਮੌਸਮ, ਹਫ਼ਤਾਵਾਰੀ ਰਨ",
+"6-hourly check": "6-ਘੰਟੇ ਦੀ ਜਾਂਚ"
 }
