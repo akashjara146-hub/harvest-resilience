@@ -1,0 +1,482 @@
+{
+ "generated_at": "2026-12-06T09:19:10Z",
+ "code_commit": "b5482c9be19546f63055088a63504d33f1c506da",
+ "note": "National-level historical check of the rice network, run on demand only. Writes site/data/model/historical_check.json.",
+ "method": "Each crop year 2016-2024 is replayed through the unchanged rice network with the shortfalls that actually happened:\nfor every supply state, its pooled rice yield that year (UPAg, all districts and seasons) is set against the median of\nits three previous years, and a fall is applied as a whole-season harvest cut. The simulated outcome is set beside the few national figures that are public and reachable:\n  - central-pool rice stock against the buffer norm (news reports of FCI data, 2023 and 2024);\n  - national rice / paddy procurement, year on year (Rajya Sabha answers via data.gov.in and search results).\nThis is a plausibility check at national level only. State-wise procurement and depot-level stocks were not available,\nso it cannot test which states or hubs the network gets right. UPAg year y is read as crop year y-(y+1).",
+ "years": [
+  {
+   "year": 2016,
+   "crop_year": "2016-17",
+   "states_hit": [
+    [
+     "Tamil Nadu",
+     0.4026
+    ],
+    [
+     "Kerala",
+     0.0992
+    ]
+   ],
+   "network_supply_change_pct": 11.31,
+   "network_supply_loss_pct": -1.77,
+   "unmet_pct": 0.0,
+   "unmet_t": 0,
+   "unmet_pct_cover4": 0.1771
+  },
+  {
+   "year": 2017,
+   "crop_year": "2017-18",
+   "states_hit": [
+    [
+     "Chhattisgarh",
+     0.2687
+    ],
+    [
+     "Odisha",
+     0.2636
+    ],
+    [
+     "Tamil Nadu",
+     0.0155
+    ],
+    [
+     "Kerala",
+     0.0118
+    ],
+    [
+     "Maharashtra",
+     0.0094
+    ],
+    [
+     "Bihar",
+     0.0079
+    ],
+    [
+     "Telangana",
+     0.006
+    ]
+   ],
+   "network_supply_change_pct": -0.38,
+   "network_supply_loss_pct": -7.21,
+   "unmet_pct": 0.2532,
+   "unmet_t": 105736,
+   "unmet_pct_cover4": 2.1545
+  },
+  {
+   "year": 2018,
+   "crop_year": "2018-19",
+   "states_hit": [
+    [
+     "Madhya Pradesh",
+     0.2153
+    ],
+    [
+     "Bihar",
+     0.204
+    ],
+    [
+     "Jharkhand",
+     0.0387
+    ],
+    [
+     "Haryana",
+     0.0291
+    ],
+    [
+     "Andhra Pradesh",
+     0.0191
+    ],
+    [
+     "Tamil Nadu",
+     0.0185
+    ],
+    [
+     "Punjab",
+     0.0041
+    ],
+    [
+     "Uttarakhand",
+     0.0019
+    ]
+   ],
+   "network_supply_change_pct": 1.04,
+   "network_supply_loss_pct": -3.13,
+   "unmet_pct": 0.0,
+   "unmet_t": 0,
+   "unmet_pct_cover4": 0.6473
+  },
+  {
+   "year": 2019,
+   "crop_year": "2019-20",
+   "states_hit": [
+    [
+     "Maharashtra",
+     0.1656
+    ],
+    [
+     "Bihar",
+     0.0828
+    ],
+    [
+     "Punjab",
+     0.0277
+    ],
+    [
+     "Madhya Pradesh",
+     0.008
+    ]
+   ],
+   "network_supply_change_pct": 7.02,
+   "network_supply_loss_pct": -1.51,
+   "unmet_pct": 0.0,
+   "unmet_t": 0,
+   "unmet_pct_cover4": 0.0218
+  },
+  {
+   "year": 2020,
+   "crop_year": "2020-21",
+   "states_hit": [
+    [
+     "Andhra Pradesh",
+     0.1035
+    ],
+    [
+     "Tamil Nadu",
+     0.0689
+    ]
+   ],
+   "network_supply_change_pct": 12.94,
+   "network_supply_loss_pct": -0.69,
+   "unmet_pct": 0.0,
+   "unmet_t": 0,
+   "unmet_pct_cover4": 0.0438
+  },
+  {
+   "year": 2021,
+   "crop_year": "2021-22",
+   "states_hit": [
+    [
+     "Assam",
+     0.1568
+    ],
+    [
+     "Andhra Pradesh",
+     0.0915
+    ],
+    [
+     "Kerala",
+     0.0601
+    ],
+    [
+     "Odisha",
+     0.0493
+    ],
+    [
+     "Madhya Pradesh",
+     0.0372
+    ],
+    [
+     "Telangana",
+     0.0157
+    ]
+   ],
+   "network_supply_change_pct": 1.59,
+   "network_supply_loss_pct": -1.45,
+   "unmet_pct": 0.0,
+   "unmet_t": 0,
+   "unmet_pct_cover4": 0.2894
+  },
+  {
+   "year": 2022,
+   "crop_year": "2022-23",
+   "states_hit": [
+    [
+     "Jharkhand",
+     0.1843
+    ],
+    [
+     "Uttarakhand",
+     0.0895
+    ],
+    [
+     "Tamil Nadu",
+     0.0184
+    ],
+    [
+     "Haryana",
+     0.0081
+    ]
+   ],
+   "network_supply_change_pct": 10.81,
+   "network_supply_loss_pct": -0.3,
+   "unmet_pct": 0.0,
+   "unmet_t": 0,
+   "unmet_pct_cover4": 0.0212
+  },
+  {
+   "year": 2023,
+   "crop_year": "2023-24",
+   "states_hit": [
+    [
+     "Jharkhand",
+     0.529
+    ],
+    [
+     "Odisha",
+     0.2794
+    ],
+    [
+     "Madhya Pradesh",
+     0.1412
+    ],
+    [
+     "Kerala",
+     0.0805
+    ],
+    [
+     "Tamil Nadu",
+     0.0757
+    ],
+    [
+     "Uttarakhand",
+     0.0539
+    ]
+   ],
+   "network_supply_change_pct": 1.72,
+   "network_supply_loss_pct": -4.29,
+   "unmet_pct": 0.0,
+   "unmet_t": 0,
+   "unmet_pct_cover4": 1.2181
+  },
+  {
+   "year": 2024,
+   "crop_year": "2024-25",
+   "states_hit": [
+    [
+     "Jharkhand",
+     0.2066
+    ],
+    [
+     "Assam",
+     0.0777
+    ],
+    [
+     "West Bengal",
+     0.0616
+    ],
+    [
+     "Tamil Nadu",
+     0.0608
+    ],
+    [
+     "Maharashtra",
+     0.0022
+    ]
+   ],
+   "network_supply_change_pct": 2.38,
+   "network_supply_loss_pct": -0.65,
+   "unmet_pct": 0.0,
+   "unmet_t": 0,
+   "unmet_pct_cover4": 0.0379
+  }
+ ],
+ "observed_stocks": [
+  {
+   "item": "Central-pool rice stock, 1 Oct 2023",
+   "value": "22.2 million t",
+   "vs": "buffer norm (Oct-Dec) 10.25 million t",
+   "below_norm": false,
+   "source": "https://informistmedia.com/MoneyWire/20708/Rice-Stocks-Rice-stocks-with-FCI-at-31-1-mln-tn-as-of-Oct-1-highest-since-2005"
+  },
+  {
+   "item": "Central-pool rice stock, 1 Oct 2024",
+   "value": "31.1 million t",
+   "vs": "buffer norm (Oct-Dec) 10.25 million t",
+   "below_norm": false,
+   "source": "https://informistmedia.com/MoneyWire/20708/Rice-Stocks-Rice-stocks-with-FCI-at-31-1-mln-tn-as-of-Oct-1-highest-since-2005"
+  },
+  {
+   "item": "Central-pool rice stock, 1 Sep 2024",
+   "value": "32.3 million t",
+   "vs": "buffer norm (Jul-Sep) 13.5 million t",
+   "below_norm": false,
+   "source": "https://informistmedia.com/MoneyWire/19631/Food-Corp-Data-FCI-rice-stocks-at-32-3-mln-tn-as-of-September-1-highest-since-2005"
+  }
+ ],
+ "observed_procurement": [
+  {
+   "kms": "2015-16 -> 2016-17",
+   "unit": "LMT rice",
+   "before": 342.18,
+   "after": 381.06,
+   "year": 2016,
+   "source": "https://community.data.gov.in/?p=105115 (Rajya Sabha Unstarred Q 674)",
+   "change_pct": 11.4
+  },
+  {
+   "kms": "2022-23 -> 2023-24",
+   "unit": "LMT paddy",
+   "before": 846.38,
+   "after": 782.25,
+   "year": 2023,
+   "source": "PIB PRID 1942780 (KMS 2022-23, position 18.07.2023) and https://rsdebate.nic.in/bitstream/123456789/757651/1/PQ_267_04022025_S17_p12_p30.pdf (KMS 2023-24)",
+   "note": "2022-23 figure is the position on 18 Jul 2023, close to but not the final season total; taken from search-result text, the PIB page itself returns 403 here",
+   "change_pct": -7.6
+  }
+ ],
+ "state_changes": {
+  "2016": {
+   "Andhra Pradesh": 9.3,
+   "Assam": 0.2,
+   "Bihar": 16.9,
+   "Chhattisgarh": 15.1,
+   "Haryana": 2.9,
+   "Jharkhand": 50.0,
+   "Kerala": -9.9,
+   "Madhya Pradesh": 36.6,
+   "Maharashtra": 22.8,
+   "Odisha": 35.8,
+   "Punjab": 5.0,
+   "Tamil Nadu": -40.3,
+   "Telangana": 12.4,
+   "Uttarakhand": 3.8,
+   "West Bengal": 0.6
+  },
+  "2017": {
+   "Andhra Pradesh": 8.0,
+   "Assam": 4.5,
+   "Bihar": -0.8,
+   "Chhattisgarh": -26.9,
+   "Haryana": 9.9,
+   "Jharkhand": 40.0,
+   "Kerala": -1.2,
+   "Madhya Pradesh": 37.6,
+   "Maharashtra": -0.9,
+   "Odisha": -26.4,
+   "Punjab": 9.9,
+   "Tamil Nadu": -1.5,
+   "Telangana": -0.6,
+   "Uttarakhand": 6.4,
+   "West Bengal": 2.1
+  },
+  "2018": {
+   "Andhra Pradesh": -1.9,
+   "Assam": 7.9,
+   "Bihar": -20.4,
+   "Chhattisgarh": 8.7,
+   "Haryana": -2.9,
+   "Jharkhand": -3.9,
+   "Kerala": 5.9,
+   "Madhya Pradesh": -21.5,
+   "Maharashtra": 18.8,
+   "Odisha": 15.2,
+   "Punjab": -0.4,
+   "Tamil Nadu": -1.8,
+   "Telangana": 8.2,
+   "Uttarakhand": -0.2,
+   "West Bengal": 3.3
+  },
+  "2019": {
+   "Andhra Pradesh": 2.1,
+   "Assam": 0.0,
+   "Bihar": -8.3,
+   "Chhattisgarh": 27.8,
+   "Haryana": 3.7,
+   "Jharkhand": 35.0,
+   "Kerala": 10.8,
+   "Madhya Pradesh": -0.8,
+   "Maharashtra": -16.6,
+   "Odisha": 23.5,
+   "Punjab": -2.8,
+   "Tamil Nadu": 6.9,
+   "Telangana": 7.0,
+   "Uttarakhand": 8.8,
+   "West Bengal": 1.8
+  },
+  "2020": {
+   "Andhra Pradesh": -10.4,
+   "Assam": 1.7,
+   "Bihar": 9.0,
+   "Chhattisgarh": 35.6,
+   "Haryana": 10.8,
+   "Jharkhand": 48.4,
+   "Kerala": 6.3,
+   "Madhya Pradesh": 2.2,
+   "Maharashtra": 12.1,
+   "Odisha": 36.2,
+   "Punjab": 7.5,
+   "Tamil Nadu": -6.9,
+   "Telangana": 0.0,
+   "Uttarakhand": 10.3,
+   "West Bengal": 1.1
+  },
+  "2021": {
+   "Andhra Pradesh": -9.2,
+   "Assam": -15.7,
+   "Bihar": 11.2,
+   "Chhattisgarh": 1.0,
+   "Haryana": 7.8,
+   "Jharkhand": 14.3,
+   "Kerala": -6.0,
+   "Madhya Pradesh": -3.7,
+   "Maharashtra": 3.4,
+   "Odisha": -4.9,
+   "Punjab": 5.0,
+   "Tamil Nadu": 0.1,
+   "Telangana": -1.6,
+   "Uttarakhand": 6.5,
+   "West Bengal": 0.9
+  },
+  "2022": {
+   "Andhra Pradesh": 15.6,
+   "Assam": 20.6,
+   "Bihar": 9.6,
+   "Chhattisgarh": 27.6,
+   "Haryana": -0.8,
+   "Jharkhand": -18.4,
+   "Kerala": 2.0,
+   "Madhya Pradesh": 43.9,
+   "Maharashtra": 11.4,
+   "Odisha": 18.6,
+   "Punjab": 0.0,
+   "Tamil Nadu": -1.8,
+   "Telangana": 0.6,
+   "Uttarakhand": -8.9,
+   "West Bengal": 0.9
+  },
+  "2023": {
+   "Andhra Pradesh": 11.8,
+   "Assam": 9.2,
+   "Bihar": 1.8,
+   "Chhattisgarh": 19.1,
+   "Haryana": 6.4,
+   "Jharkhand": -52.9,
+   "Kerala": -8.1,
+   "Madhya Pradesh": -14.1,
+   "Maharashtra": 5.6,
+   "Odisha": -27.9,
+   "Punjab": 4.0,
+   "Tamil Nadu": -7.6,
+   "Telangana": 4.3,
+   "Uttarakhand": -5.4,
+   "West Bengal": 1.2
+  },
+  "2024": {
+   "Andhra Pradesh": 2.8,
+   "Assam": -7.8,
+   "Bihar": 0.8,
+   "Chhattisgarh": 4.6,
+   "Haryana": 4.8,
+   "Jharkhand": -20.7,
+   "Kerala": 1.8,
+   "Madhya Pradesh": 2.7,
+   "Maharashtra": -0.2,
+   "Odisha": 5.6,
+   "Punjab": 2.0,
+   "Tamil Nadu": -6.1,
+   "Telangana": 4.4,
+   "Uttarakhand": 2.4,
+   "West Bengal": -6.2
+  }
+ }
+}
