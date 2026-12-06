@@ -1,15 +1,15 @@
 {
  "weather": {
   "status": "ok",
-  "fetched_at": "2026-12-06T01:32:08Z",
-  "last_ok": "2026-12-06T01:32:08Z",
+  "fetched_at": "2026-12-06T02:24:13Z",
+  "last_ok": "2026-12-06T02:24:13Z",
   "error": null,
   "url": "https://api.open-meteo.com/v1/forecast"
  },
  "flood": {
   "status": "ok",
-  "fetched_at": "2026-12-06T01:32:09Z",
-  "last_ok": "2026-12-06T01:32:09Z",
+  "fetched_at": "2026-12-06T02:24:13Z",
+  "last_ok": "2026-12-06T02:24:13Z",
   "error": null,
   "url": "https://flood-api.open-meteo.com/v1/flood"
  },
@@ -22,22 +22,22 @@
  },
  "mandi": {
   "status": "stale",
-  "fetched_at": "2026-12-06T01:32:09Z",
+  "fetched_at": "2026-12-06T02:24:13Z",
   "last_ok": "2026-12-05T05:43:40Z",
   "error": "https://api.data.gov.in/resource/9ef84268-d588-465a-a308-a864a43d0070: <urlopen error timed out>",
   "url": "https://api.data.gov.in/resource/9ef84268-d588-465a-a308-a864a43d0070"
  },
  "reports": {
   "status": "stale",
-  "fetched_at": "2026-12-06T01:32:56Z",
+  "fetched_at": "2026-12-06T02:25:00Z",
   "last_ok": "2026-12-05T05:43:42Z",
   "error": "https://agriwelfare.gov.in/api/cwwg/crop-situation: HTTP Error 403: Forbidden",
   "url": "https://agriwelfare.gov.in/api/cwwg/crop-situation"
  },
  "worldbank": {
   "status": "ok",
-  "fetched_at": "2026-12-06T01:33:03Z",
-  "last_ok": "2026-12-06T01:33:03Z",
+  "fetched_at": "2026-12-06T02:25:07Z",
+  "last_ok": "2026-12-06T02:25:07Z",
   "error": null,
   "url": "https://api.worldbank.org/v2/country/IND"
  },
