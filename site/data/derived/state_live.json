@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-06T06:07:43Z",
+ "generated_at": "2026-12-06T07:37:09Z",
  "thresholds": {
   "heavy_rain_mm_per_day": 64.5,
   "very_heavy_mm_per_day": 115.6,
@@ -31,9 +31,9 @@
     }
    ],
    "rain_past7_mm": 0.0,
-   "rain_next7_mm": 5.4,
-   "max_day_next7_mm": 1.6,
-   "tmax_next7_c": 24.0,
+   "rain_next7_mm": 7.5,
+   "max_day_next7_mm": 3.7,
+   "tmax_next7_c": 24.3,
    "river_surge_ratio": 10.06
   },
   {
@@ -44,7 +44,7 @@
    "rain_past7_mm": 0.0,
    "rain_next7_mm": 0.0,
    "max_day_next7_mm": 0.0,
-   "tmax_next7_c": 24.7,
+   "tmax_next7_c": 24.6,
    "river_surge_ratio": 1.36
   },
   {
@@ -55,7 +55,7 @@
    "rain_past7_mm": 0.0,
    "rain_next7_mm": 0.0,
    "max_day_next7_mm": 0.0,
-   "tmax_next7_c": 30.3,
+   "tmax_next7_c": 29.9,
    "river_surge_ratio": 1.89
   },
   {
@@ -71,9 +71,9 @@
     }
    ],
    "rain_past7_mm": 0.0,
-   "rain_next7_mm": 3.9,
-   "max_day_next7_mm": 3.9,
-   "tmax_next7_c": 23.9,
+   "rain_next7_mm": 6.3,
+   "max_day_next7_mm": 6.3,
+   "tmax_next7_c": 24.3,
    "river_surge_ratio": 10.61
   },
   {
@@ -91,7 +91,7 @@
    "rain_past7_mm": 0.1,
    "rain_next7_mm": 0.0,
    "max_day_next7_mm": 0.0,
-   "tmax_next7_c": 27.4,
+   "tmax_next7_c": 27.3,
    "river_surge_ratio": 4.5
   },
   {
@@ -102,7 +102,7 @@
    "rain_past7_mm": 1.3,
    "rain_next7_mm": 0.0,
    "max_day_next7_mm": 0.0,
-   "tmax_next7_c": 34.6,
+   "tmax_next7_c": 34.9,
    "river_surge_ratio": 0.8
   },
   {
@@ -124,7 +124,7 @@
    "rain_past7_mm": 0.0,
    "rain_next7_mm": 0.0,
    "max_day_next7_mm": 0.0,
-   "tmax_next7_c": 31.9
+   "tmax_next7_c": 31.8
   },
   {
    "state": "Odisha",
@@ -134,7 +134,7 @@
    "rain_past7_mm": 0.7,
    "rain_next7_mm": 0.0,
    "max_day_next7_mm": 0.0,
-   "tmax_next7_c": 29.4,
+   "tmax_next7_c": 29.1,
    "river_surge_ratio": 0.82
   },
   {
@@ -150,9 +150,9 @@
     }
    ],
    "rain_past7_mm": 0.5,
-   "rain_next7_mm": 25.8,
-   "max_day_next7_mm": 14.4,
-   "tmax_next7_c": 22.4,
+   "rain_next7_mm": 22.8,
+   "max_day_next7_mm": 12.3,
+   "tmax_next7_c": 22.6,
    "river_surge_ratio": 21.11
   },
   {
@@ -163,7 +163,7 @@
    "rain_past7_mm": 6.2,
    "rain_next7_mm": 0.0,
    "max_day_next7_mm": 0.0,
-   "tmax_next7_c": 30.6,
+   "tmax_next7_c": 30.5,
    "river_surge_ratio": 1.17
   },
   {
@@ -174,7 +174,7 @@
    "rain_past7_mm": 0.6,
    "rain_next7_mm": 0.0,
    "max_day_next7_mm": 0.0,
-   "tmax_next7_c": 29.6,
+   "tmax_next7_c": 29.3,
    "river_surge_ratio": 1.0
   },
   {
@@ -183,9 +183,9 @@
    "sev": 0.25,
    "alerts": [],
    "rain_past7_mm": 2.1,
-   "rain_next7_mm": 16.6,
-   "max_day_next7_mm": 8.1,
-   "tmax_next7_c": 13.3,
+   "rain_next7_mm": 22.6,
+   "max_day_next7_mm": 16.8,
+   "tmax_next7_c": 13.4,
    "river_surge_ratio": 1.37
   },
   {
@@ -203,7 +203,7 @@
    "rain_past7_mm": 0.0,
    "rain_next7_mm": 0.0,
    "max_day_next7_mm": 0.0,
-   "tmax_next7_c": 27.6,
+   "tmax_next7_c": 27.5,
    "river_surge_ratio": 7.98
   }
  ]
