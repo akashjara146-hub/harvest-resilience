@@ -410,7 +410,7 @@ tr[data-row]{cursor:pointer}tr.sel{background:var(--surface-2)}
     <h3 style="font-size:14px;margin:4px 0 8px">Preparedness: exposure before any response</h3>
     <div class="kpi-row mb" id="score-prep"></div>
     <div class="table-wrap"><table><thead><tr><th rowspan="2">Disruption</th><th colspan="2" style="text-align:center">Preparedness · no response</th><th colspan="2" style="text-align:center">Response · best single response by mean</th><th colspan="2" style="text-align:center">Recovery · no response → best response</th></tr>
-      <tr><th class="num">Seasons short</th><th class="num">Fill rate</th><th>Response</th><th class="num">Unmet demand, change (95% CI, t)</th><th class="num">Recovery, days</th><th class="num">Stockout hub-days</th></tr></thead><tbody id="score-tab"></tbody></table></div>
+      <tr><th class="num">Seasons short</th><th class="num">Fill rate</th><th>Response</th><th class="num">Unmet demand, change (95% CI, kt)</th><th class="num">Recovery, days</th><th class="num">Stockout hub-days</th></tr></thead><tbody id="score-tab"></tbody></table></div>
     <div class="callout" id="score-read" style="margin-top:12px"></div></div>
   <details class="more" id="mit-old" hidden><summary>Earlier experiments: does the risk model change the answer?</summary>
   <div id="rvu" hidden>
@@ -1133,7 +1133,7 @@ get('data/model/state_validation.json').then(SV=>{ if(!SV||!SV.volume) return; $
 { const NETS=[['Rice',abs],['Wheat',abs&&abs.wheat]].filter(([,R])=>R&&R.mitigation_analysis);
   if(NETS.length){ $('score').hidden=false; let ci=0;
     $('score-crop').innerHTML=NETS.map(([n],i)=>`<option value="${i}">${n}</option>`).join('');
-    const SHN={sourcing:'Other-state sourcing',route:'Alternative routes',transfer:'Stock transfer',rebalance:'Hub rebalancing',farmer:'Nearby centres',all:'All five'}, kp=(a,k)=>a.kpis.find(x=>x.kpi===k), f0=v=>(v<0?'−':'')+(Math.abs(v)>=1000?(Math.abs(v)/1000).toFixed(Math.abs(v)<1e4?1:0)+'k':Math.round(Math.abs(v))), f1=v=>(+v).toFixed(v<10?2:1);
+    const SHN={sourcing:'Other-state sourcing',route:'Alternative routes',transfer:'Stock transfer',rebalance:'Hub rebalancing',farmer:'Nearby centres',all:'All five'}, kp=(a,k)=>a.kpis.find(x=>x.kpi===k), f0=v=>{ const k=Math.abs(v)/1e3, t=k>=10?k.toFixed(0):k>=0.1?k.toFixed(1):k.toFixed(2); return /^0(\.0+)?$/.test(t)?'0':(v<0?'−':'')+t; }, f1=v=>(+v).toFixed(v<10?2:1);
     function showScore(){ const [name,R]=NETS[ci], M=R.mitigation_analysis, W=R.montecarlo_weekly||R.montecarlo, L=(R.risk_vs_uniform||{}).levers||[];
       $('score-sub').innerHTML=`${name} network · existing results grouped, nothing recomputed · ${M.seasons} paired seasons per disruption, ${(W&&W.n||0).toLocaleString('en-IN')}-season Monte Carlo · <b>no combined score</b>: each measure is read on its own`;
       $('score-prep').innerHTML=(W?[kpi('Mean unmet demand',pct(W.mean_unmet_pct,3),`${W.n.toLocaleString('en-IN')} seasons, ML risk, no response`),
@@ -1147,11 +1147,11 @@ get('data/model/state_validation.json').then(SV=>{ if(!SV||!SV.volume) return; $
         if(!worst||kp(none,'fill_rate').mean<worst[1]) worst=[s.label,kp(none,'fill_rate').mean];
         return `<tr><td><b>${esc(s.label)}</b></td><td class="num">${s.seasons_with_shortfall} / ${M.seasons}</td><td class="num">${kp(none,'fill_rate').mean.toFixed(2)}%</td>`
           +`<td class="resp">${ba?esc(SHN[ba.arm]||ba.label):'–'}${u&&!sig?'<br><span class="pill ns">not significant</span>':''}</td>`
-          +`<td class="num"${sig?' style="color:var(--good)"':''}>${u?`${u.improvement_pct>0?'−':'+'}${Math.abs(u.improvement_pct).toFixed(Math.abs(u.improvement_pct)<1?1:0)}% <br><span class="muted">${f0(u.diff_ci[1])} to ${f0(u.diff_ci[2])}</span>`:'–'}</td>`
+          +`<td class="num"${sig?' style="color:var(--good)"':''}>${u?`${u.improvement_pct>0?'−':'+'}${Math.abs(u.improvement_pct).toFixed(Math.abs(u.improvement_pct)<1?1:0)}% <br><span class="muted">${f0(u.diff_ci[1])} to ${f0(u.diff_ci[2])} kt</span>`:'–'}</td>`
           +`<td class="num">${f1(r0)} → ${r1==null?'–':f1(r1)}</td><td class="num">${f1(s0)} → ${s1==null?'–':f1(s1)}</td></tr>`; }).join('');
       const ns=M.scenarios.filter(s=>{ const b=M.best_single.find(x=>x.scenario===s.scenario), u=b&&kp(s.arms.find(a=>a.arm===b.arm),'unmet_t'); return u&&!(u.p_holm<0.05); }).map(s=>s.label);
       $('score-read').innerHTML=`<b>Reading.</b> Preparedness: with no response the network meets ${worst?worst[1].toFixed(2):'–'}% or more of hub demand in every disruption (lowest: ${esc(worst?worst[0]:'')}), and extra hub stock is the strongest preparedness lever. `
-        +`Response: the best single response by mean, with its paired 95% interval in tonnes per season (negative = less unmet demand)${ns.length?`; not significant after the Holm correction in ${ns.map(esc).join(', ')}, so there no response is shown to work`:''}. `
+        +`Response: the best single response by mean, with its paired 95% interval in kt (thousand tonnes) per season (negative = less unmet demand)${ns.length?`; not significant after the Holm correction in ${ns.map(esc).join(', ')}, so there no response is shown to work`:''}. `
         +`Recovery: mean days hubs take to refill and hub-days without stock, with no response and with the best response. Read each column on its own; the measures are not added up or weighted.`; }
     $('score-crop').onchange=()=>{ ci=+$('score-crop').value; showScore(); }; showScore(); } }
 if(abs){ $('mit-old').hidden=!(abs.risk_vs_uniform||abs.risk_aware);
