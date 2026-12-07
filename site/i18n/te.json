@@ -578,5 +578,9 @@
 "Wheat results are illustrative: the arrival curve and equal hub demand are assumptions, and no real wheat flow data exist to validate them.": "గోధుమ ఫలితాలు ఉదాహరణాత్మకం: రాక వక్రం, సమాన హబ్ డిమాండ్ అంచనాలు; వీటిని ధృవీకరించడానికి నిజమైన గోధుమ ప్రవాహ డేటా లేదు.",
 "of seasons above 1%": "సీజన్లలో 1% కంటే ఎక్కువ",
 "seasons, weekly run": "సీజన్లు, వారపు రన్",
-"6-hourly check": "6-గంటల తనిఖీ"
+"6-hourly check": "6-గంటల తనిఖీ",
+"Find a state or district": "రాష్ట్రం లేదా జిల్లాను వెతకండి",
+"Type a name in English or any listed language": "ఇంగ్లీష్‌లో లేదా జాబితాలోని ఏ భాషలోనైనా పేరు టైప్ చేయండి",
+"Type part of a name. Use the up and down arrow keys to move through the results, Enter to choose, Escape to close.": "పేరులో కొంత భాగం టైప్ చేయండి. ఫలితాల్లో పైకి కిందికి వెళ్లడానికి బాణం కీలు, ఎంచుకోవడానికి Enter, మూసివేయడానికి Escape నొక్కండి.",
+"No state or district matches this. Try the English name or another spelling.": "ఏ రాష్ట్రం లేదా జిల్లా సరిపోలలేదు. ఇంగ్లీష్ పేరు లేదా మరో స్పెల్లింగ్ ప్రయత్నించండి."
 }

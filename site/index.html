@@ -189,6 +189,18 @@ footer a{color:var(--accent)}
 .fb-note:empty{display:none}
 @media (min-width:821px){.focus-bar{position:sticky;top:41px}}
 @media (max-width:640px){.focus-bar{padding:10px 12px}.fb-title{flex-basis:100%}.focus-bar .ctrl{flex:1 1 40%}}
+/* place search (combobox) */
+.focus-bar .fb-search{flex:1.4 1 220px}
+.combo{position:relative}
+.combo input{width:100%;font:500 13px "IBM Plex Sans",sans-serif;padding:8px 12px;border-radius:8px;border:1px solid var(--border);background:var(--surface);color:var(--text)}
+.combo-list{position:absolute;left:0;right:0;top:calc(100% + 4px);z-index:40;max-height:min(360px,60vh);overflow:auto;margin:0;padding:4px;list-style:none;background:var(--surface);border:1px solid var(--border);border-radius:8px;box-shadow:var(--shadow);min-width:260px}
+.combo-list li{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:7px 9px;border-radius:6px;cursor:pointer;font-size:13px}
+.combo-list li[aria-selected="true"],.combo-list li:hover{background:var(--surface-2)}
+.combo-list li .muted{font-size:12px}
+.combo-list li .tag{flex-shrink:0;font-size:11.5px;color:var(--text-mute);text-align:right}
+.combo-list li.combo-empty{cursor:default;color:var(--text-mute);display:block}
+.combo-list li.combo-empty:hover{background:none}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 [hidden]{display:none!important}
 /* simple view */
 .s-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin-bottom:14px}
@@ -272,8 +284,12 @@ tr[data-row]{cursor:pointer}tr.sel{background:var(--surface-2)}
 <section id="focus" class="focus-bar" aria-label="Risk lookup">
   <div class="fb-in">
     <div class="fb-title"><b>Look up a place</b><span class="muted">Every section below follows your choice</span></div>
+    <div class="ctrl fb-search"><label for="f-search"><span>Find a state or district</span></label>
+      <div class="combo"><input id="f-search" type="search" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="f-results" aria-describedby="f-search-help" autocomplete="off" spellcheck="false" placeholder="Type a name in English or any listed language">
+        <ul id="f-results" class="combo-list notr" role="listbox" aria-label="Matching places" hidden></ul></div>
+      <span class="sr-only" id="f-search-help">Type part of a name. Use the up and down arrow keys to move through the results, Enter to choose, Escape to close.</span></div>
     <div class="ctrl"><label for="f-state"><span>State</span></label><select id="f-state"><option value="">All India</option></select></div>
-    <div class="ctrl"><label for="f-district"><span>District</span></label><select id="f-district" disabled><option value="">All districts</option></select></div>
+    <div class="ctrl"><label for="f-district"><span>District</span></label><select id="f-district" class="notr" disabled><option value="">All districts</option></select></div>
     <button type="button" class="btn sm" id="f-clear" hidden>Clear</button>
   </div>
   <div class="fb-note" id="f-note"></div>
@@ -744,7 +760,9 @@ function AgriSim(origins, hubs, P) {
   const skip=el=>!el||el.closest('script,style,#lang-sel,.notr');
   function node(n){ if(skip(n.parentElement)) return; if(!ORIG.has(n)||SET.get(n)!==n.nodeValue) ORIG.set(n,n.nodeValue);
     const o=ORIG.get(n), v=cur==='en'||!D?o:tr(o); if(n.nodeValue!==v){ SET.set(n,v); n.nodeValue=v; } else SET.set(n,v); }
-  function attrs(root){ (root.querySelectorAll?root.querySelectorAll('optgroup[label]'):[]).forEach(g=>{ if(!g.dataset.l) g.dataset.l=g.label; g.label=cur==='en'||!D?g.dataset.l:tr(g.dataset.l); }); }
+  function attrs(root){ if(!root.querySelectorAll) return; root.querySelectorAll('optgroup[label]').forEach(g=>{ if(!g.dataset.l) g.dataset.l=g.label; g.label=cur==='en'||!D?g.dataset.l:tr(g.dataset.l); });
+    root.querySelectorAll('input[placeholder]').forEach(g=>{ if(g.dataset.ph==null) g.dataset.ph=g.placeholder; g.placeholder=cur==='en'||!D?g.dataset.ph:tr(g.dataset.ph); }); }
+  window.HR_I18N={lang:()=>cur, tr:s=>cur==='en'||!D?s:tr(s)};   // for text the page renders itself (place search, district list)
   function walk(root){ if(root.nodeType===3) return node(root); if(root.nodeType!==1||skip(root)) return;
     const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT); let n; while((n=w.nextNode())) node(n); attrs(root); }
   new MutationObserver(ms=>{ for(const m of ms){ if(m.type==='characterData'){ if(SET.get(m.target)!==m.target.nodeValue) node(m.target); } else m.addedNodes.forEach(walk); } })
@@ -752,7 +770,7 @@ function AgriSim(origins, hubs, P) {
   async function setLang(k){ if(!LANGS[k]) k='en';
     if(k!=='en'&&!CACHE[k]){ try{ const r=await fetch('i18n/'+k+'.json'); CACHE[k]=r.ok?await r.json():null; }catch(e){ CACHE[k]=null; } if(!CACHE[k]) k='en'; }
     cur=k; D=k==='en'?null:CACHE[k]; RE=D&&D._re?D._re.map(([a,b])=>[new RegExp('^'+a+'$'),b]):[]; sel.value=k; document.documentElement.lang=k;
-    note.hidden=k==='en'; note.textContent=D?D._note||'':''; walk(document.body);
+    note.hidden=k==='en'; note.textContent=D?D._note||'':''; walk(document.body); document.dispatchEvent(new CustomEvent('hr-lang',{detail:k}));
     try{ localStorage.setItem('hr-lang',k); }catch(e){} }
   sel.onchange=()=>setLang(sel.value);
   let start=new URLSearchParams(location.search).get('lang'); if(!start){ try{ start=localStorage.getItem('hr-lang'); }catch(e){} }
@@ -1375,7 +1393,8 @@ if(md.length){ const comms=[...new Set(md.map(r=>r.commodity))]; let cur=comms.f
 
 /* ===== Risk lookup: one place (state -> district -> crop) drives all six modules ===== */
 { const LK=await get('data/model/lookup/index.json'), DOCS={};
-  const F={state:'',district:'',crop:0};
+  const F={state:'',district:'',crop:0}, I18=window.HR_I18N||{lang:()=>'en',tr:s=>s}, PNp=get('data/static/place_names.json'); let PN=null;
+  const distLabel=(s,d)=>{ const L=I18.lang(), e=L!=='en'&&PN&&PN.districts[s+'|'+d], x=e&&e.names[L]; return x&&x!==d?x+' · '+d:d; };
   const imdBy={}; ((imd&&imd.states)||[]).forEach(r=>{ imdBy[r.state]=r; });
   const mfBy={}; ((abs&&abs.ml_to_farmer)||[]).forEach(r=>{ mfBy[r.state]=r; });
   const rc=p=>ramp(p,.15,.25), rp=p=>`<span style="color:${rc(p)};font-weight:600">${pct(100*p)}</span>`;
@@ -1497,8 +1516,8 @@ if(md.length){ const comms=[...new Set(md.map(r=>r.commodity))]; let cur=comms.f
     async function apply(){ let doc=null; if(F.state){ const e=LK.states.find(x=>x.state===F.state); doc=e?await loadDoc(e.doc):null; if(!doc){ F.state=''; F.district=''; } }
       const ds=$('f-district');
       if(doc){ const names=doc.districts.map(d=>d.district).sort((a,b)=>a.localeCompare(b)); if(F.district&&!names.includes(F.district)) F.district='';
-        ds.innerHTML='<option value="">All districts</option>'+names.map(n=>`<option value="${esc(n)}">${esc(n)}</option>`).join(''); ds.disabled=false; ds.value=F.district; }
-      else { ds.innerHTML='<option value="">All districts</option>'; ds.disabled=true; }
+        ds.innerHTML=`<option value="">${esc(I18.tr('All districts'))}</option>`+names.map(n=>`<option value="${esc(n)}">${esc(distLabel(F.state,n))}</option>`).join(''); ds.disabled=false; ds.value=F.district; }
+      else { ds.innerHTML=`<option value="">${esc(I18.tr('All districts'))}</option>`; ds.disabled=true; }
       $('f-state').value=F.state; renderM1(doc); renderNet(doc); renderSimple(doc); mapDoc=doc; renderMap(doc); }
     function setState(v){ F.state=v; F.district=''; F.crop=0; save();
       if(!v&&net){ S.sel=new Set(DEFAULT_SIM.sel.filter(s=>O.some(o=>o.state===s))); ['kind','cut','start','dur'].forEach(k=>{ S[k]=DEFAULT_SIM[k]; }); syncCtrls(); runSim(); }
@@ -1604,6 +1623,61 @@ if(md.length){ const comms=[...new Set(md.map(r=>r.commodity))]; let cur=comms.f
       const refilter=()=>{ const d=F.district&&mapDoc&&mapDoc.districts.find(x=>x.district===F.district), c=d&&seriesFor(d); if(c){ F.crop=d.crops.indexOf(c); apply(); } else renderMap(mapDoc); };
       cs.onchange=()=>{ MF.crop=cs.value; refilter(); }; ss.onchange=()=>{ MF.season=ss.value; refilter(); };
       const io=new IntersectionObserver(es=>{ if(es.some(e=>e.isIntersecting)){ io.disconnect(); initMap(); } },{rootMargin:'300px'}); io.observe($('dmap')); }
+    /* Place search: finds a state or district by its English name, an alternative spelling (Orissa, Gurgaon, Tiruvallur),
+       or its name in any of the six regional languages, whatever language the page is shown in. Regional names are Wikidata
+       labels (CC0, data/static/place_names.json). Results show the name in the chosen language; the values used are the English names. */
+    { PN=await PNp; const inp=$('f-search'), box=$('f-results'), ds=$('f-district');
+      // rough phonetic key so spelling variants and other scripts meet: consonant classes only (k/g, c/ch/j/s, t/d, p/b/v ...), vowels dropped
+      const IND='..n..aaaaaaaaaaaaaaaakkkknccccnttttnttttnnppppmyrrlllpccch';   // Indic block offsets 0x00-0x39 -> class
+      const EXTRA={0x58:'k',0x59:'k',0x5A:'k',0x5B:'c',0x5C:'r',0x5D:'r',0x5E:'p',0x5F:'y',0x4E:'t',0x70:'n'};
+      const keyInd=s=>{ let o='', pf=-1; for(const ch of s){ const cp=ch.codePointAt(0); if(cp<0x900||cp>0xDFF) continue; const f=(cp-0x900)%0x80;
+          if(f===0x3C&&(pf===0x21||pf===0x22)) o=o.slice(0,-1)+'r';   // flap ड़/ঢ় typed as letter + nukta
+          const c=f<IND.length?IND[f]:EXTRA[f]||'.'; if(c==='a'){ if(!o) o='a'; } else if(c!=='.'&&c!=='y') o+=c; pf=f; } return o.replace(/(.)\1+/g,'$1'); };
+      const keyLat=s=>{ s=s.normalize('NFKD').toLowerCase().replace(/[^a-z]/g,'').replace(/zh/g,'l').replace(/x/g,'ks').replace(/ch/g,'C').replace(/c/g,'k').replace(/([kgjtdpbsCr])h/g,'$1');
+        const a=/^[aeiou]/.test(s)?'a':''; return (a+s.replace(/[kgq]/g,'k').replace(/[Cjzs]/g,'c').replace(/d/g,'t').replace(/[bfvw]/g,'p').replace(/[aeiouy]/g,'')).replace(/(.)\1+/g,'$1'); };
+      const pkey=s=>/[ऀ-෿]/.test(s)?keyInd(s):keyLat(s);
+      const norm=s=>s.normalize('NFKD').toLowerCase().replace(/[‌‍]/g,'').replace(/[̀-़়਼઼଼ͯ]/g,'').replace(/[^\p{L}\p{M}\p{N}]+/gu,' ').trim();
+      const term=t=>{ const n=norm(t); return {t, n, c:n.replace(/ /g,''), k:pkey(t)}; };
+      const okAlias=a=>a.length>2&&!/^(IN-)?[A-Z]{2,3}$/.test(a);
+      const P=[];   // {kind,s,d,terms}
+      const addP=(kind,s,d,e)=>{ const en=kind==='s'?s:d, ts=[en]; if(e){ Object.values(e.names||{}).forEach(x=>ts.push(x)); (e.alias||[]).filter(okAlias).forEach(x=>ts.push(x)); }
+        P.push({kind,s,d,terms:[...new Set(ts)].map(term)}); };
+      LK.states.forEach(x=>addP('s',x.state,'',PN&&PN.states[x.state]));
+      const dk=new Set(Object.keys((PN&&PN.districts)||{}).concat((PN&&PN.unmatched)||[]));
+      if(MP) Object.keys(MP.d).forEach(k=>dk.add(k));
+      dk.forEach(k=>{ const [s,d]=k.split('|'); if(d&&LK.states.some(x=>x.state===s)) addP('d',s,d,PN&&PN.districts[k]); });
+      const stName=s=>{ const L=I18.lang(); if(L==='en') return s; const t=I18.tr(s); if(t!==s) return t; const e=PN&&PN.states[s]; return (e&&e.names[L])||s; };
+      const dName=(s,d)=>{ const L=I18.lang(), e=L!=='en'&&PN&&PN.districts[s+'|'+d]; return (e&&e.names[L])||d; };
+      function score(q,t){ if(!q.c) return 0; if(t.c===q.c) return 100; if(t.c.startsWith(q.c)) return 80; if((' '+t.n).includes(' '+q.n)) return 70;
+        if(q.c.length>=3&&t.c.includes(q.c)) return 50; if(q.k.length>=3&&t.k===q.k) return 45; if(q.k.length>=4&&t.k.startsWith(q.k)) return 30; return 0; }
+      function search(raw){ const q=term(raw), L=I18.lang(); const out=[];
+        P.forEach(p=>{ let best=0, hit=null; const ts=p.kind==='s'&&L!=='en'?p.terms.concat([term(I18.tr(p.s))]):p.terms;
+          ts.forEach(t=>{ const v=score(q,t); if(v>best){ best=v; hit=t.t; } }); if(best) out.push({p,b:best,v:best+(p.kind==='s'?3:0),hit}); });
+        const direct=out.some(r=>r.b>=70);   // sound-alike matches only when nothing matches the spelling itself
+        return out.filter(r=>!direct||r.b>=50).sort((a,b)=>b.v-a.v||(a.p.d||a.p.s).localeCompare(b.p.d||b.p.s)).slice(0,12); }
+      let R=[], act=-1;
+      function render(){ const q=inp.value.trim(); if(!q){ close(); return; } R=search(q); act=R.length?0:-1;
+        box.innerHTML=R.length?R.map((r,i)=>{ const p=r.p, en=p.kind==='s'?p.s:p.d, loc=p.kind==='s'?stName(p.s):dName(p.s,p.d), shown=[en,loc,p.kind==='s'?I18.tr(p.s):''];
+            const via=/^[\x20-\x7eÀ-ɏ]+$/.test(r.hit)&&!shown.some(x=>norm(x)===norm(r.hit))?` <span class="muted">(${esc(r.hit)})</span>`:'';
+            return `<li role="option" id="f-opt-${i}" aria-selected="${i===act}" data-i="${i}"><span><b>${esc(loc)}</b>${loc!==en?` <span class="muted">${esc(en)}</span>`:''}${via}</span>`+
+              `<span class="tag">${p.kind==='s'?esc(I18.tr('State')):esc(I18.tr('District'))+' · '+esc(stName(p.s))}</span></li>`; }).join('')
+          :`<li class="combo-empty" role="option" aria-disabled="true">${esc(I18.tr('No state or district matches this. Try the English name or another spelling.'))}</li>`;
+        box.hidden=false; inp.setAttribute('aria-expanded','true'); mark(); }
+      function mark(){ [...box.querySelectorAll('li[data-i]')].forEach(li=>li.setAttribute('aria-selected',String(+li.dataset.i===act)));
+        if(act>=0){ inp.setAttribute('aria-activedescendant','f-opt-'+act); const li=$('f-opt-'+act); li&&li.scrollIntoView({block:'nearest'}); } else inp.removeAttribute('aria-activedescendant'); }
+      function close(){ box.hidden=true; box.innerHTML=''; R=[]; act=-1; inp.setAttribute('aria-expanded','false'); inp.removeAttribute('aria-activedescendant'); }
+      function choose(i){ const r=R[i]; if(!r) return; inp.value=''; close(); if(r.p.kind==='s') setState(r.p.s); else pickDistrict(r.p.s,r.p.d); }
+      inp.addEventListener('input',render);
+      inp.addEventListener('keydown',e=>{ if(e.key==='ArrowDown'||e.key==='ArrowUp'){ if(box.hidden) render(); if(R.length){ act=(act+(e.key==='ArrowDown'?1:R.length-1))%R.length; mark(); } e.preventDefault(); }
+        else if(e.key==='Enter'){ if(act>=0){ choose(act); e.preventDefault(); } } else if(e.key==='Escape'){ if(!box.hidden){ close(); e.preventDefault(); } else inp.value=''; } });
+      box.addEventListener('mousedown',e=>e.preventDefault());
+      box.addEventListener('click',e=>{ const li=e.target.closest('li[data-i]'); if(li) choose(+li.dataset.i); });
+      inp.addEventListener('blur',()=>setTimeout(close,120));
+      // language switch: relabel the district list and open results; the chosen state and district (F) are untouched
+      document.addEventListener('hr-lang',()=>{ [...ds.options].forEach(o=>{ o.textContent=o.value?distLabel(F.state,o.value):I18.tr('All districts'); }); if(!box.hidden) render(); });
+      [...ds.options].forEach(o=>{ o.textContent=o.value?distLabel(F.state,o.value):I18.tr('All districts'); });
+      window.HR_PLACE_SEARCH=search;   // used by the browser tests
+    }
     try{ const sv=JSON.parse(localStorage.getItem('hr-focus')||'null'); if(sv&&LK.states.some(x=>x.state===sv.state)){ F.state=sv.state; F.district=sv.district||''; } }catch(e){}
     await apply();
   }

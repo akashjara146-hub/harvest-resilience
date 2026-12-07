@@ -973,5 +973,9 @@
 "Wheat results are illustrative: the arrival curve and equal hub demand are assumptions, and no real wheat flow data exist to validate them.": "गेहूँ के परिणाम उदाहरणात्मक हैं: आवक वक्र और बराबर हब माँग मान्यताएँ हैं, और इन्हें जाँचने के लिए गेहूँ प्रवाह का कोई वास्तविक डेटा नहीं है।",
 "of seasons above 1%": "मौसमों में 1% से अधिक",
 "seasons, weekly run": "मौसम, साप्ताहिक रन",
-"6-hourly check": "6-घंटे की जाँच"
+"6-hourly check": "6-घंटे की जाँच",
+"Find a state or district": "राज्य या ज़िला खोजें",
+"Type a name in English or any listed language": "अंग्रेज़ी या किसी भी सूचीबद्ध भाषा में नाम लिखें",
+"Type part of a name. Use the up and down arrow keys to move through the results, Enter to choose, Escape to close.": "नाम का कुछ हिस्सा लिखें। नतीजों में ऊपर-नीचे जाने के लिए तीर कुंजियाँ, चुनने के लिए Enter और बंद करने के लिए Escape दबाएँ।",
+"No state or district matches this. Try the English name or another spelling.": "कोई राज्य या ज़िला नहीं मिला। अंग्रेज़ी नाम या कोई दूसरी वर्तनी आज़माएँ।"
 }
