@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-07T02:27:29Z",
+ "generated_at": "2026-12-07T05:13:58Z",
  "routes": "live road routes",
  "assumptions": {
   "hub_cover_days": 7,
@@ -66,11 +66,11 @@
   }
  ],
  "montecarlo": {
-  "n": 500,
-  "mean_unmet_pct": 0.04388150364033026,
+  "n": 4000,
+  "mean_unmet_pct": 0.06726258277374339,
   "p90_unmet_pct": 0.0,
-  "p_over_1pct": 0.014,
-  "mean_states_disrupted": 1.948
+  "p_over_1pct": 0.02225,
+  "mean_states_disrupted": 2.07575
  },
  "criticality": [
   {
@@ -5904,17 +5904,7 @@
     ],
     "verdict_changes": [
      {
-      "scenario": "warehouse",
-      "arm": "sourcing",
-      "verdicts": {
-       "4": "better",
-       "7": "better",
-       "14": "no shortfall"
-      },
-      "real": false
-     },
-     {
-      "scenario": "warehouse",
+      "scenario": "drought",
       "arm": "rebalance",
       "verdicts": {
        "4": "better",
@@ -5924,14 +5914,34 @@
       "real": false
      },
      {
-      "scenario": "warehouse",
-      "arm": "transfer",
+      "scenario": "drought",
+      "arm": "sourcing",
       "verdicts": {
-       "4": "unclear",
+       "4": "better",
        "7": "better",
        "14": "no shortfall"
       },
-      "real": true
+      "real": false
+     },
+     {
+      "scenario": "transport",
+      "arm": "rebalance",
+      "verdicts": {
+       "4": "better",
+       "7": "better",
+       "14": "no shortfall"
+      },
+      "real": false
+     },
+     {
+      "scenario": "transport",
+      "arm": "sourcing",
+      "verdicts": {
+       "4": "better",
+       "7": "better",
+       "14": "no shortfall"
+      },
+      "real": false
      },
      {
       "scenario": "transport",
@@ -5954,17 +5964,7 @@
       "real": false
      },
      {
-      "scenario": "transport",
-      "arm": "sourcing",
-      "verdicts": {
-       "4": "better",
-       "7": "better",
-       "14": "no shortfall"
-      },
-      "real": false
-     },
-     {
-      "scenario": "transport",
+      "scenario": "flood",
       "arm": "rebalance",
       "verdicts": {
        "4": "better",
@@ -5974,18 +5974,8 @@
       "real": false
      },
      {
-      "scenario": "demand",
+      "scenario": "flood",
       "arm": "sourcing",
-      "verdicts": {
-       "4": "better",
-       "7": "better",
-       "14": "no shortfall"
-      },
-      "real": false
-     },
-     {
-      "scenario": "demand",
-      "arm": "rebalance",
       "verdicts": {
        "4": "better",
        "7": "better",
@@ -6014,17 +6004,7 @@
       "real": false
      },
      {
-      "scenario": "flood",
-      "arm": "sourcing",
-      "verdicts": {
-       "4": "better",
-       "7": "better",
-       "14": "no shortfall"
-      },
-      "real": false
-     },
-     {
-      "scenario": "flood",
+      "scenario": "warehouse",
       "arm": "rebalance",
       "verdicts": {
        "4": "better",
@@ -6034,7 +6014,7 @@
       "real": false
      },
      {
-      "scenario": "drought",
+      "scenario": "warehouse",
       "arm": "sourcing",
       "verdicts": {
        "4": "better",
@@ -6044,8 +6024,28 @@
       "real": false
      },
      {
-      "scenario": "drought",
+      "scenario": "warehouse",
+      "arm": "transfer",
+      "verdicts": {
+       "4": "unclear",
+       "7": "better",
+       "14": "no shortfall"
+      },
+      "real": true
+     },
+     {
+      "scenario": "demand",
       "arm": "rebalance",
+      "verdicts": {
+       "4": "better",
+       "7": "better",
+       "14": "no shortfall"
+      },
+      "real": false
+     },
+     {
+      "scenario": "demand",
+      "arm": "sourcing",
       "verdicts": {
        "4": "better",
        "7": "better",
@@ -6159,12 +6159,12 @@
   "p90_unmet_pct": 0.0,
   "p_over_1pct": 0.02225,
   "mean_states_disrupted": 2.07575,
-  "generated_at": "2026-12-05T06:59:28Z"
+  "generated_at": "2026-12-07T05:13:58Z"
  },
  "provenance": {
-  "generated_at": "2026-12-07T02:27:34Z",
-  "code_commit": "019234069d725af04eacde4ea92aa03927ac3067",
-  "run": "https://github.com/akashjara146-hub/harvest-resilience/actions/runs/47735324905",
+  "generated_at": "2026-12-07T05:28:30Z",
+  "code_commit": "09edd78932d6fdcd3a8df8ea504add91917edb2f",
+  "run": "https://github.com/akashjara146-hub/harvest-resilience/actions/runs/47752277991",
   "machine": "Linux x86_64, Python 3.12.16",
   "libraries": {
    "numpy": "2.5.5",
@@ -6176,13 +6176,13 @@
   "inputs": [
    {
     "file": "site/data/static/network_inputs.json",
-    "sha256_lf": "9613daeee766bdc1177850f4381a78ccbbdcc204477ccaae4f186c3da48641ee",
+    "sha256_lf": "407a3208b7f94145eebdafdb1919924c8b03014bdad3c068d643e1869e8e569b",
     "bytes": 2699,
     "rows": 156
    },
    {
     "file": "site/data/derived/network_live.json",
-    "sha256_lf": "87ff84445af5990f31b6f0a4adad3977dd9dcaa068ce5840097a82e3cb663175",
+    "sha256_lf": "c2c94b803ed7a8dddee09f971de8e84978b884f52a1f413b6e3296cba8135b83",
     "bytes": 2259,
     "rows": 273
    },
@@ -6194,7 +6194,7 @@
    },
    {
     "file": "site/data/derived/network_live_wheat.json",
-    "sha256_lf": "fbc5f17941d3cc7e680038e0debfb5fe602ec5be4ae2c18f9dd7560ea44644d9",
+    "sha256_lf": "6ab4c9ac3b48bf7ba7337f6528d2d50c744541e5bbfe8b803556e9e968ededc5",
     "bytes": 953,
     "rows": 103
    }
@@ -6203,12 +6203,12 @@
    "montecarlo": 2026,
    "experiments": 2026,
    "bootstrap": 1,
-   "mc_seasons": 500,
-   "experiments_from": "previous file"
+   "mc_seasons": 4000,
+   "experiments_from": "this run"
   }
  },
  "wheat": {
-  "generated_at": "2026-12-07T02:27:34Z",
+  "generated_at": "2026-12-07T05:28:30Z",
   "crop": "Wheat",
   "routes": "live road routes",
   "note": "Wheat: est_lmt is central-pool wheat procurement in RMS 2024-25 (Rajya Sabha, data.gov.in); p_disrupt and sev are the mean held-out wheat probability and median wheat shortfall in disruption years from the ML step; same hubs as rice.",
@@ -6255,11 +6255,11 @@
    "note": "Illustrative and not validated: no real node-to-node flow data."
   },
   "montecarlo": {
-   "n": 500,
-   "mean_unmet_pct": 0.05394044133185088,
+   "n": 4000,
+   "mean_unmet_pct": 0.0531131650856303,
    "p90_unmet_pct": 0.0,
-   "p_over_1pct": 0.014,
-   "mean_states_disrupted": 0.304
+   "p_over_1pct": 0.01275,
+   "mean_states_disrupted": 0.30175
   },
   "criticality": [
    {
@@ -9496,7 +9496,7 @@
    "p90_unmet_pct": 0.0,
    "p_over_1pct": 0.01275,
    "mean_states_disrupted": 0.30175,
-   "generated_at": "2026-12-05T09:17:29Z"
+   "generated_at": "2026-12-07T05:28:30Z"
   }
  }
 }
