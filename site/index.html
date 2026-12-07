@@ -1256,7 +1256,7 @@ get('data/model/state_validation.json').then(SV=>{ if(!SV||!SV.volume) return; $
 { const NETS=[['Rice',abs],['Wheat',abs&&abs.wheat]].filter(([,R])=>R&&R.mitigation_analysis);
   if(NETS.length){ $('score').hidden=false; let ci=0;
     $('score-crop').innerHTML=NETS.map(([n],i)=>`<option value="${i}">${n}</option>`).join('');
-    const SHN={sourcing:'Other-state sourcing',route:'Alternative routes',transfer:'Stock transfer',rebalance:'Hub rebalancing',farmer:'Nearby centres',all:'All five'}, kp=(a,k)=>a.kpis.find(x=>x.kpi===k), f0=v=>{ const k=Math.abs(v)/1e3, t=k>=10?k.toFixed(0):k>=0.1?k.toFixed(1):k.toFixed(2); return /^0(\.0+)?$/.test(t)?'0':(v<0?'−':'')+t; }, f1=v=>(+v).toFixed(v<10?2:1);
+    const SHN={sourcing:'Other-state sourcing',route:'Alternative routes',transfer:'Stock transfer',rebalance:'Hub rebalancing',farmer:'Nearby centres',all:'All five'}, kp=(a,k)=>a.kpis.find(x=>x.kpi===k), f0=v=>{ const k=Math.abs(v)/1e3, t=k>=10?k.toFixed(0):k>=0.1?k.toFixed(1):k.toFixed(2); return /^0(\.0+)?$/.test(t)?'0':(v<0?'−':'')+t; }, f1=v=>(+v).toFixed(2);
     function showScore(){ const [name,R]=NETS[ci], M=R.mitigation_analysis, W=R.montecarlo_weekly||R.montecarlo, L=(R.risk_vs_uniform||{}).levers||[];
       $('score-sub').innerHTML=`${name} network · existing results grouped, nothing recomputed · ${M.seasons} paired seasons per disruption, ${(W&&W.n||0).toLocaleString('en-IN')}-season Monte Carlo · <b>no combined score</b>: each measure is read on its own`;
       $('score-prep').innerHTML=(W?[kpi('Mean unmet demand',pct(W.mean_unmet_pct,3),`${W.n.toLocaleString('en-IN')} seasons, ML risk, no response`),
