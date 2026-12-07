@@ -77,7 +77,7 @@ Run it all locally: `pip install -r requirements.txt && python scripts/run_all.p
 * **Included:** live fetchers, Python simulation (with its JavaScript twin for the page), the India ML model on UPAg data, workflows, the PC refresh, the dashboard (Simple and Full views, seven languages; four sections: risk prediction with the district map, its validation and severity check, risk mitigation analysis with the sensitivity table, the in-browser simulator with mitigation switches and the network dependence checks, and this week's conditions, with a data-quality panel, a resilience scorecard, the national and state-wise checks and a farmer panel), 70 tests.
 * **Not included:** the global (FAO country) model.
 * **Not live:** CFPP procurement volumes (no API; dated snapshot in `site/data/static/network_inputs.json`).
-* **Simulated crops:** paddy/rice and wheat (wheat as a second configuration of the same engine; its arrival curve, equal hub demand and routes are assumptions, see above); risk prediction covers all 30 UPAg crops.
+* **Simulated crops:** paddy/rice and wheat (wheat as a second configuration of the same engine; its arrival curve and equal hub demand are assumptions, and its routes are OSRM road routes, see above); risk prediction covers all 30 UPAg crops.
 * **Not validated:** the hubs. Depot or regional stocks were not found, so simulated hub shortfalls are untested. The states are checked against actual procurement (see the state-wise check above): volumes agree well, shock direction only weakly.
 
 ## What the tests check
