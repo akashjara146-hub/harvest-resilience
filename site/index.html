@@ -481,7 +481,7 @@ tr[data-row]{cursor:pointer}tr.sel{background:var(--surface-2)}
           <div class="legend"><span class="sw"><i style="background:var(--crit)"></i>Less than normal (&gt;10%)</span><span class="sw"><i style="background:var(--blue)"></i>More than normal (rerouted)</span><span class="sw"><i style="background:var(--text-mute)"></i>About the same</span></div></div>
         <div class="panel">
           <h3>How likely is a bad season?</h3>
-          <div class="panel-sub">Each season, every state is disrupted at random with its ML probability, then the network is run</div>
+          <div class="panel-sub">Each season, every state is disrupted at random with its ML probability and loses its ML severity share of the harvest, then the network is run</div>
           <div class="row-ctrls">
             <div class="ctrl"><label for="mc-mult"><span>Scale all risks by</span><output id="o-mult"></output></label><input type="range" id="mc-mult" min="0.5" max="3" step="0.25" value="1"></div>
             <button type="button" class="btn primary" id="mc-run">Run 1,000 seasons</button>
@@ -507,7 +507,7 @@ tr[data-row]{cursor:pointer}tr.sel{background:var(--surface-2)}
   <details class="more" id="nck" hidden><summary>Which states does the network depend on? Network checks</summary>
     <div class="panel-sub" id="nck-sub" style="margin:0 0 12px"></div>
     <div class="kpi-row mb" id="nck-kpis"></div>
-    <div class="panel mb"><h3>Two rankings of the 15 supply states</h3><div class="panel-sub">Volume: hub demand left unmet when one state's harvest is halved. Risk: probability × severity × the hub orders the state receives each day.</div>
+    <div class="panel mb"><h3>Two rankings of the 15 supply states</h3><div class="panel-sub">Volume: hub demand left unmet when one state's harvest is halved, with alternative sourcing on (the engine default). Risk: probability × severity × the hub orders the state receives each day.</div>
         <div class="table-wrap"><table><thead><tr><th>State</th><th class="num">Unmet if halved</th><th class="num">… city weights</th><th class="num">Risk-weighted, t/day</th><th class="num">… city weights</th></tr></thead><tbody id="nck-rank"></tbody></table></div></div>
     <div class="panel mb"><h3>Risk values changed by up to ±30%</h3><div class="panel-sub" id="nck-pm-sub"></div><div id="nck-pm"></div></div>
     <div class="panel mb"><h3>18 settings of hub cover, draw and dispatch</h3><div class="panel-sub">Each state's harvest halved in turn · cell: the state that leaves the most unmet demand, its share, and how many states leave any · bold = the default setting</div>
@@ -1182,7 +1182,7 @@ get('data/model/network_checks.json').then(NC=>{ if(!NC||!NC.baseline) return; $
   $('nck-sub').innerHTML=`Rice network, frozen Random Forest risk · run ${esc(new Date(NC.generated_at).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'}))}, code ${esc((NC.code_commit||'').slice(0,7))} · internal checks of an illustrative network, not validation against real flows`;
   const nAny=G.n_any_unmet, firsts=Object.entries(G.first_counts).sort((a,b)=>b[1]-a[1]), lead=Object.entries(PM.in_top3_share)[0];
   $('nck-kpis').innerHTML=[
-    kpi('First by volume',esc(B.volume[0].state),`${pct(B.volume[0].unmet_pct,2)} of hub demand unmet if its harvest is halved`),
+    kpi('First by volume',esc(B.volume[0].state),`${pct(B.volume[0].unmet_pct,2)} of hub demand unmet if its harvest is halved, alternative sourcing on (engine default)`),
     kpi('First by risk',esc(B.risk_top3[0]),`top three: ${B.risk_top3.map(esc).join(', ')}`),
     kpi('Settings with any unmet demand',`${nAny} / ${G.rows.length}`,firsts.map(([s,n])=>`${esc(s)} first in ${n}`).join(', ')),
     kpi('Risk leader under ±30%',esc(lead[0]),`in the top three in ${Math.round(100*lead[1])}% of ${PM.draws} draws`)].join('');
