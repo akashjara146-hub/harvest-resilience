@@ -1100,7 +1100,7 @@ if(risk&&risk.states){ const sts=risk.states.filter(r=>r.n>=100).sort((a,b)=>b.m
     if(MA){ const arms=MA.arms.filter(a=>a.arm!=='none');
       $('wheat-mit-h').innerHTML='<th>'+S_('Scenario')+'</th>'+arms.map(a=>`<th class="num">${S_(a.label)}</th>`).join('');
       $('wheat-mit').innerHTML=MA.scenarios.map(sc=>'<tr><td>'+S_(sc.label)+'</td>'+arms.map(a=>{ const A=sc.arms.find(x=>x.arm===a.arm), q=A&&A.kpis[1], v=q&&q.improvement_pct;
-        const none=!q||(q.seasons_better===0&&q.seasons_worse===0), ok=q&&(q.diff_ci[1]>0||q.diff_ci[2]<0);
+        const none=!q||(q.seasons_better===0&&q.seasons_worse===0), ok=q&&q.p_holm!=null&&q.p_holm<0.05&&(q.diff_ci[1]>0||q.diff_ci[2]<0);   // same rule as the scorecard and thesis Table 6.5
         return `<td class="num" style="color:${none?'var(--text-2)':v>0&&ok?'var(--blue)':v<0&&ok?'var(--crit)':'var(--text-2)'}">${none||v==null?'–':(v>0?'−':'+')+Math.abs(v).toFixed(0)+'%'+(ok?'':' ?')}</td>`; }).join('')+'</tr>').join('');
       const best=MA.scenarios.map(sc=>{ const c=sc.arms.filter(a=>a.arm!=='none'&&a.arm!=='all'&&a.kpis[1].improvement_pct>0).sort((x,y)=>x.kpis[1].mean-y.kpis[1].mean)[0];
         return S_(sc.label)+` (${sc.seasons_with_shortfall} / ${MA.seasons} `+S_('seasons with a shortfall')+'): '+(c?S_(c.label):S_('no single response helps')); }).join(' · ');
