@@ -1,43 +1,43 @@
 {
  "weather": {
   "status": "ok",
-  "fetched_at": "2026-12-07T00:47:08Z",
-  "last_ok": "2026-12-07T00:47:08Z",
+  "fetched_at": "2026-12-07T01:11:41Z",
+  "last_ok": "2026-12-07T01:11:41Z",
   "error": null,
   "url": "https://api.open-meteo.com/v1/forecast"
  },
  "flood": {
   "status": "ok",
-  "fetched_at": "2026-12-07T00:47:08Z",
-  "last_ok": "2026-12-07T00:47:08Z",
+  "fetched_at": "2026-12-07T01:11:41Z",
+  "last_ok": "2026-12-07T01:11:41Z",
   "error": null,
   "url": "https://flood-api.open-meteo.com/v1/flood"
  },
  "routes": {
   "status": "ok",
-  "fetched_at": "2026-12-07T00:47:23Z",
-  "last_ok": "2026-12-07T00:47:23Z",
+  "fetched_at": "2026-12-07T01:11:56Z",
+  "last_ok": "2026-12-07T01:11:56Z",
   "error": null,
   "url": "https://router.project-osrm.org/table/v1/driving"
  },
  "mandi": {
   "status": "stale",
-  "fetched_at": "2026-12-07T00:47:09Z",
+  "fetched_at": "2026-12-07T01:11:42Z",
   "last_ok": "2026-12-06T08:46:00Z",
   "error": "https://api.data.gov.in/resource/9ef84268-d588-465a-a308-a864a43d0070: <urlopen error [Errno 111] Connection refused>",
   "url": "https://api.data.gov.in/resource/9ef84268-d588-465a-a308-a864a43d0070"
  },
  "reports": {
   "status": "stale",
-  "fetched_at": "2026-12-07T00:47:15Z",
+  "fetched_at": "2026-12-07T01:11:48Z",
   "last_ok": "2026-12-06T08:46:02Z",
   "error": "https://agriwelfare.gov.in/api/cwwg/crop-situation: HTTP Error 403: Forbidden",
   "url": "https://agriwelfare.gov.in/api/cwwg/crop-situation"
  },
  "worldbank": {
   "status": "ok",
-  "fetched_at": "2026-12-07T00:47:22Z",
-  "last_ok": "2026-12-07T00:47:22Z",
+  "fetched_at": "2026-12-07T01:11:56Z",
+  "last_ok": "2026-12-07T01:11:56Z",
   "error": null,
   "url": "https://api.worldbank.org/v2/country/IND"
  },
