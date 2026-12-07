@@ -189,6 +189,7 @@ footer a{color:var(--accent)}
 .fb-note:empty{display:none}
 @media (min-width:821px){.focus-bar{position:sticky;top:41px}}
 @media (max-width:640px){.focus-bar{padding:10px 12px}.fb-title{flex-basis:100%}.focus-bar .ctrl{flex:1 1 40%}}
+@media (pointer:coarse){.focus-bar select,.focus-bar .combo input{font-size:16px}}   /* 16px or more: iPhone Safari does not zoom in when a field is tapped */
 /* place search (combobox) */
 .focus-bar .fb-search{flex:1.4 1 220px}
 .combo{position:relative}
@@ -1658,7 +1659,7 @@ if(md.length){ const comms=[...new Set(md.map(r=>r.commodity))]; let cur=comms.f
       let R=[], act=-1;
       function render(){ const q=inp.value.trim(); if(!q){ close(); return; } R=search(q); act=R.length?0:-1;
         box.innerHTML=R.length?R.map((r,i)=>{ const p=r.p, en=p.kind==='s'?p.s:p.d, loc=p.kind==='s'?stName(p.s):dName(p.s,p.d), shown=[en,loc,p.kind==='s'?I18.tr(p.s):''];
-            const via=/^[\x20-\x7eÀ-ɏ]+$/.test(r.hit)&&!shown.some(x=>norm(x)===norm(r.hit))?` <span class="muted">(${esc(r.hit)})</span>`:'';
+            const hint=r.hit.replace(/^district\s+|\s+(district|distt\.?)$/i,'').trim(), via=/^[\x20-\x7eÀ-ɏ]+$/.test(hint)&&!shown.some(x=>norm(x)===norm(hint))?` <span class="muted">(${esc(hint)})</span>`:'';
             return `<li role="option" id="f-opt-${i}" aria-selected="${i===act}" data-i="${i}"><span><b>${esc(loc)}</b>${loc!==en?` <span class="muted">${esc(en)}</span>`:''}${via}</span>`+
               `<span class="tag">${p.kind==='s'?esc(I18.tr('State')):esc(I18.tr('District'))+' · '+esc(stName(p.s))}</span></li>`; }).join('')
           :`<li class="combo-empty" role="option" aria-disabled="true">${esc(I18.tr('No state or district matches this. Try the English name or another spelling.'))}</li>`;
