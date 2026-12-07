@@ -1,9 +1,9 @@
 {
  "source": "mandi",
  "url": "https://api.data.gov.in/resource/9ef84268-d588-465a-a308-a864a43d0070",
- "fetched_at": "2026-12-07T02:13:16Z",
+ "fetched_at": "2026-12-07T02:27:08Z",
  "status": "stale",
- "error": "https://api.data.gov.in/resource/9ef84268-d588-465a-a308-a864a43d0070: <urlopen error [Errno 111] Connection refused>",
+ "error": "https://api.data.gov.in/resource/9ef84268-d588-465a-a308-a864a43d0070: <urlopen error [Errno 113] No route to host>",
  "last_ok": "2026-12-06T08:46:00Z",
  "data": [
   {
