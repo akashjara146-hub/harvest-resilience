@@ -1,9 +1,9 @@
 {
  "source": "worldbank",
  "url": "https://api.worldbank.org/v2/country/IND",
- "fetched_at": "2026-12-08T05:04:33Z",
- "status": "ok",
- "error": null,
+ "fetched_at": "2026-12-08T07:41:10Z",
+ "status": "stale",
+ "error": "https://api.worldbank.org/v2/country/IND/indicator/LP.LPI.OVRL.XQ: The read operation timed out",
  "last_ok": "2026-12-08T05:04:33Z",
  "data": {
   "LP.LPI.OVRL.XQ": {
