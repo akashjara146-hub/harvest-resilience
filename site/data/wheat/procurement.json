@@ -1,9 +1,9 @@
 {
  "source": "procurement",
  "url": "https://api.data.gov.in/resource/{235a38be-4e75-43f0-9b50-3f5cca09d2ad,4a42ba79-7de9-4a74-87c1-be3aec555019}",
- "fetched_at": "2026-12-09T05:00:13Z",
- "status": "ok",
- "error": null,
+ "fetched_at": "2026-12-09T05:05:30Z",
+ "status": "stale",
+ "error": "https://api.data.gov.in/resource/235a38be-4e75-43f0-9b50-3f5cca09d2ad: <urlopen error timed out>",
  "last_ok": "2026-12-09T05:00:13Z",
  "data": {
   "unit": "LMT (lakh tonnes)",
