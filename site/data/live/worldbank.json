@@ -1,10 +1,10 @@
 {
  "source": "worldbank",
  "url": "https://api.worldbank.org/v2/country/IND",
- "fetched_at": "2026-12-08T19:23:54Z",
+ "fetched_at": "2026-12-09T01:39:53Z",
  "status": "ok",
  "error": null,
- "last_ok": "2026-12-08T19:23:54Z",
+ "last_ok": "2026-12-09T01:39:53Z",
  "data": {
   "LP.LPI.OVRL.XQ": {
    "label": "Logistics Performance Index (1-5)",
