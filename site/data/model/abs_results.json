@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-13T19:34:30Z",
+ "generated_at": "2026-12-14T02:05:34Z",
  "routes": "live road routes",
  "assumptions": {
   "hub_cover_days": 7,
@@ -31,7 +31,7 @@
   {
    "scenario": "Punjab + Haryana harvest -35%",
    "unmet_pct": 2.3237,
-   "min_roll7": 0.6349,
+   "min_roll7": 0.6348,
    "stockout_hub_days": 21,
    "recovery_days": 4,
    "recovered": false,
@@ -62,12 +62,12 @@
    "stockout_hub_days": 0,
    "recovery_days": 0,
    "recovered": true,
-   "stock_lost_t": 3501997
+   "stock_lost_t": 3502017
   }
  ],
  "montecarlo": {
   "n": 500,
-  "mean_unmet_pct": 0.04388150364033026,
+  "mean_unmet_pct": 0.04388286874276567,
   "p90_unmet_pct": 0.0,
   "p_over_1pct": 0.014,
   "mean_states_disrupted": 1.948
@@ -183,7 +183,7 @@
   "Punjab + Haryana roads shut 30 days": [
    {
     "strategy": "No rerouting",
-    "unmet_pct": 0.9723,
+    "unmet_pct": 0.9724,
     "min_roll7": 0.8751,
     "stockout_hub_days": 21,
     "recovery_days": 9,
@@ -252,7 +252,7 @@
    {
     "strategy": "Current practice",
     "unmet_pct": 2.3237,
-    "min_roll7": 0.6349,
+    "min_roll7": 0.6348,
     "stockout_hub_days": 21,
     "recovery_days": 4,
     "recovered": false,
@@ -302,7 +302,7 @@
     "stockout_hub_days": 1,
     "recovery_days": 0,
     "recovered": true,
-    "stock_lost_t": 3515924,
+    "stock_lost_t": 3515945,
     "farmer_offtake": 0.7795,
     "farmer_offtake_normal": 0.8293
    },
@@ -313,7 +313,7 @@
     "stockout_hub_days": 0,
     "recovery_days": 0,
     "recovered": true,
-    "stock_lost_t": 3501997,
+    "stock_lost_t": 3502017,
     "farmer_offtake": 0.7804,
     "farmer_offtake_normal": 0.8602
    },
@@ -324,7 +324,7 @@
     "stockout_hub_days": 0,
     "recovery_days": 0,
     "recovered": true,
-    "stock_lost_t": 3501997,
+    "stock_lost_t": 3502017,
     "farmer_offtake": 0.7804,
     "farmer_offtake_normal": 0.8602
    },
@@ -335,7 +335,7 @@
     "stockout_hub_days": 0,
     "recovery_days": 0,
     "recovered": true,
-    "stock_lost_t": 3509218,
+    "stock_lost_t": 3509238,
     "farmer_offtake": 0.7799,
     "farmer_offtake_normal": 0.8665
    },
@@ -346,7 +346,7 @@
     "stockout_hub_days": 0,
     "recovery_days": 0,
     "recovered": true,
-    "stock_lost_t": 3509218,
+    "stock_lost_t": 3509238,
     "farmer_offtake": 0.7799,
     "farmer_offtake_normal": 0.8665
    }
@@ -6162,9 +6162,9 @@
   "generated_at": "2026-12-07T05:13:58Z"
  },
  "provenance": {
-  "generated_at": "2026-12-13T19:34:35Z",
-  "code_commit": "36143b4a9918311f4d82f416b72d948dc85cd28f",
-  "run": "https://github.com/akashjara146-hub/harvest-resilience/actions/runs/49153448480",
+  "generated_at": "2026-12-14T02:05:40Z",
+  "code_commit": "c73d06154047ebf5666b6c5bb233b9e9cfaba96a",
+  "run": "https://github.com/akashjara146-hub/harvest-resilience/actions/runs/49195246692",
   "machine": "Linux x86_64, Python 3.12.16",
   "libraries": {
    "numpy": "2.5.5",
@@ -6182,7 +6182,7 @@
    },
    {
     "file": "site/data/derived/network_live.json",
-    "sha256_lf": "15e3cae435393896628df5705c9a0dfbe301b15daf3b1dc7900948900f493e67",
+    "sha256_lf": "1697f86c04fc470296570c2d9a3e1bb6a9994f240da7d5faa819054353ed15a6",
     "bytes": 2259,
     "rows": 273
    },
@@ -6194,7 +6194,7 @@
    },
    {
     "file": "site/data/derived/network_live_wheat.json",
-    "sha256_lf": "0dfa0369573e1d891776de8a1c25fb5158e4640ad9e4ac94825db1685227727c",
+    "sha256_lf": "4a4aad381a31aa70c49cdb6820b3426e1aa0117595b3d2dc1c15dfa2fc311c5c",
     "bytes": 953,
     "rows": 103
    }
@@ -6208,7 +6208,7 @@
   }
  },
  "wheat": {
-  "generated_at": "2026-12-13T19:34:35Z",
+  "generated_at": "2026-12-14T02:05:40Z",
   "crop": "Wheat",
   "routes": "live road routes",
   "note": "Wheat: est_lmt is central-pool wheat procurement in RMS 2024-25 (Rajya Sabha, data.gov.in); p_disrupt and sev are the mean held-out wheat probability and median wheat shortfall in disruption years from the ML step; same hubs as rice.",
@@ -6256,7 +6256,7 @@
   },
   "montecarlo": {
    "n": 500,
-   "mean_unmet_pct": 0.05394044133185088,
+   "mean_unmet_pct": 0.053940441331851545,
    "p90_unmet_pct": 0.0,
    "p_over_1pct": 0.014,
    "mean_states_disrupted": 0.304
