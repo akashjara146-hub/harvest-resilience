@@ -1,10 +1,10 @@
 {
  "source": "cwc",
  "url": "https://rsms.cwc.gov.in/admin/storage/bulletins/",
- "fetched_at": "2026-12-13T07:06:23Z",
+ "fetched_at": "2026-12-14T05:56:22Z",
  "status": "ok",
  "error": null,
- "last_ok": "2026-12-13T07:06:23Z",
+ "last_ok": "2026-12-14T05:56:22Z",
  "data": {
   "bulletin_date": "2026-12-10",
   "states": [
