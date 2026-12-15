@@ -1,10 +1,10 @@
 {
  "source": "cfpp_d1",
  "url": "https://cfpp.nic.in/cfppui/reports/reportsdata.html",
- "fetched_at": "2026-12-15T08:19:41Z",
+ "fetched_at": "2026-12-15T14:00:34Z",
  "status": "ok",
  "error": null,
- "last_ok": "2026-12-15T08:19:41Z",
+ "last_ok": "2026-12-15T14:00:34Z",
  "data": {
   "unit": "tonnes (estimate in LMT)",
   "last_updated": "28-05-2025 8:00 AM",
