@@ -1,9 +1,9 @@
 {
  "source": "procurement",
  "url": "https://api.data.gov.in/resource/{235a38be-4e75-43f0-9b50-3f5cca09d2ad,4a42ba79-7de9-4a74-87c1-be3aec555019}",
- "fetched_at": "2026-12-15T14:00:28Z",
+ "fetched_at": "2026-12-15T19:46:55Z",
  "status": "stale",
- "error": "https://api.data.gov.in/resource/235a38be-4e75-43f0-9b50-3f5cca09d2ad: <urlopen error [Errno 113] No route to host>",
+ "error": "https://api.data.gov.in/resource/235a38be-4e75-43f0-9b50-3f5cca09d2ad: <urlopen error [Errno 111] Connection refused>",
  "last_ok": "2026-12-15T05:15:02Z",
  "data": {
   "unit": "LMT (lakh tonnes)",
