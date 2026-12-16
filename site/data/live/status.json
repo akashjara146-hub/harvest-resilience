@@ -1,15 +1,15 @@
 {
  "weather": {
   "status": "ok",
-  "fetched_at": "2026-12-16T01:30:17Z",
-  "last_ok": "2026-12-16T01:30:17Z",
+  "fetched_at": "2026-12-16T05:24:06Z",
+  "last_ok": "2026-12-16T05:24:06Z",
   "error": null,
   "url": "https://api.open-meteo.com/v1/forecast"
  },
  "flood": {
   "status": "ok",
-  "fetched_at": "2026-12-16T01:30:19Z",
-  "last_ok": "2026-12-16T01:30:19Z",
+  "fetched_at": "2026-12-16T05:24:06Z",
+  "last_ok": "2026-12-16T05:24:06Z",
   "error": null,
   "url": "https://flood-api.open-meteo.com/v1/flood"
  },
@@ -21,23 +21,23 @@
   "url": "https://router.project-osrm.org/table/v1/driving"
  },
  "mandi": {
-  "status": "ok",
-  "fetched_at": "2026-12-16T05:19:27Z",
+  "status": "stale",
+  "fetched_at": "2026-12-16T05:24:07Z",
   "last_ok": "2026-12-16T05:19:27Z",
-  "error": null,
+  "error": "https://api.data.gov.in/resource/9ef84268-d588-465a-a308-a864a43d0070: <urlopen error [Errno 111] Connection refused>",
   "url": "https://api.data.gov.in/resource/9ef84268-d588-465a-a308-a864a43d0070"
  },
  "reports": {
-  "status": "ok",
-  "fetched_at": "2026-12-16T05:19:31Z",
+  "status": "stale",
+  "fetched_at": "2026-12-16T05:24:13Z",
   "last_ok": "2026-12-16T05:19:31Z",
-  "error": null,
+  "error": "https://agriwelfare.gov.in/api/cwwg/crop-situation: HTTP Error 403: Forbidden",
   "url": "https://agriwelfare.gov.in/api/cwwg/crop-situation"
  },
  "worldbank": {
   "status": "ok",
-  "fetched_at": "2026-12-16T01:30:33Z",
-  "last_ok": "2026-12-16T01:30:33Z",
+  "fetched_at": "2026-12-16T05:24:20Z",
+  "last_ok": "2026-12-16T05:24:20Z",
   "error": null,
   "url": "https://api.worldbank.org/v2/country/IND"
  },
@@ -50,8 +50,8 @@
  },
  "cwc": {
   "status": "ok",
-  "fetched_at": "2026-12-15T05:15:46Z",
-  "last_ok": "2026-12-15T05:15:46Z",
+  "fetched_at": "2026-12-16T05:20:12Z",
+  "last_ok": "2026-12-16T05:20:12Z",
   "error": null,
   "url": "https://rsms.cwc.gov.in/admin/storage/bulletins/"
  }
