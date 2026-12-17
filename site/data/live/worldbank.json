@@ -1,10 +1,10 @@
 {
  "source": "worldbank",
  "url": "https://api.worldbank.org/v2/country/IND",
- "fetched_at": "2026-12-17T07:19:37Z",
- "status": "stale",
- "error": "https://api.worldbank.org/v2/country/IND/indicator/IS.ROD.PAVE.ZS: The read operation timed out",
- "last_ok": "2026-12-17T07:07:12Z",
+ "fetched_at": "2026-12-17T13:11:47Z",
+ "status": "ok",
+ "error": null,
+ "last_ok": "2026-12-17T13:11:47Z",
  "data": {
   "LP.LPI.OVRL.XQ": {
    "label": "Logistics Performance Index (1-5)",
