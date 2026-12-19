@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-19T13:03:08Z",
+ "generated_at": "2026-12-19T18:56:57Z",
  "thresholds": {
   "heavy_rain_mm_per_day": 64.5,
   "very_heavy_mm_per_day": 115.6,
@@ -44,7 +44,7 @@
    "rain_past7_mm": 1.3,
    "rain_next7_mm": 0.0,
    "max_day_next7_mm": 0.0,
-   "tmax_next7_c": 22.1,
+   "tmax_next7_c": 22.0,
    "river_surge_ratio": 1.0
   },
   {
@@ -77,7 +77,7 @@
    "rain_past7_mm": 2.6,
    "rain_next7_mm": 0.0,
    "max_day_next7_mm": 0.0,
-   "tmax_next7_c": 27.4,
+   "tmax_next7_c": 27.0,
    "river_surge_ratio": 0.8
   },
   {
@@ -95,7 +95,7 @@
    "rain_past7_mm": 1.9,
    "rain_next7_mm": 3.0,
    "max_day_next7_mm": 3.0,
-   "tmax_next7_c": 35.5,
+   "tmax_next7_c": 35.7,
    "river_surge_ratio": 3.12
   },
   {
@@ -106,7 +106,7 @@
    "rain_past7_mm": 0.0,
    "rain_next7_mm": 0.0,
    "max_day_next7_mm": 0.0,
-   "tmax_next7_c": 28.5,
+   "tmax_next7_c": 28.9,
    "river_surge_ratio": 1.44
   },
   {
@@ -117,7 +117,7 @@
    "rain_past7_mm": 0.0,
    "rain_next7_mm": 0.0,
    "max_day_next7_mm": 0.0,
-   "tmax_next7_c": 31.0
+   "tmax_next7_c": 31.1
   },
   {
    "state": "Odisha",
@@ -127,7 +127,7 @@
    "rain_past7_mm": 0.4,
    "rain_next7_mm": 0.0,
    "max_day_next7_mm": 0.0,
-   "tmax_next7_c": 27.8,
+   "tmax_next7_c": 27.1,
    "river_surge_ratio": 1.01
   },
   {
@@ -143,8 +143,8 @@
     }
    ],
    "rain_past7_mm": 0.3,
-   "rain_next7_mm": 3.0,
-   "max_day_next7_mm": 3.0,
+   "rain_next7_mm": 3.9,
+   "max_day_next7_mm": 3.9,
    "tmax_next7_c": 21.8,
    "river_surge_ratio": 52.66
   },
@@ -156,7 +156,7 @@
    "rain_past7_mm": 0.0,
    "rain_next7_mm": 0.0,
    "max_day_next7_mm": 0.0,
-   "tmax_next7_c": 31.4
+   "tmax_next7_c": 30.9
   },
   {
    "state": "Telangana",
@@ -173,7 +173,7 @@
    "rain_past7_mm": 0.1,
    "rain_next7_mm": 0.0,
    "max_day_next7_mm": 0.0,
-   "tmax_next7_c": 27.6,
+   "tmax_next7_c": 27.8,
    "river_surge_ratio": 2.91
   },
   {
@@ -202,7 +202,7 @@
    "rain_past7_mm": 36.4,
    "rain_next7_mm": 0.0,
    "max_day_next7_mm": 0.0,
-   "tmax_next7_c": 24.1,
+   "tmax_next7_c": 24.5,
    "river_surge_ratio": 0.34
   }
  ]
