@@ -1,1334 +1,878 @@
 {
  "source": "mandi",
  "url": "https://api.data.gov.in/resource/9ef84268-d588-465a-a308-a864a43d0070",
- "fetched_at": "2026-12-20T07:09:05Z",
- "status": "stale",
- "error": "https://api.data.gov.in/resource/9ef84268-d588-465a-a308-a864a43d0070: HTTP Error 403: Forbidden",
- "last_ok": "2026-12-17T07:02:11Z",
+ "fetched_at": "2026-12-20T10:04:12Z",
+ "status": "ok",
+ "error": null,
+ "last_ok": "2026-12-20T10:04:12Z",
  "data": [
   {
    "state": "Andhra Pradesh",
    "commodity": "Paddy(Dhan)(Common)",
-   "n_markets": 95,
-   "median_modal_rs_per_quintal": 2443.0,
-   "latest_date": "17/12/2026",
+   "n_markets": 28,
+   "median_modal_rs_per_quintal": 2450.5,
+   "latest_date": "20/12/2026",
    "districts": [
     {
-     "district": "Anakapally",
-     "n_markets": 4,
-     "median_modal_rs_per_quintal": 2400.0,
-     "latest_date": "17/12/2026"
-    },
-    {
-     "district": "Ananthapuramu",
-     "n_markets": 1,
-     "median_modal_rs_per_quintal": 3500.0,
-     "latest_date": "17/12/2026"
-    },
-    {
-     "district": "Bapatla",
-     "n_markets": 3,
-     "median_modal_rs_per_quintal": 3200.0,
-     "latest_date": "17/12/2026"
-    },
-    {
-     "district": "Chittor",
-     "n_markets": 2,
-     "median_modal_rs_per_quintal": 1860.0,
-     "latest_date": "17/12/2026"
-    },
-    {
      "district": "Dr.B.R.A.Konaseema",
-     "n_markets": 4,
+     "n_markets": 1,
      "median_modal_rs_per_quintal": 2441.0,
-     "latest_date": "17/12/2026"
+     "latest_date": "20/12/2026"
     },
     {
      "district": "East Godavari",
-     "n_markets": 3,
-     "median_modal_rs_per_quintal": 2441.0,
-     "latest_date": "17/12/2026"
+     "n_markets": 1,
+     "median_modal_rs_per_quintal": 2500.0,
+     "latest_date": "20/12/2026"
     },
     {
      "district": "Eluru",
-     "n_markets": 5,
-     "median_modal_rs_per_quintal": 2445.0,
-     "latest_date": "17/12/2026"
-    },
-    {
-     "district": "Guntur",
      "n_markets": 1,
-     "median_modal_rs_per_quintal": 2700.0,
-     "latest_date": "17/12/2026"
+     "median_modal_rs_per_quintal": 2441.0,
+     "latest_date": "20/12/2026"
     },
     {
      "district": "Kakinada",
-     "n_markets": 7,
+     "n_markets": 8,
      "median_modal_rs_per_quintal": 2451.0,
-     "latest_date": "17/12/2026"
+     "latest_date": "20/12/2026"
     },
     {
      "district": "Krishna",
-     "n_markets": 7,
-     "median_modal_rs_per_quintal": 2475.0,
-     "latest_date": "17/12/2026"
+     "n_markets": 2,
+     "median_modal_rs_per_quintal": 2456.0,
+     "latest_date": "20/12/2026"
     },
     {
      "district": "NTR",
-     "n_markets": 4,
-     "median_modal_rs_per_quintal": 2420.5,
-     "latest_date": "17/12/2026"
+     "n_markets": 1,
+     "median_modal_rs_per_quintal": 2300.0,
+     "latest_date": "20/12/2026"
     },
     {
      "district": "Nandyal",
-     "n_markets": 3,
+     "n_markets": 1,
      "median_modal_rs_per_quintal": 2410.0,
-     "latest_date": "17/12/2026"
+     "latest_date": "20/12/2026"
     },
     {
      "district": "Palnadu",
-     "n_markets": 9,
-     "median_modal_rs_per_quintal": 2750.0,
-     "latest_date": "17/12/2026"
-    },
-    {
-     "district": "Parvathipuram Manyam",
-     "n_markets": 1,
-     "median_modal_rs_per_quintal": 2400.0,
-     "latest_date": "17/12/2026"
-    },
-    {
-     "district": "Polavaram",
-     "n_markets": 1,
-     "median_modal_rs_per_quintal": 2441.0,
-     "latest_date": "17/12/2026"
+     "n_markets": 2,
+     "median_modal_rs_per_quintal": 2525.0,
+     "latest_date": "20/12/2026"
     },
     {
      "district": "Prakasam",
-     "n_markets": 6,
-     "median_modal_rs_per_quintal": 2725.0,
-     "latest_date": "17/12/2026"
+     "n_markets": 3,
+     "median_modal_rs_per_quintal": 2800.0,
+     "latest_date": "20/12/2026"
     },
     {
      "district": "SPSR Nellore",
-     "n_markets": 5,
-     "median_modal_rs_per_quintal": 2450.0,
-     "latest_date": "17/12/2026"
+     "n_markets": 1,
+     "median_modal_rs_per_quintal": 2485.0,
+     "latest_date": "20/12/2026"
     },
     {
      "district": "Srikakulam",
-     "n_markets": 11,
+     "n_markets": 6,
      "median_modal_rs_per_quintal": 2441.0,
-     "latest_date": "17/12/2026"
+     "latest_date": "20/12/2026"
     },
     {
      "district": "Tirupathi",
-     "n_markets": 6,
-     "median_modal_rs_per_quintal": 2350.0,
-     "latest_date": "17/12/2026"
-    },
-    {
-     "district": "Vijayanagaram",
      "n_markets": 1,
-     "median_modal_rs_per_quintal": 2441.0,
-     "latest_date": "17/12/2026"
-    },
-    {
-     "district": "West Godavari",
-     "n_markets": 9,
-     "median_modal_rs_per_quintal": 2410.0,
-     "latest_date": "17/12/2026"
-    },
-    {
-     "district": "YSR Kadapa",
-     "n_markets": 3,
-     "median_modal_rs_per_quintal": 2460.0,
-     "latest_date": "17/12/2026"
-    }
-   ]
-  },
-  {
-   "state": "Andhra Pradesh",
-   "commodity": "Rice",
-   "n_markets": 2,
-   "median_modal_rs_per_quintal": 6800.0,
-   "latest_date": "17/12/2026",
-   "districts": [
-    {
-     "district": "Krishna",
-     "n_markets": 1,
-     "median_modal_rs_per_quintal": 6600.0,
-     "latest_date": "17/12/2026"
-    },
-    {
-     "district": "Palnadu",
-     "n_markets": 1,
-     "median_modal_rs_per_quintal": 7000.0,
-     "latest_date": "17/12/2026"
-    }
-   ]
-  },
-  {
-   "state": "Assam",
-   "commodity": "Rice",
-   "n_markets": 1,
-   "median_modal_rs_per_quintal": 8500.0,
-   "latest_date": "17/12/2026",
-   "districts": [
-    {
-     "district": "Kamrup",
-     "n_markets": 1,
-     "median_modal_rs_per_quintal": 8500.0,
-     "latest_date": "17/12/2026"
-    }
-   ]
-  },
-  {
-   "state": "Assam",
-   "commodity": "Wheat",
-   "n_markets": 1,
-   "median_modal_rs_per_quintal": 7600.0,
-   "latest_date": "17/12/2026",
-   "districts": [
-    {
-     "district": "Kamrup",
-     "n_markets": 1,
-     "median_modal_rs_per_quintal": 7600.0,
-     "latest_date": "17/12/2026"
-    }
-   ]
-  },
-  {
-   "state": "Bihar",
-   "commodity": "Paddy(Dhan)(Common)",
-   "n_markets": 1,
-   "median_modal_rs_per_quintal": 2040.0,
-   "latest_date": "17/12/2026",
-   "districts": [
-    {
-     "district": "Muzaffarpur",
-     "n_markets": 1,
-     "median_modal_rs_per_quintal": 2040.0,
-     "latest_date": "17/12/2026"
-    }
-   ]
-  },
-  {
-   "state": "Bihar",
-   "commodity": "Wheat",
-   "n_markets": 1,
-   "median_modal_rs_per_quintal": 2650.0,
-   "latest_date": "17/12/2026",
-   "districts": [
-    {
-     "district": "Aurangabad",
-     "n_markets": 1,
-     "median_modal_rs_per_quintal": 2650.0,
-     "latest_date": "17/12/2026"
+     "median_modal_rs_per_quintal": 2400.0,
+     "latest_date": "20/12/2026"
     }
    ]
   },
   {
    "state": "Chattisgarh",
    "commodity": "Paddy(Dhan)(Common)",
-   "n_markets": 5,
-   "median_modal_rs_per_quintal": 2350.0,
-   "latest_date": "17/12/2026",
+   "n_markets": 1,
+   "median_modal_rs_per_quintal": 2450.0,
+   "latest_date": "20/12/2026",
    "districts": [
     {
-     "district": "Balodabazar",
+     "district": "Surajpur",
      "n_markets": 1,
-     "median_modal_rs_per_quintal": 2350.0,
-     "latest_date": "17/12/2026"
-    },
-    {
-     "district": "Bijapur",
-     "n_markets": 1,
-     "median_modal_rs_per_quintal": 1800.0,
-     "latest_date": "17/12/2026"
-    },
-    {
-     "district": "Dantewada",
-     "n_markets": 1,
-     "median_modal_rs_per_quintal": 2100.0,
-     "latest_date": "17/12/2026"
-    },
-    {
-     "district": "Koriya",
-     "n_markets": 1,
-     "median_modal_rs_per_quintal": 2500.0,
-     "latest_date": "17/12/2026"
-    },
-    {
-     "district": "Sarangarh Bilaigarh",
-     "n_markets": 1,
-     "median_modal_rs_per_quintal": 2441.0,
-     "latest_date": "17/12/2026"
-    }
-   ]
-  },
-  {
-   "state": "Gujarat",
-   "commodity": "Paddy(Dhan)(Common)",
-   "n_markets": 2,
-   "median_modal_rs_per_quintal": 1640.0,
-   "latest_date": "17/12/2026",
-   "districts": [
-    {
-     "district": "Dahod",
-     "n_markets": 2,
-     "median_modal_rs_per_quintal": 1640.0,
-     "latest_date": "17/12/2026"
-    }
-   ]
-  },
-  {
-   "state": "Gujarat",
-   "commodity": "Wheat",
-   "n_markets": 13,
-   "median_modal_rs_per_quintal": 2905.0,
-   "latest_date": "17/12/2026",
-   "districts": [
-    {
-     "district": "Amreli",
-     "n_markets": 2,
-     "median_modal_rs_per_quintal": 2910.0,
-     "latest_date": "17/12/2026"
-    },
-    {
-     "district": "Bhavnagar",
-     "n_markets": 1,
-     "median_modal_rs_per_quintal": 2795.0,
-     "latest_date": "17/12/2026"
-    },
-    {
-     "district": "Gir Somnath",
-     "n_markets": 1,
-     "median_modal_rs_per_quintal": 3000.0,
-     "latest_date": "17/12/2026"
-    },
-    {
-     "district": "Jamnagar",
-     "n_markets": 2,
-     "median_modal_rs_per_quintal": 2757.5,
-     "latest_date": "17/12/2026"
-    },
-    {
-     "district": "Junagarh",
-     "n_markets": 1,
-     "median_modal_rs_per_quintal": 2740.0,
-     "latest_date": "17/12/2026"
-    },
-    {
-     "district": "Mehsana",
-     "n_markets": 1,
-     "median_modal_rs_per_quintal": 2997.0,
-     "latest_date": "17/12/2026"
-    },
-    {
-     "district": "Morbi",
-     "n_markets": 2,
-     "median_modal_rs_per_quintal": 2852.5,
-     "latest_date": "17/12/2026"
-    },
-    {
-     "district": "Rajkot",
-     "n_markets": 3,
-     "median_modal_rs_per_quintal": 2950.0,
-     "latest_date": "17/12/2026"
-    }
-   ]
-  },
-  {
-   "state": "Haryana",
-   "commodity": "Paddy(Dhan)(Common)",
-   "n_markets": 2,
-   "median_modal_rs_per_quintal": 5475.0,
-   "latest_date": "17/12/2026",
-   "districts": [
-    {
-     "district": "Hissar",
-     "n_markets": 1,
-     "median_modal_rs_per_quintal": 5450.0,
-     "latest_date": "17/12/2026"
-    },
-    {
-     "district": "Panipat",
-     "n_markets": 1,
-     "median_modal_rs_per_quintal": 5500.0,
-     "latest_date": "17/12/2026"
+     "median_modal_rs_per_quintal": 2450.0,
+     "latest_date": "20/12/2026"
     }
    ]
   },
   {
    "state": "Karnataka",
    "commodity": "Paddy(Dhan)(Common)",
-   "n_markets": 10,
-   "median_modal_rs_per_quintal": 3614.0,
-   "latest_date": "17/12/2026",
+   "n_markets": 1,
+   "median_modal_rs_per_quintal": 3734.0,
+   "latest_date": "20/12/2026",
    "districts": [
     {
-     "district": "Chamarajanagar",
+     "district": "Vijayanagara",
      "n_markets": 1,
-     "median_modal_rs_per_quintal": 2300.0,
-     "latest_date": "17/12/2026"
-    },
-    {
-     "district": "Davangere",
-     "n_markets": 3,
-     "median_modal_rs_per_quintal": 4100.0,
-     "latest_date": "17/12/2026"
-    },
-    {
-     "district": "Koppal",
-     "n_markets": 1,
-     "median_modal_rs_per_quintal": 3900.0,
-     "latest_date": "17/12/2026"
-    },
-    {
-     "district": "Mysuru",
-     "n_markets": 1,
-     "median_modal_rs_per_quintal": 3900.0,
-     "latest_date": "17/12/2026"
-    },
-    {
-     "district": "Raichur",
-     "n_markets": 2,
-     "median_modal_rs_per_quintal": 3252.5,
-     "latest_date": "17/12/2026"
-    },
-    {
-     "district": "Shivamogga",
-     "n_markets": 1,
-     "median_modal_rs_per_quintal": 3678.0,
-     "latest_date": "17/12/2026"
-    },
-    {
-     "district": "Uttara Kannada",
-     "n_markets": 1,
-     "median_modal_rs_per_quintal": 3000.0,
-     "latest_date": "17/12/2026"
+     "median_modal_rs_per_quintal": 3734.0,
+     "latest_date": "20/12/2026"
     }
    ]
   },
   {
-   "state": "Karnataka",
+   "state": "Keralam",
    "commodity": "Rice",
    "n_markets": 1,
-   "median_modal_rs_per_quintal": 3106.0,
-   "latest_date": "17/12/2026",
+   "median_modal_rs_per_quintal": 5700.0,
+   "latest_date": "20/12/2026",
    "districts": [
     {
-     "district": "Koppal",
+     "district": "Idukki",
      "n_markets": 1,
-     "median_modal_rs_per_quintal": 3106.0,
-     "latest_date": "17/12/2026"
+     "median_modal_rs_per_quintal": 5700.0,
+     "latest_date": "20/12/2026"
     }
    ]
   },
   {
    "state": "Madhya Pradesh",
    "commodity": "Paddy(Dhan)(Common)",
-   "n_markets": 14,
-   "median_modal_rs_per_quintal": 2214.0,
-   "latest_date": "17/12/2026",
+   "n_markets": 27,
+   "median_modal_rs_per_quintal": 2227.5,
+   "latest_date": "20/12/2026",
    "districts": [
     {
      "district": "Balaghat",
      "n_markets": 1,
-     "median_modal_rs_per_quintal": 1980.0,
-     "latest_date": "17/12/2026"
+     "median_modal_rs_per_quintal": 2000.0,
+     "latest_date": "20/12/2026"
     },
     {
      "district": "Bhind",
+     "n_markets": 2,
+     "median_modal_rs_per_quintal": 3802.5,
+     "latest_date": "20/12/2026"
+    },
+    {
+     "district": "Damoh",
      "n_markets": 1,
-     "median_modal_rs_per_quintal": 4250.0,
-     "latest_date": "17/12/2026"
+     "median_modal_rs_per_quintal": 2025.0,
+     "latest_date": "20/12/2026"
+    },
+    {
+     "district": "Datia",
+     "n_markets": 1,
+     "median_modal_rs_per_quintal": 4860.0,
+     "latest_date": "20/12/2026"
     },
     {
      "district": "Dindori",
+     "n_markets": 2,
+     "median_modal_rs_per_quintal": 2075.0,
+     "latest_date": "20/12/2026"
+    },
+    {
+     "district": "Gwalior",
      "n_markets": 1,
-     "median_modal_rs_per_quintal": 2150.0,
-     "latest_date": "17/12/2026"
+     "median_modal_rs_per_quintal": 4750.0,
+     "latest_date": "20/12/2026"
     },
     {
      "district": "Jabalpur",
-     "n_markets": 1,
-     "median_modal_rs_per_quintal": 2020.0,
-     "latest_date": "17/12/2026"
+     "n_markets": 2,
+     "median_modal_rs_per_quintal": 2045.0,
+     "latest_date": "20/12/2026"
     },
     {
      "district": "Katni",
      "n_markets": 1,
-     "median_modal_rs_per_quintal": 1910.5,
-     "latest_date": "17/12/2026"
+     "median_modal_rs_per_quintal": 1917.5,
+     "latest_date": "20/12/2026"
     },
     {
      "district": "Mandla",
-     "n_markets": 2,
-     "median_modal_rs_per_quintal": 2207.0,
-     "latest_date": "17/12/2026"
+     "n_markets": 3,
+     "median_modal_rs_per_quintal": 2227.5,
+     "latest_date": "20/12/2026"
     },
     {
      "district": "Mauganj",
      "n_markets": 1,
      "median_modal_rs_per_quintal": 2450.0,
-     "latest_date": "17/12/2026"
+     "latest_date": "20/12/2026"
+    },
+    {
+     "district": "Morena",
+     "n_markets": 1,
+     "median_modal_rs_per_quintal": 4400.0,
+     "latest_date": "20/12/2026"
+    },
+    {
+     "district": "Narmadapuram",
+     "n_markets": 2,
+     "median_modal_rs_per_quintal": 4784.0,
+     "latest_date": "20/12/2026"
     },
     {
      "district": "Raisen",
-     "n_markets": 1,
-     "median_modal_rs_per_quintal": 4760.0,
-     "latest_date": "17/12/2026"
+     "n_markets": 3,
+     "median_modal_rs_per_quintal": 4750.0,
+     "latest_date": "20/12/2026"
     },
     {
      "district": "Rewa",
-     "n_markets": 2,
-     "median_modal_rs_per_quintal": 2471.5,
-     "latest_date": "17/12/2026"
+     "n_markets": 1,
+     "median_modal_rs_per_quintal": 2535.0,
+     "latest_date": "20/12/2026"
     },
     {
      "district": "Satna",
-     "n_markets": 1,
-     "median_modal_rs_per_quintal": 1900.0,
-     "latest_date": "17/12/2026"
+     "n_markets": 2,
+     "median_modal_rs_per_quintal": 2146.0,
+     "latest_date": "20/12/2026"
     },
     {
      "district": "Seoni",
      "n_markets": 1,
-     "median_modal_rs_per_quintal": 2400.0,
-     "latest_date": "17/12/2026"
+     "median_modal_rs_per_quintal": 2350.0,
+     "latest_date": "20/12/2026"
     },
     {
-     "district": "Ujjain",
+     "district": "Sheopur",
      "n_markets": 1,
-     "median_modal_rs_per_quintal": 3500.0,
-     "latest_date": "17/12/2026"
+     "median_modal_rs_per_quintal": 4600.0,
+     "latest_date": "20/12/2026"
+    },
+    {
+     "district": "Umariya",
+     "n_markets": 1,
+     "median_modal_rs_per_quintal": 1900.0,
+     "latest_date": "20/12/2026"
     }
    ]
   },
   {
    "state": "Madhya Pradesh",
    "commodity": "Wheat",
-   "n_markets": 31,
-   "median_modal_rs_per_quintal": 2858.0,
-   "latest_date": "17/12/2026",
+   "n_markets": 39,
+   "median_modal_rs_per_quintal": 2650.0,
+   "latest_date": "20/12/2026",
    "districts": [
     {
-     "district": "Ashoknagar",
-     "n_markets": 2,
-     "median_modal_rs_per_quintal": 3440.0,
-     "latest_date": "17/12/2026"
+     "district": "Agar Malwa",
+     "n_markets": 1,
+     "median_modal_rs_per_quintal": 2723.0,
+     "latest_date": "20/12/2026"
     },
     {
-     "district": "Badwani",
+     "district": "Alirajpur",
      "n_markets": 1,
      "median_modal_rs_per_quintal": 2800.0,
-     "latest_date": "17/12/2026"
+     "latest_date": "20/12/2026"
+    },
+    {
+     "district": "Anupur",
+     "n_markets": 1,
+     "median_modal_rs_per_quintal": 2650.0,
+     "latest_date": "20/12/2026"
     },
     {
      "district": "Chhatarpur",
-     "n_markets": 1,
-     "median_modal_rs_per_quintal": 2500.0,
-     "latest_date": "17/12/2026"
-    },
-    {
-     "district": "Dewas",
      "n_markets": 2,
-     "median_modal_rs_per_quintal": 2995.0,
-     "latest_date": "17/12/2026"
+     "median_modal_rs_per_quintal": 2605.0,
+     "latest_date": "20/12/2026"
     },
     {
      "district": "Dhar",
-     "n_markets": 3,
-     "median_modal_rs_per_quintal": 2905.0,
-     "latest_date": "17/12/2026"
+     "n_markets": 5,
+     "median_modal_rs_per_quintal": 2825.0,
+     "latest_date": "20/12/2026"
     },
     {
      "district": "Dindori",
      "n_markets": 1,
-     "median_modal_rs_per_quintal": 2400.0,
-     "latest_date": "17/12/2026"
-    },
-    {
-     "district": "Guna",
-     "n_markets": 1,
-     "median_modal_rs_per_quintal": 3255.0,
-     "latest_date": "17/12/2026"
+     "median_modal_rs_per_quintal": 2700.0,
+     "latest_date": "20/12/2026"
     },
     {
      "district": "Gwalior",
      "n_markets": 1,
-     "median_modal_rs_per_quintal": 2510.0,
-     "latest_date": "17/12/2026"
+     "median_modal_rs_per_quintal": 2790.0,
+     "latest_date": "20/12/2026"
     },
     {
-     "district": "Harda",
+     "district": "Jhabua",
      "n_markets": 1,
-     "median_modal_rs_per_quintal": 2831.0,
-     "latest_date": "17/12/2026"
+     "median_modal_rs_per_quintal": 2956.0,
+     "latest_date": "20/12/2026"
     },
     {
-     "district": "Indore",
+     "district": "Katni",
      "n_markets": 1,
-     "median_modal_rs_per_quintal": 2987.5,
-     "latest_date": "17/12/2026"
+     "median_modal_rs_per_quintal": 2575.0,
+     "latest_date": "20/12/2026"
     },
     {
      "district": "Khandwa",
      "n_markets": 1,
-     "median_modal_rs_per_quintal": 2921.0,
-     "latest_date": "17/12/2026"
+     "median_modal_rs_per_quintal": 2745.0,
+     "latest_date": "20/12/2026"
     },
     {
      "district": "Khargone",
-     "n_markets": 3,
-     "median_modal_rs_per_quintal": 2933.0,
-     "latest_date": "17/12/2026"
+     "n_markets": 2,
+     "median_modal_rs_per_quintal": 2935.0,
+     "latest_date": "20/12/2026"
+    },
+    {
+     "district": "Maihar",
+     "n_markets": 1,
+     "median_modal_rs_per_quintal": 2600.0,
+     "latest_date": "20/12/2026"
+    },
+    {
+     "district": "Mandla",
+     "n_markets": 2,
+     "median_modal_rs_per_quintal": 2600.0,
+     "latest_date": "20/12/2026"
+    },
+    {
+     "district": "Mauganj",
+     "n_markets": 1,
+     "median_modal_rs_per_quintal": 2450.0,
+     "latest_date": "20/12/2026"
+    },
+    {
+     "district": "Narsinghpur",
+     "n_markets": 1,
+     "median_modal_rs_per_quintal": 2510.0,
+     "latest_date": "20/12/2026"
     },
     {
      "district": "Rajgarh",
+     "n_markets": 3,
+     "median_modal_rs_per_quintal": 2740.0,
+     "latest_date": "20/12/2026"
+    },
+    {
+     "district": "Ratlam",
      "n_markets": 2,
-     "median_modal_rs_per_quintal": 2805.0,
-     "latest_date": "17/12/2026"
+     "median_modal_rs_per_quintal": 3005.0,
+     "latest_date": "20/12/2026"
     },
     {
      "district": "Rewa",
      "n_markets": 2,
-     "median_modal_rs_per_quintal": 2605.0,
-     "latest_date": "17/12/2026"
+     "median_modal_rs_per_quintal": 2608.0,
+     "latest_date": "20/12/2026"
     },
     {
      "district": "Sagar",
      "n_markets": 1,
-     "median_modal_rs_per_quintal": 3176.0,
-     "latest_date": "17/12/2026"
+     "median_modal_rs_per_quintal": 2450.0,
+     "latest_date": "20/12/2026"
     },
     {
-     "district": "Sehore",
+     "district": "Satna",
      "n_markets": 1,
-     "median_modal_rs_per_quintal": 2795.5,
-     "latest_date": "17/12/2026"
+     "median_modal_rs_per_quintal": 2700.0,
+     "latest_date": "20/12/2026"
+    },
+    {
+     "district": "Seoni",
+     "n_markets": 1,
+     "median_modal_rs_per_quintal": 2655.0,
+     "latest_date": "20/12/2026"
     },
     {
      "district": "Shajapur",
+     "n_markets": 1,
+     "median_modal_rs_per_quintal": 2500.0,
+     "latest_date": "20/12/2026"
+    },
+    {
+     "district": "Shehdol",
      "n_markets": 2,
-     "median_modal_rs_per_quintal": 2790.5,
-     "latest_date": "17/12/2026"
+     "median_modal_rs_per_quintal": 2570.0,
+     "latest_date": "20/12/2026"
+    },
+    {
+     "district": "Shivpuri",
+     "n_markets": 2,
+     "median_modal_rs_per_quintal": 2597.5,
+     "latest_date": "20/12/2026"
     },
     {
      "district": "Sidhi",
      "n_markets": 1,
-     "median_modal_rs_per_quintal": 2500.0,
-     "latest_date": "17/12/2026"
-    },
-    {
-     "district": "Ujjain",
-     "n_markets": 2,
-     "median_modal_rs_per_quintal": 2798.0,
-     "latest_date": "17/12/2026"
+     "median_modal_rs_per_quintal": 2490.0,
+     "latest_date": "20/12/2026"
     },
     {
      "district": "Umariya",
      "n_markets": 1,
-     "median_modal_rs_per_quintal": 2500.0,
-     "latest_date": "17/12/2026"
-    },
-    {
-     "district": "Vidisha",
-     "n_markets": 1,
-     "median_modal_rs_per_quintal": 4801.0,
-     "latest_date": "17/12/2026"
+     "median_modal_rs_per_quintal": 2575.5,
+     "latest_date": "20/12/2026"
     }
    ]
   },
   {
    "state": "Maharashtra",
    "commodity": "Paddy(Dhan)(Common)",
-   "n_markets": 2,
-   "median_modal_rs_per_quintal": 3600.0,
-   "latest_date": "17/12/2026",
+   "n_markets": 1,
+   "median_modal_rs_per_quintal": 2793.5,
+   "latest_date": "20/12/2026",
    "districts": [
-    {
-     "district": "Chandrapur",
-     "n_markets": 1,
-     "median_modal_rs_per_quintal": 3600.0,
-     "latest_date": "17/12/2026"
-    },
     {
      "district": "Gadchiroli",
      "n_markets": 1,
-     "median_modal_rs_per_quintal": 3052.5,
-     "latest_date": "17/12/2026"
+     "median_modal_rs_per_quintal": 2793.5,
+     "latest_date": "20/12/2026"
     }
    ]
   },
   {
    "state": "Maharashtra",
    "commodity": "Rice",
-   "n_markets": 6,
-   "median_modal_rs_per_quintal": 5837.5,
-   "latest_date": "17/12/2026",
+   "n_markets": 1,
+   "median_modal_rs_per_quintal": 6800.0,
+   "latest_date": "20/12/2026",
    "districts": [
     {
-     "district": "Mumbai",
-     "n_markets": 1,
-     "median_modal_rs_per_quintal": 11000.0,
-     "latest_date": "17/12/2026"
-    },
-    {
-     "district": "Nagpur",
-     "n_markets": 1,
-     "median_modal_rs_per_quintal": 7425.0,
-     "latest_date": "17/12/2026"
-    },
-    {
-     "district": "Palghar",
-     "n_markets": 1,
-     "median_modal_rs_per_quintal": 8010.0,
-     "latest_date": "17/12/2026"
-    },
-    {
      "district": "Raigad",
-     "n_markets": 3,
-     "median_modal_rs_per_quintal": 4250.0,
-     "latest_date": "17/12/2026"
+     "n_markets": 1,
+     "median_modal_rs_per_quintal": 6800.0,
+     "latest_date": "20/12/2026"
     }
    ]
   },
   {
    "state": "Maharashtra",
    "commodity": "Wheat",
-   "n_markets": 3,
-   "median_modal_rs_per_quintal": 3475.0,
-   "latest_date": "17/12/2026",
+   "n_markets": 1,
+   "median_modal_rs_per_quintal": 2900.0,
+   "latest_date": "20/12/2026",
    "districts": [
     {
      "district": "Ahilyanagar",
      "n_markets": 1,
-     "median_modal_rs_per_quintal": 3250.0,
-     "latest_date": "17/12/2026"
-    },
-    {
-     "district": "Mumbai",
-     "n_markets": 1,
-     "median_modal_rs_per_quintal": 4250.0,
-     "latest_date": "17/12/2026"
-    },
-    {
-     "district": "Nagpur",
-     "n_markets": 1,
-     "median_modal_rs_per_quintal": 3348.5,
-     "latest_date": "17/12/2026"
-    }
-   ]
-  },
-  {
-   "state": "Manipur",
-   "commodity": "Paddy(Dhan)(Common)",
-   "n_markets": 1,
-   "median_modal_rs_per_quintal": 2750.0,
-   "latest_date": "17/12/2026",
-   "districts": [
-    {
-     "district": "Imphal East",
-     "n_markets": 1,
-     "median_modal_rs_per_quintal": 2750.0,
-     "latest_date": "17/12/2026"
-    }
-   ]
-  },
-  {
-   "state": "Manipur",
-   "commodity": "Rice",
-   "n_markets": 1,
-   "median_modal_rs_per_quintal": 4900.0,
-   "latest_date": "17/12/2026",
-   "districts": [
-    {
-     "district": "Imphal East",
-     "n_markets": 1,
-     "median_modal_rs_per_quintal": 4900.0,
-     "latest_date": "17/12/2026"
-    }
-   ]
-  },
-  {
-   "state": "Rajasthan",
-   "commodity": "Paddy(Dhan)(Common)",
-   "n_markets": 2,
-   "median_modal_rs_per_quintal": 4325.5,
-   "latest_date": "17/12/2026",
-   "districts": [
-    {
-     "district": "Ganganagar",
-     "n_markets": 1,
-     "median_modal_rs_per_quintal": 4051.0,
-     "latest_date": "17/12/2026"
-    },
-    {
-     "district": "Kota",
-     "n_markets": 1,
-     "median_modal_rs_per_quintal": 4600.0,
-     "latest_date": "17/12/2026"
+     "median_modal_rs_per_quintal": 2900.0,
+     "latest_date": "20/12/2026"
     }
    ]
   },
   {
    "state": "Rajasthan",
    "commodity": "Wheat",
-   "n_markets": 2,
-   "median_modal_rs_per_quintal": 2863.0,
-   "latest_date": "17/12/2026",
+   "n_markets": 1,
+   "median_modal_rs_per_quintal": 2800.0,
+   "latest_date": "20/12/2026",
    "districts": [
     {
-     "district": "Jaipur",
+     "district": "Tonk",
      "n_markets": 1,
-     "median_modal_rs_per_quintal": 2776.0,
-     "latest_date": "17/12/2026"
-    },
-    {
-     "district": "Kota",
-     "n_markets": 1,
-     "median_modal_rs_per_quintal": 2950.0,
-     "latest_date": "17/12/2026"
-    }
-   ]
-  },
-  {
-   "state": "Tamil Nadu",
-   "commodity": "Paddy(Dhan)(Common)",
-   "n_markets": 4,
-   "median_modal_rs_per_quintal": 2576.5,
-   "latest_date": "17/12/2026",
-   "districts": [
-    {
-     "district": "Ranipet",
-     "n_markets": 1,
-     "median_modal_rs_per_quintal": 2653.0,
-     "latest_date": "17/12/2026"
-    },
-    {
-     "district": "Thoothukudi",
-     "n_markets": 1,
-     "median_modal_rs_per_quintal": 2500.0,
-     "latest_date": "17/12/2026"
-    },
-    {
-     "district": "Vellore",
-     "n_markets": 1,
-     "median_modal_rs_per_quintal": 2980.0,
-     "latest_date": "17/12/2026"
-    },
-    {
-     "district": "Villupuram",
-     "n_markets": 1,
-     "median_modal_rs_per_quintal": 2416.0,
-     "latest_date": "17/12/2026"
+     "median_modal_rs_per_quintal": 2800.0,
+     "latest_date": "20/12/2026"
     }
    ]
   },
   {
    "state": "Telangana",
    "commodity": "Paddy(Dhan)(Common)",
-   "n_markets": 19,
-   "median_modal_rs_per_quintal": 2500.0,
-   "latest_date": "17/12/2026",
+   "n_markets": 5,
+   "median_modal_rs_per_quintal": 2700.0,
+   "latest_date": "20/12/2026",
    "districts": [
     {
      "district": "Bhadradri Kothagudem",
-     "n_markets": 2,
-     "median_modal_rs_per_quintal": 3000.0,
-     "latest_date": "17/12/2026"
-    },
-    {
-     "district": "Jogulamba Gadwal",
      "n_markets": 1,
-     "median_modal_rs_per_quintal": 3500.0,
-     "latest_date": "17/12/2026"
+     "median_modal_rs_per_quintal": 2900.0,
+     "latest_date": "20/12/2026"
     },
     {
      "district": "Karimnagar",
-     "n_markets": 3,
-     "median_modal_rs_per_quintal": 2461.0,
-     "latest_date": "17/12/2026"
-    },
-    {
-     "district": "Khammam",
-     "n_markets": 1,
-     "median_modal_rs_per_quintal": 2900.0,
-     "latest_date": "17/12/2026"
-    },
-    {
-     "district": "Mancherial",
      "n_markets": 2,
-     "median_modal_rs_per_quintal": 3000.0,
-     "latest_date": "17/12/2026"
-    },
-    {
-     "district": "Nirmal",
-     "n_markets": 1,
-     "median_modal_rs_per_quintal": 2600.0,
-     "latest_date": "17/12/2026"
+     "median_modal_rs_per_quintal": 2580.5,
+     "latest_date": "20/12/2026"
     },
     {
      "district": "Peddapalli",
-     "n_markets": 2,
-     "median_modal_rs_per_quintal": 2634.0,
-     "latest_date": "17/12/2026"
+     "n_markets": 1,
+     "median_modal_rs_per_quintal": 2946.07,
+     "latest_date": "20/12/2026"
     },
     {
-     "district": "Rajanna Siricilla",
-     "n_markets": 6,
-     "median_modal_rs_per_quintal": 2500.0,
-     "latest_date": "17/12/2026"
-    },
-    {
-     "district": "Siddipet",
+     "district": "Warangal",
      "n_markets": 1,
-     "median_modal_rs_per_quintal": 2700.0,
-     "latest_date": "17/12/2026"
-    }
-   ]
-  },
-  {
-   "state": "Tripura",
-   "commodity": "Rice",
-   "n_markets": 1,
-   "median_modal_rs_per_quintal": 3350.0,
-   "latest_date": "17/12/2026",
-   "districts": [
-    {
-     "district": "North Tripura",
-     "n_markets": 1,
-     "median_modal_rs_per_quintal": 3350.0,
-     "latest_date": "17/12/2026"
+     "median_modal_rs_per_quintal": 2600.0,
+     "latest_date": "20/12/2026"
     }
    ]
   },
   {
    "state": "Uttar Pradesh",
    "commodity": "Paddy(Dhan)(Common)",
-   "n_markets": 42,
-   "median_modal_rs_per_quintal": 2500.0,
-   "latest_date": "17/12/2026",
+   "n_markets": 38,
+   "median_modal_rs_per_quintal": 2375.0,
+   "latest_date": "20/12/2026",
    "districts": [
     {
-     "district": "Agra",
-     "n_markets": 1,
-     "median_modal_rs_per_quintal": 4800.0,
-     "latest_date": "17/12/2026"
-    },
-    {
-     "district": "Ambedkarnagar",
-     "n_markets": 1,
-     "median_modal_rs_per_quintal": 2100.0,
-     "latest_date": "17/12/2026"
-    },
-    {
-     "district": "Amethi",
-     "n_markets": 1,
-     "median_modal_rs_per_quintal": 2100.0,
-     "latest_date": "17/12/2026"
-    },
-    {
      "district": "Auraiya",
-     "n_markets": 1,
-     "median_modal_rs_per_quintal": 2019.4,
-     "latest_date": "17/12/2026"
+     "n_markets": 2,
+     "median_modal_rs_per_quintal": 2000.0,
+     "latest_date": "20/12/2026"
     },
     {
      "district": "Ayodhya",
      "n_markets": 2,
-     "median_modal_rs_per_quintal": 2250.0,
-     "latest_date": "17/12/2026"
+     "median_modal_rs_per_quintal": 2482.105,
+     "latest_date": "20/12/2026"
     },
     {
-     "district": "Badaun",
+     "district": "Azamgarh",
      "n_markets": 1,
-     "median_modal_rs_per_quintal": 3400.0,
-     "latest_date": "17/12/2026"
+     "median_modal_rs_per_quintal": 2441.0,
+     "latest_date": "20/12/2026"
+    },
+    {
+     "district": "Bahraich",
+     "n_markets": 2,
+     "median_modal_rs_per_quintal": 3230.0,
+     "latest_date": "20/12/2026"
     },
     {
      "district": "Banda",
      "n_markets": 1,
-     "median_modal_rs_per_quintal": 3218.18,
-     "latest_date": "17/12/2026"
+     "median_modal_rs_per_quintal": 2600.0,
+     "latest_date": "20/12/2026"
     },
     {
      "district": "Barabanki",
      "n_markets": 2,
-     "median_modal_rs_per_quintal": 2985.02,
-     "latest_date": "17/12/2026"
+     "median_modal_rs_per_quintal": 2200.0,
+     "latest_date": "20/12/2026"
+    },
+    {
+     "district": "Bareilly",
+     "n_markets": 1,
+     "median_modal_rs_per_quintal": 3823.58,
+     "latest_date": "20/12/2026"
     },
     {
      "district": "Basti",
      "n_markets": 1,
-     "median_modal_rs_per_quintal": 2620.0,
-     "latest_date": "17/12/2026"
+     "median_modal_rs_per_quintal": 2500.0,
+     "latest_date": "20/12/2026"
     },
     {
-     "district": "Chandauli",
+     "district": "Bhadohi(Sant Ravi Nagar)",
      "n_markets": 1,
-     "median_modal_rs_per_quintal": 2500.0,
-     "latest_date": "17/12/2026"
+     "median_modal_rs_per_quintal": 2450.0,
+     "latest_date": "20/12/2026"
     },
     {
      "district": "Chitrakut",
      "n_markets": 1,
-     "median_modal_rs_per_quintal": 4800.0,
-     "latest_date": "17/12/2026"
+     "median_modal_rs_per_quintal": 3650.0,
+     "latest_date": "20/12/2026"
     },
     {
      "district": "Deoria",
      "n_markets": 1,
-     "median_modal_rs_per_quintal": 2200.0,
-     "latest_date": "17/12/2026"
-    },
-    {
-     "district": "Etah",
-     "n_markets": 1,
-     "median_modal_rs_per_quintal": 4200.0,
-     "latest_date": "17/12/2026"
+     "median_modal_rs_per_quintal": 2320.07,
+     "latest_date": "20/12/2026"
     },
     {
      "district": "Etawah",
      "n_markets": 1,
-     "median_modal_rs_per_quintal": 4506.0,
-     "latest_date": "17/12/2026"
+     "median_modal_rs_per_quintal": 2558.0,
+     "latest_date": "20/12/2026"
     },
     {
      "district": "Fatehpur",
-     "n_markets": 3,
-     "median_modal_rs_per_quintal": 2758.7200000000003,
-     "latest_date": "17/12/2026"
-    },
-    {
-     "district": "Ghazipur",
-     "n_markets": 2,
-     "median_modal_rs_per_quintal": 2470.5,
-     "latest_date": "17/12/2026"
+     "n_markets": 1,
+     "median_modal_rs_per_quintal": 2719.88,
+     "latest_date": "20/12/2026"
     },
     {
      "district": "Hardoi",
      "n_markets": 2,
-     "median_modal_rs_per_quintal": 2436.8900000000003,
-     "latest_date": "17/12/2026"
-    },
-    {
-     "district": "Hathras",
-     "n_markets": 1,
-     "median_modal_rs_per_quintal": 4000.0,
-     "latest_date": "17/12/2026"
+     "median_modal_rs_per_quintal": 2075.0,
+     "latest_date": "20/12/2026"
     },
     {
      "district": "Jaunpur",
      "n_markets": 1,
      "median_modal_rs_per_quintal": 2500.0,
-     "latest_date": "17/12/2026"
+     "latest_date": "20/12/2026"
     },
     {
      "district": "Kannuj",
      "n_markets": 1,
      "median_modal_rs_per_quintal": 2100.0,
-     "latest_date": "17/12/2026"
+     "latest_date": "20/12/2026"
     },
     {
      "district": "Kanpur",
+     "n_markets": 2,
+     "median_modal_rs_per_quintal": 2500.0,
+     "latest_date": "20/12/2026"
+    },
+    {
+     "district": "Kanpur Dehat",
+     "n_markets": 2,
+     "median_modal_rs_per_quintal": 1878.8,
+     "latest_date": "20/12/2026"
+    },
+    {
+     "district": "Kushinagar",
      "n_markets": 1,
-     "median_modal_rs_per_quintal": 2100.0,
-     "latest_date": "17/12/2026"
+     "median_modal_rs_per_quintal": 2700.0,
+     "latest_date": "20/12/2026"
+    },
+    {
+     "district": "Lakhimpur",
+     "n_markets": 1,
+     "median_modal_rs_per_quintal": 2050.0,
+     "latest_date": "20/12/2026"
     },
     {
      "district": "Maharajganj",
-     "n_markets": 1,
-     "median_modal_rs_per_quintal": 2200.0,
-     "latest_date": "17/12/2026"
+     "n_markets": 2,
+     "median_modal_rs_per_quintal": 2250.0,
+     "latest_date": "20/12/2026"
     },
     {
-     "district": "Mainpuri",
+     "district": "Pratapgarh",
      "n_markets": 1,
-     "median_modal_rs_per_quintal": 2500.0,
-     "latest_date": "17/12/2026"
-    },
-    {
-     "district": "Mathura",
-     "n_markets": 1,
-     "median_modal_rs_per_quintal": 4600.0,
-     "latest_date": "17/12/2026"
-    },
-    {
-     "district": "Mirzapur",
-     "n_markets": 1,
-     "median_modal_rs_per_quintal": 2448.37,
-     "latest_date": "17/12/2026"
-    },
-    {
-     "district": "Prayagraj",
-     "n_markets": 1,
-     "median_modal_rs_per_quintal": 2200.0,
-     "latest_date": "17/12/2026"
+     "median_modal_rs_per_quintal": 1976.32,
+     "latest_date": "20/12/2026"
     },
     {
      "district": "Raebarelli",
      "n_markets": 2,
-     "median_modal_rs_per_quintal": 2555.3050000000003,
-     "latest_date": "17/12/2026"
+     "median_modal_rs_per_quintal": 2469.1400000000003,
+     "latest_date": "20/12/2026"
+    },
+    {
+     "district": "Rampur",
+     "n_markets": 1,
+     "median_modal_rs_per_quintal": 2445.0,
+     "latest_date": "20/12/2026"
     },
     {
      "district": "Sambhal",
-     "n_markets": 2,
-     "median_modal_rs_per_quintal": 2850.0,
-     "latest_date": "17/12/2026"
-    },
-    {
-     "district": "Sant Kabir Nagar",
      "n_markets": 1,
-     "median_modal_rs_per_quintal": 2075.29,
-     "latest_date": "17/12/2026"
+     "median_modal_rs_per_quintal": 2800.0,
+     "latest_date": "20/12/2026"
     },
     {
      "district": "Shravasti",
      "n_markets": 1,
      "median_modal_rs_per_quintal": 2000.0,
-     "latest_date": "17/12/2026"
+     "latest_date": "20/12/2026"
     },
     {
      "district": "Siddharth Nagar",
      "n_markets": 1,
-     "median_modal_rs_per_quintal": 2450.0,
-     "latest_date": "17/12/2026"
+     "median_modal_rs_per_quintal": 2470.0,
+     "latest_date": "20/12/2026"
     },
     {
      "district": "Sonbhadra",
      "n_markets": 1,
-     "median_modal_rs_per_quintal": 2540.0,
-     "latest_date": "17/12/2026"
+     "median_modal_rs_per_quintal": 2460.0,
+     "latest_date": "20/12/2026"
     },
     {
      "district": "Unnao",
      "n_markets": 1,
-     "median_modal_rs_per_quintal": 2754.0,
-     "latest_date": "17/12/2026"
-    },
-    {
-     "district": "Varanasi",
-     "n_markets": 1,
-     "median_modal_rs_per_quintal": 2450.0,
-     "latest_date": "17/12/2026"
+     "median_modal_rs_per_quintal": 2500.0,
+     "latest_date": "20/12/2026"
     }
    ]
   },
   {
    "state": "Uttar Pradesh",
    "commodity": "Rice",
-   "n_markets": 3,
-   "median_modal_rs_per_quintal": 9556.65,
-   "latest_date": "17/12/2026",
+   "n_markets": 10,
+   "median_modal_rs_per_quintal": 2600.0,
+   "latest_date": "20/12/2026",
    "districts": [
     {
-     "district": "Basti",
-     "n_markets": 1,
-     "median_modal_rs_per_quintal": 2500.0,
-     "latest_date": "17/12/2026"
+     "district": "Ambedkarnagar",
+     "n_markets": 2,
+     "median_modal_rs_per_quintal": 2133.5950000000003,
+     "latest_date": "20/12/2026"
     },
     {
-     "district": "Ghaziabad",
+     "district": "Jaunpur",
      "n_markets": 1,
-     "median_modal_rs_per_quintal": 10273.67,
-     "latest_date": "17/12/2026"
+     "median_modal_rs_per_quintal": 6837.41,
+     "latest_date": "20/12/2026"
     },
     {
-     "district": "Lucknow",
+     "district": "Mirzapur",
      "n_markets": 1,
-     "median_modal_rs_per_quintal": 9556.65,
-     "latest_date": "17/12/2026"
+     "median_modal_rs_per_quintal": 2627.69,
+     "latest_date": "20/12/2026"
+    },
+    {
+     "district": "Pratapgarh",
+     "n_markets": 1,
+     "median_modal_rs_per_quintal": 3165.0,
+     "latest_date": "20/12/2026"
+    },
+    {
+     "district": "Prayagraj",
+     "n_markets": 1,
+     "median_modal_rs_per_quintal": 3230.0,
+     "latest_date": "20/12/2026"
+    },
+    {
+     "district": "Raebarelli",
+     "n_markets": 1,
+     "median_modal_rs_per_quintal": 2750.0,
+     "latest_date": "20/12/2026"
+    },
+    {
+     "district": "Shravasti",
+     "n_markets": 1,
+     "median_modal_rs_per_quintal": 1800.0,
+     "latest_date": "20/12/2026"
+    },
+    {
+     "district": "Siddharth Nagar",
+     "n_markets": 2,
+     "median_modal_rs_per_quintal": 2600.0,
+     "latest_date": "20/12/2026"
     }
    ]
   },
   {
    "state": "Uttar Pradesh",
    "commodity": "Wheat",
-   "n_markets": 15,
-   "median_modal_rs_per_quintal": 2590.0,
-   "latest_date": "17/12/2026",
+   "n_markets": 14,
+   "median_modal_rs_per_quintal": 2595.0,
+   "latest_date": "20/12/2026",
    "districts": [
-    {
-     "district": "Agra",
-     "n_markets": 1,
-     "median_modal_rs_per_quintal": 2750.0,
-     "latest_date": "17/12/2026"
-    },
     {
      "district": "Ambedkarnagar",
      "n_markets": 1,
      "median_modal_rs_per_quintal": 2700.0,
-     "latest_date": "17/12/2026"
-    },
-    {
-     "district": "Ayodhya",
-     "n_markets": 2,
-     "median_modal_rs_per_quintal": 2500.0,
-     "latest_date": "17/12/2026"
+     "latest_date": "20/12/2026"
     },
     {
      "district": "Azamgarh",
      "n_markets": 1,
-     "median_modal_rs_per_quintal": 2585.0,
-     "latest_date": "17/12/2026"
+     "median_modal_rs_per_quintal": 2600.0,
+     "latest_date": "20/12/2026"
     },
     {
      "district": "Badaun",
      "n_markets": 1,
      "median_modal_rs_per_quintal": 2590.0,
-     "latest_date": "17/12/2026"
+     "latest_date": "20/12/2026"
     },
     {
      "district": "Barabanki",
      "n_markets": 1,
-     "median_modal_rs_per_quintal": 2723.93,
-     "latest_date": "17/12/2026"
+     "median_modal_rs_per_quintal": 2700.0,
+     "latest_date": "20/12/2026"
     },
     {
-     "district": "Fatehpur",
+     "district": "Bareilly",
+     "n_markets": 1,
+     "median_modal_rs_per_quintal": 2601.56,
+     "latest_date": "20/12/2026"
+    },
+    {
+     "district": "Bulandshahar",
      "n_markets": 1,
      "median_modal_rs_per_quintal": 2750.0,
-     "latest_date": "17/12/2026"
+     "latest_date": "20/12/2026"
     },
     {
-     "district": "Hardoi",
+     "district": "Etawah",
      "n_markets": 1,
-     "median_modal_rs_per_quintal": 2590.0,
-     "latest_date": "17/12/2026"
+     "median_modal_rs_per_quintal": 2550.0,
+     "latest_date": "20/12/2026"
     },
     {
-     "district": "Lucknow",
+     "district": "Gorakhpur",
      "n_markets": 1,
-     "median_modal_rs_per_quintal": 2741.15,
-     "latest_date": "17/12/2026"
+     "median_modal_rs_per_quintal": 2500.0,
+     "latest_date": "20/12/2026"
     },
     {
-     "district": "Maharajganj",
+     "district": "Jaunpur",
      "n_markets": 1,
-     "median_modal_rs_per_quintal": 2400.0,
-     "latest_date": "17/12/2026"
+     "median_modal_rs_per_quintal": 2795.0,
+     "latest_date": "20/12/2026"
+    },
+    {
+     "district": "Kanpur",
+     "n_markets": 1,
+     "median_modal_rs_per_quintal": 2652.6,
+     "latest_date": "20/12/2026"
+    },
+    {
+     "district": "Kanpur Dehat",
+     "n_markets": 1,
+     "median_modal_rs_per_quintal": 2555.0,
+     "latest_date": "20/12/2026"
     },
     {
      "district": "Mathura",
      "n_markets": 1,
-     "median_modal_rs_per_quintal": 2600.0,
-     "latest_date": "17/12/2026"
+     "median_modal_rs_per_quintal": 2500.0,
+     "latest_date": "20/12/2026"
     },
     {
-     "district": "Pillibhit",
+     "district": "Pratapgarh",
      "n_markets": 1,
-     "median_modal_rs_per_quintal": 2750.0,
-     "latest_date": "17/12/2026"
+     "median_modal_rs_per_quintal": 2500.0,
+     "latest_date": "20/12/2026"
     },
     {
      "district": "Sant Kabir Nagar",
      "n_markets": 1,
      "median_modal_rs_per_quintal": 2530.0,
-     "latest_date": "17/12/2026"
-    },
-    {
-     "district": "Shahjahanpur",
-     "n_markets": 1,
-     "median_modal_rs_per_quintal": 2550.0,
-     "latest_date": "17/12/2026"
+     "latest_date": "20/12/2026"
     }
    ]
   },
   {
    "state": "Uttarakhand",
    "commodity": "Paddy(Dhan)(Common)",
-   "n_markets": 3,
-   "median_modal_rs_per_quintal": 2441.0,
-   "latest_date": "17/12/2026",
-   "districts": [
-    {
-     "district": "Udhamsinghnagar",
-     "n_markets": 3,
-     "median_modal_rs_per_quintal": 2441.0,
-     "latest_date": "17/12/2026"
-    }
-   ]
-  },
-  {
-   "state": "Uttarakhand",
-   "commodity": "Rice",
    "n_markets": 2,
-   "median_modal_rs_per_quintal": 3900.5,
-   "latest_date": "17/12/2026",
+   "median_modal_rs_per_quintal": 3020.5,
+   "latest_date": "20/12/2026",
    "districts": [
     {
      "district": "Udhamsinghnagar",
      "n_markets": 2,
-     "median_modal_rs_per_quintal": 3900.5,
-     "latest_date": "17/12/2026"
-    }
-   ]
-  },
-  {
-   "state": "Uttarakhand",
-   "commodity": "Wheat",
-   "n_markets": 1,
-   "median_modal_rs_per_quintal": 2590.0,
-   "latest_date": "17/12/2026",
-   "districts": [
-    {
-     "district": "Haridwar",
-     "n_markets": 1,
-     "median_modal_rs_per_quintal": 2590.0,
-     "latest_date": "17/12/2026"
+     "median_modal_rs_per_quintal": 3020.5,
+     "latest_date": "20/12/2026"
     }
    ]
   },
   {
    "state": "West Bengal",
    "commodity": "Rice",
-   "n_markets": 3,
-   "median_modal_rs_per_quintal": 4765.0,
-   "latest_date": "17/12/2026",
+   "n_markets": 2,
+   "median_modal_rs_per_quintal": 4850.0,
+   "latest_date": "20/12/2026",
    "districts": [
     {
      "district": "Darjeeling",
      "n_markets": 1,
      "median_modal_rs_per_quintal": 5400.0,
-     "latest_date": "17/12/2026"
+     "latest_date": "20/12/2026"
     },
     {
-     "district": "Malda",
+     "district": "Medinipur(E)",
      "n_markets": 1,
      "median_modal_rs_per_quintal": 4300.0,
-     "latest_date": "17/12/2026"
-    },
-    {
-     "district": "Paschim Bardhaman",
-     "n_markets": 1,
-     "median_modal_rs_per_quintal": 4765.0,
-     "latest_date": "17/12/2026"
-    }
-   ]
-  },
-  {
-   "state": "West Bengal",
-   "commodity": "Wheat",
-   "n_markets": 2,
-   "median_modal_rs_per_quintal": 2825.0,
-   "latest_date": "17/12/2026",
-   "districts": [
-    {
-     "district": "Malda",
-     "n_markets": 1,
-     "median_modal_rs_per_quintal": 2900.0,
-     "latest_date": "17/12/2026"
-    },
-    {
-     "district": "Paschim Bardhaman",
-     "n_markets": 1,
-     "median_modal_rs_per_quintal": 2750.0,
-     "latest_date": "17/12/2026"
+     "latest_date": "20/12/2026"
     }
    ]
   }
