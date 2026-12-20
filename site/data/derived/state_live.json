@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-20T10:04:19Z",
+ "generated_at": "2026-12-20T10:11:02Z",
  "thresholds": {
   "heavy_rain_mm_per_day": 64.5,
   "very_heavy_mm_per_day": 115.6,
@@ -20,9 +20,9 @@
     }
    ],
    "rain_past7_mm": 1.5,
-   "rain_next7_mm": 0.1,
+   "rain_next7_mm": 0.2,
    "max_day_next7_mm": 0.1,
-   "tmax_next7_c": 30.9,
+   "tmax_next7_c": 30.8,
    "river_surge_ratio": 86.58
   },
   {
@@ -33,7 +33,7 @@
    "rain_past7_mm": 8.4,
    "rain_next7_mm": 0.0,
    "max_day_next7_mm": 0.0,
-   "tmax_next7_c": 25.4,
+   "tmax_next7_c": 25.8,
    "river_surge_ratio": 0.93
   },
   {
@@ -44,7 +44,7 @@
    "rain_past7_mm": 0.3,
    "rain_next7_mm": 0.0,
    "max_day_next7_mm": 0.0,
-   "tmax_next7_c": 22.5,
+   "tmax_next7_c": 22.2,
    "river_surge_ratio": 1.01
   },
   {
@@ -55,7 +55,7 @@
    "rain_past7_mm": 0.0,
    "rain_next7_mm": 0.0,
    "max_day_next7_mm": 0.0,
-   "tmax_next7_c": 28.3,
+   "tmax_next7_c": 27.9,
    "river_surge_ratio": 0.63
   },
   {
@@ -66,7 +66,7 @@
    "rain_past7_mm": 0.0,
    "rain_next7_mm": 0.0,
    "max_day_next7_mm": 0.0,
-   "tmax_next7_c": 24.9,
+   "tmax_next7_c": 24.5,
    "river_surge_ratio": 1.35
   },
   {
@@ -84,7 +84,7 @@
    "rain_past7_mm": 2.6,
    "rain_next7_mm": 0.0,
    "max_day_next7_mm": 0.0,
-   "tmax_next7_c": 27.0,
+   "tmax_next7_c": 27.2,
    "river_surge_ratio": 8.44
   },
   {
@@ -100,9 +100,9 @@
     }
    ],
    "rain_past7_mm": 1.9,
-   "rain_next7_mm": 3.6,
-   "max_day_next7_mm": 3.6,
-   "tmax_next7_c": 35.5,
+   "rain_next7_mm": 0.0,
+   "max_day_next7_mm": 0.0,
+   "tmax_next7_c": 35.4,
    "river_surge_ratio": 3.17
   },
   {
@@ -113,7 +113,7 @@
    "rain_past7_mm": 0.0,
    "rain_next7_mm": 0.0,
    "max_day_next7_mm": 0.0,
-   "tmax_next7_c": 28.7,
+   "tmax_next7_c": 28.5,
    "river_surge_ratio": 1.44
   },
   {
@@ -134,7 +134,7 @@
    "rain_past7_mm": 0.4,
    "rain_next7_mm": 0.0,
    "max_day_next7_mm": 0.0,
-   "tmax_next7_c": 28.0,
+   "tmax_next7_c": 27.8,
    "river_surge_ratio": 1.01
   },
   {
@@ -150,9 +150,9 @@
     }
    ],
    "rain_past7_mm": 0.3,
-   "rain_next7_mm": 17.1,
-   "max_day_next7_mm": 9.6,
-   "tmax_next7_c": 21.6,
+   "rain_next7_mm": 30.3,
+   "max_day_next7_mm": 27.9,
+   "tmax_next7_c": 21.3,
    "river_surge_ratio": 61.85
   },
   {
@@ -163,7 +163,7 @@
    "rain_past7_mm": 0.0,
    "rain_next7_mm": 0.0,
    "max_day_next7_mm": 0.0,
-   "tmax_next7_c": 30.7
+   "tmax_next7_c": 31.3
   },
   {
    "state": "Telangana",
@@ -180,7 +180,7 @@
    "rain_past7_mm": 0.1,
    "rain_next7_mm": 0.0,
    "max_day_next7_mm": 0.0,
-   "tmax_next7_c": 27.5,
+   "tmax_next7_c": 27.6,
    "river_surge_ratio": 2.91
   },
   {
@@ -209,7 +209,7 @@
    "rain_past7_mm": 36.4,
    "rain_next7_mm": 0.0,
    "max_day_next7_mm": 0.0,
-   "tmax_next7_c": 24.5,
+   "tmax_next7_c": 25.2,
    "river_surge_ratio": 0.95
   }
  ]
