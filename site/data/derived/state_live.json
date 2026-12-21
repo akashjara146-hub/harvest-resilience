@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-21T13:25:05Z",
+ "generated_at": "2026-12-21T19:04:54Z",
  "thresholds": {
   "heavy_rain_mm_per_day": 64.5,
   "very_heavy_mm_per_day": 115.6,
@@ -30,7 +30,7 @@
    "p_disrupt": 0.1313,
    "sev": 0.234,
    "alerts": [],
-   "rain_past7_mm": 6.9,
+   "rain_past7_mm": 4.1,
    "rain_next7_mm": 0.0,
    "max_day_next7_mm": 0.0,
    "tmax_next7_c": 25.7,
@@ -44,7 +44,7 @@
    "rain_past7_mm": 0.0,
    "rain_next7_mm": 0.0,
    "max_day_next7_mm": 0.0,
-   "tmax_next7_c": 22.2,
+   "tmax_next7_c": 22.6,
    "river_surge_ratio": 0.99
   },
   {
@@ -77,7 +77,7 @@
    "rain_past7_mm": 0.0,
    "rain_next7_mm": 0.0,
    "max_day_next7_mm": 0.0,
-   "tmax_next7_c": 27.2,
+   "tmax_next7_c": 28.1,
    "river_surge_ratio": 0.85
   },
   {
@@ -85,7 +85,7 @@
    "p_disrupt": 0.1457,
    "sev": 0.2971,
    "alerts": [],
-   "rain_past7_mm": 1.9,
+   "rain_past7_mm": 0.7,
    "rain_next7_mm": 7.8,
    "max_day_next7_mm": 7.8,
    "tmax_next7_c": 35.6,
@@ -124,7 +124,7 @@
      "detail": "forecast river discharge 2.6x the past-week mean"
     }
    ],
-   "rain_past7_mm": 0.2,
+   "rain_past7_mm": 0.1,
    "rain_next7_mm": 0.0,
    "max_day_next7_mm": 0.0,
    "tmax_next7_c": 28.2,
@@ -145,7 +145,7 @@
    "rain_past7_mm": 0.3,
    "rain_next7_mm": 112.6,
    "max_day_next7_mm": 53.7,
-   "tmax_next7_c": 21.4,
+   "tmax_next7_c": 20.6,
    "river_surge_ratio": 180.85
   },
   {
@@ -154,9 +154,9 @@
    "sev": 0.2115,
    "alerts": [],
    "rain_past7_mm": 0.0,
-   "rain_next7_mm": 2.4,
+   "rain_next7_mm": 3.0,
    "max_day_next7_mm": 2.4,
-   "tmax_next7_c": 30.7
+   "tmax_next7_c": 30.9
   },
   {
    "state": "Telangana",
@@ -171,8 +171,8 @@
     }
    ],
    "rain_past7_mm": 0.1,
-   "rain_next7_mm": 0.0,
-   "max_day_next7_mm": 0.0,
+   "rain_next7_mm": 3.0,
+   "max_day_next7_mm": 3.0,
    "tmax_next7_c": 27.3,
    "river_surge_ratio": 5.45
   },
@@ -189,9 +189,9 @@
     }
    ],
    "rain_past7_mm": 0.3,
-   "rain_next7_mm": 3.0,
-   "max_day_next7_mm": 3.0,
-   "tmax_next7_c": 16.2,
+   "rain_next7_mm": 6.6,
+   "max_day_next7_mm": 3.6,
+   "tmax_next7_c": 16.0,
    "river_surge_ratio": 4.21
   },
   {

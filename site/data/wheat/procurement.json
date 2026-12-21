@@ -1,7 +1,7 @@
 {
  "source": "procurement",
  "url": "https://api.data.gov.in/resource/{235a38be-4e75-43f0-9b50-3f5cca09d2ad,4a42ba79-7de9-4a74-87c1-be3aec555019}",
- "fetched_at": "2026-12-21T13:24:53Z",
+ "fetched_at": "2026-12-21T19:04:42Z",
  "status": "stale",
  "error": "https://api.data.gov.in/resource/235a38be-4e75-43f0-9b50-3f5cca09d2ad: HTTP Error 403: Forbidden",
  "last_ok": "2026-12-20T10:04:17Z",
