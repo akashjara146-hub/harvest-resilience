@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-20T19:03:06Z",
+ "generated_at": "2026-12-21T01:46:38Z",
  "routes": "live road routes",
  "assumptions": {
   "hub_cover_days": 7,
@@ -21,8 +21,8 @@
   },
   {
    "scenario": "Punjab harvest -35%",
-   "unmet_pct": 0.0643,
-   "min_roll7": 0.9899,
+   "unmet_pct": 0.0649,
+   "min_roll7": 0.9898,
    "stockout_hub_days": 2,
    "recovery_days": 1,
    "recovered": false,
@@ -30,8 +30,8 @@
   },
   {
    "scenario": "Punjab + Haryana harvest -35%",
-   "unmet_pct": 2.3237,
-   "min_roll7": 0.6348,
+   "unmet_pct": 2.3232,
+   "min_roll7": 0.6349,
    "stockout_hub_days": 21,
    "recovery_days": 4,
    "recovered": false,
@@ -62,12 +62,12 @@
    "stockout_hub_days": 0,
    "recovery_days": 0,
    "recovered": true,
-   "stock_lost_t": 3502017
+   "stock_lost_t": 3499896
   }
  ],
  "montecarlo": {
   "n": 500,
-  "mean_unmet_pct": 0.04388286874276567,
+  "mean_unmet_pct": 0.043726118229227895,
   "p90_unmet_pct": 0.0,
   "p_over_1pct": 0.014,
   "mean_states_disrupted": 1.948
@@ -76,16 +76,16 @@
   {
    "state": "Punjab",
    "est_lmt": 180.0,
-   "unmet_pct_harvest_minus50": 3.2793,
+   "unmet_pct_harvest_minus50": 3.2789,
    "p_disrupt": 0.0784,
-   "expected_loss_index": 0.2571
+   "expected_loss_index": 0.25707
   },
   {
    "state": "Chhattisgarh",
    "est_lmt": 109.0,
-   "unmet_pct_harvest_minus50": 0.1337,
+   "unmet_pct_harvest_minus50": 0.1297,
    "p_disrupt": 0.146,
-   "expected_loss_index": 0.01952
+   "expected_loss_index": 0.01893
   },
   {
    "state": "Andhra Pradesh",
@@ -183,14 +183,14 @@
   "Punjab + Haryana roads shut 30 days": [
    {
     "strategy": "No rerouting",
-    "unmet_pct": 0.9724,
-    "min_roll7": 0.8751,
+    "unmet_pct": 0.9415,
+    "min_roll7": 0.8768,
     "stockout_hub_days": 21,
     "recovery_days": 9,
     "recovered": false,
     "stock_lost_t": 0,
-    "farmer_offtake": 0.7474,
-    "farmer_offtake_normal": 0.8293
+    "farmer_offtake": 0.7477,
+    "farmer_offtake_normal": 0.8297
    },
    {
     "strategy": "Current practice",
@@ -200,8 +200,8 @@
     "recovery_days": 0,
     "recovered": true,
     "stock_lost_t": 0,
-    "farmer_offtake": 0.7836,
-    "farmer_offtake_normal": 0.8602
+    "farmer_offtake": 0.7837,
+    "farmer_offtake_normal": 0.8606
    },
    {
     "strategy": "Larger hub buffer",
@@ -211,8 +211,8 @@
     "recovery_days": 0,
     "recovered": true,
     "stock_lost_t": 0,
-    "farmer_offtake": 0.7836,
-    "farmer_offtake_normal": 0.8602
+    "farmer_offtake": 0.7837,
+    "farmer_offtake_normal": 0.8606
    },
    {
     "strategy": "Dispatch surge",
@@ -223,7 +223,7 @@
     "recovered": true,
     "stock_lost_t": 0,
     "farmer_offtake": 0.8357,
-    "farmer_offtake_normal": 0.8665
+    "farmer_offtake_normal": 0.8666
    },
    {
     "strategy": "Buffer + surge",
@@ -234,31 +234,31 @@
     "recovered": true,
     "stock_lost_t": 0,
     "farmer_offtake": 0.8357,
-    "farmer_offtake_normal": 0.8665
+    "farmer_offtake_normal": 0.8666
    }
   ],
   "Punjab + Haryana harvest -35%": [
    {
     "strategy": "No rerouting",
-    "unmet_pct": 2.7362,
-    "min_roll7": 0.57,
+    "unmet_pct": 2.7357,
+    "min_roll7": 0.5701,
     "stockout_hub_days": 25,
     "recovery_days": 6,
     "recovered": false,
     "stock_lost_t": 0,
     "farmer_offtake": 1.0,
-    "farmer_offtake_normal": 0.8293
+    "farmer_offtake_normal": 0.8297
    },
    {
     "strategy": "Current practice",
-    "unmet_pct": 2.3237,
-    "min_roll7": 0.6348,
+    "unmet_pct": 2.3232,
+    "min_roll7": 0.6349,
     "stockout_hub_days": 21,
     "recovery_days": 4,
     "recovered": false,
     "stock_lost_t": 0,
     "farmer_offtake": 1.0,
-    "farmer_offtake_normal": 0.8602
+    "farmer_offtake_normal": 0.8606
    },
    {
     "strategy": "Larger hub buffer",
@@ -269,18 +269,18 @@
     "recovered": true,
     "stock_lost_t": 0,
     "farmer_offtake": 1.0,
-    "farmer_offtake_normal": 0.8602
+    "farmer_offtake_normal": 0.8606
    },
    {
     "strategy": "Dispatch surge",
-    "unmet_pct": 2.0459,
+    "unmet_pct": 2.0458,
     "min_roll7": 0.6785,
     "stockout_hub_days": 17,
     "recovery_days": 3,
     "recovered": false,
     "stock_lost_t": 0,
     "farmer_offtake": 1.0,
-    "farmer_offtake_normal": 0.8665
+    "farmer_offtake_normal": 0.8666
    },
    {
     "strategy": "Buffer + surge",
@@ -291,20 +291,20 @@
     "recovered": true,
     "stock_lost_t": 0,
     "farmer_offtake": 1.0,
-    "farmer_offtake_normal": 0.8665
+    "farmer_offtake_normal": 0.8666
    }
   ],
   "Punjab + Haryana warehouse failure": [
    {
     "strategy": "No rerouting",
-    "unmet_pct": 0.0252,
-    "min_roll7": 0.996,
+    "unmet_pct": 0.0247,
+    "min_roll7": 0.9961,
     "stockout_hub_days": 1,
     "recovery_days": 0,
     "recovered": true,
-    "stock_lost_t": 3515945,
-    "farmer_offtake": 0.7795,
-    "farmer_offtake_normal": 0.8293
+    "stock_lost_t": 3513708,
+    "farmer_offtake": 0.7796,
+    "farmer_offtake_normal": 0.8297
    },
    {
     "strategy": "Current practice",
@@ -313,9 +313,9 @@
     "stockout_hub_days": 0,
     "recovery_days": 0,
     "recovered": true,
-    "stock_lost_t": 3502017,
-    "farmer_offtake": 0.7804,
-    "farmer_offtake_normal": 0.8602
+    "stock_lost_t": 3499896,
+    "farmer_offtake": 0.7805,
+    "farmer_offtake_normal": 0.8606
    },
    {
     "strategy": "Larger hub buffer",
@@ -324,9 +324,9 @@
     "stockout_hub_days": 0,
     "recovery_days": 0,
     "recovered": true,
-    "stock_lost_t": 3502017,
-    "farmer_offtake": 0.7804,
-    "farmer_offtake_normal": 0.8602
+    "stock_lost_t": 3499896,
+    "farmer_offtake": 0.7805,
+    "farmer_offtake_normal": 0.8606
    },
    {
     "strategy": "Dispatch surge",
@@ -335,9 +335,9 @@
     "stockout_hub_days": 0,
     "recovery_days": 0,
     "recovered": true,
-    "stock_lost_t": 3509238,
-    "farmer_offtake": 0.7799,
-    "farmer_offtake_normal": 0.8665
+    "stock_lost_t": 3507069,
+    "farmer_offtake": 0.7801,
+    "farmer_offtake_normal": 0.8666
    },
    {
     "strategy": "Buffer + surge",
@@ -346,17 +346,17 @@
     "stockout_hub_days": 0,
     "recovery_days": 0,
     "recovered": true,
-    "stock_lost_t": 3509238,
-    "farmer_offtake": 0.7799,
-    "farmer_offtake_normal": 0.8665
+    "stock_lost_t": 3507069,
+    "farmer_offtake": 0.7801,
+    "farmer_offtake_normal": 0.8666
    }
   ],
   "Chhattisgarh harvest -50%": [
    {
     "strategy": "No rerouting",
-    "unmet_pct": 1.4618,
-    "min_roll7": 0.8272,
-    "stockout_hub_days": 32,
+    "unmet_pct": 1.4524,
+    "min_roll7": 0.8283,
+    "stockout_hub_days": 31,
     "recovery_days": 18,
     "recovered": false,
     "stock_lost_t": 0,
@@ -365,8 +365,8 @@
    },
    {
     "strategy": "Current practice",
-    "unmet_pct": 0.1337,
-    "min_roll7": 0.979,
+    "unmet_pct": 0.1297,
+    "min_roll7": 0.9796,
     "stockout_hub_days": 2,
     "recovery_days": 1,
     "recovered": false,
@@ -6162,9 +6162,9 @@
   "generated_at": "2026-12-07T05:13:58Z"
  },
  "provenance": {
-  "generated_at": "2026-12-20T19:03:12Z",
-  "code_commit": "ecc945446dbabe70e2224521b3803cd007286f4c",
-  "run": "https://github.com/akashjara146-hub/harvest-resilience/actions/runs/50666454482",
+  "generated_at": "2026-12-21T01:46:42Z",
+  "code_commit": "f53e7fb306037e2d7fbad45b49af5e31e1ec6567",
+  "run": "https://github.com/akashjara146-hub/harvest-resilience/actions/runs/50709275448",
   "machine": "Linux x86_64, Python 3.12.16",
   "libraries": {
    "numpy": "2.5.5",
@@ -6182,7 +6182,7 @@
    },
    {
     "file": "site/data/derived/network_live.json",
-    "sha256_lf": "789e9b210f5206a74a43c9fe96a9cef59b227118429a5533272e2bc4453c496c",
+    "sha256_lf": "1d29d7765614dc6c30fc472c889015a99c78b5f01bafd8ff99fdd37f986aa749",
     "bytes": 2259,
     "rows": 273
    },
@@ -6194,7 +6194,7 @@
    },
    {
     "file": "site/data/derived/network_live_wheat.json",
-    "sha256_lf": "5f9a203c44a90e44912dffbf87f3c04911cf768c3857b55f182ebdad44f377cc",
+    "sha256_lf": "425cf14b51fc453067ef1d136f5db45449b544e6d1cf7654595a021d1dfe5ab4",
     "bytes": 953,
     "rows": 103
    }
@@ -6208,7 +6208,7 @@
   }
  },
  "wheat": {
-  "generated_at": "2026-12-20T19:03:12Z",
+  "generated_at": "2026-12-21T01:46:42Z",
   "crop": "Wheat",
   "routes": "live road routes",
   "note": "Wheat: est_lmt is central-pool wheat procurement in RMS 2024-25 (Rajya Sabha, data.gov.in); p_disrupt and sev are the mean held-out wheat probability and median wheat shortfall in disruption years from the ML step; same hubs as rice.",
@@ -6256,7 +6256,7 @@
   },
   "montecarlo": {
    "n": 500,
-   "mean_unmet_pct": 0.053940441331851545,
+   "mean_unmet_pct": 0.05394044133185088,
    "p90_unmet_pct": 0.0,
    "p_over_1pct": 0.014,
    "mean_states_disrupted": 0.304
