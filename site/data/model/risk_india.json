@@ -2079,7 +2079,7 @@
       "brier_skill": 0.0896,
       "ece": 0.0258,
       "mean_pred": 0.1523,
-      "fit_seconds": 0.9,
+      "fit_seconds": 1.0,
       "perm_importance": {
        "place": 0.0264,
        "crop_season": 0.0217,
@@ -2101,7 +2101,7 @@
       "brier_skill": 0.103,
       "ece": 0.0222,
       "mean_pred": 0.1657,
-      "fit_seconds": 17.4,
+      "fit_seconds": 20.2,
       "perm_importance": {
        "place": 0.0217,
        "crop_season": 0.0163,
@@ -2140,9 +2140,9 @@
   "final_model_reason": "Random Forest has the higher out-of-time ROC-AUC (0.724 vs 0.716 for XGBoost on 2020-2024; the 95% interval of the difference, +0.002 to +0.015, excludes 0) and is better in 4 of 5 test years. Both models get the same features, including the yield-history group added on 5 Dec 2026. XGBoost is kept as the benchmark model. Both rank states almost the same (Spearman 0.97), so the network inputs change little.",
   "oof_roc_auc": 0.7879,
   "provenance": {
-   "generated_at": "2026-12-07T05:13:58Z",
-   "code_commit": "09edd78932d6fdcd3a8df8ea504add91917edb2f",
-   "run": "https://github.com/akashjara146-hub/harvest-resilience/actions/runs/47752277991",
+   "generated_at": "2026-12-21T05:01:55Z",
+   "code_commit": "a62739337697736e64eca77b1e16fc0dcaaeca59",
+   "run": "https://github.com/akashjara146-hub/harvest-resilience/actions/runs/50729832918",
    "machine": "Linux x86_64, Python 3.12.16",
    "libraries": {
     "numpy": "2.5.5",
