@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-23T01:25:59Z",
+ "generated_at": "2026-12-23T07:27:44Z",
  "routes": "live road routes",
  "assumptions": {
   "hub_cover_days": 7,
@@ -6162,9 +6162,9 @@
   "generated_at": "2026-12-21T05:01:55Z"
  },
  "provenance": {
-  "generated_at": "2026-12-23T01:26:04Z",
-  "code_commit": "c8014e90dab29107f00a893f0222e8cbccd6d0a9",
-  "run": "https://github.com/akashjara146-hub/harvest-resilience/actions/runs/51217575844",
+  "generated_at": "2026-12-23T07:27:48Z",
+  "code_commit": "67a9c65cb973c41cf34b626809ac22d055981666",
+  "run": "https://github.com/akashjara146-hub/harvest-resilience/actions/runs/51275362999",
   "machine": "Linux x86_64, Python 3.12.16",
   "libraries": {
    "numpy": "2.5.5",
@@ -6182,7 +6182,7 @@
    },
    {
     "file": "site/data/derived/network_live.json",
-    "sha256_lf": "adcf7e7cd732aa67dae16e7233dcd7a25ad3579cfa1bc397eeaf33e055e59372",
+    "sha256_lf": "b5cd02badfc77a5e7c62d3e27602ce0cbe23717514bf469a90ab016abf992cb1",
     "bytes": 2259,
     "rows": 273
    },
@@ -6194,7 +6194,7 @@
    },
    {
     "file": "site/data/derived/network_live_wheat.json",
-    "sha256_lf": "dfd6af876d9a0bc2877f9bd00056e75b309eecd56d48396babf0db1dc2774c90",
+    "sha256_lf": "5370e62fb64098f489a6993e7d1de62ccc56210becb980e755465b28a194284a",
     "bytes": 953,
     "rows": 103
    }
@@ -6208,7 +6208,7 @@
   }
  },
  "wheat": {
-  "generated_at": "2026-12-23T01:26:04Z",
+  "generated_at": "2026-12-23T07:27:48Z",
   "crop": "Wheat",
   "routes": "live road routes",
   "note": "Wheat: est_lmt is central-pool wheat procurement in RMS 2024-25 (Rajya Sabha, data.gov.in); p_disrupt and sev are the mean held-out wheat probability and median wheat shortfall in disruption years from the ML step; same hubs as rice.",
