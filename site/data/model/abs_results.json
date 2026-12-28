@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-27T22:24:01Z",
+ "generated_at": "2026-12-28T05:05:30Z",
  "routes": "live road routes",
  "assumptions": {
   "hub_cover_days": 7,
@@ -62,15 +62,15 @@
    "stockout_hub_days": 0,
    "recovery_days": 0,
    "recovered": true,
-   "stock_lost_t": 3499896
+   "stock_lost_t": 3499899
   }
  ],
  "montecarlo": {
-  "n": 500,
-  "mean_unmet_pct": 0.043726118229227895,
+  "n": 4000,
+  "mean_unmet_pct": 0.06712560587914092,
   "p90_unmet_pct": 0.0,
-  "p_over_1pct": 0.014,
-  "mean_states_disrupted": 1.948
+  "p_over_1pct": 0.02225,
+  "mean_states_disrupted": 2.07575
  },
  "criticality": [
   {
@@ -83,7 +83,7 @@
   {
    "state": "Chhattisgarh",
    "est_lmt": 109.0,
-   "unmet_pct_harvest_minus50": 0.1297,
+   "unmet_pct_harvest_minus50": 0.1296,
    "p_disrupt": 0.146,
    "expected_loss_index": 0.01893
   },
@@ -302,7 +302,7 @@
     "stockout_hub_days": 1,
     "recovery_days": 0,
     "recovered": true,
-    "stock_lost_t": 3513708,
+    "stock_lost_t": 3513712,
     "farmer_offtake": 0.7796,
     "farmer_offtake_normal": 0.8297
    },
@@ -313,7 +313,7 @@
     "stockout_hub_days": 0,
     "recovery_days": 0,
     "recovered": true,
-    "stock_lost_t": 3499896,
+    "stock_lost_t": 3499899,
     "farmer_offtake": 0.7805,
     "farmer_offtake_normal": 0.8606
    },
@@ -324,7 +324,7 @@
     "stockout_hub_days": 0,
     "recovery_days": 0,
     "recovered": true,
-    "stock_lost_t": 3499896,
+    "stock_lost_t": 3499899,
     "farmer_offtake": 0.7805,
     "farmer_offtake_normal": 0.8606
    },
@@ -335,7 +335,7 @@
     "stockout_hub_days": 0,
     "recovery_days": 0,
     "recovered": true,
-    "stock_lost_t": 3507069,
+    "stock_lost_t": 3507073,
     "farmer_offtake": 0.7801,
     "farmer_offtake_normal": 0.8666
    },
@@ -346,7 +346,7 @@
     "stockout_hub_days": 0,
     "recovery_days": 0,
     "recovered": true,
-    "stock_lost_t": 3507069,
+    "stock_lost_t": 3507073,
     "farmer_offtake": 0.7801,
     "farmer_offtake_normal": 0.8666
    }
@@ -365,7 +365,7 @@
    },
    {
     "strategy": "Current practice",
-    "unmet_pct": 0.1297,
+    "unmet_pct": 0.1296,
     "min_roll7": 0.9796,
     "stockout_hub_days": 2,
     "recovery_days": 1,
@@ -855,7 +855,7 @@
      0.05277
     ],
     "vs_even_unmet_ci": [
-     0.09134,
+     0.09133,
      0.07702,
      0.10507
     ]
@@ -876,7 +876,7 @@
      0.15172
     ],
     "vs_even_unmet_ci": [
-     0.18803,
+     0.18804,
      0.17141,
      0.20488
     ]
@@ -1109,7 +1109,7 @@
        },
        {
         "kpi": "unmet_t",
-        "mean": 148024.7199,
+        "mean": 148024.9173,
         "improvement_pct": -0.0,
         "diff_ci": [
          0.0,
@@ -1175,7 +1175,7 @@
         "mean": 99.9416,
         "improvement_pct": 0.3,
         "diff_ci": [
-         0.29608,
+         0.29609,
          0.26461,
          0.32911
         ],
@@ -1187,12 +1187,12 @@
        },
        {
         "kpi": "unmet_t",
-        "mean": 24381.236,
+        "mean": 24381.0905,
         "improvement_pct": 83.53,
         "diff_ci": [
-         -123643.48395,
-         -137435.80067,
-         -110498.43088
+         -123643.82675,
+         -137436.1005,
+         -110498.76073
         ],
         "p": 2.92e-77,
         "effect_r": 1.0,
@@ -1269,7 +1269,7 @@
        },
        {
         "kpi": "unmet_t",
-        "mean": 148024.7199,
+        "mean": 148024.9173,
         "improvement_pct": -0.0,
         "diff_ci": [
          0.0,
@@ -1351,7 +1351,7 @@
        },
        {
         "kpi": "unmet_t",
-        "mean": 148024.7199,
+        "mean": 148024.9173,
         "improvement_pct": -0.0,
         "diff_ci": [
          0.0,
@@ -1414,7 +1414,7 @@
      {
       "arm": "rebalance",
       "label": "Hub inventory rebalancing",
-      "moved_t": 248832,
+      "moved_t": 248834,
       "kpis": [
        {
         "kpi": "fill_rate",
@@ -1433,12 +1433,12 @@
        },
        {
         "kpi": "unmet_t",
-        "mean": 90664.1902,
+        "mean": 90664.0366,
         "improvement_pct": 38.75,
         "diff_ci": [
-         -57360.5297,
-         -63455.18587,
-         -51557.14066
+         -57360.88072,
+         -63455.57082,
+         -51557.44912
         ],
         "p": 4.65e-59,
         "effect_r": 0.871,
@@ -1515,7 +1515,7 @@
        },
        {
         "kpi": "unmet_t",
-        "mean": 148024.7199,
+        "mean": 148024.9173,
         "improvement_pct": -0.0,
         "diff_ci": [
          0.0,
@@ -1587,7 +1587,7 @@
         "diff_ci": [
          0.30169,
          0.26873,
-         0.33633
+         0.33634
         ],
         "p": 2.92e-77,
         "effect_r": 1.0,
@@ -1597,12 +1597,12 @@
        },
        {
         "kpi": "unmet_t",
-        "mean": 22038.8047,
+        "mean": 22038.7147,
         "improvement_pct": 85.11,
         "diff_ci": [
-         -125985.91521,
-         -140451.75585,
-         -112219.58622
+         -125986.20264,
+         -140452.07305,
+         -112219.88871
         ],
         "p": 2.92e-77,
         "effect_r": 1.0,
@@ -1686,7 +1686,7 @@
        },
        {
         "kpi": "unmet_t",
-        "mean": 33392.1174,
+        "mean": 33392.2273,
         "improvement_pct": -0.0,
         "diff_ci": [
          0.0,
@@ -1752,7 +1752,7 @@
         "mean": 99.9966,
         "improvement_pct": 0.08,
         "diff_ci": [
-         0.07659,
+         0.0766,
          0.06383,
          0.09094
         ],
@@ -1764,12 +1764,12 @@
        },
        {
         "kpi": "unmet_t",
-        "mean": 1406.535,
+        "mean": 1406.5279,
         "improvement_pct": 95.79,
         "diff_ci": [
-         -31985.58239,
-         -37975.06618,
-         -26654.24661
+         -31985.69938,
+         -37975.18229,
+         -26654.36855
         ],
         "p": 2.66e-58,
         "effect_r": 1.0,
@@ -1846,12 +1846,12 @@
        },
        {
         "kpi": "unmet_t",
-        "mean": 43952.1094,
+        "mean": 43952.2498,
         "improvement_pct": -31.62,
         "diff_ci": [
-         10559.99197,
-         2672.24198,
-         17512.89491
+         10560.02247,
+         2672.29074,
+         17512.92396
         ],
         "p": 1.87e-18,
         "effect_r": -0.518,
@@ -1928,7 +1928,7 @@
        },
        {
         "kpi": "unmet_t",
-        "mean": 33392.1174,
+        "mean": 33392.2273,
         "improvement_pct": -0.0,
         "diff_ci": [
          0.0,
@@ -1991,7 +1991,7 @@
      {
       "arm": "rebalance",
       "label": "Hub inventory rebalancing",
-      "moved_t": 157768,
+      "moved_t": 157769,
       "kpis": [
        {
         "kpi": "fill_rate",
@@ -2010,12 +2010,12 @@
        },
        {
         "kpi": "unmet_t",
-        "mean": 19455.3862,
+        "mean": 19455.4313,
         "improvement_pct": 41.74,
         "diff_ci": [
-         -13936.73126,
-         -16303.96563,
-         -11826.90182
+         -13936.79602,
+         -16304.04098,
+         -11826.95243
         ],
         "p": 1.42e-30,
         "effect_r": 0.703,
@@ -2077,7 +2077,7 @@
       "kpis": [
        {
         "kpi": "fill_rate",
-        "mean": 99.9421,
+        "mean": 99.942,
         "improvement_pct": 0.02,
         "diff_ci": [
          0.02201,
@@ -2092,12 +2092,12 @@
        },
        {
         "kpi": "unmet_t",
-        "mean": 24199.5361,
+        "mean": 24199.6866,
         "improvement_pct": 27.53,
         "diff_ci": [
-         -9192.58134,
-         -13063.06319,
-         -5754.50901
+         -9192.54074,
+         -13062.99875,
+         -5754.4801
         ],
         "p": 1.14e-05,
         "effect_r": 0.255,
@@ -2155,14 +2155,14 @@
      {
       "arm": "all",
       "label": "All five together",
-      "moved_t": 1149702,
+      "moved_t": 1149700,
       "kpis": [
        {
         "kpi": "fill_rate",
         "mean": 99.9995,
         "improvement_pct": 0.08,
         "diff_ci": [
-         0.07944,
+         0.07945,
          0.0652,
          0.09591
         ],
@@ -2174,12 +2174,12 @@
        },
        {
         "kpi": "unmet_t",
-        "mean": 216.3856,
+        "mean": 216.3773,
         "improvement_pct": 99.35,
         "diff_ci": [
-         -33175.73187,
-         -40050.01791,
-         -27228.71213
+         -33175.85001,
+         -40050.12808,
+         -27228.84634
         ],
         "p": 3.5e-57,
         "effect_r": 0.99,
@@ -2263,7 +2263,7 @@
        },
        {
         "kpi": "unmet_t",
-        "mean": 42900.971,
+        "mean": 42901.1214,
         "improvement_pct": -0.0,
         "diff_ci": [
          0.0,
@@ -2341,12 +2341,12 @@
        },
        {
         "kpi": "unmet_t",
-        "mean": 10477.45,
+        "mean": 10477.442,
         "improvement_pct": 75.58,
         "diff_ci": [
-         -32423.52103,
-         -39068.53188,
-         -26198.47782
+         -32423.67944,
+         -39068.70399,
+         -26198.65063
         ],
         "p": 1.2e-39,
         "effect_r": 1.0,
@@ -2423,12 +2423,12 @@
        },
        {
         "kpi": "unmet_t",
-        "mean": 238.1116,
+        "mean": 238.1164,
         "improvement_pct": 99.44,
         "diff_ci": [
-         -42662.8594,
-         -55808.18554,
-         -31536.04619
+         -42663.00509,
+         -55808.38208,
+         -31536.14358
         ],
         "p": 8.42e-40,
         "effect_r": 1.0,
@@ -2505,7 +2505,7 @@
        },
        {
         "kpi": "unmet_t",
-        "mean": 42900.971,
+        "mean": 42901.1214,
         "improvement_pct": -0.0,
         "diff_ci": [
          0.0,
@@ -2568,7 +2568,7 @@
      {
       "arm": "rebalance",
       "label": "Hub inventory rebalancing",
-      "moved_t": 193033,
+      "moved_t": 193034,
       "kpis": [
        {
         "kpi": "fill_rate",
@@ -2587,12 +2587,12 @@
        },
        {
         "kpi": "unmet_t",
-        "mean": 27110.1834,
+        "mean": 27110.2423,
         "improvement_pct": 36.81,
         "diff_ci": [
-         -15790.78759,
-         -18780.75867,
-         -12917.01432
+         -15790.87917,
+         -18780.86182,
+         -12917.09784
         ],
         "p": 5.83e-31,
         "effect_r": 0.876,
@@ -2669,12 +2669,12 @@
        },
        {
         "kpi": "unmet_t",
-        "mean": 21806.3645,
+        "mean": 21806.471,
         "improvement_pct": 49.17,
         "diff_ci": [
-         -21094.60653,
-         -26185.64205,
-         -16592.52167
+         -21094.65044,
+         -26185.66213,
+         -16592.5479
         ],
         "p": 1.65e-37,
         "effect_r": 0.967,
@@ -2732,7 +2732,7 @@
      {
       "arm": "all",
       "label": "All five together",
-      "moved_t": 1612398,
+      "moved_t": 1612396,
       "kpis": [
        {
         "kpi": "fill_rate",
@@ -2754,9 +2754,9 @@
         "mean": 0.0,
         "improvement_pct": 100.0,
         "diff_ci": [
-         -42900.97103,
-         -56140.22392,
-         -31716.4252
+         -42901.12144,
+         -56140.45124,
+         -31716.58581
         ],
         "p": 1.2e-39,
         "effect_r": 1.0,
@@ -2840,7 +2840,7 @@
        },
        {
         "kpi": "unmet_t",
-        "mean": 85151.8253,
+        "mean": 85152.0161,
         "improvement_pct": -0.0,
         "diff_ci": [
          0.0,
@@ -2882,7 +2882,7 @@
        },
        {
         "kpi": "stock_lost_t",
-        "mean": 932824.5287,
+        "mean": 932824.6015,
         "improvement_pct": -0.0,
         "diff_ci": [
          0.0,
@@ -2918,12 +2918,12 @@
        },
        {
         "kpi": "unmet_t",
-        "mean": 17894.2418,
+        "mean": 17894.2592,
         "improvement_pct": 78.99,
         "diff_ci": [
-         -67257.58351,
-         -76272.78472,
-         -58931.50932
+         -67257.75696,
+         -76272.95994,
+         -58931.66981
         ],
         "p": 2.34e-55,
         "effect_r": 1.0,
@@ -2963,12 +2963,12 @@
        },
        {
         "kpi": "stock_lost_t",
-        "mean": 926986.7874,
+        "mean": 926986.7036,
         "improvement_pct": 0.63,
         "diff_ci": [
-         -5837.74132,
-         -7484.63695,
-         -4246.40529
+         -5837.8979,
+         -7484.87371,
+         -4246.50344
         ],
         "p": 2.4e-12,
         "effect_r": 0.365,
@@ -3000,7 +3000,7 @@
        },
        {
         "kpi": "unmet_t",
-        "mean": 85151.8253,
+        "mean": 85152.0161,
         "improvement_pct": -0.0,
         "diff_ci": [
          0.0,
@@ -3045,7 +3045,7 @@
        },
        {
         "kpi": "stock_lost_t",
-        "mean": 932824.5287,
+        "mean": 932824.6015,
         "improvement_pct": -0.0,
         "diff_ci": [
          0.0,
@@ -3082,12 +3082,12 @@
        },
        {
         "kpi": "unmet_t",
-        "mean": 58811.0065,
+        "mean": 58811.1785,
         "improvement_pct": 30.93,
         "diff_ci": [
-         -26340.81881,
-         -33551.07906,
-         -19512.27112
+         -26340.83764,
+         -33551.09034,
+         -19512.30048
         ],
         "p": 2.55e-23,
         "effect_r": 0.614,
@@ -3127,12 +3127,12 @@
        },
        {
         "kpi": "stock_lost_t",
-        "mean": 478552.9084,
+        "mean": 478552.9358,
         "improvement_pct": 48.7,
         "diff_ci": [
-         -454271.62029,
-         -500401.1012,
-         -410759.80477
+         -454271.66569,
+         -500401.16061,
+         -410759.72073
         ],
         "p": 7.91e-82,
         "effect_r": 1.0,
@@ -3145,7 +3145,7 @@
      {
       "arm": "rebalance",
       "label": "Hub inventory rebalancing",
-      "moved_t": 188770,
+      "moved_t": 188772,
       "kpis": [
        {
         "kpi": "fill_rate",
@@ -3164,12 +3164,12 @@
        },
        {
         "kpi": "unmet_t",
-        "mean": 52685.5073,
+        "mean": 52685.4703,
         "improvement_pct": 38.13,
         "diff_ci": [
-         -32466.31793,
-         -36321.06052,
-         -28760.53596
+         -32466.54587,
+         -36321.31125,
+         -28760.74147
         ],
         "p": 1.03e-46,
         "effect_r": 0.912,
@@ -3209,7 +3209,7 @@
        },
        {
         "kpi": "stock_lost_t",
-        "mean": 932824.5287,
+        "mean": 932824.6015,
         "improvement_pct": -0.0,
         "diff_ci": [
          0.0,
@@ -3246,7 +3246,7 @@
        },
        {
         "kpi": "unmet_t",
-        "mean": 85151.8253,
+        "mean": 85152.0161,
         "improvement_pct": -0.0,
         "diff_ci": [
          0.0,
@@ -3291,7 +3291,7 @@
        },
        {
         "kpi": "stock_lost_t",
-        "mean": 932824.5287,
+        "mean": 932824.6015,
         "improvement_pct": -0.0,
         "diff_ci": [
          0.0,
@@ -3328,12 +3328,12 @@
        },
        {
         "kpi": "unmet_t",
-        "mean": 12222.2362,
+        "mean": 12222.2779,
         "improvement_pct": 85.65,
         "diff_ci": [
-         -72929.58903,
-         -84488.13439,
-         -62414.92221
+         -72929.73818,
+         -84488.28398,
+         -62415.07345
         ],
         "p": 1.11e-53,
         "effect_r": 0.984,
@@ -3373,12 +3373,12 @@
        },
        {
         "kpi": "stock_lost_t",
-        "mean": 476124.6893,
+        "mean": 476124.6482,
         "improvement_pct": 48.96,
         "diff_ci": [
-         -456699.83935,
-         -503600.6594,
-         -412604.53534
+         -456699.95331,
+         -503600.82907,
+         -412604.52399
         ],
         "p": 7.91e-82,
         "effect_r": 1.0,
@@ -3417,7 +3417,7 @@
        },
        {
         "kpi": "unmet_t",
-        "mean": 237817.739,
+        "mean": 237818.158,
         "improvement_pct": -0.0,
         "diff_ci": [
          0.0,
@@ -3483,7 +3483,7 @@
         "mean": 99.9441,
         "improvement_pct": 0.48,
         "diff_ci": [
-         0.47385,
+         0.47386,
          0.44028,
          0.50975
         ],
@@ -3495,12 +3495,12 @@
        },
        {
         "kpi": "unmet_t",
-        "mean": 26002.7748,
+        "mean": 26002.5954,
         "improvement_pct": 89.07,
         "diff_ci": [
-         -211814.96422,
-         -228234.53461,
-         -196504.49327
+         -211815.56254,
+         -228235.11807,
+         -196505.02342
         ],
         "p": 3.55e-89,
         "effect_r": 1.0,
@@ -3577,7 +3577,7 @@
        },
        {
         "kpi": "unmet_t",
-        "mean": 237817.739,
+        "mean": 237818.158,
         "improvement_pct": -0.0,
         "diff_ci": [
          0.0,
@@ -3659,7 +3659,7 @@
        },
        {
         "kpi": "unmet_t",
-        "mean": 237817.739,
+        "mean": 237818.158,
         "improvement_pct": -0.0,
         "diff_ci": [
          0.0,
@@ -3722,7 +3722,7 @@
      {
       "arm": "rebalance",
       "label": "Hub inventory rebalancing",
-      "moved_t": 337728,
+      "moved_t": 337730,
       "kpis": [
        {
         "kpi": "fill_rate",
@@ -3741,12 +3741,12 @@
        },
        {
         "kpi": "unmet_t",
-        "mean": 167270.9476,
+        "mean": 167271.112,
         "improvement_pct": 29.66,
         "diff_ci": [
-         -70546.79138,
-         -74986.63875,
-         -66177.97209
+         -70547.04595,
+         -74986.85683,
+         -66178.26232
         ],
         "p": 5.8e-88,
         "effect_r": 0.993,
@@ -3823,7 +3823,7 @@
        },
        {
         "kpi": "unmet_t",
-        "mean": 237817.739,
+        "mean": 237818.158,
         "improvement_pct": -0.0,
         "diff_ci": [
          0.0,
@@ -3886,7 +3886,7 @@
      {
       "arm": "all",
       "label": "All five together",
-      "moved_t": 38834,
+      "moved_t": 38833,
       "kpis": [
        {
         "kpi": "fill_rate",
@@ -3905,12 +3905,12 @@
        },
        {
         "kpi": "unmet_t",
-        "mean": 21962.4986,
-        "improvement_pct": 90.76,
+        "mean": 21962.3743,
+        "improvement_pct": 90.77,
         "diff_ci": [
-         -215855.24035,
-         -232830.85597,
-         -199846.64984
+         -215855.78364,
+         -232831.37017,
+         -199847.18324
         ],
         "p": 3.55e-89,
         "effect_r": 1.0,
@@ -4016,12 +4016,12 @@
     "default": false,
     "scenario": "drought",
     "arm": "sourcing",
-    "base_unmet_t": 200084,
+    "base_unmet_t": 200085,
     "improvement_pct": 66.34,
     "diff_ci_t": [
-     132738.1432,
-     111155.06846,
-     155107.03446
+     132739.36939,
+     111155.96726,
+     155108.59194
     ],
     "significant": true
    },
@@ -4031,12 +4031,12 @@
     "default": false,
     "scenario": "drought",
     "arm": "rebalance",
-    "base_unmet_t": 200084,
+    "base_unmet_t": 200085,
     "improvement_pct": 22.78,
     "diff_ci_t": [
-     45570.18426,
-     38506.60744,
-     52766.14814
+     45570.53412,
+     38506.84722,
+     52766.57759
     ],
     "significant": true
    },
@@ -4049,9 +4049,9 @@
     "base_unmet_t": 49830,
     "improvement_pct": 78.63,
     "diff_ci_t": [
-     39183.14089,
-     29386.67834,
-     49311.35485
+     39183.38086,
+     29386.90168,
+     49311.56241
     ],
     "significant": true
    },
@@ -4064,9 +4064,9 @@
     "base_unmet_t": 49830,
     "improvement_pct": -4.07,
     "diff_ci_t": [
-     -2026.84705,
-     -22023.28579,
-     17664.3644
+     -2026.81793,
+     -22023.28142,
+     17664.37253
     ],
     "significant": false
    },
@@ -4079,9 +4079,9 @@
     "base_unmet_t": 49830,
     "improvement_pct": 26.04,
     "diff_ci_t": [
-     12975.94108,
-     9621.04448,
-     16481.54028
+     12976.03366,
+     9621.1349,
+     16481.67349
     ],
     "significant": true
    },
@@ -4094,9 +4094,9 @@
     "base_unmet_t": 49830,
     "improvement_pct": 36.61,
     "diff_ci_t": [
-     18242.7327,
-     9181.54821,
-     28481.06918
+     18242.74813,
+     9181.55264,
+     28481.096
     ],
     "significant": true
    },
@@ -4109,9 +4109,9 @@
     "base_unmet_t": 84421,
     "improvement_pct": 46.45,
     "diff_ci_t": [
-     39217.27186,
-     27162.56447,
-     51984.40259
+     39217.55272,
+     27162.74223,
+     51984.8677
     ],
     "significant": true
    },
@@ -4124,9 +4124,9 @@
     "base_unmet_t": 84421,
     "improvement_pct": 97.99,
     "diff_ci_t": [
-     82719.89423,
-     47132.19948,
-     123567.66921
+     82720.09274,
+     47132.31688,
+     123567.86573
     ],
     "significant": true
    },
@@ -4139,9 +4139,9 @@
     "base_unmet_t": 84421,
     "improvement_pct": 15.45,
     "diff_ci_t": [
-     13039.0562,
-     9200.43865,
-     17243.95402
+     13039.10782,
+     9200.44695,
+     17243.97082
     ],
     "significant": true
    },
@@ -4154,9 +4154,9 @@
     "base_unmet_t": 84421,
     "improvement_pct": 44.52,
     "diff_ci_t": [
-     37584.40721,
-     23677.16724,
-     52982.41428
+     37584.31574,
+     23677.11348,
+     52982.33518
     ],
     "significant": true
    },
@@ -4169,9 +4169,9 @@
     "base_unmet_t": 80165,
     "improvement_pct": 83.35,
     "diff_ci_t": [
-     66817.44246,
-     53828.57183,
-     80354.53387
+     66817.7386,
+     53828.76058,
+     80354.98986
     ],
     "significant": true
    },
@@ -4184,9 +4184,9 @@
     "base_unmet_t": 80165,
     "improvement_pct": -21.23,
     "diff_ci_t": [
-     -17022.85618,
-     -32430.91335,
-     -3034.21664
+     -17022.7221,
+     -32430.80795,
+     -3034.0524
     ],
     "significant": true
    },
@@ -4199,9 +4199,9 @@
     "base_unmet_t": 80165,
     "improvement_pct": 34.0,
     "diff_ci_t": [
-     27256.67776,
-     21940.28395,
-     32427.24908
+     27256.85678,
+     21940.41394,
+     32427.48394
     ],
     "significant": true
    },
@@ -4211,12 +4211,12 @@
     "default": false,
     "scenario": "demand",
     "arm": "sourcing",
-    "base_unmet_t": 274544,
+    "base_unmet_t": 274545,
     "improvement_pct": 73.41,
     "diff_ci_t": [
-     201540.26765,
-     178545.95701,
-     225955.63795
+     201541.38821,
+     178546.87209,
+     225956.88487
     ],
     "significant": true
    },
@@ -4226,12 +4226,12 @@
     "default": false,
     "scenario": "demand",
     "arm": "rebalance",
-    "base_unmet_t": 274544,
+    "base_unmet_t": 274545,
     "improvement_pct": 20.42,
     "diff_ci_t": [
-     56067.22847,
-     50163.80962,
-     62659.49307
+     56067.36278,
+     50163.9192,
+     62659.66267
     ],
     "significant": true
    },
@@ -4244,9 +4244,9 @@
     "base_unmet_t": 147425,
     "improvement_pct": 88.37,
     "diff_ci_t": [
-     130275.487,
-     108252.1857,
-     154733.41007
+     130275.7935,
+     108252.37372,
+     154733.91811
     ],
     "significant": true
    },
@@ -4259,9 +4259,9 @@
     "base_unmet_t": 147425,
     "improvement_pct": 40.65,
     "diff_ci_t": [
-     59922.60941,
-     49949.91212,
-     70374.18163
+     59923.02275,
+     49950.22945,
+     70374.66543
     ],
     "significant": true
    },
@@ -4274,9 +4274,9 @@
     "base_unmet_t": 39521,
     "improvement_pct": 97.1,
     "diff_ci_t": [
-     38376.51769,
-     27536.61963,
-     50313.19411
+     38376.6226,
+     27536.69124,
+     50313.27588
     ],
     "significant": true
    },
@@ -4289,9 +4289,9 @@
     "base_unmet_t": 39521,
     "improvement_pct": -10.56,
     "diff_ci_t": [
-     -4174.19703,
-     -19137.0552,
-     10226.15095
+     -4174.26272,
+     -19137.11701,
+     10226.08791
     ],
     "significant": false
    },
@@ -4304,9 +4304,9 @@
     "base_unmet_t": 39521,
     "improvement_pct": 40.47,
     "diff_ci_t": [
-     15995.2454,
-     11551.81153,
-     20549.47904
+     15995.3169,
+     11551.84492,
+     20549.5624
     ],
     "significant": true
    },
@@ -4319,9 +4319,9 @@
     "base_unmet_t": 39521,
     "improvement_pct": 33.02,
     "diff_ci_t": [
-     13049.54363,
-     5936.43876,
-     20534.99663
+     13049.51042,
+     5936.4057,
+     20534.95712
     ],
     "significant": true
    },
@@ -4334,9 +4334,9 @@
     "base_unmet_t": 57578,
     "improvement_pct": 56.02,
     "diff_ci_t": [
-     32257.20814,
-     21637.20458,
-     43822.03179
+     32257.394,
+     21637.40398,
+     43822.2899
     ],
     "significant": true
    },
@@ -4349,9 +4349,9 @@
     "base_unmet_t": 57578,
     "improvement_pct": 99.5,
     "diff_ci_t": [
-     57289.93585,
-     31499.23925,
-     88329.38645
+     57290.1274,
+     31499.33698,
+     88329.67545
     ],
     "significant": true
    },
@@ -4364,9 +4364,9 @@
     "base_unmet_t": 57578,
     "improvement_pct": 25.01,
     "diff_ci_t": [
-     14399.28861,
-     9611.23873,
-     19692.97823
+     14399.37533,
+     9611.34132,
+     19693.06831
     ],
     "significant": true
    },
@@ -4379,9 +4379,9 @@
     "base_unmet_t": 57578,
     "improvement_pct": 44.3,
     "diff_ci_t": [
-     25506.48025,
-     15948.36975,
-     35939.49473
+     25506.56126,
+     15948.42519,
+     35939.60961
     ],
     "significant": true
    },
@@ -4394,9 +4394,9 @@
     "base_unmet_t": 82205,
     "improvement_pct": 87.4,
     "diff_ci_t": [
-     71846.96351,
-     56919.98459,
-     87157.1406
+     71847.14615,
+     56920.19152,
+     87157.37245
     ],
     "significant": true
    },
@@ -4409,9 +4409,9 @@
     "base_unmet_t": 82205,
     "improvement_pct": 33.13,
     "diff_ci_t": [
-     27230.57552,
-     14595.76985,
-     40929.82244
+     27230.6323,
+     14595.80692,
+     40929.8081
     ],
     "significant": true
    },
@@ -4424,9 +4424,9 @@
     "base_unmet_t": 82205,
     "improvement_pct": 43.7,
     "diff_ci_t": [
-     35920.98685,
-     29135.72168,
-     42844.95978
+     35921.27459,
+     29135.95577,
+     42845.31006
     ],
     "significant": true
    },
@@ -4439,9 +4439,9 @@
     "base_unmet_t": 235597,
     "improvement_pct": 89.57,
     "diff_ci_t": [
-     211020.5691,
-     185689.08856,
-     238411.17574
+     211021.11571,
+     185689.43855,
+     238411.75072
     ],
     "significant": true
    },
@@ -4454,9 +4454,9 @@
     "base_unmet_t": 235597,
     "improvement_pct": 30.35,
     "diff_ci_t": [
-     71497.22284,
-     64471.68216,
-     79175.94574
+     71497.33586,
+     64471.77838,
+     79176.03255
     ],
     "significant": true
    },
@@ -4469,9 +4469,9 @@
     "base_unmet_t": 142075,
     "improvement_pct": 95.05,
     "diff_ci_t": [
-     135047.60412,
-     110678.13611,
-     162033.62118
+     135047.74241,
+     110678.23482,
+     162033.77566
     ],
     "significant": true
    },
@@ -4484,9 +4484,9 @@
     "base_unmet_t": 142075,
     "improvement_pct": 46.43,
     "diff_ci_t": [
-     65961.50067,
-     54187.2436,
-     78462.59425
+     65961.95292,
+     54187.6364,
+     78463.11456
     ],
     "significant": true
    },
@@ -4499,9 +4499,9 @@
     "base_unmet_t": 37362,
     "improvement_pct": 100.0,
     "diff_ci_t": [
-     37362.22431,
-     26612.78439,
-     48797.65154
+     37362.33548,
+     26612.89638,
+     48797.76592
     ],
     "significant": true
    },
@@ -4514,9 +4514,9 @@
     "base_unmet_t": 37362,
     "improvement_pct": -12.77,
     "diff_ci_t": [
-     -4770.84257,
-     -18771.76765,
-     8667.47214
+     -4770.83131,
+     -18771.72882,
+     8667.48904
     ],
     "significant": false
    },
@@ -4529,9 +4529,9 @@
     "base_unmet_t": 37362,
     "improvement_pct": 43.46,
     "diff_ci_t": [
-     16236.28111,
-     11573.02482,
-     21029.71015
+     16236.33674,
+     11573.05858,
+     21029.7629
     ],
     "significant": true
    },
@@ -4544,9 +4544,9 @@
     "base_unmet_t": 37362,
     "improvement_pct": 32.84,
     "diff_ci_t": [
-     12270.52268,
-     5574.12543,
-     19213.90551
+     12270.50521,
+     5574.13148,
+     19213.89483
     ],
     "significant": true
    },
@@ -4559,9 +4559,9 @@
     "base_unmet_t": 48468,
     "improvement_pct": 64.29,
     "diff_ci_t": [
-     31159.13119,
-     20493.79692,
-     42562.19515
+     31159.27837,
+     20493.91046,
+     42562.36202
     ],
     "significant": true
    },
@@ -4574,9 +4574,9 @@
     "base_unmet_t": 48468,
     "improvement_pct": 99.9,
     "diff_ci_t": [
-     48419.58186,
-     26944.85828,
-     74999.41706
+     48419.72459,
+     26944.94321,
+     74999.54891
     ],
     "significant": true
    },
@@ -4589,9 +4589,9 @@
     "base_unmet_t": 48468,
     "improvement_pct": 32.74,
     "diff_ci_t": [
-     15868.11497,
-     10612.6087,
-     21622.77889
+     15868.17025,
+     10612.65605,
+     21622.82915
     ],
     "significant": true
    },
@@ -4604,9 +4604,9 @@
     "base_unmet_t": 48468,
     "improvement_pct": 43.17,
     "diff_ci_t": [
-     20922.05842,
-     13499.17336,
-     29175.58093
+     20922.11977,
+     13499.26815,
+     29175.62039
     ],
     "significant": true
    },
@@ -4619,9 +4619,9 @@
     "base_unmet_t": 84787,
     "improvement_pct": 89.46,
     "diff_ci_t": [
-     75851.15538,
-     59679.50035,
-     92046.84245
+     75851.32877,
+     59679.68026,
+     92047.04424
     ],
     "significant": true
    },
@@ -4634,9 +4634,9 @@
     "base_unmet_t": 84787,
     "improvement_pct": 46.57,
     "diff_ci_t": [
-     39484.01814,
-     26613.68991,
-     54436.08063
+     39484.10076,
+     26613.71571,
+     54436.16876
     ],
     "significant": true
    },
@@ -4647,11 +4647,11 @@
     "scenario": "warehouse",
     "arm": "rebalance",
     "base_unmet_t": 84787,
-    "improvement_pct": 45.79,
+    "improvement_pct": 45.81,
     "diff_ci_t": [
-     38823.17226,
-     30935.94795,
-     46514.43075
+     38841.77403,
+     30941.60551,
+     46533.11843
     ],
     "significant": true
    },
@@ -4664,9 +4664,9 @@
     "base_unmet_t": 220046,
     "improvement_pct": 97.71,
     "diff_ci_t": [
-     215009.57733,
-     188273.31469,
-     244670.44313
+     215010.00618,
+     188273.77489,
+     244670.9614
     ],
     "significant": true
    },
@@ -4679,9 +4679,9 @@
     "base_unmet_t": 220046,
     "improvement_pct": 36.59,
     "diff_ci_t": [
-     80511.77514,
-     71898.70601,
-     89820.15391
+     80512.0409,
+     71899.09997,
+     89820.42021
     ],
     "significant": true
    },
@@ -4691,12 +4691,12 @@
     "default": false,
     "scenario": "drought",
     "arm": "sourcing",
-    "base_unmet_t": 1372631,
+    "base_unmet_t": 1372643,
     "improvement_pct": 82.41,
     "diff_ci_t": [
-     1131132.89819,
-     1093701.92889,
-     1170403.575
+     1131144.14816,
+     1093712.6159,
+     1170415.20608
     ],
     "significant": true
    },
@@ -4706,12 +4706,12 @@
     "default": false,
     "scenario": "drought",
     "arm": "rebalance",
-    "base_unmet_t": 1372631,
+    "base_unmet_t": 1372643,
     "improvement_pct": 4.45,
     "diff_ci_t": [
-     61064.99718,
-     58175.08812,
-     64171.79807
+     61065.67755,
+     58175.72925,
+     64172.44692
     ],
     "significant": true
    },
@@ -4721,12 +4721,12 @@
     "default": false,
     "scenario": "flood",
     "arm": "sourcing",
-    "base_unmet_t": 1062736,
+    "base_unmet_t": 1062748,
     "improvement_pct": 92.85,
     "diff_ci_t": [
-     986739.34884,
-     971492.14594,
-     1002564.76584
+     986750.77495,
+     971503.5277,
+     1002576.51047
     ],
     "significant": true
    },
@@ -4736,12 +4736,12 @@
     "default": false,
     "scenario": "flood",
     "arm": "route",
-    "base_unmet_t": 1062736,
+    "base_unmet_t": 1062748,
     "improvement_pct": -3.97,
     "diff_ci_t": [
-     -42155.25776,
-     -75643.25861,
-     -8026.36322
+     -42154.34664,
+     -75642.87729,
+     -8025.23827
     ],
     "significant": true
    },
@@ -4751,12 +4751,12 @@
     "default": false,
     "scenario": "flood",
     "arm": "rebalance",
-    "base_unmet_t": 1062736,
+    "base_unmet_t": 1062748,
     "improvement_pct": 4.87,
     "diff_ci_t": [
-     51716.08686,
-     48510.21214,
-     55247.9453
+     51717.11272,
+     48511.37482,
+     55248.97855
     ],
     "significant": true
    },
@@ -4766,12 +4766,12 @@
     "default": false,
     "scenario": "flood",
     "arm": "farmer",
-    "base_unmet_t": 1062736,
+    "base_unmet_t": 1062748,
     "improvement_pct": 1.48,
     "diff_ci_t": [
-     15766.93942,
-     620.68269,
-     31493.57485
+     15767.5796,
+     621.33332,
+     31494.48604
     ],
     "significant": true
    },
@@ -4781,12 +4781,12 @@
     "default": false,
     "scenario": "transport",
     "arm": "sourcing",
-    "base_unmet_t": 1074742,
+    "base_unmet_t": 1074755,
     "improvement_pct": 91.1,
     "diff_ci_t": [
-     979063.6544,
-     942779.50578,
-     1018372.31477
+     979075.49376,
+     942791.48503,
+     1018384.70385
     ],
     "significant": true
    },
@@ -4796,12 +4796,12 @@
     "default": false,
     "scenario": "transport",
     "arm": "route",
-    "base_unmet_t": 1074742,
+    "base_unmet_t": 1074755,
     "improvement_pct": 12.27,
     "diff_ci_t": [
-     131823.88721,
-     82130.89807,
-     182780.55545
+     131826.33252,
+     82132.30374,
+     182782.44909
     ],
     "significant": true
    },
@@ -4811,12 +4811,12 @@
     "default": false,
     "scenario": "transport",
     "arm": "rebalance",
-    "base_unmet_t": 1074742,
+    "base_unmet_t": 1074755,
     "improvement_pct": 5.45,
     "diff_ci_t": [
-     58555.89129,
-     52448.70654,
-     64274.25776
+     58557.0501,
+     52449.74959,
+     64275.40233
     ],
     "significant": true
    },
@@ -4826,12 +4826,12 @@
     "default": false,
     "scenario": "transport",
     "arm": "farmer",
-    "base_unmet_t": 1074742,
+    "base_unmet_t": 1074755,
     "improvement_pct": 5.88,
     "diff_ci_t": [
-     63162.58753,
-     44578.3286,
-     81798.6603
+     63163.36538,
+     44578.8513,
+     81799.44539
     ],
     "significant": true
    },
@@ -4841,12 +4841,12 @@
     "default": false,
     "scenario": "warehouse",
     "arm": "sourcing",
-    "base_unmet_t": 1183785,
+    "base_unmet_t": 1183797,
     "improvement_pct": 87.39,
     "diff_ci_t": [
-     1034530.82839,
-     1005906.72834,
-     1062200.91797
+     1034541.90986,
+     1005917.73535,
+     1062212.49872
     ],
     "significant": true
    },
@@ -4856,12 +4856,12 @@
     "default": false,
     "scenario": "warehouse",
     "arm": "transfer",
-    "base_unmet_t": 1183785,
+    "base_unmet_t": 1183797,
     "improvement_pct": 1.21,
     "diff_ci_t": [
-     14279.71295,
-     -4316.76506,
-     31981.6144
+     14279.18839,
+     -4317.31334,
+     31981.3441
     ],
     "significant": false
    },
@@ -4871,12 +4871,12 @@
     "default": false,
     "scenario": "warehouse",
     "arm": "rebalance",
-    "base_unmet_t": 1183785,
+    "base_unmet_t": 1183797,
     "improvement_pct": 5.08,
     "diff_ci_t": [
-     60131.56351,
-     57459.61351,
-     62865.22605
+     60132.66925,
+     57460.72993,
+     62866.36525
     ],
     "significant": true
    },
@@ -4886,12 +4886,12 @@
     "default": false,
     "scenario": "demand",
     "arm": "sourcing",
-    "base_unmet_t": 1948954,
+    "base_unmet_t": 1948972,
     "improvement_pct": 63.27,
     "diff_ci_t": [
-     1233137.36835,
-     1202769.88438,
-     1265779.36661
+     1233151.87328,
+     1202784.01537,
+     1265794.30417
     ],
     "significant": true
    },
@@ -4901,12 +4901,12 @@
     "default": false,
     "scenario": "demand",
     "arm": "rebalance",
-    "base_unmet_t": 1948954,
+    "base_unmet_t": 1948972,
     "improvement_pct": 2.85,
     "diff_ci_t": [
-     55481.50171,
-     53005.44934,
-     58037.36592
+     55482.03321,
+     53005.91991,
+     58037.94986
     ],
     "significant": true
    },
@@ -4919,9 +4919,9 @@
     "base_unmet_t": 147425,
     "improvement_pct": 88.37,
     "diff_ci_t": [
-     130275.487,
-     108252.1857,
-     154733.41007
+     130275.7935,
+     108252.37372,
+     154733.91811
     ],
     "significant": true
    },
@@ -4934,9 +4934,9 @@
     "base_unmet_t": 147425,
     "improvement_pct": 40.65,
     "diff_ci_t": [
-     59922.60941,
-     49949.91212,
-     70374.18163
+     59923.02275,
+     49950.22945,
+     70374.66543
     ],
     "significant": true
    },
@@ -4949,9 +4949,9 @@
     "base_unmet_t": 39521,
     "improvement_pct": 97.1,
     "diff_ci_t": [
-     38376.51769,
-     27536.61963,
-     50313.19411
+     38376.6226,
+     27536.69124,
+     50313.27588
     ],
     "significant": true
    },
@@ -4964,9 +4964,9 @@
     "base_unmet_t": 39521,
     "improvement_pct": -10.56,
     "diff_ci_t": [
-     -4174.19703,
-     -19137.0552,
-     10226.15095
+     -4174.26272,
+     -19137.11701,
+     10226.08791
     ],
     "significant": false
    },
@@ -4979,9 +4979,9 @@
     "base_unmet_t": 39521,
     "improvement_pct": 40.47,
     "diff_ci_t": [
-     15995.2454,
-     11551.81153,
-     20549.47904
+     15995.3169,
+     11551.84492,
+     20549.5624
     ],
     "significant": true
    },
@@ -4994,9 +4994,9 @@
     "base_unmet_t": 39521,
     "improvement_pct": 33.02,
     "diff_ci_t": [
-     13049.54363,
-     5936.43876,
-     20534.99663
+     13049.51042,
+     5936.4057,
+     20534.95712
     ],
     "significant": true
    },
@@ -5009,9 +5009,9 @@
     "base_unmet_t": 57578,
     "improvement_pct": 56.02,
     "diff_ci_t": [
-     32257.20814,
-     21637.20458,
-     43822.03179
+     32257.394,
+     21637.40398,
+     43822.2899
     ],
     "significant": true
    },
@@ -5024,9 +5024,9 @@
     "base_unmet_t": 57578,
     "improvement_pct": 99.5,
     "diff_ci_t": [
-     57289.93585,
-     31499.23925,
-     88329.38645
+     57290.1274,
+     31499.33698,
+     88329.67545
     ],
     "significant": true
    },
@@ -5039,9 +5039,9 @@
     "base_unmet_t": 57578,
     "improvement_pct": 25.01,
     "diff_ci_t": [
-     14399.28861,
-     9611.23873,
-     19692.97823
+     14399.37533,
+     9611.34132,
+     19693.06831
     ],
     "significant": true
    },
@@ -5054,9 +5054,9 @@
     "base_unmet_t": 57578,
     "improvement_pct": 44.3,
     "diff_ci_t": [
-     25506.48025,
-     15948.36975,
-     35939.49473
+     25506.56126,
+     15948.42519,
+     35939.60961
     ],
     "significant": true
    },
@@ -5069,9 +5069,9 @@
     "base_unmet_t": 82205,
     "improvement_pct": 87.4,
     "diff_ci_t": [
-     71846.96351,
-     56919.98459,
-     87157.1406
+     71847.14615,
+     56920.19152,
+     87157.37245
     ],
     "significant": true
    },
@@ -5084,9 +5084,9 @@
     "base_unmet_t": 82205,
     "improvement_pct": 33.13,
     "diff_ci_t": [
-     27230.57552,
-     14595.76985,
-     40929.82244
+     27230.6323,
+     14595.80692,
+     40929.8081
     ],
     "significant": true
    },
@@ -5099,9 +5099,9 @@
     "base_unmet_t": 82205,
     "improvement_pct": 43.7,
     "diff_ci_t": [
-     35920.98685,
-     29135.72168,
-     42844.95978
+     35921.27459,
+     29135.95577,
+     42845.31006
     ],
     "significant": true
    },
@@ -5114,9 +5114,9 @@
     "base_unmet_t": 235597,
     "improvement_pct": 89.57,
     "diff_ci_t": [
-     211020.5691,
-     185689.08856,
-     238411.17574
+     211021.11571,
+     185689.43855,
+     238411.75072
     ],
     "significant": true
    },
@@ -5129,9 +5129,9 @@
     "base_unmet_t": 235597,
     "improvement_pct": 30.35,
     "diff_ci_t": [
-     71497.22284,
-     64471.68216,
-     79175.94574
+     71497.33586,
+     64471.77838,
+     79176.03255
     ],
     "significant": true
    },
@@ -5144,9 +5144,9 @@
     "base_unmet_t": 665,
     "improvement_pct": 100.0,
     "diff_ci_t": [
-     665.19441,
+     665.18883,
      0.0,
-     1995.58322
+     1995.5665
     ],
     "significant": false
    },
@@ -5159,9 +5159,9 @@
     "base_unmet_t": 665,
     "improvement_pct": 100.0,
     "diff_ci_t": [
-     665.19441,
+     665.18883,
      0.0,
-     1995.58322
+     1995.5665
     ],
     "significant": false
    },
@@ -5234,9 +5234,9 @@
     "base_unmet_t": 658,
     "improvement_pct": 92.93,
     "diff_ci_t": [
-     611.61251,
+     611.61407,
      0.0,
-     1725.56545
+     1725.5716
     ],
     "significant": false
    },
@@ -5249,9 +5249,9 @@
     "base_unmet_t": 658,
     "improvement_pct": 100.0,
     "diff_ci_t": [
-     658.15576,
+     658.15204,
      0.0,
-     1865.1952
+     1865.18553
     ],
     "significant": false
    },
@@ -5264,9 +5264,9 @@
     "base_unmet_t": 658,
     "improvement_pct": 70.96,
     "diff_ci_t": [
-     467.02525,
+     467.0271,
      0.0,
-     1291.80366
+     1291.81069
     ],
     "significant": false
    },
@@ -5279,9 +5279,9 @@
     "base_unmet_t": 658,
     "improvement_pct": 65.73,
     "diff_ci_t": [
-     432.59359,
+     432.59198,
      0.0,
-     1188.50868
+     1188.50534
     ],
     "significant": false
    },
@@ -5369,9 +5369,9 @@
     "base_unmet_t": 39521,
     "improvement_pct": 8.21,
     "diff_ci_t": [
-     3242.94955,
-     -9295.52711,
-     15580.28515
+     3242.89896,
+     -9295.54207,
+     15580.20878
     ],
     "significant": false
    },
@@ -5384,9 +5384,9 @@
     "base_unmet_t": 57578,
     "improvement_pct": 90.93,
     "diff_ci_t": [
-     52357.62245,
-     29079.78183,
-     79928.803
+     52357.79497,
+     29079.92202,
+     79929.0877
     ],
     "significant": true
    },
@@ -5399,9 +5399,9 @@
     "base_unmet_t": 39521,
     "improvement_pct": -10.56,
     "diff_ci_t": [
-     -4174.19703,
-     -19137.0552,
-     10226.15095
+     -4174.26272,
+     -19137.11701,
+     10226.08791
     ],
     "significant": false
    },
@@ -5414,9 +5414,9 @@
     "base_unmet_t": 57578,
     "improvement_pct": 99.5,
     "diff_ci_t": [
-     57289.93585,
-     31499.23925,
-     88329.38645
+     57290.1274,
+     31499.33698,
+     88329.67545
     ],
     "significant": true
    },
@@ -5429,9 +5429,9 @@
     "base_unmet_t": 39521,
     "improvement_pct": -10.66,
     "diff_ci_t": [
-     -4212.92059,
-     -19200.85593,
-     10172.8857
+     -4212.98528,
+     -19200.91685,
+     10172.82387
     ],
     "significant": false
    },
@@ -5444,9 +5444,9 @@
     "base_unmet_t": 57578,
     "improvement_pct": 99.96,
     "diff_ci_t": [
-     57556.41893,
-     31810.41298,
-     88748.42576
+     57556.61319,
+     31810.51112,
+     88748.72729
     ],
     "significant": true
    },
@@ -5459,9 +5459,9 @@
     "base_unmet_t": 39521,
     "improvement_pct": -10.56,
     "diff_ci_t": [
-     -4174.19703,
-     -19137.0552,
-     10226.15095
+     -4174.26272,
+     -19137.11701,
+     10226.08791
     ],
     "significant": false
    },
@@ -5474,9 +5474,9 @@
     "base_unmet_t": 57578,
     "improvement_pct": 99.61,
     "diff_ci_t": [
-     57351.01439,
-     31558.79082,
-     88480.18123
+     57351.20596,
+     31558.88857,
+     88480.47764
     ],
     "significant": true
    },
@@ -5489,9 +5489,9 @@
     "base_unmet_t": 39521,
     "improvement_pct": -10.56,
     "diff_ci_t": [
-     -4174.19703,
-     -19137.0552,
-     10226.15095
+     -4174.26272,
+     -19137.11701,
+     10226.08791
     ],
     "significant": false
    },
@@ -5504,9 +5504,9 @@
     "base_unmet_t": 57578,
     "improvement_pct": 99.5,
     "diff_ci_t": [
-     57289.93585,
-     31499.23925,
-     88329.38645
+     57290.1274,
+     31499.33698,
+     88329.67545
     ],
     "significant": true
    },
@@ -5519,9 +5519,9 @@
     "base_unmet_t": 39521,
     "improvement_pct": -10.56,
     "diff_ci_t": [
-     -4174.19703,
-     -19137.0552,
-     10226.15095
+     -4174.26272,
+     -19137.11701,
+     10226.08791
     ],
     "significant": false
    },
@@ -5534,9 +5534,9 @@
     "base_unmet_t": 57578,
     "improvement_pct": 99.31,
     "diff_ci_t": [
-     57182.59612,
-     31458.84503,
-     88066.03994
+     57182.78762,
+     31458.93607,
+     88066.32772
     ],
     "significant": true
    },
@@ -5549,9 +5549,9 @@
     "base_unmet_t": 82205,
     "improvement_pct": 32.99,
     "diff_ci_t": [
-     27120.69441,
-     18455.2054,
-     37644.98504
+     27120.78235,
+     18455.30364,
+     37645.12327
     ],
     "significant": true
    },
@@ -5564,9 +5564,9 @@
     "base_unmet_t": 82205,
     "improvement_pct": 33.13,
     "diff_ci_t": [
-     27230.57552,
-     14595.76985,
-     40929.82244
+     27230.6323,
+     14595.80692,
+     40929.8081
     ],
     "significant": true
    },
@@ -5579,9 +5579,9 @@
     "base_unmet_t": 82205,
     "improvement_pct": 19.84,
     "diff_ci_t": [
-     16309.15741,
-     -600.1949,
-     32007.13404
+     16309.06187,
+     -600.4142,
+     32007.07696
     ],
     "significant": false
    },
@@ -5594,9 +5594,9 @@
     "base_unmet_t": 39521,
     "improvement_pct": 29.75,
     "diff_ci_t": [
-     11757.11296,
-     6333.30319,
-     17615.07749
+     11757.09783,
+     6333.29453,
+     17615.04974
     ],
     "significant": true
    },
@@ -5609,9 +5609,9 @@
     "base_unmet_t": 57578,
     "improvement_pct": 36.24,
     "diff_ci_t": [
-     20868.61551,
-     13315.36212,
-     29160.90648
+     20868.68166,
+     13315.39895,
+     29161.06812
     ],
     "significant": true
    },
@@ -5624,9 +5624,9 @@
     "base_unmet_t": 39521,
     "improvement_pct": 33.02,
     "diff_ci_t": [
-     13049.54363,
-     5936.43876,
-     20534.99663
+     13049.51042,
+     5936.4057,
+     20534.95712
     ],
     "significant": true
    },
@@ -5639,9 +5639,9 @@
     "base_unmet_t": 57578,
     "improvement_pct": 44.3,
     "diff_ci_t": [
-     25506.48025,
-     15948.36975,
-     35939.49473
+     25506.56126,
+     15948.42519,
+     35939.60961
     ],
     "significant": true
    },
@@ -5654,9 +5654,9 @@
     "base_unmet_t": 39521,
     "improvement_pct": 29.84,
     "diff_ci_t": [
-     11793.4166,
-     2177.92205,
-     21525.08653
+     11793.39361,
+     2177.83991,
+     21525.09107
     ],
     "significant": true
    },
@@ -5669,9 +5669,9 @@
     "base_unmet_t": 57578,
     "improvement_pct": 54.93,
     "diff_ci_t": [
-     31626.6379,
-     19156.27422,
-     45473.8523
+     31626.72045,
+     19156.32127,
+     45473.95276
     ],
     "significant": true
    }
@@ -5904,6 +5904,116 @@
     ],
     "verdict_changes": [
      {
+      "scenario": "transport",
+      "arm": "sourcing",
+      "verdicts": {
+       "4": "better",
+       "7": "better",
+       "14": "no shortfall"
+      },
+      "real": false
+     },
+     {
+      "scenario": "transport",
+      "arm": "rebalance",
+      "verdicts": {
+       "4": "better",
+       "7": "better",
+       "14": "no shortfall"
+      },
+      "real": false
+     },
+     {
+      "scenario": "transport",
+      "arm": "farmer",
+      "verdicts": {
+       "4": "better",
+       "7": "better",
+       "14": "no shortfall"
+      },
+      "real": false
+     },
+     {
+      "scenario": "transport",
+      "arm": "route",
+      "verdicts": {
+       "4": "better",
+       "7": "better",
+       "14": "no shortfall"
+      },
+      "real": false
+     },
+     {
+      "scenario": "flood",
+      "arm": "sourcing",
+      "verdicts": {
+       "4": "better",
+       "7": "better",
+       "14": "no shortfall"
+      },
+      "real": false
+     },
+     {
+      "scenario": "flood",
+      "arm": "rebalance",
+      "verdicts": {
+       "4": "better",
+       "7": "better",
+       "14": "no shortfall"
+      },
+      "real": false
+     },
+     {
+      "scenario": "flood",
+      "arm": "farmer",
+      "verdicts": {
+       "4": "better",
+       "7": "better",
+       "14": "no shortfall"
+      },
+      "real": false
+     },
+     {
+      "scenario": "flood",
+      "arm": "route",
+      "verdicts": {
+       "4": "worse",
+       "7": "unclear",
+       "14": "no shortfall"
+      },
+      "real": true
+     },
+     {
+      "scenario": "drought",
+      "arm": "sourcing",
+      "verdicts": {
+       "4": "better",
+       "7": "better",
+       "14": "no shortfall"
+      },
+      "real": false
+     },
+     {
+      "scenario": "drought",
+      "arm": "rebalance",
+      "verdicts": {
+       "4": "better",
+       "7": "better",
+       "14": "no shortfall"
+      },
+      "real": false
+     },
+     {
+      "scenario": "warehouse",
+      "arm": "sourcing",
+      "verdicts": {
+       "4": "better",
+       "7": "better",
+       "14": "no shortfall"
+      },
+      "real": false
+     },
+     {
       "scenario": "warehouse",
       "arm": "rebalance",
       "verdicts": {
@@ -5924,7 +6034,7 @@
       "real": true
      },
      {
-      "scenario": "warehouse",
+      "scenario": "demand",
       "arm": "sourcing",
       "verdicts": {
        "4": "better",
@@ -5936,116 +6046,6 @@
      {
       "scenario": "demand",
       "arm": "rebalance",
-      "verdicts": {
-       "4": "better",
-       "7": "better",
-       "14": "no shortfall"
-      },
-      "real": false
-     },
-     {
-      "scenario": "demand",
-      "arm": "sourcing",
-      "verdicts": {
-       "4": "better",
-       "7": "better",
-       "14": "no shortfall"
-      },
-      "real": false
-     },
-     {
-      "scenario": "flood",
-      "arm": "rebalance",
-      "verdicts": {
-       "4": "better",
-       "7": "better",
-       "14": "no shortfall"
-      },
-      "real": false
-     },
-     {
-      "scenario": "flood",
-      "arm": "farmer",
-      "verdicts": {
-       "4": "better",
-       "7": "better",
-       "14": "no shortfall"
-      },
-      "real": false
-     },
-     {
-      "scenario": "flood",
-      "arm": "sourcing",
-      "verdicts": {
-       "4": "better",
-       "7": "better",
-       "14": "no shortfall"
-      },
-      "real": false
-     },
-     {
-      "scenario": "flood",
-      "arm": "route",
-      "verdicts": {
-       "4": "worse",
-       "7": "unclear",
-       "14": "no shortfall"
-      },
-      "real": true
-     },
-     {
-      "scenario": "transport",
-      "arm": "rebalance",
-      "verdicts": {
-       "4": "better",
-       "7": "better",
-       "14": "no shortfall"
-      },
-      "real": false
-     },
-     {
-      "scenario": "transport",
-      "arm": "farmer",
-      "verdicts": {
-       "4": "better",
-       "7": "better",
-       "14": "no shortfall"
-      },
-      "real": false
-     },
-     {
-      "scenario": "transport",
-      "arm": "sourcing",
-      "verdicts": {
-       "4": "better",
-       "7": "better",
-       "14": "no shortfall"
-      },
-      "real": false
-     },
-     {
-      "scenario": "transport",
-      "arm": "route",
-      "verdicts": {
-       "4": "better",
-       "7": "better",
-       "14": "no shortfall"
-      },
-      "real": false
-     },
-     {
-      "scenario": "drought",
-      "arm": "rebalance",
-      "verdicts": {
-       "4": "better",
-       "7": "better",
-       "14": "no shortfall"
-      },
-      "real": false
-     },
-     {
-      "scenario": "drought",
-      "arm": "sourcing",
       "verdicts": {
        "4": "better",
        "7": "better",
@@ -6155,16 +6155,16 @@
  },
  "montecarlo_weekly": {
   "n": 4000,
-  "mean_unmet_pct": 0.06712592194398659,
+  "mean_unmet_pct": 0.06712560587914092,
   "p90_unmet_pct": 0.0,
   "p_over_1pct": 0.02225,
   "mean_states_disrupted": 2.07575,
-  "generated_at": "2026-12-21T05:01:55Z"
+  "generated_at": "2026-12-28T05:05:30Z"
  },
  "provenance": {
-  "generated_at": "2026-12-27T22:24:07Z",
-  "code_commit": "62c3dce94350561c078d5e06cbb626bc3b28df50",
-  "run": "https://github.com/akashjara146-hub/harvest-resilience/actions/runs/52180238361",
+  "generated_at": "2026-12-28T05:22:57Z",
+  "code_commit": "84db0eff5398a4ea6e35a3610695b9f960f65c90",
+  "run": "https://github.com/akashjara146-hub/harvest-resilience/actions/runs/52226644737",
   "machine": "Linux x86_64, Python 3.12.16",
   "libraries": {
    "numpy": "2.5.5",
@@ -6176,13 +6176,13 @@
   "inputs": [
    {
     "file": "site/data/static/network_inputs.json",
-    "sha256_lf": "e3f6effd0639df9f386b15ebb460ebde28fe8980acddd448392ef591837fba07",
+    "sha256_lf": "e2ef85c1ce38896340038b4238b5966ae10dc5b8517c8991c7edee11a659aa32",
     "bytes": 2699,
     "rows": 156
    },
    {
     "file": "site/data/derived/network_live.json",
-    "sha256_lf": "e973f8fc79c2ae01ba9b6db954c8eb7bd2d2f96bee3edce31b91d0121f86195a",
+    "sha256_lf": "ba9a4ea5cd01d0b24300865a5b1cacd43450ea262475d63b13578a85b8b506dd",
     "bytes": 2259,
     "rows": 273
    },
@@ -6194,7 +6194,7 @@
    },
    {
     "file": "site/data/derived/network_live_wheat.json",
-    "sha256_lf": "00f3dff6c9eadbf07cf2fb44a9e9e88910572eb9458b7c0aa090cd70e076a191",
+    "sha256_lf": "879068f526dc683102ef344c0d4ac11f1b6bed23d3c0f3b715c5eabf3fa3ec87",
     "bytes": 953,
     "rows": 103
    }
@@ -6203,12 +6203,12 @@
    "montecarlo": 2026,
    "experiments": 2026,
    "bootstrap": 1,
-   "mc_seasons": 500,
-   "experiments_from": "previous file"
+   "mc_seasons": 4000,
+   "experiments_from": "this run"
   }
  },
  "wheat": {
-  "generated_at": "2026-12-27T22:24:07Z",
+  "generated_at": "2026-12-28T05:22:57Z",
   "crop": "Wheat",
   "routes": "live road routes",
   "note": "Wheat: est_lmt is central-pool wheat procurement in RMS 2024-25 (Rajya Sabha, data.gov.in); p_disrupt and sev are the mean held-out wheat probability and median wheat shortfall in disruption years from the ML step; same hubs as rice.",
@@ -6255,11 +6255,11 @@
    "note": "Illustrative and not validated: no real node-to-node flow data."
   },
   "montecarlo": {
-   "n": 500,
-   "mean_unmet_pct": 0.05394044133185088,
+   "n": 4000,
+   "mean_unmet_pct": 0.0531131650856303,
    "p90_unmet_pct": 0.0,
-   "p_over_1pct": 0.014,
-   "mean_states_disrupted": 0.304
+   "p_over_1pct": 0.01275,
+   "mean_states_disrupted": 0.30175
   },
   "criticality": [
    {
@@ -9496,7 +9496,7 @@
    "p90_unmet_pct": 0.0,
    "p_over_1pct": 0.01275,
    "mean_states_disrupted": 0.30175,
-   "generated_at": "2026-12-21T05:17:21Z"
+   "generated_at": "2026-12-28T05:22:57Z"
   }
  }
 }
