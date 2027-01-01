@@ -1,15 +1,15 @@
 {
  "weather": {
   "status": "ok",
-  "fetched_at": "2026-12-31T19:58:19Z",
-  "last_ok": "2026-12-31T19:58:19Z",
+  "fetched_at": "2027-01-01T07:01:44Z",
+  "last_ok": "2027-01-01T07:01:44Z",
   "error": null,
   "url": "https://api.open-meteo.com/v1/forecast"
  },
  "flood": {
   "status": "ok",
-  "fetched_at": "2026-12-31T19:58:21Z",
-  "last_ok": "2026-12-31T19:58:21Z",
+  "fetched_at": "2027-01-01T07:01:45Z",
+  "last_ok": "2027-01-01T07:01:45Z",
   "error": null,
   "url": "https://flood-api.open-meteo.com/v1/flood"
  },
@@ -22,22 +22,22 @@
  },
  "mandi": {
   "status": "stale",
-  "fetched_at": "2026-12-31T19:58:22Z",
+  "fetched_at": "2027-01-01T07:01:46Z",
   "last_ok": "2026-12-20T10:04:12Z",
   "error": "https://api.data.gov.in/resource/9ef84268-d588-465a-a308-a864a43d0070: HTTP Error 403: Forbidden",
   "url": "https://api.data.gov.in/resource/9ef84268-d588-465a-a308-a864a43d0070"
  },
  "reports": {
   "status": "stale",
-  "fetched_at": "2026-12-31T19:58:32Z",
+  "fetched_at": "2027-01-01T07:01:56Z",
   "last_ok": "2026-12-20T10:04:16Z",
   "error": "https://agriwelfare.gov.in/api/cwwg/crop-situation: HTTP Error 403: Forbidden",
   "url": "https://agriwelfare.gov.in/api/cwwg/crop-situation"
  },
  "worldbank": {
   "status": "ok",
-  "fetched_at": "2026-12-31T19:58:40Z",
-  "last_ok": "2026-12-31T19:58:40Z",
+  "fetched_at": "2027-01-01T07:02:03Z",
+  "last_ok": "2027-01-01T07:02:03Z",
   "error": null,
   "url": "https://api.worldbank.org/v2/country/IND"
  },
