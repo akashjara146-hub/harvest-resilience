@@ -1,5 +1,5 @@
 {
- "generated_at": "2027-01-01T19:58:36Z",
+ "generated_at": "2027-01-02T06:29:46Z",
  "thresholds": {
   "heavy_rain_mm_per_day": 64.5,
   "very_heavy_mm_per_day": 115.6,
@@ -16,32 +16,25 @@
      "type": "river_surge",
      "level": "watch",
      "days_ahead": null,
-     "detail": "forecast river discharge 27.5x the past-week mean"
+     "detail": "forecast river discharge 49.0x the past-week mean"
     }
    ],
    "rain_past7_mm": 3.3,
    "rain_next7_mm": 0.0,
    "max_day_next7_mm": 0.0,
-   "tmax_next7_c": 30.8,
-   "river_surge_ratio": 27.46
+   "tmax_next7_c": 30.6,
+   "river_surge_ratio": 49.0
   },
   {
    "state": "Assam",
    "p_disrupt": 0.1313,
    "sev": 0.234,
-   "alerts": [
-    {
-     "type": "river_surge",
-     "level": "watch",
-     "days_ahead": null,
-     "detail": "forecast river discharge 2.1x the past-week mean"
-    }
-   ],
+   "alerts": [],
    "rain_past7_mm": 0.0,
    "rain_next7_mm": 0.0,
    "max_day_next7_mm": 0.0,
-   "tmax_next7_c": 25.4,
-   "river_surge_ratio": 2.08
+   "tmax_next7_c": 25.5,
+   "river_surge_ratio": 1.31
   },
   {
    "state": "Bihar",
@@ -63,14 +56,14 @@
      "type": "river_surge",
      "level": "watch",
      "days_ahead": null,
-     "detail": "forecast river discharge 6.2x the past-week mean"
+     "detail": "forecast river discharge 5.0x the past-week mean"
     }
    ],
    "rain_past7_mm": 0.0,
    "rain_next7_mm": 0.0,
    "max_day_next7_mm": 0.0,
-   "tmax_next7_c": 28.4,
-   "river_surge_ratio": 6.22
+   "tmax_next7_c": 28.5,
+   "river_surge_ratio": 5.0
   },
   {
    "state": "Haryana",
@@ -81,14 +74,14 @@
      "type": "river_surge",
      "level": "watch",
      "days_ahead": null,
-     "detail": "forecast river discharge 4.5x the past-week mean"
+     "detail": "forecast river discharge 5.5x the past-week mean"
     }
    ],
    "rain_past7_mm": 20.0,
-   "rain_next7_mm": 1.5,
-   "max_day_next7_mm": 1.5,
-   "tmax_next7_c": 22.0,
-   "river_surge_ratio": 4.51
+   "rain_next7_mm": 4.8,
+   "max_day_next7_mm": 4.8,
+   "tmax_next7_c": 21.8,
+   "river_surge_ratio": 5.49
   },
   {
    "state": "Jharkhand",
@@ -99,14 +92,14 @@
      "type": "river_surge",
      "level": "watch",
      "days_ahead": null,
-     "detail": "forecast river discharge 3.0x the past-week mean"
+     "detail": "forecast river discharge 31.7x the past-week mean"
     }
    ],
    "rain_past7_mm": 0.5,
    "rain_next7_mm": 0.0,
    "max_day_next7_mm": 0.0,
-   "tmax_next7_c": 27.2,
-   "river_surge_ratio": 3.0
+   "tmax_next7_c": 26.6,
+   "river_surge_ratio": 31.67
   },
   {
    "state": "Kerala",
@@ -114,10 +107,10 @@
    "sev": 0.2971,
    "alerts": [],
    "rain_past7_mm": 0.4,
-   "rain_next7_mm": 3.9,
-   "max_day_next7_mm": 3.0,
-   "tmax_next7_c": 36.3,
-   "river_surge_ratio": 1.42
+   "rain_next7_mm": 5.1,
+   "max_day_next7_mm": 2.4,
+   "tmax_next7_c": 36.4,
+   "river_surge_ratio": 1.66
   },
   {
    "state": "Madhya Pradesh",
@@ -132,9 +125,9 @@
     }
    ],
    "rain_past7_mm": 1.1,
-   "rain_next7_mm": 12.0,
-   "max_day_next7_mm": 9.0,
-   "tmax_next7_c": 27.5,
+   "rain_next7_mm": 8.7,
+   "max_day_next7_mm": 5.4,
+   "tmax_next7_c": 27.4,
    "river_surge_ratio": 2.67
   },
   {
@@ -145,7 +138,7 @@
    "rain_past7_mm": 0.0,
    "rain_next7_mm": 1.2,
    "max_day_next7_mm": 1.2,
-   "tmax_next7_c": 32.1
+   "tmax_next7_c": 32.3
   },
   {
    "state": "Odisha",
@@ -155,7 +148,7 @@
    "rain_past7_mm": 0.4,
    "rain_next7_mm": 0.0,
    "max_day_next7_mm": 0.0,
-   "tmax_next7_c": 28.5,
+   "tmax_next7_c": 28.4,
    "river_surge_ratio": 1.0
   },
   {
@@ -167,14 +160,14 @@
      "type": "river_surge",
      "level": "watch",
      "days_ahead": null,
-     "detail": "forecast river discharge 6.4x the past-week mean"
+     "detail": "forecast river discharge 5.7x the past-week mean"
     }
    ],
    "rain_past7_mm": 84.9,
-   "rain_next7_mm": 0.3,
-   "max_day_next7_mm": 0.3,
-   "tmax_next7_c": 20.4,
-   "river_surge_ratio": 6.39
+   "rain_next7_mm": 0.9,
+   "max_day_next7_mm": 0.6,
+   "tmax_next7_c": 20.1,
+   "river_surge_ratio": 5.68
   },
   {
    "state": "Tamil Nadu",
@@ -182,9 +175,9 @@
    "sev": 0.2115,
    "alerts": [],
    "rain_past7_mm": 4.2,
-   "rain_next7_mm": 9.9,
-   "max_day_next7_mm": 3.6,
-   "tmax_next7_c": 31.1
+   "rain_next7_mm": 8.7,
+   "max_day_next7_mm": 3.9,
+   "tmax_next7_c": 31.6
   },
   {
    "state": "Telangana",
@@ -195,14 +188,14 @@
      "type": "river_surge",
      "level": "watch",
      "days_ahead": null,
-     "detail": "forecast river discharge 3.2x the past-week mean"
+     "detail": "forecast river discharge 3.3x the past-week mean"
     }
    ],
    "rain_past7_mm": 0.4,
    "rain_next7_mm": 0.0,
    "max_day_next7_mm": 0.0,
-   "tmax_next7_c": 28.2,
-   "river_surge_ratio": 3.22
+   "tmax_next7_c": 27.9,
+   "river_surge_ratio": 3.27
   },
   {
    "state": "Uttarakhand",
@@ -217,8 +210,8 @@
     }
    ],
    "rain_past7_mm": 46.1,
-   "rain_next7_mm": 5.6,
-   "max_day_next7_mm": 4.5,
+   "rain_next7_mm": 32.0,
+   "max_day_next7_mm": 29.1,
    "tmax_next7_c": 14.7,
    "river_surge_ratio": 3.96
   },
@@ -231,14 +224,14 @@
      "type": "river_surge",
      "level": "watch",
      "days_ahead": null,
-     "detail": "forecast river discharge 2.2x the past-week mean"
+     "detail": "forecast river discharge 5.7x the past-week mean"
     }
    ],
    "rain_past7_mm": 0.2,
    "rain_next7_mm": 0.0,
    "max_day_next7_mm": 0.0,
    "tmax_next7_c": 26.5,
-   "river_surge_ratio": 2.25
+   "river_surge_ratio": 5.7
   }
  ]
 }
